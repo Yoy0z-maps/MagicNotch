@@ -10,7 +10,8 @@ format = "UDZO"
 filesystem = "HFS+"
 files = [app]
 symlinks = {"Applications": "/Applications"}
-hide_extensions = [app_name]                     # "Magic Notch.app" → "Magic Notch"
+# hide_extensions는 쓰지 않는다: 앱 번들에 Finder 정보(xattr)가 붙어 설치 후 엄격한 서명 검사에 걸린다.
+# Finder는 앱 확장자를 기본으로 숨긴다.
 icon = defines.get("icon")                       # 마운트된 볼륨 아이콘
 
 background = defines["background"]               # Resources/dmg/background.tiff (Design/DMG에서 만든다)

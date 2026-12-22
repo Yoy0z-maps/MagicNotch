@@ -36,6 +36,13 @@ cp "$BIN_DIR/$EXECUTABLE" "$BUNDLE/Contents/MacOS/$EXECUTABLE"
 cp Resources/Info.plist "$BUNDLE/Contents/Info.plist"
 cp Resources/AppIcon.icns "$BUNDLE/Contents/Resources/AppIcon.icns"
 
+# 자동 업데이트(Sparkle): SwiftPM이 bin 폴더에 풀어 둔 프레임워크를 번들에 넣는다.
+#   이 앱은 샌드박스를 쓰지 않으므로 샌드박스용 XPC 서비스는 뺀다 (Sparkle 문서 권장).
+mkdir -p "$BUNDLE/Contents/Frameworks"
+ditto "$BIN_DIR/Sparkle.framework" "$BUNDLE/Contents/Frameworks/Sparkle.framework"
+SPARKLE="$BUNDLE/Contents/Frameworks/Sparkle.framework"
+rm -rf "$SPARKLE/Versions/B/XPCServices" "$SPARKLE/XPCServices"
+
 # 지역화: 문자열 카탈로그(.xcstrings)를 언어별 .lproj/*.strings(dict)로 컴파일한다
 #   Localizable.xcstrings → 화면 문구, InfoPlist.xcstrings → 권한 안내문
 for CATALOG in Resources/Localizable.xcstrings Resources/InfoPlist.xcstrings; do
@@ -48,9 +55,16 @@ fi
 if [ -n "$SIGN_IDENTITY" ]; then
     echo "▶ 서명: $SIGN_IDENTITY"
     if [ "${SIGN_TIMESTAMP:-0}" = 1 ]; then TIMESTAMP="--timestamp"; else TIMESTAMP="--timestamp=none"; fi
+    # 안쪽부터 서명한다 (--deep 대신): Sparkle의 실행 파일들 → 프레임워크 → 앱
+    for NESTED in "$SPARKLE/Versions/B/Autoupdate" "$SPARKLE/Versions/B/Updater.app" "$SPARKLE"; do
+        codesign --force --options runtime "$TIMESTAMP" --sign "$SIGN_IDENTITY" "$NESTED"
+    done
     codesign --force --options runtime "$TIMESTAMP" --entitlements "$SCRIPT_DIR/Resources/MagicNotch.entitlements" --sign "$SIGN_IDENTITY" "$BUNDLE"
 else
     echo "▶ 서명: ad-hoc (다시 빌드할 때마다 권한을 다시 허용해야 할 수 있음)"
+    for NESTED in "$SPARKLE/Versions/B/Autoupdate" "$SPARKLE/Versions/B/Updater.app" "$SPARKLE"; do
+        codesign --force --sign - "$NESTED"
+    done
     codesign --force --entitlements "$SCRIPT_DIR/Resources/MagicNotch.entitlements" --sign - "$BUNDLE"
 fi
 

@@ -78,7 +78,7 @@ extension NSScreen {
 /// 잠깐 노치 양옆에 띄우는 알림 (복사됨, 충전, 볼륨·밝기 HUD 등)
 struct NotchPeek: Equatable {
     enum Kind: String {
-        case clipboard, power, volume, brightness, network, vpn, audioDevice, layout
+        case clipboard, power, volume, brightness, network, vpn, audioDevice, layout, update
     }
 
     /// 같은 종류가 연달아 오면 새로 튀어나오지 않고 내용만 바뀐다

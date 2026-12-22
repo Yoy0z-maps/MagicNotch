@@ -7,6 +7,10 @@ let package = Package(
     products: [
         .executable(name: "MagicNotch", targets: ["MagicNotch"]),
     ],
+    dependencies: [
+        // 자동 업데이트 (docs/AUTO_UPDATE.md). 앱 번들의 Contents/Frameworks에 넣는다 (build.sh)
+        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.11.0"),
+    ],
     targets: [
         // UI와 무관한 로직: 클립보드 모델, 암호화 저장소, 필터. 테스트 대상.
         .target(
@@ -17,7 +21,10 @@ let package = Package(
         // AppKit + SwiftUI 앱 본체
         .executableTarget(
             name: "MagicNotch",
-            dependencies: ["MagicNotchCore"],
+            dependencies: [
+                "MagicNotchCore",
+                .product(name: "Sparkle", package: "Sparkle"),
+            ],
             path: "Sources/MagicNotch",
             swiftSettings: [.swiftLanguageMode(.v5)],
             linkerSettings: [
@@ -25,6 +32,8 @@ let package = Package(
                 .linkedFramework("IOKit"),
                 .linkedFramework("Vision"),
                 .linkedFramework("ServiceManagement"),
+                // 번들 안의 Contents/Frameworks/Sparkle.framework를 찾도록
+                .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"]),
             ]
         ),
         .testTarget(

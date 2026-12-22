@@ -10,7 +10,9 @@
 #      앱 암호는 account.apple.com → 로그인 및 보안 → 앱 암호에서 만든다.
 #      다른 이름으로 등록했다면 NOTARY_PROFILE 환경 변수로 지정.
 #
-# 결과: dist/MagicNotch-<버전>.dmg, dist/MagicNotch.dmg(같은 파일, 고정 이름), dist/SHA256SUMS.txt
+# 결과: dist/MagicNotch-<버전>.dmg, dist/MagicNotch.dmg(같은 파일, 고정 이름), dist/SHA256SUMS.txt,
+#       dist/appcast.xml(자동 업데이트 목록, 저장소의 appcast.xml도 함께 고친다)
+#   릴리스 노트를 Sparkle 창에 보이려면 RELEASE_NOTES_HTML=<html 파일>을 준다 (scripts/update-appcast.sh).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -95,4 +97,14 @@ fi
 # 릴리스에 함께 올릴 고정 이름 사본: README의 다운로드 링크(releases/latest/download/MagicNotch.dmg)가 항상 최신을 가리킨다
 cp "$DMG" "$DIST_DIR/MagicNotch.dmg"
 (cd "$DIST_DIR" && shasum -a 256 "$(basename "$DMG")" MagicNotch.dmg | tee SHA256SUMS.txt)
+
+# 자동 업데이트 목록: 공증을 마친 DMG를 Sparkle 키로 서명해 appcast.xml에 넣는다.
+# 저장소의 appcast.xml을 고치고(커밋한다), 릴리스에 올릴 사본을 dist/에 둔다. 앱은 최신 릴리스의 사본을 읽는다.
+if [ "$NOTARIZE" = 1 ]; then
+    echo "▶ appcast.xml"
+    ./scripts/update-appcast.sh "$DMG" appcast.xml
+    cp appcast.xml "$DIST_DIR/appcast.xml"
+else
+    echo "⚠️  공증하지 않은 빌드라 appcast.xml은 고치지 않습니다."
+fi
 echo "✅ $DMG"

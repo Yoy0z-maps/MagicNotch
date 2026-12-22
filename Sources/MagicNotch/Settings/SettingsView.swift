@@ -130,7 +130,7 @@ struct SettingsView: View {
                     MagicProximityPane(trigger: magic.layoutTrigger)
                 }
             }
-        case .about: AboutSettings(clipboard: services.clipboard)
+        case .about: AboutSettings(clipboard: services.clipboard, updates: services.updates)
         }
     }
 }
@@ -527,14 +527,52 @@ private struct ClipboardSettings: View {
 
 // MARK: - 정보
 
+/// 자동 업데이트 설정 (Sparkle)
+private struct UpdateSection: View {
+    @Bindable var updates: UpdateController
+
+    var body: some View {
+        Section {
+            Toggle("자동으로 업데이트 확인", isOn: $updates.automaticallyChecks)
+            Toggle("업데이트를 자동으로 내려받아 설치", isOn: $updates.automaticallyDownloads)
+                .disabled(!updates.automaticallyChecks)
+            LabeledContent("마지막 확인") {
+                if let date = updates.lastCheckDate {
+                    Text(date, format: .relative(presentation: .named))
+                } else {
+                    Text("아직 없음")
+                }
+            }
+            HStack {
+                if let version = updates.pendingVersion {
+                    Label("새 버전 \(version)", systemImage: "arrow.down.circle.fill")
+                        .foregroundStyle(.blue)
+                }
+                Spacer()
+                Button("지금 확인") { updates.checkForUpdates(nil) }
+                    .disabled(!updates.canCheckForUpdates)
+            }
+        } header: {
+            Text("업데이트")
+        } footer: {
+            Text("하루에 한 번 GitHub에서 새 버전을 확인합니다. 내려받은 업데이트는 서명을 확인한 뒤에만 설치합니다.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+}
+
 private struct AboutSettings: View {
     let clipboard: ClipboardService
+    let updates: UpdateController?
 
     var body: some View {
         Form {
             Section("Magic Notch") {
                 LabeledContent("버전", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? String(localized: "개발 빌드"))
                 LabeledContent("클립보드 단축키", value: "⇧⌘V")
+            }
+            if let updates {
+                UpdateSection(updates: updates)
             }
             Section {
                 LabeledContent("위치") {

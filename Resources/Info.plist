@@ -51,5 +51,13 @@
 	<string>Only checks the sound level to arrange app windows with a double clap. Nothing is recorded or saved.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>wlAMnelbOZ8ZKxq7O72sBe4Jbs7wknE7JBQ4XVtipNs=</string>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
 </dict>
 </plist>

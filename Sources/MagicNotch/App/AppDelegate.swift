@@ -15,6 +15,8 @@ final class AppServices {
     let media = NowPlayingService()
     /// MacMagic에서 가져온 기능 (사운드, 앱 배치, 근접 감지). 스냅샷 구성에서는 nil.
     let magic: MagicServices?
+    /// 자동 업데이트 (Sparkle). 스냅샷 구성에서는 nil.
+    let updates: UpdateController?
 
     init() {
         settings = AppSettings()
@@ -22,6 +24,7 @@ final class AppServices {
         tray = FileTrayStore()
         battery = BatteryMonitor()
         magic = MagicServices(settings: settings)
+        updates = UpdateController()
     }
 
     /// 실제 키체인·데이터 폴더를 건드리지 않는 구성 (스냅샷·미리보기용)
@@ -32,6 +35,7 @@ final class AppServices {
         battery = BatteryMonitor()
         // 시작(start)하지 않으면 마이크·블루투스·카메라를 건드리지 않는다
         magic = withMagic ? MagicServices(settings: settings) : nil
+        updates = nil
     }
 }
 
@@ -44,6 +48,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var hud: HUDController!
     private var clapMenuItem: NSMenuItem?
     private var layoutMenuItems: [NSMenuItem] = []
+    private var updateMenuItem: NSMenuItem?
     private var clapHotKey: HotKey?
     private var hudObserver: NSObjectProtocol?
 
@@ -100,6 +105,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         screens.start()
         setUpStatusItem()
         setUpHotKeys()
+        startUpdates()
         refreshBluetoothBattery(for: services.audio.device)
     }
 
@@ -205,14 +211,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         menu.addItem(.separator())
         menu.addItem(withTitle: String(localized: "설정…"), action: #selector(openSettings), keyEquivalent: ",")
+        if let updates = services.updates {
+            let check = NSMenuItem(title: String(localized: "업데이트 확인…"), action: #selector(UpdateController.checkForUpdates(_:)), keyEquivalent: "")
+            check.target = updates
+            menu.addItem(check)
+            updateMenuItem = check
+        }
         menu.addItem(.separator())
         menu.addItem(withTitle: String(localized: "Magic Notch 종료"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        for menuItem in menu.items where menuItem.action != #selector(NSApplication.terminate(_:)) {
+        for menuItem in menu.items where menuItem.action != #selector(NSApplication.terminate(_:)) && menuItem !== updateMenuItem {
             menuItem.target = self
         }
         menu.delegate = self
         item.menu = menu
         statusItem = item
+    }
+
+    // MARK: 자동 업데이트
+
+    private func startUpdates() {
+        guard let updates = services.updates else { return }
+        // 예약된 확인에서 새 버전을 찾으면 노치 옆에 알리고, 메뉴 항목 제목을 바꾼다
+        updates.onGentleReminder = { [weak self] version in
+            self?.screens.showPeek(NotchPeek(kind: .update, symbol: "arrow.down.circle.fill", tint: .blue,
+                                             text: String(localized: "새 버전 \(version)")))
+        }
+        updates.onPendingVersionChange = { [weak self] version in
+            self?.updateMenuItem?.title = version.map { String(localized: "새 버전 \($0) 설치…") }
+                ?? String(localized: "업데이트 확인…")
+        }
+        updates.start()
     }
 
     @objc private func runLayout() { services.magic?.layoutTrigger.trigger() }
