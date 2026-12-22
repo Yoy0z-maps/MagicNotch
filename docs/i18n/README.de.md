@@ -1,0 +1,117 @@
+<p align="center">
+  <img src="../../Design/AppIcon/AppIcon.png" width="128" height="128" alt="Magic Notch">
+</p>
+
+<h1 align="center">Magic Notch</h1>
+
+<p align="center">Macht die Notch deines MacBook zum Arbeitsbereich: was gerade läuft, Zwischenablage-Verlauf, eine Dateiablage und System-Anzeigen – genau dort, wo du ohnehin hinschaust.</p>
+
+<p align="center">
+  <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg"><img src="https://img.shields.io/badge/Herunterladen-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white" alt="Herunterladen MagicNotch.dmg"></a>
+</p>
+
+<p align="center"><sub>macOS 26 Tahoe oder neuer · Apple Chip · von Apple notarisiert</sub></p>
+
+<p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <b>Deutsch</b> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
+
+<p align="center">
+  <img src="../../docs/screenshots/home.jpg" alt="Start: aktuelle Wiedergabe, Status und zuletzt Kopiertes"><br>
+  <sub>Start: aktuelle Wiedergabe, Status und zuletzt Kopiertes</sub>
+</p>
+
+## Funktionen
+
+- **Aktuelle Wiedergabe** — Cover, Fortschritt und Steuerung für Musik und Spotify. Während ein Song läuft, zeigt die eingeklappte Notch das Cover und einen Live-Equalizer.
+- **Zwischenablage-Verlauf** — Durchsuche alles, was du kopierst, auch Text in Bildern (OCR). Einträge anheften, favorisieren und taggen, dann mit ↩ oder ⌘1–⌘9 einsetzen.
+- **Standardmäßig privat** — Der Verlauf wird auf deinem Mac verschlüsselt. Passwörter, verborgene Einträge, API-Schlüssel und private Schlüssel werden nie gespeichert.
+- **Dateiablage** — Lege Dateien auf der Notch ab und ziehe sie später in jede beliebige App.
+- **System-Anzeigen** — Lautstärke und Helligkeit erscheinen in der Notch statt der großen Systemeinblendung. AirPods-Akku, Wechsel des Audioausgangs, WLAN und VPN werden kurz daneben angezeigt.
+- **Dein Look** — Schwarz wie die echte Notch oder Liquid Glass. Größe Small, Medium oder Max, mit einer reinen Musikansicht bei Small.
+- **Auch ohne Notch** — Externe Displays bekommen eine Pille im Dynamic-Island-Stil, die du verschieben und skalieren kannst.
+- **Magie (optional)** — Töne für Ereignisse wie das Anschließen des Ladegeräts, automatische Anordnung deiner App-Fenster, wenn du zweimal klatschst, dein iPhone näherst oder eine Handgeste machst, und eine Option, den Ladeton stummzuschalten. Standardmäßig aus.
+
+## Bildschirmfotos
+
+Die Bildschirmfotos zeigen Beispieldaten. Die App-Oberfläche gibt es derzeit nur auf Koreanisch.
+
+<p align="center">
+  <img src="../../docs/screenshots/clipboard.jpg" alt="Zwischenablage-Verlauf mit Suche, Filtern, Anheften und Tags"><br>
+  <sub>Zwischenablage-Verlauf mit Suche, Filtern, Anheften und Tags</sub>
+</p>
+
+<p align="center">
+  <img src="../../docs/screenshots/activities.jpg" alt="Neben der eingeklappten Notch: aktuelle Wiedergabe, Lautstärke, kopiert, AirPods-Akku"><br>
+  <sub>Neben der eingeklappten Notch: aktuelle Wiedergabe, Lautstärke, kopiert, AirPods-Akku</sub>
+</p>
+
+<p align="center">
+  <img src="../../docs/screenshots/music-only.jpg" alt="Reine Musikansicht in der Größe Small"><br>
+  <sub>Reine Musikansicht in der Größe Small</sub>
+</p>
+
+<p align="center">
+  <img src="../../docs/screenshots/island-tray.jpg" alt="Dynamic Island auf einem Display ohne Notch, mit der Dateiablage"><br>
+  <sub>Dynamic Island auf einem Display ohne Notch, mit der Dateiablage</sub>
+</p>
+
+## Installation
+
+1. Lade **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** aus dem [neuesten Release](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) herunter.
+2. Öffne die DMG und ziehe **Magic Notch** in den Ordner **Programme**.
+3. Öffne Magic Notch aus dem Ordner Programme. Die App läuft in der Menüleiste, nicht im Dock.
+4. Bewege den Zeiger über die Notch oder klicke darauf, um sie zu öffnen. Drücke überall **⇧⌘V** für den Zwischenablage-Verlauf.
+
+> Magic Notch ist mit einer Developer ID signiert und von Apple notarisiert, daher öffnet macOS sie ohne Sicherheitswarnung.
+
+### Aktualisieren
+
+Lade die neue DMG unter [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) herunter, beende Magic Notch und ersetze die App im Ordner Programme. Einstellungen und Verlauf bleiben erhalten.
+
+## Voraussetzungen
+
+- macOS 26 Tahoe oder neuer
+- Ein Mac mit Apple Chip. Gemacht für MacBooks mit Notch; auf anderen Displays erscheint der Dynamic-Island-Stil.
+- Die Oberfläche ist derzeit nur auf Koreanisch verfügbar.
+
+## Berechtigungen
+
+macOS fragt nach jeder Berechtigung erst, wenn du eine Funktion zum ersten Mal nutzt, die sie braucht.
+
+| Berechtigung | Wofür |
+|---|---|
+| Bedienungshilfen | In die vordere App einsetzen, Lautstärke und Helligkeit in der Notch zeigen, Fenster anordnen |
+| Automation | Aktuellen Titel und Cover aus Musik und Spotify lesen, Fenster anordnen |
+| Mikrofon | Klatsch-Erkennung (Magie, standardmäßig aus) |
+| Bluetooth | iPhone-Nähe (Magie, standardmäßig aus) |
+| Kamera | Handgeste (Magie, standardmäßig aus) |
+
+Ohne Bedienungshilfen wird ein gewählter Eintrag nur kopiert, und du setzt ihn selbst ein.
+
+## Tastaturkurzbefehle
+
+| Kurzbefehl | Aktion |
+|---|---|
+| `⇧⌘V` | Zwischenablage-Verlauf öffnen |
+| `↑` `↓` | Zwischen Einträgen wechseln |
+| `↩` | Einsetzen |
+| `⇧↩` | Ohne Formatierung einsetzen |
+| `⌘1` – `⌘9` | Einen der ersten neun Einträge schnell einsetzen |
+| `esc` | Schließen |
+| `⌃⌥⌘M` | Klatsch-Erkennung ein- oder ausschalten (wenn die App-Anordnung aktiv ist) |
+
+## Datenschutz
+
+- Kein Konto, keine Analysen. Alles bleibt auf deinem Mac.
+- Der Zwischenablage-Verlauf wird mit AES-256-GCM verschlüsselt in `~/Library/Application Support/MagicNotch/` gespeichert, der Schlüssel liegt in deinem Schlüsselbund.
+- Du kannst in den Einstellungen Apps ausschließen und den Verlauf über die Menüleiste pausieren.
+- Die einzige Netzwerkanfrage lädt Spotify-Cover.
+
+## Deinstallieren
+
+1. Beende die App über das Menüleistensymbol (**Magic Notch 종료**).
+2. Bewege **Magic Notch** aus dem Ordner Programme in den Papierkorb.
+3. Um auch deine Daten zu löschen, entferne `~/Library/Application Support/MagicNotch`, führe `defaults delete app.magicnotch.MagicNotch` im Terminal aus und lösche den Eintrag **Magic Notch 클립보드 암호화 키** in der Schlüsselbundverwaltung.
+
+## Aus dem Quellcode bauen
+
+Siehe [DEVELOPMENT.md](../../DEVELOPMENT.md) (auf Koreanisch).

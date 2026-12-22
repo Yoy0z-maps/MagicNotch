@@ -1,0 +1,116 @@
+<p align="center">
+  <img src="../../Design/AppIcon/AppIcon.png" width="128" height="128" alt="Magic Notch">
+</p>
+
+<h1 align="center">Magic Notch</h1>
+
+<p align="center">맥북 노치를 작업 공간으로 바꿔 줍니다. 재생 중인 음악, 클립보드 기록, 파일 트레이, 시스템 HUD를 늘 보던 자리에서 바로 씁니다.</p>
+
+<p align="center">
+  <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg"><img src="https://img.shields.io/badge/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white" alt="다운로드 MagicNotch.dmg"></a>
+</p>
+
+<p align="center"><sub>macOS 26 Tahoe 이상 · Apple Silicon · Apple 공증 완료</sub></p>
+
+<p align="center"><a href="../../README.md">English</a> · <b>한국어</b> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
+
+<p align="center">
+  <img src="../../docs/screenshots/home.jpg" alt="홈: 재생 중인 음악, 상태, 최근 복사"><br>
+  <sub>홈: 재생 중인 음악, 상태, 최근 복사</sub>
+</p>
+
+## 기능
+
+- **재생 중인 음악** — Music과 Spotify의 앨범 아트, 진행 막대, 재생 버튼을 보여 줍니다. 재생 중에는 접힌 노치 양옆에 앨범 아트와 이퀄라이저가 보입니다.
+- **클립보드 기록** — 복사한 것을 모두 검색합니다. 이미지 속 글자(OCR)도 찾습니다. 고정, 즐겨찾기, 태그를 달고 ↩ 또는 ⌘1–⌘9로 붙여넣습니다.
+- **기본부터 안전하게** — 기록은 Mac 안에 암호화해 저장합니다. 비밀번호, 숨김 항목, API 키, 개인 키는 저장하지 않습니다.
+- **파일 트레이** — 파일을 노치에 끌어다 놓아 두었다가, 필요한 앱으로 끌어 옮깁니다.
+- **시스템 HUD** — 볼륨과 밝기를 커다란 시스템 표시 대신 노치에 보여 줍니다. AirPods 배터리, 출력 장치 변경, Wi‑Fi, VPN도 노치 옆에 잠깐 띄웁니다.
+- **원하는 모양** — 하드웨어 노치와 같은 검정 또는 리퀴드 글래스. 크기는 Small, Medium, Max 중에 고르고, Small에서는 음악만 크게 보여 줍니다.
+- **노치가 없어도** — 외장 모니터에서는 위치와 크기를 조절할 수 있는 다이내믹 아일랜드 모양으로 나옵니다.
+- **매직 (선택)** — 충전기 연결 같은 이벤트 사운드, 박수 두 번·iPhone 가까이 대기·손 제스처로 앱 창 자동 배치, 기본 충전음 끄기. 기본은 꺼져 있습니다.
+
+## 스크린샷
+
+스크린샷은 예시 데이터로 그렸습니다.
+
+<p align="center">
+  <img src="../../docs/screenshots/clipboard.jpg" alt="검색, 필터, 고정, 태그가 있는 클립보드 기록"><br>
+  <sub>검색, 필터, 고정, 태그가 있는 클립보드 기록</sub>
+</p>
+
+<p align="center">
+  <img src="../../docs/screenshots/activities.jpg" alt="접힌 노치 양옆: 재생 중, 볼륨, 복사됨, AirPods 배터리"><br>
+  <sub>접힌 노치 양옆: 재생 중, 볼륨, 복사됨, AirPods 배터리</sub>
+</p>
+
+<p align="center">
+  <img src="../../docs/screenshots/music-only.jpg" alt="Small 크기의 음악만 보기"><br>
+  <sub>Small 크기의 음악만 보기</sub>
+</p>
+
+<p align="center">
+  <img src="../../docs/screenshots/island-tray.jpg" alt="노치 없는 화면의 다이내믹 아일랜드 (파일 트레이)"><br>
+  <sub>노치 없는 화면의 다이내믹 아일랜드 (파일 트레이)</sub>
+</p>
+
+## 설치
+
+1. [최신 릴리스](https://github.com/Yoy0z-maps/MagicNotch/releases/latest)에서 **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** 를 내려받습니다.
+2. DMG를 열고 **Magic Notch**를 **응용 프로그램** 폴더로 끌어 놓습니다.
+3. 응용 프로그램에서 Magic Notch를 엽니다. Dock이 아니라 메뉴 막대에서 실행됩니다.
+4. 노치에 마우스를 올리거나 클릭하면 펼쳐집니다. 어디서든 **⇧⌘V**를 누르면 클립보드 기록이 열립니다.
+
+> Magic Notch는 Developer ID로 서명하고 Apple 공증을 받아서, 보안 경고 없이 바로 열립니다.
+
+### 업데이트
+
+[릴리스](https://github.com/Yoy0z-maps/MagicNotch/releases/latest)에서 새 DMG를 내려받고, Magic Notch를 종료한 뒤 응용 프로그램의 앱을 바꿔 넣습니다. 설정과 기록은 그대로 남습니다.
+
+## 요구 사항
+
+- macOS 26 Tahoe 이상
+- Apple Silicon Mac. 노치가 있는 맥북에 맞춰 만들었고, 다른 화면에서는 다이내믹 아일랜드 모양으로 나옵니다.
+
+## 권한
+
+각 권한은 그 권한이 필요한 기능을 처음 쓸 때 macOS가 묻습니다.
+
+| 권한 | 쓰는 곳 |
+|---|---|
+| 손쉬운 사용 | 앞에 있는 앱에 붙여넣기, 볼륨·밝기를 노치에 표시, 창 배치 |
+| 자동화 | Music·Spotify의 재생 정보와 앨범 아트 읽기, 창 배치 |
+| 마이크 | 박수 감지 (매직, 기본 꺼짐) |
+| 블루투스 | iPhone 근접 감지 (매직, 기본 꺼짐) |
+| 카메라 | 손 제스처 (매직, 기본 꺼짐) |
+
+손쉬운 사용 권한이 없으면 클립보드 항목을 고를 때 붙여넣지 않고 복사만 합니다. 직접 ⌘V로 붙여넣으면 됩니다.
+
+## 단축키
+
+| 단축키 | 동작 |
+|---|---|
+| `⇧⌘V` | 클립보드 기록 열기 |
+| `↑` `↓` | 항목 이동 |
+| `↩` | 붙여넣기 |
+| `⇧↩` | 서식 없이 붙여넣기 |
+| `⌘1` – `⌘9` | 앞의 9개 항목 중 하나를 바로 붙여넣기 |
+| `esc` | 닫기 |
+| `⌃⌥⌘M` | 박수 감지 켜기/끄기 (앱 배치를 켰을 때) |
+
+## 개인정보
+
+- 계정도, 사용 통계 수집도 없습니다. 모든 데이터는 Mac 안에만 있습니다.
+- 클립보드 기록은 `~/Library/Application Support/MagicNotch/`에 AES-256-GCM으로 암호화해 저장하고, 키는 키체인에 둡니다.
+- 설정에서 특정 앱을 제외하거나, 메뉴 막대에서 기록을 일시정지할 수 있습니다.
+- 네트워크 요청은 Spotify 앨범 아트를 내려받는 것 하나뿐입니다.
+
+## 삭제
+
+1. 메뉴 막대 아이콘에서 **Magic Notch 종료**를 누릅니다.
+2. 응용 프로그램에서 **Magic Notch**를 휴지통으로 옮깁니다.
+3. 데이터까지 지우려면 `~/Library/Application Support/MagicNotch` 폴더를 지우고, 터미널에서 `defaults delete app.magicnotch.MagicNotch`를 실행한 뒤, 키체인 접근에서 **Magic Notch 클립보드 암호화 키** 항목을 지웁니다.
+
+## 직접 빌드하기
+
+[DEVELOPMENT.md](../../DEVELOPMENT.md)를 보세요.

@@ -1,0 +1,796 @@
+# Magic Notch 설치용 README를 언어별로 만든다.
+#   python3 docs/i18n/generate.py
+# README.md(영어)와 docs/i18n/README.<언어>.md를 모두 다시 쓴다. 내용을 바꿀 때는 이 파일의 문장을 고친다.
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
+REPO = "https://github.com/Yoy0z-maps/MagicNotch"
+DL = f"{REPO}/releases/latest/download/MagicNotch.dmg"
+REL = f"{REPO}/releases/latest"
+
+LANGS = [  # (코드, 이름, 파일 경로)
+    ("en", "English", "README.md"),
+    ("ko", "한국어", "docs/i18n/README.ko.md"),
+    ("ja", "日本語", "docs/i18n/README.ja.md"),
+    ("zh-Hans", "简体中文", "docs/i18n/README.zh-Hans.md"),
+    ("zh-Hant", "繁體中文", "docs/i18n/README.zh-Hant.md"),
+    ("es", "Español", "docs/i18n/README.es.md"),
+    ("fr", "Français", "docs/i18n/README.fr.md"),
+    ("de", "Deutsch", "docs/i18n/README.de.md"),
+    ("pt-BR", "Português (Brasil)", "docs/i18n/README.pt-BR.md"),
+    ("ru", "Русский", "docs/i18n/README.ru.md"),
+]
+
+KEYS = ["`⇧⌘V`", "`↑` `↓`", "`↩`", "`⇧↩`", "`⌘1` – `⌘9`", "`esc`", "`⌃⌥⌘M`"]
+PERMS_EN = ["Accessibility", "Automation", "Microphone", "Bluetooth", "Camera"]
+
+T = {}
+
+T["en"] = dict(
+    tagline="Turn your MacBook's notch into a workspace: what's playing, clipboard history, a file tray and system HUDs, right where you already look.",
+    download="Download",
+    req_line="macOS 26 Tahoe or later · Apple silicon · Notarized by Apple",
+    cap_home="Home: now playing, status and recent copies",
+    h_features="Features",
+    features=[
+        ("Now playing", "Album art, progress and playback controls for Music and Spotify. While a song plays, the collapsed notch shows the artwork and a live equalizer."),
+        ("Clipboard history", "Search everything you copy, including text inside images (OCR). Pin, favorite and tag items, then paste with ↩ or ⌘1–⌘9."),
+        ("Private by default", "History is encrypted on your Mac. Passwords, concealed items, API keys and private keys are never saved."),
+        ("File tray", "Drop files on the notch to keep them close, then drag them into any app."),
+        ("System HUDs", "Volume and brightness appear in the notch instead of the large system overlay. AirPods battery, output device changes, Wi‑Fi and VPN show up briefly beside it."),
+        ("Your look", "Black to match the hardware notch, or Liquid Glass. Choose Small, Medium or Max, with a music-only home at the Small size."),
+        ("Works without a notch", "External displays get a Dynamic Island–style pill you can move and resize."),
+        ("Magic (optional)", "Sounds for events like plugging in a charger, automatic app-window layouts when you clap twice, bring your iPhone close or make a hand gesture, and a switch to mute the charging chime. Off by default."),
+    ],
+    h_screens="Screenshots",
+    shots_note="Screenshots use sample data. The app's interface is currently in Korean.",
+    cap_clipboard="Clipboard history with search, filters, pins and tags",
+    cap_activities="Beside the collapsed notch: now playing, volume, copied, AirPods battery",
+    cap_music="Music-only home at the Small size",
+    cap_island="Dynamic Island on a display without a notch, showing the file tray",
+    h_install="Install",
+    install=[
+        "Download **[MagicNotch.dmg]({dl})** from the [latest release]({rel}).",
+        "Open the DMG and drag **Magic Notch** into **Applications**.",
+        "Open Magic Notch from Applications. It lives in the menu bar, not the Dock.",
+        "Hover over the notch or click it to open. Press **⇧⌘V** anywhere for clipboard history.",
+    ],
+    note="Magic Notch is signed with a Developer ID and notarized by Apple, so macOS opens it without a security warning.",
+    h_update="Updating",
+    update="Download the new DMG from [Releases]({rel}), quit Magic Notch and replace the app in Applications. Your settings and history are kept.",
+    h_req="Requirements",
+    req=[
+        "macOS 26 Tahoe or later",
+        "A Mac with Apple silicon. It's made for MacBooks with a notch; other displays get the Dynamic Island style.",
+        "The interface is currently in Korean.",
+    ],
+    h_perm="Permissions",
+    perm_intro="macOS asks for each permission the first time you use a feature that needs it.",
+    th_perm="Permission", th_use="Used for",
+    perms=[
+        ("Accessibility", "Pasting into the front app, showing volume and brightness in the notch, arranging windows"),
+        ("Automation", "Reading the current track and artwork from Music and Spotify, arranging windows"),
+        ("Microphone", "Clap detection (Magic, off by default)"),
+        ("Bluetooth", "iPhone proximity (Magic, off by default)"),
+        ("Camera", "Hand gesture (Magic, off by default)"),
+    ],
+    perm_note="Without Accessibility, choosing a clipboard item copies it so you can paste it yourself.",
+    h_shortcuts="Keyboard shortcuts", th_key="Shortcut", th_action="Action",
+    keys=["Open clipboard history", "Move through items", "Paste", "Paste without formatting",
+          "Quick paste one of the first nine items", "Close", "Turn clap detection on or off (when App Layout is on)"],
+    h_privacy="Privacy",
+    privacy=[
+        "No account and no analytics. Everything stays on your Mac.",
+        "Clipboard history is encrypted with AES-256-GCM in `~/Library/Application Support/MagicNotch/`, and the key is kept in your Keychain.",
+        "You can exclude apps in Settings and pause history from the menu bar.",
+        "The only network request downloads Spotify album artwork.",
+    ],
+    h_uninstall="Uninstall",
+    uninstall=[
+        "Quit from the menu bar icon (**Magic Notch 종료**).",
+        "Move **Magic Notch** from Applications to the Trash.",
+        "To delete your data too, remove `~/Library/Application Support/MagicNotch`, run `defaults delete app.magicnotch.MagicNotch` in Terminal, and delete the **Magic Notch 클립보드 암호화 키** item in Keychain Access.",
+    ],
+    h_dev="Build from source",
+    dev="See [DEVELOPMENT.md]({dev}) (Korean).",
+)
+
+T["ko"] = dict(
+    tagline="맥북 노치를 작업 공간으로 바꿔 줍니다. 재생 중인 음악, 클립보드 기록, 파일 트레이, 시스템 HUD를 늘 보던 자리에서 바로 씁니다.",
+    download="다운로드",
+    req_line="macOS 26 Tahoe 이상 · Apple Silicon · Apple 공증 완료",
+    cap_home="홈: 재생 중인 음악, 상태, 최근 복사",
+    h_features="기능",
+    features=[
+        ("재생 중인 음악", "Music과 Spotify의 앨범 아트, 진행 막대, 재생 버튼을 보여 줍니다. 재생 중에는 접힌 노치 양옆에 앨범 아트와 이퀄라이저가 보입니다."),
+        ("클립보드 기록", "복사한 것을 모두 검색합니다. 이미지 속 글자(OCR)도 찾습니다. 고정, 즐겨찾기, 태그를 달고 ↩ 또는 ⌘1–⌘9로 붙여넣습니다."),
+        ("기본부터 안전하게", "기록은 Mac 안에 암호화해 저장합니다. 비밀번호, 숨김 항목, API 키, 개인 키는 저장하지 않습니다."),
+        ("파일 트레이", "파일을 노치에 끌어다 놓아 두었다가, 필요한 앱으로 끌어 옮깁니다."),
+        ("시스템 HUD", "볼륨과 밝기를 커다란 시스템 표시 대신 노치에 보여 줍니다. AirPods 배터리, 출력 장치 변경, Wi‑Fi, VPN도 노치 옆에 잠깐 띄웁니다."),
+        ("원하는 모양", "하드웨어 노치와 같은 검정 또는 리퀴드 글래스. 크기는 Small, Medium, Max 중에 고르고, Small에서는 음악만 크게 보여 줍니다."),
+        ("노치가 없어도", "외장 모니터에서는 위치와 크기를 조절할 수 있는 다이내믹 아일랜드 모양으로 나옵니다."),
+        ("매직 (선택)", "충전기 연결 같은 이벤트 사운드, 박수 두 번·iPhone 가까이 대기·손 제스처로 앱 창 자동 배치, 기본 충전음 끄기. 기본은 꺼져 있습니다."),
+    ],
+    h_screens="스크린샷",
+    shots_note="스크린샷은 예시 데이터로 그렸습니다.",
+    cap_clipboard="검색, 필터, 고정, 태그가 있는 클립보드 기록",
+    cap_activities="접힌 노치 양옆: 재생 중, 볼륨, 복사됨, AirPods 배터리",
+    cap_music="Small 크기의 음악만 보기",
+    cap_island="노치 없는 화면의 다이내믹 아일랜드 (파일 트레이)",
+    h_install="설치",
+    install=[
+        "[최신 릴리스]({rel})에서 **[MagicNotch.dmg]({dl})** 를 내려받습니다.",
+        "DMG를 열고 **Magic Notch**를 **응용 프로그램** 폴더로 끌어 놓습니다.",
+        "응용 프로그램에서 Magic Notch를 엽니다. Dock이 아니라 메뉴 막대에서 실행됩니다.",
+        "노치에 마우스를 올리거나 클릭하면 펼쳐집니다. 어디서든 **⇧⌘V**를 누르면 클립보드 기록이 열립니다.",
+    ],
+    note="Magic Notch는 Developer ID로 서명하고 Apple 공증을 받아서, 보안 경고 없이 바로 열립니다.",
+    h_update="업데이트",
+    update="[릴리스]({rel})에서 새 DMG를 내려받고, Magic Notch를 종료한 뒤 응용 프로그램의 앱을 바꿔 넣습니다. 설정과 기록은 그대로 남습니다.",
+    h_req="요구 사항",
+    req=[
+        "macOS 26 Tahoe 이상",
+        "Apple Silicon Mac. 노치가 있는 맥북에 맞춰 만들었고, 다른 화면에서는 다이내믹 아일랜드 모양으로 나옵니다.",
+    ],
+    h_perm="권한",
+    perm_intro="각 권한은 그 권한이 필요한 기능을 처음 쓸 때 macOS가 묻습니다.",
+    th_perm="권한", th_use="쓰는 곳",
+    perms=[
+        ("손쉬운 사용", "앞에 있는 앱에 붙여넣기, 볼륨·밝기를 노치에 표시, 창 배치"),
+        ("자동화", "Music·Spotify의 재생 정보와 앨범 아트 읽기, 창 배치"),
+        ("마이크", "박수 감지 (매직, 기본 꺼짐)"),
+        ("블루투스", "iPhone 근접 감지 (매직, 기본 꺼짐)"),
+        ("카메라", "손 제스처 (매직, 기본 꺼짐)"),
+    ],
+    perm_note="손쉬운 사용 권한이 없으면 클립보드 항목을 고를 때 붙여넣지 않고 복사만 합니다. 직접 ⌘V로 붙여넣으면 됩니다.",
+    h_shortcuts="단축키", th_key="단축키", th_action="동작",
+    keys=["클립보드 기록 열기", "항목 이동", "붙여넣기", "서식 없이 붙여넣기",
+          "앞의 9개 항목 중 하나를 바로 붙여넣기", "닫기", "박수 감지 켜기/끄기 (앱 배치를 켰을 때)"],
+    h_privacy="개인정보",
+    privacy=[
+        "계정도, 사용 통계 수집도 없습니다. 모든 데이터는 Mac 안에만 있습니다.",
+        "클립보드 기록은 `~/Library/Application Support/MagicNotch/`에 AES-256-GCM으로 암호화해 저장하고, 키는 키체인에 둡니다.",
+        "설정에서 특정 앱을 제외하거나, 메뉴 막대에서 기록을 일시정지할 수 있습니다.",
+        "네트워크 요청은 Spotify 앨범 아트를 내려받는 것 하나뿐입니다.",
+    ],
+    h_uninstall="삭제",
+    uninstall=[
+        "메뉴 막대 아이콘에서 **Magic Notch 종료**를 누릅니다.",
+        "응용 프로그램에서 **Magic Notch**를 휴지통으로 옮깁니다.",
+        "데이터까지 지우려면 `~/Library/Application Support/MagicNotch` 폴더를 지우고, 터미널에서 `defaults delete app.magicnotch.MagicNotch`를 실행한 뒤, 키체인 접근에서 **Magic Notch 클립보드 암호화 키** 항목을 지웁니다.",
+    ],
+    h_dev="직접 빌드하기",
+    dev="[DEVELOPMENT.md]({dev})를 보세요.",
+)
+
+T["ja"] = dict(
+    tagline="MacBook のノッチを作業スペースに。再生中の曲、クリップボード履歴、ファイルトレイ、システム HUD を、いつも目にする場所で使えます。",
+    download="ダウンロード",
+    req_line="macOS 26 Tahoe 以降 · Apple シリコン · Apple の公証済み",
+    cap_home="ホーム:再生中の曲、ステータス、最近のコピー",
+    h_features="機能",
+    features=[
+        ("再生中の曲", "ミュージックと Spotify のアートワーク、再生位置、再生コントロールを表示します。再生中は、閉じたノッチの両側にアートワークとイコライザが表示されます。"),
+        ("クリップボード履歴", "コピーしたものをすべて検索できます。画像内の文字(OCR)も検索対象です。固定・お気に入り・タグを付けて、↩ または ⌘1〜⌘9 でペーストします。"),
+        ("プライバシー重視", "履歴は Mac 上で暗号化して保存します。パスワード、非表示項目、API キー、秘密鍵は保存しません。"),
+        ("ファイルトレイ", "ファイルをノッチにドロップして置いておき、あとで好きなアプリへドラッグできます。"),
+        ("システム HUD", "音量と明るさを、大きなシステム表示の代わりにノッチに表示します。AirPods のバッテリー、出力デバイスの変更、Wi‑Fi、VPN もノッチの横に短く表示します。"),
+        ("見た目を選べる", "ハードウェアのノッチと同じブラック、または Liquid Glass。サイズは Small・Medium・Max から選べ、Small では音楽だけを大きく表示します。"),
+        ("ノッチがなくても", "外部ディスプレイでは、位置とサイズを調整できる Dynamic Island 風の表示になります。"),
+        ("マジック(オプション)", "充電器の接続などのイベントサウンド、2 回の拍手・iPhone を近づける・ハンドジェスチャーによるアプリのウインドウの自動配置、標準の充電音のオフ。初期設定ではオフです。"),
+    ],
+    h_screens="スクリーンショット",
+    shots_note="スクリーンショットはサンプルデータで作成しています。現在、アプリの表示言語は韓国語のみです。",
+    cap_clipboard="検索、フィルタ、固定、タグに対応したクリップボード履歴",
+    cap_activities="閉じたノッチの横:再生中、音量、コピー完了、AirPods のバッテリー",
+    cap_music="Small サイズの音楽のみのホーム",
+    cap_island="ノッチのないディスプレイの Dynamic Island(ファイルトレイ)",
+    h_install="インストール",
+    install=[
+        "[最新リリース]({rel})から **[MagicNotch.dmg]({dl})** をダウンロードします。",
+        "DMG を開き、**Magic Notch** を **アプリケーション** フォルダにドラッグします。",
+        "アプリケーションから Magic Notch を開きます。Dock ではなくメニューバーで動作します。",
+        "ノッチにポインタを合わせるかクリックすると開きます。どこからでも **⇧⌘V** でクリップボード履歴を開けます。",
+    ],
+    note="Magic Notch は Developer ID で署名され、Apple の公証を受けているため、警告なしで開けます。",
+    h_update="アップデート",
+    update="[リリース]({rel})から新しい DMG をダウンロードし、Magic Notch を終了してからアプリケーション内のアプリを置き換えます。設定と履歴はそのまま残ります。",
+    h_req="動作環境",
+    req=[
+        "macOS 26 Tahoe 以降",
+        "Apple シリコン搭載の Mac。ノッチのある MacBook 向けに作られていますが、ほかのディスプレイでは Dynamic Island 風に表示されます。",
+        "現在、アプリの表示言語は韓国語のみです。",
+    ],
+    h_perm="アクセス権",
+    perm_intro="各アクセス権は、それを必要とする機能を初めて使うときに macOS が確認します。",
+    th_perm="アクセス権", th_use="用途",
+    perms=[
+        ("アクセシビリティ", "最前面のアプリへのペースト、音量・明るさのノッチ表示、ウインドウの配置"),
+        ("オートメーション", "ミュージックと Spotify の再生情報・アートワークの取得、ウインドウの配置"),
+        ("マイク", "拍手の検出(マジック、初期設定はオフ)"),
+        ("Bluetooth", "iPhone の近接検出(マジック、初期設定はオフ)"),
+        ("カメラ", "ハンドジェスチャー(マジック、初期設定はオフ)"),
+    ],
+    perm_note="アクセシビリティのアクセス権がない場合、クリップボードの項目を選ぶとペーストせずにコピーだけ行います。",
+    h_shortcuts="キーボードショートカット", th_key="ショートカット", th_action="操作",
+    keys=["クリップボード履歴を開く", "項目を移動", "ペースト", "フォーマットなしでペースト",
+          "先頭 9 項目のいずれかをすぐにペースト", "閉じる", "拍手検出のオン/オフ(アプリ配置がオンのとき)"],
+    h_privacy="プライバシー",
+    privacy=[
+        "アカウント登録も利用状況の収集もありません。データはすべて Mac の中にとどまります。",
+        "クリップボード履歴は `~/Library/Application Support/MagicNotch/` に AES-256-GCM で暗号化して保存し、鍵はキーチェーンに保管します。",
+        "設定で特定のアプリを除外したり、メニューバーから履歴の記録を一時停止したりできます。",
+        "ネットワーク通信は Spotify のアートワークのダウンロードだけです。",
+    ],
+    h_uninstall="アンインストール",
+    uninstall=[
+        "メニューバーのアイコンから **Magic Notch 종료**(終了)を選びます。",
+        "アプリケーションから **Magic Notch** をゴミ箱に入れます。",
+        "データも削除するには、`~/Library/Application Support/MagicNotch` を削除し、ターミナルで `defaults delete app.magicnotch.MagicNotch` を実行して、キーチェーンアクセスで **Magic Notch 클립보드 암호화 키** の項目を削除します。",
+    ],
+    h_dev="ソースからビルド",
+    dev="[DEVELOPMENT.md]({dev})(韓国語)を参照してください。",
+)
+
+T["zh-Hans"] = dict(
+    tagline="把 MacBook 的刘海变成工作区：正在播放的音乐、剪贴板历史、文件托盘和系统提示，都在你一直看着的地方。",
+    download="下载",
+    req_line="macOS 26 Tahoe 或更高版本 · Apple 芯片 · 已通过 Apple 公证",
+    cap_home="主页：正在播放、状态和最近复制",
+    h_features="功能",
+    features=[
+        ("正在播放", "为“音乐”和 Spotify 显示专辑封面、播放进度和播放控制。播放时，收起的刘海两侧会显示封面和动态均衡器。"),
+        ("剪贴板历史", "搜索你复制过的所有内容，包括图片中的文字（OCR）。可以置顶、收藏和添加标签，再用 ↩ 或 ⌘1–⌘9 粘贴。"),
+        ("默认保护隐私", "历史记录在 Mac 上加密保存。密码、隐藏项目、API 密钥和私钥不会被保存。"),
+        ("文件托盘", "把文件拖到刘海上暂存，需要时再拖到任意应用。"),
+        ("系统提示", "音量和亮度显示在刘海中，取代系统的大型提示框。AirPods 电量、输出设备切换、Wi‑Fi 和 VPN 状态也会在刘海旁短暂显示。"),
+        ("自选外观", "与硬件刘海一致的黑色，或 Liquid Glass。尺寸可选 Small、Medium、Max，Small 尺寸下主页只显示音乐。"),
+        ("没有刘海也能用", "在外接显示器上显示为可移动、可调整大小的灵动岛样式。"),
+        ("魔法（可选）", "插入充电器等事件的提示音；拍手两次、iPhone 靠近或做出手势时自动排列应用窗口；关闭系统充电提示音。默认关闭。"),
+    ],
+    h_screens="截图",
+    shots_note="截图使用示例数据。应用界面目前仅提供韩语。",
+    cap_clipboard="支持搜索、筛选、置顶和标签的剪贴板历史",
+    cap_activities="收起的刘海两侧：正在播放、音量、已复制、AirPods 电量",
+    cap_music="Small 尺寸下的仅音乐主页",
+    cap_island="无刘海显示器上的灵动岛（文件托盘）",
+    h_install="安装",
+    install=[
+        "从[最新版本]({rel})下载 **[MagicNotch.dmg]({dl})**。",
+        "打开 DMG，把 **Magic Notch** 拖到 **应用程序** 文件夹。",
+        "从“应用程序”打开 Magic Notch。它在菜单栏中运行，不会出现在程序坞里。",
+        "将指针移到刘海上或点按刘海即可展开。在任何地方按 **⇧⌘V** 打开剪贴板历史。",
+    ],
+    note="Magic Notch 使用 Developer ID 签名并经过 Apple 公证，打开时不会出现安全警告。",
+    h_update="更新",
+    update="从[发布页面]({rel})下载新的 DMG，退出 Magic Notch 后替换“应用程序”中的应用。设置和历史记录会保留。",
+    h_req="系统要求",
+    req=[
+        "macOS 26 Tahoe 或更高版本",
+        "搭载 Apple 芯片的 Mac。专为带刘海的 MacBook 设计，其他显示器上会显示为灵动岛样式。",
+        "应用界面目前仅提供韩语。",
+    ],
+    h_perm="权限",
+    perm_intro="首次使用需要某项权限的功能时，macOS 才会请求该权限。",
+    th_perm="权限", th_use="用途",
+    perms=[
+        ("辅助功能", "粘贴到最前面的应用、在刘海中显示音量和亮度、排列窗口"),
+        ("自动化", "读取“音乐”和 Spotify 的播放信息与封面、排列窗口"),
+        ("麦克风", "拍手检测（魔法，默认关闭）"),
+        ("蓝牙", "iPhone 靠近检测（魔法，默认关闭）"),
+        ("摄像头", "手势（魔法，默认关闭）"),
+    ],
+    perm_note="没有辅助功能权限时，选择剪贴板项目只会复制，不会自动粘贴。",
+    h_shortcuts="键盘快捷键", th_key="快捷键", th_action="操作",
+    keys=["打开剪贴板历史", "在项目间移动", "粘贴", "无格式粘贴",
+          "快速粘贴前 9 项中的一项", "关闭", "开启或关闭拍手检测（开启应用排列时）"],
+    h_privacy="隐私",
+    privacy=[
+        "无需账户，不收集使用数据。所有数据都留在你的 Mac 上。",
+        "剪贴板历史以 AES-256-GCM 加密保存在 `~/Library/Application Support/MagicNotch/`，密钥保存在钥匙串中。",
+        "可以在设置中排除特定应用，也可以在菜单栏中暂停记录。",
+        "唯一的网络请求是下载 Spotify 的专辑封面。",
+    ],
+    h_uninstall="卸载",
+    uninstall=[
+        "在菜单栏图标中选择 **Magic Notch 종료**（退出）。",
+        "将“应用程序”中的 **Magic Notch** 移到废纸篓。",
+        "如需同时删除数据：删除 `~/Library/Application Support/MagicNotch`，在终端运行 `defaults delete app.magicnotch.MagicNotch`，并在“钥匙串访问”中删除 **Magic Notch 클립보드 암호화 키** 项目。",
+    ],
+    h_dev="从源码构建",
+    dev="请参阅 [DEVELOPMENT.md]({dev})（韩语）。",
+)
+
+T["zh-Hant"] = dict(
+    tagline="把 MacBook 的瀏海變成工作區：正在播放的音樂、剪貼簿記錄、檔案托盤和系統提示，都在你一直看著的地方。",
+    download="下載",
+    req_line="macOS 26 Tahoe 或以上版本 · Apple 晶片 · 已通過 Apple 公證",
+    cap_home="主畫面：正在播放、狀態和最近拷貝",
+    h_features="功能",
+    features=[
+        ("正在播放", "為「音樂」和 Spotify 顯示專輯封面、播放進度和播放控制。播放時，收合的瀏海兩側會顯示封面和動態等化器。"),
+        ("剪貼簿記錄", "搜尋你拷貝過的所有內容，包括圖片中的文字（OCR）。可以釘選、加入最愛和加上標籤，再用 ↩ 或 ⌘1–⌘9 貼上。"),
+        ("預設保護隱私", "記錄在 Mac 上加密儲存。密碼、隱藏項目、API 金鑰和私密金鑰不會被儲存。"),
+        ("檔案托盤", "把檔案拖到瀏海上暫放，需要時再拖到任何 App。"),
+        ("系統提示", "音量和亮度顯示在瀏海中，取代系統的大型提示框。AirPods 電量、輸出裝置切換、Wi‑Fi 和 VPN 狀態也會在瀏海旁短暫顯示。"),
+        ("自選外觀", "與硬體瀏海一致的黑色，或 Liquid Glass。尺寸可選 Small、Medium、Max，Small 尺寸的主畫面只顯示音樂。"),
+        ("沒有瀏海也能用", "在外接顯示器上顯示為可移動、可調整大小的動態島樣式。"),
+        ("魔法（選用）", "接上充電器等事件的提示音；拍手兩次、iPhone 靠近或做出手勢時自動排列 App 視窗；關閉系統充電提示音。預設為關閉。"),
+    ],
+    h_screens="截圖",
+    shots_note="截圖使用範例資料。App 介面目前僅提供韓文。",
+    cap_clipboard="支援搜尋、篩選、釘選和標籤的剪貼簿記錄",
+    cap_activities="收合的瀏海兩側：正在播放、音量、已拷貝、AirPods 電量",
+    cap_music="Small 尺寸的僅音樂主畫面",
+    cap_island="無瀏海顯示器上的動態島（檔案托盤）",
+    h_install="安裝",
+    install=[
+        "從[最新版本]({rel})下載 **[MagicNotch.dmg]({dl})**。",
+        "打開 DMG，把 **Magic Notch** 拖到 **應用程式** 檔案夾。",
+        "從「應用程式」打開 Magic Notch。它在選單列中執行，不會出現在 Dock 裡。",
+        "將指標移到瀏海上或按一下瀏海即可展開。在任何地方按 **⇧⌘V** 打開剪貼簿記錄。",
+    ],
+    note="Magic Notch 使用 Developer ID 簽署並經過 Apple 公證，打開時不會出現安全性警告。",
+    h_update="更新",
+    update="從[發佈頁面]({rel})下載新的 DMG，結束 Magic Notch 後替換「應用程式」中的 App。設定和記錄會保留。",
+    h_req="系統需求",
+    req=[
+        "macOS 26 Tahoe 或以上版本",
+        "搭載 Apple 晶片的 Mac。專為有瀏海的 MacBook 設計，其他顯示器上會顯示為動態島樣式。",
+        "App 介面目前僅提供韓文。",
+    ],
+    h_perm="權限",
+    perm_intro="第一次使用需要某項權限的功能時，macOS 才會要求該權限。",
+    th_perm="權限", th_use="用途",
+    perms=[
+        ("輔助使用", "貼到最前方的 App、在瀏海中顯示音量和亮度、排列視窗"),
+        ("自動化", "讀取「音樂」和 Spotify 的播放資訊與封面、排列視窗"),
+        ("麥克風", "拍手偵測（魔法，預設關閉）"),
+        ("藍牙", "iPhone 靠近偵測（魔法，預設關閉）"),
+        ("相機", "手勢（魔法，預設關閉）"),
+    ],
+    perm_note="沒有輔助使用權限時，選擇剪貼簿項目只會拷貝，不會自動貼上。",
+    h_shortcuts="鍵盤快速鍵", th_key="快速鍵", th_action="動作",
+    keys=["打開剪貼簿記錄", "在項目間移動", "貼上", "無格式貼上",
+          "快速貼上前 9 項中的一項", "關閉", "開啟或關閉拍手偵測（開啟 App 排列時）"],
+    h_privacy="隱私權",
+    privacy=[
+        "不需要帳號，也不收集使用資料。所有資料都留在你的 Mac 上。",
+        "剪貼簿記錄以 AES-256-GCM 加密儲存在 `~/Library/Application Support/MagicNotch/`，金鑰存放在鑰匙圈中。",
+        "可以在設定中排除特定 App，也可以在選單列中暫停記錄。",
+        "唯一的網路請求是下載 Spotify 的專輯封面。",
+    ],
+    h_uninstall="解除安裝",
+    uninstall=[
+        "在選單列圖像中選擇 **Magic Notch 종료**（結束）。",
+        "將「應用程式」中的 **Magic Notch** 移到垃圾桶。",
+        "若也要刪除資料：刪除 `~/Library/Application Support/MagicNotch`，在終端機執行 `defaults delete app.magicnotch.MagicNotch`，並在「鑰匙圈存取」中刪除 **Magic Notch 클립보드 암호화 키** 項目。",
+    ],
+    h_dev="從原始碼建置",
+    dev="請參閱 [DEVELOPMENT.md]({dev})（韓文）。",
+)
+
+T["es"] = dict(
+    tagline="Convierte el notch de tu MacBook en un espacio de trabajo: lo que suena, el historial del portapapeles, una bandeja de archivos y los indicadores del sistema, justo donde ya miras.",
+    download="Descargar",
+    req_line="macOS 26 Tahoe o posterior · Apple silicon · Notarizada por Apple",
+    cap_home="Inicio: lo que suena, el estado y lo último copiado",
+    h_features="Funciones",
+    features=[
+        ("Reproduciendo ahora", "Carátula, progreso y controles para Música y Spotify. Mientras suena una canción, el notch cerrado muestra la carátula y un ecualizador en vivo."),
+        ("Historial del portapapeles", "Busca todo lo que copias, incluso el texto dentro de imágenes (OCR). Fija, marca como favorito y etiqueta elementos, y pégalos con ↩ o ⌘1–⌘9."),
+        ("Privado por defecto", "El historial se cifra en tu Mac. Las contraseñas, los elementos ocultos, las claves de API y las claves privadas nunca se guardan."),
+        ("Bandeja de archivos", "Suelta archivos en el notch para tenerlos a mano y luego arrástralos a cualquier app."),
+        ("Indicadores del sistema", "El volumen y el brillo aparecen en el notch en lugar del indicador grande del sistema. La batería de los AirPods, los cambios de salida de audio, la Wi‑Fi y la VPN se muestran un momento a su lado."),
+        ("A tu estilo", "Negro, igual que el notch físico, o Liquid Glass. Elige el tamaño Small, Medium o Max; en Small, el inicio muestra solo la música."),
+        ("Funciona sin notch", "En pantallas externas aparece una píldora estilo Dynamic Island que puedes mover y redimensionar."),
+        ("Magia (opcional)", "Sonidos para eventos como conectar el cargador, colocación automática de las ventanas de tus apps al dar dos palmadas, acercar el iPhone o hacer un gesto con las manos, y una opción para silenciar el sonido de carga. Desactivada por defecto."),
+    ],
+    h_screens="Capturas de pantalla",
+    shots_note="Las capturas usan datos de ejemplo. Por ahora, la interfaz de la app está solo en coreano.",
+    cap_clipboard="Historial del portapapeles con búsqueda, filtros, fijados y etiquetas",
+    cap_activities="Junto al notch cerrado: reproduciendo, volumen, copiado y batería de los AirPods",
+    cap_music="Inicio solo con música en el tamaño Small",
+    cap_island="Dynamic Island en una pantalla sin notch, con la bandeja de archivos",
+    h_install="Instalación",
+    install=[
+        "Descarga **[MagicNotch.dmg]({dl})** de la [última versión]({rel}).",
+        "Abre el DMG y arrastra **Magic Notch** a **Aplicaciones**.",
+        "Abre Magic Notch desde Aplicaciones. Funciona en la barra de menús, no en el Dock.",
+        "Pasa el puntero sobre el notch o haz clic para abrirlo. Pulsa **⇧⌘V** en cualquier lugar para ver el historial del portapapeles.",
+    ],
+    note="Magic Notch está firmada con un Developer ID y notarizada por Apple, así que macOS la abre sin avisos de seguridad.",
+    h_update="Actualizar",
+    update="Descarga el nuevo DMG desde [Releases]({rel}), cierra Magic Notch y reemplaza la app en Aplicaciones. Tus ajustes y tu historial se conservan.",
+    h_req="Requisitos",
+    req=[
+        "macOS 26 Tahoe o posterior",
+        "Un Mac con Apple silicon. Está pensada para MacBook con notch; en otras pantallas se usa el estilo Dynamic Island.",
+        "Por ahora, la interfaz está solo en coreano.",
+    ],
+    h_perm="Permisos",
+    perm_intro="macOS pide cada permiso la primera vez que usas una función que lo necesita.",
+    th_perm="Permiso", th_use="Para qué se usa",
+    perms=[
+        ("Accesibilidad", "Pegar en la app en primer plano, mostrar el volumen y el brillo en el notch, colocar ventanas"),
+        ("Automatización", "Leer la canción actual y la carátula de Música y Spotify, colocar ventanas"),
+        ("Micrófono", "Detección de palmadas (Magia, desactivada por defecto)"),
+        ("Bluetooth", "Proximidad del iPhone (Magia, desactivada por defecto)"),
+        ("Cámara", "Gesto con las manos (Magia, desactivada por defecto)"),
+    ],
+    perm_note="Sin Accesibilidad, al elegir un elemento del portapapeles solo se copia, y lo pegas tú.",
+    h_shortcuts="Atajos de teclado", th_key="Atajo", th_action="Acción",
+    keys=["Abrir el historial del portapapeles", "Moverse entre elementos", "Pegar", "Pegar sin formato",
+          "Pegar rápido uno de los nueve primeros elementos", "Cerrar", "Activar o desactivar la detección de palmadas (con la colocación de apps activada)"],
+    h_privacy="Privacidad",
+    privacy=[
+        "Sin cuenta ni analíticas. Todo se queda en tu Mac.",
+        "El historial del portapapeles se guarda cifrado con AES-256-GCM en `~/Library/Application Support/MagicNotch/`, y la clave se guarda en tu llavero.",
+        "Puedes excluir apps en los ajustes y pausar el historial desde la barra de menús.",
+        "La única petición de red descarga las carátulas de Spotify.",
+    ],
+    h_uninstall="Desinstalar",
+    uninstall=[
+        "Sal desde el icono de la barra de menús (**Magic Notch 종료**).",
+        "Mueve **Magic Notch** de Aplicaciones a la Papelera.",
+        "Para borrar también tus datos, elimina `~/Library/Application Support/MagicNotch`, ejecuta `defaults delete app.magicnotch.MagicNotch` en Terminal y borra el elemento **Magic Notch 클립보드 암호화 키** en Acceso a Llaveros.",
+    ],
+    h_dev="Compilar desde el código fuente",
+    dev="Consulta [DEVELOPMENT.md]({dev}) (en coreano).",
+)
+
+T["fr"] = dict(
+    tagline="Transformez l’encoche de votre MacBook en espace de travail : la musique en cours, l’historique du presse-papiers, un plateau de fichiers et les indicateurs système, là où votre regard se pose déjà.",
+    download="Télécharger",
+    req_line="macOS 26 Tahoe ou ultérieur · puce Apple · notarisée par Apple",
+    cap_home="Accueil : lecture en cours, état et dernières copies",
+    h_features="Fonctionnalités",
+    features=[
+        ("Lecture en cours", "Pochette, progression et commandes pour Musique et Spotify. Pendant la lecture, l’encoche repliée affiche la pochette et un égaliseur animé."),
+        ("Historique du presse-papiers", "Retrouvez tout ce que vous copiez, y compris le texte dans les images (OCR). Épinglez, ajoutez aux favoris et étiquetez, puis collez avec ↩ ou ⌘1–⌘9."),
+        ("Confidentielle par défaut", "L’historique est chiffré sur votre Mac. Les mots de passe, les éléments masqués, les clés d’API et les clés privées ne sont jamais enregistrés."),
+        ("Plateau de fichiers", "Déposez des fichiers sur l’encoche pour les garder sous la main, puis faites-les glisser vers n’importe quelle app."),
+        ("Indicateurs système", "Le volume et la luminosité s’affichent dans l’encoche au lieu du grand indicateur système. La batterie des AirPods, les changements de sortie audio, le Wi‑Fi et le VPN apparaissent brièvement à côté."),
+        ("À votre goût", "Noir, comme l’encoche matérielle, ou Liquid Glass. Taille Small, Medium ou Max, avec un accueil limité à la musique en taille Small."),
+        ("Même sans encoche", "Sur les écrans externes, une pastille de style Dynamic Island que vous pouvez déplacer et redimensionner."),
+        ("Magie (facultatif)", "Des sons pour des événements comme le branchement du chargeur, la disposition automatique des fenêtres de vos apps quand vous tapez deux fois dans vos mains, approchez votre iPhone ou faites un geste de la main, et une option pour couper le son de charge. Désactivée par défaut."),
+    ],
+    h_screens="Captures d’écran",
+    shots_note="Les captures utilisent des données d’exemple. L’interface de l’app est pour l’instant uniquement en coréen.",
+    cap_clipboard="Historique du presse-papiers avec recherche, filtres, épingles et étiquettes",
+    cap_activities="À côté de l’encoche repliée : lecture en cours, volume, copié, batterie des AirPods",
+    cap_music="Accueil musique seule en taille Small",
+    cap_island="Dynamic Island sur un écran sans encoche, avec le plateau de fichiers",
+    h_install="Installation",
+    install=[
+        "Téléchargez **[MagicNotch.dmg]({dl})** depuis la [dernière version]({rel}).",
+        "Ouvrez le DMG et faites glisser **Magic Notch** dans **Applications**.",
+        "Ouvrez Magic Notch depuis Applications. L’app vit dans la barre des menus, pas dans le Dock.",
+        "Survolez l’encoche ou cliquez dessus pour l’ouvrir. Appuyez sur **⇧⌘V** n’importe où pour l’historique du presse-papiers.",
+    ],
+    note="Magic Notch est signée avec un Developer ID et notarisée par Apple : macOS l’ouvre sans avertissement de sécurité.",
+    h_update="Mise à jour",
+    update="Téléchargez le nouveau DMG depuis les [Releases]({rel}), quittez Magic Notch et remplacez l’app dans Applications. Vos réglages et votre historique sont conservés.",
+    h_req="Configuration requise",
+    req=[
+        "macOS 26 Tahoe ou ultérieur",
+        "Un Mac avec puce Apple. Conçue pour les MacBook à encoche ; sur les autres écrans, elle prend le style Dynamic Island.",
+        "L’interface est pour l’instant uniquement en coréen.",
+    ],
+    h_perm="Autorisations",
+    perm_intro="macOS demande chaque autorisation la première fois que vous utilisez une fonction qui en a besoin.",
+    th_perm="Autorisation", th_use="Utilisée pour",
+    perms=[
+        ("Accessibilité", "Coller dans l’app au premier plan, afficher le volume et la luminosité dans l’encoche, disposer les fenêtres"),
+        ("Automatisation", "Lire le morceau en cours et la pochette dans Musique et Spotify, disposer les fenêtres"),
+        ("Micro", "Détection des applaudissements (Magie, désactivée par défaut)"),
+        ("Bluetooth", "Proximité de l’iPhone (Magie, désactivée par défaut)"),
+        ("Caméra", "Geste de la main (Magie, désactivée par défaut)"),
+    ],
+    perm_note="Sans Accessibilité, choisir un élément du presse-papiers le copie seulement ; il vous reste à le coller.",
+    h_shortcuts="Raccourcis clavier", th_key="Raccourci", th_action="Action",
+    keys=["Ouvrir l’historique du presse-papiers", "Parcourir les éléments", "Coller", "Coller sans mise en forme",
+          "Coller rapidement l’un des neuf premiers éléments", "Fermer", "Activer ou désactiver la détection des applaudissements (si la disposition des apps est activée)"],
+    h_privacy="Confidentialité",
+    privacy=[
+        "Pas de compte, pas de statistiques d’usage. Tout reste sur votre Mac.",
+        "L’historique du presse-papiers est chiffré en AES-256-GCM dans `~/Library/Application Support/MagicNotch/`, et la clé est conservée dans votre trousseau.",
+        "Vous pouvez exclure des apps dans les réglages et mettre l’historique en pause depuis la barre des menus.",
+        "La seule requête réseau télécharge les pochettes Spotify.",
+    ],
+    h_uninstall="Désinstallation",
+    uninstall=[
+        "Quittez depuis l’icône de la barre des menus (**Magic Notch 종료**).",
+        "Placez **Magic Notch** d’Applications dans la Corbeille.",
+        "Pour supprimer aussi vos données, supprimez `~/Library/Application Support/MagicNotch`, exécutez `defaults delete app.magicnotch.MagicNotch` dans Terminal, puis supprimez l’élément **Magic Notch 클립보드 암호화 키** dans Trousseaux d’accès.",
+    ],
+    h_dev="Compiler depuis les sources",
+    dev="Voir [DEVELOPMENT.md]({dev}) (en coréen).",
+)
+
+T["de"] = dict(
+    tagline="Macht die Notch deines MacBook zum Arbeitsbereich: was gerade läuft, Zwischenablage-Verlauf, eine Dateiablage und System-Anzeigen – genau dort, wo du ohnehin hinschaust.",
+    download="Herunterladen",
+    req_line="macOS 26 Tahoe oder neuer · Apple Chip · von Apple notarisiert",
+    cap_home="Start: aktuelle Wiedergabe, Status und zuletzt Kopiertes",
+    h_features="Funktionen",
+    features=[
+        ("Aktuelle Wiedergabe", "Cover, Fortschritt und Steuerung für Musik und Spotify. Während ein Song läuft, zeigt die eingeklappte Notch das Cover und einen Live-Equalizer."),
+        ("Zwischenablage-Verlauf", "Durchsuche alles, was du kopierst, auch Text in Bildern (OCR). Einträge anheften, favorisieren und taggen, dann mit ↩ oder ⌘1–⌘9 einsetzen."),
+        ("Standardmäßig privat", "Der Verlauf wird auf deinem Mac verschlüsselt. Passwörter, verborgene Einträge, API-Schlüssel und private Schlüssel werden nie gespeichert."),
+        ("Dateiablage", "Lege Dateien auf der Notch ab und ziehe sie später in jede beliebige App."),
+        ("System-Anzeigen", "Lautstärke und Helligkeit erscheinen in der Notch statt der großen Systemeinblendung. AirPods-Akku, Wechsel des Audioausgangs, WLAN und VPN werden kurz daneben angezeigt."),
+        ("Dein Look", "Schwarz wie die echte Notch oder Liquid Glass. Größe Small, Medium oder Max, mit einer reinen Musikansicht bei Small."),
+        ("Auch ohne Notch", "Externe Displays bekommen eine Pille im Dynamic-Island-Stil, die du verschieben und skalieren kannst."),
+        ("Magie (optional)", "Töne für Ereignisse wie das Anschließen des Ladegeräts, automatische Anordnung deiner App-Fenster, wenn du zweimal klatschst, dein iPhone näherst oder eine Handgeste machst, und eine Option, den Ladeton stummzuschalten. Standardmäßig aus."),
+    ],
+    h_screens="Bildschirmfotos",
+    shots_note="Die Bildschirmfotos zeigen Beispieldaten. Die App-Oberfläche gibt es derzeit nur auf Koreanisch.",
+    cap_clipboard="Zwischenablage-Verlauf mit Suche, Filtern, Anheften und Tags",
+    cap_activities="Neben der eingeklappten Notch: aktuelle Wiedergabe, Lautstärke, kopiert, AirPods-Akku",
+    cap_music="Reine Musikansicht in der Größe Small",
+    cap_island="Dynamic Island auf einem Display ohne Notch, mit der Dateiablage",
+    h_install="Installation",
+    install=[
+        "Lade **[MagicNotch.dmg]({dl})** aus dem [neuesten Release]({rel}) herunter.",
+        "Öffne die DMG und ziehe **Magic Notch** in den Ordner **Programme**.",
+        "Öffne Magic Notch aus dem Ordner Programme. Die App läuft in der Menüleiste, nicht im Dock.",
+        "Bewege den Zeiger über die Notch oder klicke darauf, um sie zu öffnen. Drücke überall **⇧⌘V** für den Zwischenablage-Verlauf.",
+    ],
+    note="Magic Notch ist mit einer Developer ID signiert und von Apple notarisiert, daher öffnet macOS sie ohne Sicherheitswarnung.",
+    h_update="Aktualisieren",
+    update="Lade die neue DMG unter [Releases]({rel}) herunter, beende Magic Notch und ersetze die App im Ordner Programme. Einstellungen und Verlauf bleiben erhalten.",
+    h_req="Voraussetzungen",
+    req=[
+        "macOS 26 Tahoe oder neuer",
+        "Ein Mac mit Apple Chip. Gemacht für MacBooks mit Notch; auf anderen Displays erscheint der Dynamic-Island-Stil.",
+        "Die Oberfläche ist derzeit nur auf Koreanisch verfügbar.",
+    ],
+    h_perm="Berechtigungen",
+    perm_intro="macOS fragt nach jeder Berechtigung erst, wenn du eine Funktion zum ersten Mal nutzt, die sie braucht.",
+    th_perm="Berechtigung", th_use="Wofür",
+    perms=[
+        ("Bedienungshilfen", "In die vordere App einsetzen, Lautstärke und Helligkeit in der Notch zeigen, Fenster anordnen"),
+        ("Automation", "Aktuellen Titel und Cover aus Musik und Spotify lesen, Fenster anordnen"),
+        ("Mikrofon", "Klatsch-Erkennung (Magie, standardmäßig aus)"),
+        ("Bluetooth", "iPhone-Nähe (Magie, standardmäßig aus)"),
+        ("Kamera", "Handgeste (Magie, standardmäßig aus)"),
+    ],
+    perm_note="Ohne Bedienungshilfen wird ein gewählter Eintrag nur kopiert, und du setzt ihn selbst ein.",
+    h_shortcuts="Tastaturkurzbefehle", th_key="Kurzbefehl", th_action="Aktion",
+    keys=["Zwischenablage-Verlauf öffnen", "Zwischen Einträgen wechseln", "Einsetzen", "Ohne Formatierung einsetzen",
+          "Einen der ersten neun Einträge schnell einsetzen", "Schließen", "Klatsch-Erkennung ein- oder ausschalten (wenn die App-Anordnung aktiv ist)"],
+    h_privacy="Datenschutz",
+    privacy=[
+        "Kein Konto, keine Analysen. Alles bleibt auf deinem Mac.",
+        "Der Zwischenablage-Verlauf wird mit AES-256-GCM verschlüsselt in `~/Library/Application Support/MagicNotch/` gespeichert, der Schlüssel liegt in deinem Schlüsselbund.",
+        "Du kannst in den Einstellungen Apps ausschließen und den Verlauf über die Menüleiste pausieren.",
+        "Die einzige Netzwerkanfrage lädt Spotify-Cover.",
+    ],
+    h_uninstall="Deinstallieren",
+    uninstall=[
+        "Beende die App über das Menüleistensymbol (**Magic Notch 종료**).",
+        "Bewege **Magic Notch** aus dem Ordner Programme in den Papierkorb.",
+        "Um auch deine Daten zu löschen, entferne `~/Library/Application Support/MagicNotch`, führe `defaults delete app.magicnotch.MagicNotch` im Terminal aus und lösche den Eintrag **Magic Notch 클립보드 암호화 키** in der Schlüsselbundverwaltung.",
+    ],
+    h_dev="Aus dem Quellcode bauen",
+    dev="Siehe [DEVELOPMENT.md]({dev}) (auf Koreanisch).",
+)
+
+T["pt-BR"] = dict(
+    tagline="Transforme o notch do seu MacBook em um espaço de trabalho: o que está tocando, o histórico da área de transferência, uma bandeja de arquivos e os indicadores do sistema, bem onde você já olha.",
+    download="Baixar",
+    req_line="macOS 26 Tahoe ou posterior · Apple silicon · Notarizado pela Apple",
+    cap_home="Início: tocando agora, status e cópias recentes",
+    h_features="Recursos",
+    features=[
+        ("Tocando agora", "Capa, progresso e controles para o Música e o Spotify. Enquanto uma música toca, o notch recolhido mostra a capa e um equalizador animado."),
+        ("Histórico da área de transferência", "Pesquise tudo o que você copia, inclusive o texto dentro de imagens (OCR). Fixe, favorite e marque itens com tags, depois cole com ↩ ou ⌘1–⌘9."),
+        ("Privado por padrão", "O histórico é criptografado no seu Mac. Senhas, itens ocultos, chaves de API e chaves privadas nunca são salvos."),
+        ("Bandeja de arquivos", "Solte arquivos no notch para deixá-los à mão e depois arraste-os para qualquer app."),
+        ("Indicadores do sistema", "Volume e brilho aparecem no notch em vez do indicador grande do sistema. Bateria dos AirPods, mudanças de saída de áudio, Wi‑Fi e VPN aparecem rapidamente ao lado."),
+        ("Do seu jeito", "Preto, igual ao notch físico, ou Liquid Glass. Tamanho Small, Medium ou Max, com um início só de música no tamanho Small."),
+        ("Funciona sem notch", "Telas externas ganham uma pílula no estilo Dynamic Island que você pode mover e redimensionar."),
+        ("Mágica (opcional)", "Sons para eventos como conectar o carregador, organização automática das janelas dos apps quando você bate palmas duas vezes, aproxima o iPhone ou faz um gesto com as mãos, e uma opção para silenciar o som de carregamento. Desativada por padrão."),
+    ],
+    h_screens="Capturas de tela",
+    shots_note="As capturas usam dados de exemplo. Por enquanto, a interface do app está disponível só em coreano.",
+    cap_clipboard="Histórico da área de transferência com busca, filtros, fixados e tags",
+    cap_activities="Ao lado do notch recolhido: tocando agora, volume, copiado, bateria dos AirPods",
+    cap_music="Início só de música no tamanho Small",
+    cap_island="Dynamic Island em uma tela sem notch, com a bandeja de arquivos",
+    h_install="Instalação",
+    install=[
+        "Baixe **[MagicNotch.dmg]({dl})** da [versão mais recente]({rel}).",
+        "Abra o DMG e arraste o **Magic Notch** para **Aplicativos**.",
+        "Abra o Magic Notch em Aplicativos. Ele fica na barra de menus, não no Dock.",
+        "Passe o ponteiro sobre o notch ou clique nele para abrir. Pressione **⇧⌘V** em qualquer lugar para ver o histórico da área de transferência.",
+    ],
+    note="O Magic Notch é assinado com um Developer ID e notarizado pela Apple, então o macOS o abre sem aviso de segurança.",
+    h_update="Atualização",
+    update="Baixe o novo DMG em [Releases]({rel}), encerre o Magic Notch e substitua o app em Aplicativos. Seus ajustes e seu histórico são mantidos.",
+    h_req="Requisitos",
+    req=[
+        "macOS 26 Tahoe ou posterior",
+        "Um Mac com Apple silicon. Feito para MacBooks com notch; em outras telas, aparece no estilo Dynamic Island.",
+        "Por enquanto, a interface está disponível só em coreano.",
+    ],
+    h_perm="Permissões",
+    perm_intro="O macOS pede cada permissão na primeira vez que você usa um recurso que precisa dela.",
+    th_perm="Permissão", th_use="Para que serve",
+    perms=[
+        ("Acessibilidade", "Colar no app em primeiro plano, mostrar volume e brilho no notch, organizar janelas"),
+        ("Automação", "Ler a faixa atual e a capa do Música e do Spotify, organizar janelas"),
+        ("Microfone", "Detecção de palmas (Mágica, desativada por padrão)"),
+        ("Bluetooth", "Proximidade do iPhone (Mágica, desativada por padrão)"),
+        ("Câmera", "Gesto com as mãos (Mágica, desativada por padrão)"),
+    ],
+    perm_note="Sem Acessibilidade, escolher um item da área de transferência apenas o copia; aí é só colar.",
+    h_shortcuts="Atalhos de teclado", th_key="Atalho", th_action="Ação",
+    keys=["Abrir o histórico da área de transferência", "Navegar pelos itens", "Colar", "Colar sem formatação",
+          "Colar rapidamente um dos nove primeiros itens", "Fechar", "Ativar ou desativar a detecção de palmas (com a organização de apps ativada)"],
+    h_privacy="Privacidade",
+    privacy=[
+        "Sem conta e sem coleta de dados de uso. Tudo fica no seu Mac.",
+        "O histórico da área de transferência é salvo criptografado com AES-256-GCM em `~/Library/Application Support/MagicNotch/`, e a chave fica nas suas Chaves.",
+        "Você pode excluir apps nos ajustes e pausar o histórico pela barra de menus.",
+        "A única solicitação de rede baixa as capas do Spotify.",
+    ],
+    h_uninstall="Desinstalação",
+    uninstall=[
+        "Encerre pelo ícone da barra de menus (**Magic Notch 종료**).",
+        "Mova o **Magic Notch** de Aplicativos para o Lixo.",
+        "Para apagar também seus dados, remova `~/Library/Application Support/MagicNotch`, execute `defaults delete app.magicnotch.MagicNotch` no Terminal e apague o item **Magic Notch 클립보드 암호화 키** no Acesso às Chaves.",
+    ],
+    h_dev="Compilar a partir do código-fonte",
+    dev="Veja [DEVELOPMENT.md]({dev}) (em coreano).",
+)
+
+T["ru"] = dict(
+    tagline="Превращает вырез MacBook в рабочее пространство: что сейчас играет, история буфера обмена, лоток для файлов и системные индикаторы — прямо там, куда вы и так смотрите.",
+    download="Скачать",
+    req_line="macOS 26 Tahoe или новее · Apple silicon · заверено Apple",
+    cap_home="Главная: что играет, состояние и последние копии",
+    h_features="Возможности",
+    features=[
+        ("Сейчас играет", "Обложка, прогресс и управление воспроизведением для «Музыки» и Spotify. Пока играет трек, на свёрнутом вырезе видны обложка и живой эквалайзер."),
+        ("История буфера обмена", "Поиск по всему скопированному, включая текст на изображениях (OCR). Закрепляйте, добавляйте в избранное и помечайте тегами, а затем вставляйте через ↩ или ⌘1–⌘9."),
+        ("Приватно по умолчанию", "История шифруется на вашем Mac. Пароли, скрытые элементы, API-ключи и закрытые ключи не сохраняются."),
+        ("Лоток для файлов", "Перетащите файлы на вырез, чтобы держать их под рукой, а потом перенесите в любое приложение."),
+        ("Системные индикаторы", "Громкость и яркость отображаются в вырезе вместо крупного системного индикатора. Заряд AirPods, смена аудиовыхода, Wi‑Fi и VPN ненадолго появляются рядом."),
+        ("Ваш стиль", "Чёрный, как аппаратный вырез, или Liquid Glass. Размер Small, Medium или Max; в размере Small на главной только музыка."),
+        ("Работает и без выреза", "На внешних мониторах появляется «пилюля» в стиле Dynamic Island, которую можно перемещать и менять в размере."),
+        ("Магия (по желанию)", "Звуки для событий вроде подключения зарядки, автоматическая раскладка окон приложений по двойному хлопку, приближению iPhone или жесту рукой, а также отключение звука зарядки. По умолчанию выключено."),
+    ],
+    h_screens="Снимки экрана",
+    shots_note="На снимках — примерные данные. Интерфейс приложения пока доступен только на корейском.",
+    cap_clipboard="История буфера обмена с поиском, фильтрами, закреплением и тегами",
+    cap_activities="Рядом со свёрнутым вырезом: что играет, громкость, «скопировано», заряд AirPods",
+    cap_music="Главная только с музыкой в размере Small",
+    cap_island="Dynamic Island на мониторе без выреза, с лотком для файлов",
+    h_install="Установка",
+    install=[
+        "Скачайте **[MagicNotch.dmg]({dl})** из [последнего релиза]({rel}).",
+        "Откройте DMG и перетащите **Magic Notch** в папку **Программы**.",
+        "Откройте Magic Notch из папки «Программы». Приложение работает в строке меню, а не в Dock.",
+        "Наведите указатель на вырез или нажмите на него, чтобы открыть. Нажмите **⇧⌘V** где угодно, чтобы открыть историю буфера обмена.",
+    ],
+    note="Magic Notch подписано Developer ID и заверено Apple, поэтому macOS открывает его без предупреждений безопасности.",
+    h_update="Обновление",
+    update="Скачайте новый DMG в разделе [Releases]({rel}), закройте Magic Notch и замените приложение в папке «Программы». Настройки и история сохранятся.",
+    h_req="Системные требования",
+    req=[
+        "macOS 26 Tahoe или новее",
+        "Mac с Apple silicon. Создано для MacBook с вырезом; на других мониторах используется стиль Dynamic Island.",
+        "Интерфейс пока доступен только на корейском.",
+    ],
+    h_perm="Разрешения",
+    perm_intro="macOS запрашивает каждое разрешение, когда вы впервые используете функцию, которой оно нужно.",
+    th_perm="Разрешение", th_use="Для чего",
+    perms=[
+        ("Универсальный доступ", "Вставка в активное приложение, показ громкости и яркости в вырезе, раскладка окон"),
+        ("Автоматизация", "Чтение текущего трека и обложки из «Музыки» и Spotify, раскладка окон"),
+        ("Микрофон", "Распознавание хлопков (Магия, по умолчанию выкл.)"),
+        ("Bluetooth", "Приближение iPhone (Магия, по умолчанию выкл.)"),
+        ("Камера", "Жест рукой (Магия, по умолчанию выкл.)"),
+    ],
+    perm_note="Без универсального доступа выбранный элемент только копируется в буфер обмена, и вставить его нужно самостоятельно.",
+    h_shortcuts="Сочетания клавиш", th_key="Сочетание", th_action="Действие",
+    keys=["Открыть историю буфера обмена", "Перемещаться по элементам", "Вставить", "Вставить без форматирования",
+          "Быстро вставить один из первых девяти элементов", "Закрыть", "Включить или выключить распознавание хлопков (когда включена раскладка окон)"],
+    h_privacy="Конфиденциальность",
+    privacy=[
+        "Без учётной записи и без сбора статистики. Всё остаётся на вашем Mac.",
+        "История буфера обмена хранится в `~/Library/Application Support/MagicNotch/` в зашифрованном виде (AES-256-GCM), а ключ — в связке ключей.",
+        "В настройках можно исключить приложения, а запись истории — приостановить из строки меню.",
+        "Единственный сетевой запрос загружает обложки Spotify.",
+    ],
+    h_uninstall="Удаление",
+    uninstall=[
+        "Завершите приложение через значок в строке меню (**Magic Notch 종료**).",
+        "Переместите **Magic Notch** из папки «Программы» в Корзину.",
+        "Чтобы удалить и данные, удалите `~/Library/Application Support/MagicNotch`, выполните `defaults delete app.magicnotch.MagicNotch` в Терминале и удалите элемент **Magic Notch 클립보드 암호화 키** в «Связке ключей».",
+    ],
+    h_dev="Сборка из исходного кода",
+    dev="См. [DEVELOPMENT.md]({dev}) (на корейском).",
+)
+
+
+def shields_text(text):
+    return quote(text.replace("-", "--").replace("_", "__"), safe="")
+
+
+def build(code, path):
+    t = T[code]
+    depth = path.count("/")
+    up = "../" * depth
+    icon = f"{up}Design/AppIcon/AppIcon.png"
+    shots = f"{up}docs/screenshots"
+    dev = f"{up}DEVELOPMENT.md"
+    fmt = dict(dl=DL, rel=REL, dev=dev)
+
+    links = []
+    for other, name, other_path in LANGS:
+        if other == code:
+            links.append(f"<b>{name}</b>")
+        else:
+            rel_path = up + other_path
+            links.append(f'<a href="{rel_path}">{name}</a>')
+    langbar = " · ".join(links)
+
+    badge = f"https://img.shields.io/badge/{shields_text(t['download'])}-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white"
+
+    def figure(name, caption):
+        return f'<p align="center">\n  <img src="{shots}/{name}.jpg" alt="{caption}"><br>\n  <sub>{caption}</sub>\n</p>'
+
+    lines = [
+        '<p align="center">',
+        f'  <img src="{icon}" width="128" height="128" alt="Magic Notch">',
+        "</p>",
+        "",
+        '<h1 align="center">Magic Notch</h1>',
+        "",
+        f'<p align="center">{t["tagline"]}</p>',
+        "",
+        '<p align="center">',
+        f'  <a href="{DL}"><img src="{badge}" alt="{t["download"]} MagicNotch.dmg"></a>',
+        "</p>",
+        "",
+        f'<p align="center"><sub>{t["req_line"]}</sub></p>',
+        "",
+        f'<p align="center">{langbar}</p>',
+        "",
+        figure("home", t["cap_home"]),
+        "",
+        f"## {t['h_features']}",
+        "",
+    ]
+    lines += [f"- **{title}** — {desc}" for title, desc in t["features"]]
+    lines += ["", f"## {t['h_screens']}", "", t["shots_note"], ""]
+    for name, key in [("clipboard", "cap_clipboard"), ("activities", "cap_activities"),
+                      ("music-only", "cap_music"), ("island-tray", "cap_island")]:
+        lines += [figure(name, t[key]), ""]
+    lines += [f"## {t['h_install']}", ""]
+    lines += [f"{i}. {step.format(**fmt)}" for i, step in enumerate(t["install"], 1)]
+    lines += ["", f"> {t['note']}", "", f"### {t['h_update']}", "", t["update"].format(**fmt), ""]
+    lines += [f"## {t['h_req']}", ""] + [f"- {r}" for r in t["req"]] + [""]
+    lines += [f"## {t['h_perm']}", "", t["perm_intro"], "",
+              f"| {t['th_perm']} | {t['th_use']} |", "|---|---|"]
+    lines += [f"| {name} | {use} |" for name, use in t["perms"]]
+    lines += ["", t["perm_note"], ""]
+    lines += [f"## {t['h_shortcuts']}", "", f"| {t['th_key']} | {t['th_action']} |", "|---|---|"]
+    lines += [f"| {key} | {action} |" for key, action in zip(KEYS, t["keys"])]
+    lines += ["", f"## {t['h_privacy']}", ""] + [f"- {p}" for p in t["privacy"]]
+    lines += ["", f"## {t['h_uninstall']}", ""] + [f"{i}. {u}" for i, u in enumerate(t["uninstall"], 1)]
+    lines += ["", f"## {t['h_dev']}", "", t["dev"].format(**fmt), ""]
+    return "\n".join(line for line in lines if line is not None)
+
+
+for code, _, path in LANGS:
+    assert len(T[code]["features"]) == 8 and len(T[code]["keys"]) == 7 and len(T[code]["perms"]) == 5, code
+    out = ROOT / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(build(code, path))
+    print("wrote", path)
