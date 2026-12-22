@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.menubartidy</string>
+	<key>CFBundleName</key>
+	<string>MenuBarTidy</string>
+	<key>CFBundleDisplayName</key>
+	<string>메뉴 막대 정리</string>
+	<key>CFBundleExecutable</key>
+	<string>MenuBarTidy</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>MenuBarTidyPlugin</string>
+	<key>MNPluginID</key>
+	<string>menubartidy</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.0.0</string>
+	<key>MNPluginSymbol</key>
+	<string>menubar.rectangle</string>
+	<key>MNPluginSummary</key>
+	<string>화살표를 눌러 메뉴 막대 아이콘을 숨기거나 보입니다. ⌘를 누른 채 아이콘을 구분선 왼쪽으로 끌면 숨길 아이콘이 됩니다.</string>
+	<key>MNPluginPermissions</key>
+	<array/>
+	<key>MNPluginTryIt</key>
+	<string>메뉴 막대의 화살표를 눌러 아이콘 숨기기</string>
+	<key>MNPluginTryItEvent</key>
+	<string>menubar.toggled</string>
+</dict>
+</plist>

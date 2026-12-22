@@ -176,7 +176,7 @@ final class NotchWindowController {
         let inside = hotRect.contains(point)
         switch model.state {
         case .collapsed, .peek:
-            if inside, settings.hoverToExpand || dragging {
+            if inside, wantsExpand(dragging: dragging) {
                 scheduleExpand(delay: dragging ? 0.05 : settings.hoverDelay)
             } else {
                 cancelExpand()
@@ -188,6 +188,15 @@ final class NotchWindowController {
                 scheduleCollapse(after: dragging ? 0.6 : 0.3)
             }
         }
+    }
+
+    /// 마우스 버튼을 누른 채 지나갈 때(창 끌기, ⌘로 메뉴 막대 아이콘 옮기기, 글자 선택)는 펼치지 않는다.
+    /// 파일·글자 같은 내용을 끌어올 때만 펼쳐서 트레이에 놓을 수 있게 한다.
+    private func wantsExpand(dragging: Bool) -> Bool {
+        if dragging || NSEvent.pressedMouseButtons & 1 != 0 {
+            return DragContent.isActive
+        }
+        return settings.hoverToExpand
     }
 
     /// 다른 앱 쪽을 클릭했을 때 (전역 모니터). 노치 위 클릭은 노치 창이 직접 받으므로 여기 오지 않는다.
@@ -241,6 +250,7 @@ final class NotchWindowController {
         peekWork?.cancel()
         if let tab { model.tab = tab }
         if byKeyboard { model.openedByKeyboard = true }
+        let wasExpanded = model.state == .expanded
         if model.state != .expanded {
             notchLog.debug("expand (keyboard: \(byKeyboard))")
             // 창을 먼저 키운 뒤 모양을 애니메이션
@@ -254,6 +264,9 @@ final class NotchWindowController {
         if byKeyboard {
             panel.makeKeyAndOrderFront(nil)
             model.clipboardState.focusRequest += 1
+        }
+        if !wasExpanded || tab != nil {
+            NotchEvents.didShow(model.tab)
         }
         onTrackingNeedsUpdate?()
     }

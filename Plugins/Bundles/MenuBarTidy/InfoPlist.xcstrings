@@ -1,0 +1,201 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메뉴 막대 정리"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu Bar Tidy"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニューバー整理"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单栏整理"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選單列整理"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar barra de menús"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barre des menus épurée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menüleiste aufräumen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organizar barra de menus"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порядок в строке меню"
+          }
+        }
+      }
+    },
+    "MNPluginSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화살표를 눌러 메뉴 막대 아이콘을 숨기거나 보입니다. ⌘를 누른 채 아이콘을 구분선 왼쪽으로 끌면 숨길 아이콘이 됩니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click the arrow to hide or show menu bar icons. ⌘-drag an icon to the left of the divider to make it hideable."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "矢印をクリックしてメニューバーのアイコンを隠したり表示したりします。⌘ を押しながらアイコンを区切り線の左へドラッグすると隠す対象になります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按箭头即可隐藏或显示菜单栏图标。按住 ⌘ 将图标拖到分隔线左侧，即可设为可隐藏。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下箭頭即可隱藏或顯示選單列圖像。按住 ⌘ 將圖像拖到分隔線左側，即可設為可隱藏。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en la flecha para ocultar o mostrar los iconos de la barra de menús. Arrastra un icono con ⌘ a la izquierda del separador para poder ocultarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur la flèche pour masquer ou afficher les icônes de la barre des menus. Faites glisser une icône avec ⌘ à gauche du séparateur pour pouvoir la masquer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf den Pfeil, um Menüleistensymbole aus- oder einzublenden. Ziehe ein Symbol mit ⌘ links neben die Trennlinie, damit es ausgeblendet werden kann."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique na seta para ocultar ou mostrar ícones da barra de menus. Arraste um ícone com ⌘ para a esquerda do divisor para poder ocultá-lo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите стрелку, чтобы скрыть или показать значки строки меню. Перетащите значок с ⌘ левее разделителя, чтобы его можно было скрывать."
+          }
+        }
+      }
+    },
+    "MNPluginTryIt": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메뉴 막대의 화살표를 눌러 아이콘 숨기기"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click the arrow in the menu bar to hide icons"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニューバーの矢印をクリックしてアイコンを隠す"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按菜单栏中的箭头隐藏图标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下選單列中的箭頭隱藏圖像"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en la flecha de la barra de menús para ocultar iconos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur la flèche de la barre des menus pour masquer des icônes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf den Pfeil in der Menüleiste, um Symbole auszublenden"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique na seta da barra de menus para ocultar ícones"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите стрелку в строке меню, чтобы скрыть значки"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

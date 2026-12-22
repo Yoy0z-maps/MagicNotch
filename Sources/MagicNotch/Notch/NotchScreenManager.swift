@@ -39,14 +39,21 @@ final class NotchScreenManager {
         }) { eventMonitors.append(drag) }
 
         if let globalDown = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown], handler: { [weak self] _ in
-            MainActor.assumeIsolated { self?.mouseDown() }
+            MainActor.assumeIsolated {
+                DragContent.mouseDown()
+                self?.mouseDown()
+            }
         }) { eventMonitors.append(globalDown) }
 
-        if let local = NSEvent.addLocalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged], handler: { [weak self] event in
-            let dragging = event.type == .leftMouseDragged
+        if let local = NSEvent.addLocalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged, .leftMouseDown], handler: { [weak self] event in
+            let type = event.type
             MainActor.assumeIsolated {
-                self?.mouseMoved(dragging: dragging)
-                self?.updateMoveMonitor()
+                if type == .leftMouseDown {
+                    DragContent.mouseDown()
+                } else {
+                    self?.mouseMoved(dragging: type == .leftMouseDragged)
+                    self?.updateMoveMonitor()
+                }
             }
             return event
         }) { eventMonitors.append(local) }
@@ -149,5 +156,38 @@ final class NotchScreenManager {
     private func keyDown(_ event: NSEvent) -> Bool {
         guard let controller = controllers.values.first(where: { $0.panel.isKeyWindow }) else { return false }
         return controller.handleKeyDown(event)
+    }
+}
+
+/// 마우스를 누른 뒤 파일·글자 같은 "내용"을 끌기 시작했는지 알아본다.
+/// 끌어서 놓는 내용은 끌기 전용 붙여넣기 보드에 쓰이므로, 누를 때와 지금의 변경 횟수를 비교한다.
+/// 창이나 메뉴 막대 아이콘을 끌 때는 이 보드가 바뀌지 않는다.
+@MainActor
+enum DragContent {
+    private static var baseline = NSPasteboard(name: .drag).changeCount
+
+    static func mouseDown() {
+        baseline = NSPasteboard(name: .drag).changeCount
+    }
+
+    static var isActive: Bool {
+        NSPasteboard(name: .drag).changeCount != baseline
+    }
+}
+
+extension Notification.Name {
+    /// 노치가 펼쳐져 어떤 탭을 보여 줬다 (userInfo "tab")
+    static let magicNotchDidShowTab = Notification.Name("MagicNotch.didShowTab")
+    /// 클립보드에 새 항목을 저장했다
+    static let magicNotchDidCaptureClipboard = Notification.Name("MagicNotch.didCaptureClipboard")
+    /// 파일 트레이에 파일을 놓았다
+    static let magicNotchDidDropToTray = Notification.Name("MagicNotch.didDropToTray")
+}
+
+/// 온보딩처럼 노치 동작을 지켜보는 곳에 알린다
+@MainActor
+enum NotchEvents {
+    static func didShow(_ tab: NotchTab) {
+        NotificationCenter.default.post(name: .magicNotchDidShowTab, object: nil, userInfo: ["tab": tab.rawValue])
     }
 }
