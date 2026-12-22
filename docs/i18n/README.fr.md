@@ -65,7 +65,7 @@ Les captures utilisent des données d’exemple.
 
 ### Mise à jour
 
-Téléchargez le nouveau DMG depuis les [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest), quittez Magic Notch et remplacez l’app dans Applications. Vos réglages et votre historique sont conservés.
+Magic Notch recherche une nouvelle version une fois par jour et vous demande avant de l’installer. Vous pouvez aussi choisir **Rechercher des mises à jour…** depuis l’icône de la barre des menus. Les mises à jour automatiques commencent avec la 0.3.0 : si vous utilisez la 0.1.0 ou la 0.2.0, téléchargez une fois le nouveau DMG depuis [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest), quittez Magic Notch et remplacez l’app dans Applications. Vos réglages et votre historique sont conservés.
 
 ## Configuration requise
 
@@ -104,7 +104,7 @@ Sans Accessibilité, choisir un élément du presse-papiers le copie seulement ;
 - Pas de compte, pas de statistiques d’usage. Tout reste sur votre Mac.
 - L’historique du presse-papiers est chiffré en AES-256-GCM dans `~/Library/Application Support/MagicNotch/`, et la clé est conservée dans votre trousseau.
 - Vous pouvez exclure des apps dans les réglages et mettre l’historique en pause depuis la barre des menus.
-- La seule requête réseau télécharge les pochettes Spotify.
+- Requêtes réseau : les pochettes Spotify et une vérification quotidienne qui lit la liste des mises à jour sur GitHub. Vous pouvez la désactiver dans Réglages → À propos.
 
 ## Désinstallation
 

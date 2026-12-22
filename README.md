@@ -65,7 +65,7 @@ Screenshots use sample data.
 
 ### Updating
 
-Download the new DMG from [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest), quit Magic Notch and replace the app in Applications. Your settings and history are kept.
+Magic Notch checks for a new version once a day and asks before installing it. You can also choose **Check for Updates…** from the menu bar icon. Automatic updates start with 0.3.0: if you use 0.1.0 or 0.2.0, download the new DMG from [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) once, quit Magic Notch and replace the app in Applications. Your settings and history are kept.
 
 ## Requirements
 
@@ -104,7 +104,7 @@ Without Accessibility, choosing a clipboard item copies it so you can paste it y
 - No account and no analytics. Everything stays on your Mac.
 - Clipboard history is encrypted with AES-256-GCM in `~/Library/Application Support/MagicNotch/`, and the key is kept in your Keychain.
 - You can exclude apps in Settings and pause history from the menu bar.
-- The only network request downloads Spotify album artwork.
+- Network requests: Spotify album artwork, and a once-a-day update check that reads the update list from GitHub. You can turn the check off in Settings → About.
 
 ## Uninstall
 

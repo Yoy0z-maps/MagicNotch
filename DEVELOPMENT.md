@@ -3,7 +3,7 @@
 빌드, 구조, 배포 방법을 정리한 개발용 문서입니다. 설치와 사용법은 [README](README.md)를 보세요.
 
 - 릴리스 순서: [docs/RELEASING.md](docs/RELEASING.md)
-- 자동 업데이트 계획: [docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md)
+- 자동 업데이트(Sparkle): [docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md)
 - 라이선스: [MIT](LICENSE)
 
 ## 빌드·실행
@@ -75,13 +75,14 @@ swift build && .build/debug/MagicNotch --snapshot /tmp/magicnotch-shots
 App Store 밖에서 배포합니다. 손쉬운 사용 권한, 이벤트 탭, 다른 앱 자동화를 쓰기 때문에 App Store 샌드박스로는 낼 수 없습니다.
 
 ```bash
-./dist.sh           # → dist/MagicNotch-<버전>.dmg, dist/MagicNotch.dmg(고정 이름), dist/SHA256SUMS.txt
+./dist.sh           # → dist/MagicNotch-<버전>.dmg, dist/MagicNotch.dmg(고정 이름), dist/SHA256SUMS.txt, dist/appcast.xml
 ```
 
 1. 키체인의 `Developer ID Application` 인증서로 서명합니다. Hardened Runtime과 보안 타임스탬프를 붙입니다.
 2. 앱을 공증하고 스테이플합니다.
 3. DMG를 만듭니다. 안에는 앱과 응용 프로그램 폴더 바로가기가 들어 있고, 창에 배경 그림과 아이콘 위치를 정해 둡니다(아래 "DMG 창").
 4. DMG를 서명, 공증, 스테이플한 뒤 Gatekeeper로 확인합니다.
+5. DMG를 Sparkle 키로 서명해 자동 업데이트 목록(`appcast.xml`)에 넣습니다 ([docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md)).
 
 배포 빌드는 `dist/app/`에 따로 만들어서 개발용 `build/` 앱(Apple Development 서명)의 권한 허용을 건드리지 않습니다.
 
@@ -170,9 +171,10 @@ Sources/
 - `NotchPanel`은 `.borderless + .nonactivatingPanel`입니다. 그래서 노치를 눌러도 쓰던 앱이 비활성화되지 않고, 검색창을 누를 때만 키 창이 됩니다.
 - 레벨은 기본 100입니다. 메뉴 막대(24) 위, 팝업 메뉴(101) 아래입니다. `NotchWindowLevel`에 3, 0, -1 단계도 정의해 두었습니다.
 - `collectionBehavior`는 `canJoinAllSpaces + fullScreenAuxiliary + stationary`라서 모든 Space와 전체 화면 앱 위에 뜹니다.
-- 창 크기는 상태를 따라갑니다. 접힘·피크일 때는 노치 모양 크기, 펼칠 때만 크게 키우고 그 안에서 SwiftUI 모양(`NotchShape`)을 스프링 애니메이션으로 바꿉니다. 접힐 때는 애니메이션이 끝난 뒤 창을 줄입니다.
+- 창 크기는 상태를 따라갑니다. 접힘·피크일 때는 노치 모양 크기에 호버 여백(양옆 12pt, 아래 4pt, 투명)을 더하고, 펼칠 때만 크게 키우고 그 안에서 SwiftUI 모양(`NotchShape`)을 스프링 애니메이션으로 바꿉니다. 접힐 때는 애니메이션이 끝난 뒤 창을 줄입니다.
 - `ignoresMouseEvents`는 일부러 설정하지 않습니다. 기본값이면 투명한 픽셀은 클릭이 뒤 앱으로 통과하고, 노치가 그려진 곳만 클릭을 받습니다. (값을 직접 정하면 창 전체가 클릭을 받거나 전부 통과시켜서, 노치를 눌러도 뒤 앱이 클릭되는 문제가 있었습니다.)
-- 호버는 전역·로컬 마우스 모니터로 판정합니다. 마우스 이동을 감시하는 데는 권한이 필요 없습니다. 접힌 노치를 클릭해도 펼쳐집니다.
+- 호버: 노치 창마다 추적 영역(`NSTrackingArea`)을 두어 포인터가 들어오고 나가는 것만 받습니다. 투명한 픽셀 위에서도 동작합니다. 포인터가 노치 근처에 있거나 펼쳐져 있을 때만 `NotchScreenManager`가 전역 마우스 이동 감시를 켜고, 그 밖에는 끕니다. 예전처럼 늘 켜 두면 마우스가 움직일 때마다 앱이 깨어나서, 10초 동안 마우스를 움직였을 때 CPU 0.23초를 썼습니다(지금은 0.01초 미만).
+- 파일을 끌어올 때는 추적 영역 알림이 오지 않으므로 끌기(`leftMouseDragged`)만은 늘 전역으로 받습니다. 마우스 이동을 감시하는 데는 권한이 필요 없습니다. 접힌 노치를 클릭해도 펼쳐집니다.
 - 노치 크기는 `safeAreaInsets.top`과 `auxiliaryTopLeft/RightArea`로 계산합니다.
 
 ### 클립보드 저장

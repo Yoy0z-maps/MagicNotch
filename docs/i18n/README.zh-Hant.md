@@ -65,7 +65,7 @@
 
 ### 更新
 
-從[發佈頁面](https://github.com/Yoy0z-maps/MagicNotch/releases/latest)下載新的 DMG，結束 Magic Notch 後替換「應用程式」中的 App。設定和記錄會保留。
+Magic Notch 每天檢查一次新版本，安裝前會先詢問你。也可以在選單列圖示中選擇 **檢查更新項目…** 立即檢查。自動更新從 0.3.0 開始：如果你在用 0.1.0 或 0.2.0，請從 [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) 下載一次新的 DMG，結束 Magic Notch 後取代「應用程式」中的 App。設定和記錄都會保留。
 
 ## 系統需求
 
@@ -104,7 +104,7 @@
 - 不需要帳號，也不收集使用資料。所有資料都留在你的 Mac 上。
 - 剪貼簿記錄以 AES-256-GCM 加密儲存在 `~/Library/Application Support/MagicNotch/`，金鑰存放在鑰匙圈中。
 - 可以在設定中排除特定 App，也可以在選單列中暫停記錄。
-- 唯一的網路請求是下載 Spotify 的專輯封面。
+- 網路請求只有兩種：下載 Spotify 的專輯封面，以及每天一次從 GitHub 讀取更新列表。可以在 設定 → 關於 中關閉更新檢查。
 
 ## 解除安裝
 

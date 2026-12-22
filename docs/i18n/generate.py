@@ -59,7 +59,7 @@ T["en"] = dict(
     ],
     note="Magic Notch is signed with a Developer ID and notarized by Apple, so macOS opens it without a security warning.",
     h_update="Updating",
-    update="Download the new DMG from [Releases]({rel}), quit Magic Notch and replace the app in Applications. Your settings and history are kept.",
+    update="Magic Notch checks for a new version once a day and asks before installing it. You can also choose **Check for Updates…** from the menu bar icon. Automatic updates start with 0.3.0: if you use 0.1.0 or 0.2.0, download the new DMG from [Releases]({rel}) once, quit Magic Notch and replace the app in Applications. Your settings and history are kept.",
     h_req="Requirements",
     req=[
         "macOS 26 Tahoe or later",
@@ -85,7 +85,7 @@ T["en"] = dict(
         "No account and no analytics. Everything stays on your Mac.",
         "Clipboard history is encrypted with AES-256-GCM in `~/Library/Application Support/MagicNotch/`, and the key is kept in your Keychain.",
         "You can exclude apps in Settings and pause history from the menu bar.",
-        "The only network request downloads Spotify album artwork.",
+        "Network requests: Spotify album artwork, and a once-a-day update check that reads the update list from GitHub. You can turn the check off in Settings → About.",
     ],
     h_uninstall="Uninstall",
     uninstall=[
@@ -128,7 +128,7 @@ T["ko"] = dict(
     ],
     note="Magic Notch는 Developer ID로 서명하고 Apple 공증을 받아서, 보안 경고 없이 바로 열립니다.",
     h_update="업데이트",
-    update="[릴리스]({rel})에서 새 DMG를 내려받고, Magic Notch를 종료한 뒤 응용 프로그램의 앱을 바꿔 넣습니다. 설정과 기록은 그대로 남습니다.",
+    update="Magic Notch는 하루에 한 번 새 버전을 확인하고, 설치하기 전에 물어봅니다. 메뉴 막대 아이콘의 **업데이트 확인…**으로 바로 확인할 수도 있습니다. 자동 업데이트는 0.3.0부터 됩니다. 0.1.0이나 0.2.0을 쓰고 있다면 [릴리스]({rel})에서 새 DMG를 한 번 내려받아, Magic Notch를 종료한 뒤 응용 프로그램의 앱을 바꿔 넣으세요. 설정과 기록은 그대로 남습니다.",
     h_req="요구 사항",
     req=[
         "macOS 26 Tahoe 이상",
@@ -154,7 +154,7 @@ T["ko"] = dict(
         "계정도, 사용 통계 수집도 없습니다. 모든 데이터는 Mac 안에만 있습니다.",
         "클립보드 기록은 `~/Library/Application Support/MagicNotch/`에 AES-256-GCM으로 암호화해 저장하고, 키는 키체인에 둡니다.",
         "설정에서 특정 앱을 제외하거나, 메뉴 막대에서 기록을 일시정지할 수 있습니다.",
-        "네트워크 요청은 Spotify 앨범 아트를 내려받는 것 하나뿐입니다.",
+        "네트워크 요청은 Spotify 앨범 아트 내려받기와, 하루 한 번 GitHub에서 업데이트 목록을 확인하는 것뿐입니다. 업데이트 확인은 설정 → 정보에서 끌 수 있습니다.",
     ],
     h_uninstall="삭제",
     uninstall=[
@@ -197,7 +197,7 @@ T["ja"] = dict(
     ],
     note="Magic Notch は Developer ID で署名され、Apple の公証を受けているため、警告なしで開けます。",
     h_update="アップデート",
-    update="[リリース]({rel})から新しい DMG をダウンロードし、Magic Notch を終了してからアプリケーション内のアプリを置き換えます。設定と履歴はそのまま残ります。",
+    update="Magic Notch は1日に1回新しいバージョンを確認し、インストールする前に確認します。メニューバーのアイコンから **アップデートを確認…** を選んですぐに確認することもできます。自動アップデートは 0.3.0 からです。0.1.0 または 0.2.0 を使っている場合は、[リリース]({rel})から新しい DMG を一度ダウンロードし、Magic Notch を終了してからアプリケーションフォルダのアプリを置き換えてください。設定と履歴はそのまま残ります。",
     h_req="動作環境",
     req=[
         "macOS 26 Tahoe 以降",
@@ -223,7 +223,7 @@ T["ja"] = dict(
         "アカウント登録も利用状況の収集もありません。データはすべて Mac の中にとどまります。",
         "クリップボード履歴は `~/Library/Application Support/MagicNotch/` に AES-256-GCM で暗号化して保存し、鍵はキーチェーンに保管します。",
         "設定で特定のアプリを除外したり、メニューバーから履歴の記録を一時停止したりできます。",
-        "ネットワーク通信は Spotify のアートワークのダウンロードだけです。",
+        "ネットワーク通信は、Spotify のアートワークのダウンロードと、1日1回 GitHub からアップデート一覧を確認することだけです。アップデートの確認は 設定 → 情報 でオフにできます。",
     ],
     h_uninstall="アンインストール",
     uninstall=[
@@ -266,7 +266,7 @@ T["zh-Hans"] = dict(
     ],
     note="Magic Notch 使用 Developer ID 签名并经过 Apple 公证，打开时不会出现安全警告。",
     h_update="更新",
-    update="从[发布页面]({rel})下载新的 DMG，退出 Magic Notch 后替换“应用程序”中的应用。设置和历史记录会保留。",
+    update="Magic Notch 每天检查一次新版本，安装前会先征求你的同意。也可以在菜单栏图标中选择 **检查更新…** 立即检查。自动更新从 0.3.0 开始：如果你在用 0.1.0 或 0.2.0，请从 [Releases]({rel}) 下载一次新的 DMG，退出 Magic Notch 后替换“应用程序”中的 App。设置和历史记录都会保留。",
     h_req="系统要求",
     req=[
         "macOS 26 Tahoe 或更高版本",
@@ -292,7 +292,7 @@ T["zh-Hans"] = dict(
         "无需账户，不收集使用数据。所有数据都留在你的 Mac 上。",
         "剪贴板历史以 AES-256-GCM 加密保存在 `~/Library/Application Support/MagicNotch/`，密钥保存在钥匙串中。",
         "可以在设置中排除特定应用，也可以在菜单栏中暂停记录。",
-        "唯一的网络请求是下载 Spotify 的专辑封面。",
+        "网络请求只有两种：下载 Spotify 的专辑封面，以及每天一次从 GitHub 读取更新列表。可以在 设置 → 关于 中关闭更新检查。",
     ],
     h_uninstall="卸载",
     uninstall=[
@@ -335,7 +335,7 @@ T["zh-Hant"] = dict(
     ],
     note="Magic Notch 使用 Developer ID 簽署並經過 Apple 公證，打開時不會出現安全性警告。",
     h_update="更新",
-    update="從[發佈頁面]({rel})下載新的 DMG，結束 Magic Notch 後替換「應用程式」中的 App。設定和記錄會保留。",
+    update="Magic Notch 每天檢查一次新版本，安裝前會先詢問你。也可以在選單列圖示中選擇 **檢查更新項目…** 立即檢查。自動更新從 0.3.0 開始：如果你在用 0.1.0 或 0.2.0，請從 [Releases]({rel}) 下載一次新的 DMG，結束 Magic Notch 後取代「應用程式」中的 App。設定和記錄都會保留。",
     h_req="系統需求",
     req=[
         "macOS 26 Tahoe 或以上版本",
@@ -361,7 +361,7 @@ T["zh-Hant"] = dict(
         "不需要帳號，也不收集使用資料。所有資料都留在你的 Mac 上。",
         "剪貼簿記錄以 AES-256-GCM 加密儲存在 `~/Library/Application Support/MagicNotch/`，金鑰存放在鑰匙圈中。",
         "可以在設定中排除特定 App，也可以在選單列中暫停記錄。",
-        "唯一的網路請求是下載 Spotify 的專輯封面。",
+        "網路請求只有兩種：下載 Spotify 的專輯封面，以及每天一次從 GitHub 讀取更新列表。可以在 設定 → 關於 中關閉更新檢查。",
     ],
     h_uninstall="解除安裝",
     uninstall=[
@@ -404,7 +404,7 @@ T["es"] = dict(
     ],
     note="Magic Notch está firmada con un Developer ID y notarizada por Apple, así que macOS la abre sin avisos de seguridad.",
     h_update="Actualizar",
-    update="Descarga el nuevo DMG desde [Releases]({rel}), cierra Magic Notch y reemplaza la app en Aplicaciones. Tus ajustes y tu historial se conservan.",
+    update="Magic Notch busca una nueva versión una vez al día y te pregunta antes de instalarla. También puedes elegir **Buscar actualizaciones…** en el icono de la barra de menús. Las actualizaciones automáticas empiezan en la 0.3.0: si usas la 0.1.0 o la 0.2.0, descarga una vez el nuevo DMG desde [Releases]({rel}), sal de Magic Notch y reemplaza la app en Aplicaciones. Tus ajustes y tu historial se conservan.",
     h_req="Requisitos",
     req=[
         "macOS 26 Tahoe o posterior",
@@ -430,7 +430,7 @@ T["es"] = dict(
         "Sin cuenta ni analíticas. Todo se queda en tu Mac.",
         "El historial del portapapeles se guarda cifrado con AES-256-GCM en `~/Library/Application Support/MagicNotch/`, y la clave se guarda en tu llavero.",
         "Puedes excluir apps en los ajustes y pausar el historial desde la barra de menús.",
-        "La única petición de red descarga las carátulas de Spotify.",
+        "Peticiones de red: las carátulas de Spotify y una comprobación diaria que lee la lista de actualizaciones desde GitHub. Puedes desactivarla en Ajustes → Acerca de.",
     ],
     h_uninstall="Desinstalar",
     uninstall=[
@@ -473,7 +473,7 @@ T["fr"] = dict(
     ],
     note="Magic Notch est signée avec un Developer ID et notarisée par Apple : macOS l’ouvre sans avertissement de sécurité.",
     h_update="Mise à jour",
-    update="Téléchargez le nouveau DMG depuis les [Releases]({rel}), quittez Magic Notch et remplacez l’app dans Applications. Vos réglages et votre historique sont conservés.",
+    update="Magic Notch recherche une nouvelle version une fois par jour et vous demande avant de l’installer. Vous pouvez aussi choisir **Rechercher des mises à jour…** depuis l’icône de la barre des menus. Les mises à jour automatiques commencent avec la 0.3.0 : si vous utilisez la 0.1.0 ou la 0.2.0, téléchargez une fois le nouveau DMG depuis [Releases]({rel}), quittez Magic Notch et remplacez l’app dans Applications. Vos réglages et votre historique sont conservés.",
     h_req="Configuration requise",
     req=[
         "macOS 26 Tahoe ou ultérieur",
@@ -499,7 +499,7 @@ T["fr"] = dict(
         "Pas de compte, pas de statistiques d’usage. Tout reste sur votre Mac.",
         "L’historique du presse-papiers est chiffré en AES-256-GCM dans `~/Library/Application Support/MagicNotch/`, et la clé est conservée dans votre trousseau.",
         "Vous pouvez exclure des apps dans les réglages et mettre l’historique en pause depuis la barre des menus.",
-        "La seule requête réseau télécharge les pochettes Spotify.",
+        "Requêtes réseau : les pochettes Spotify et une vérification quotidienne qui lit la liste des mises à jour sur GitHub. Vous pouvez la désactiver dans Réglages → À propos.",
     ],
     h_uninstall="Désinstallation",
     uninstall=[
@@ -542,7 +542,7 @@ T["de"] = dict(
     ],
     note="Magic Notch ist mit einer Developer ID signiert und von Apple notarisiert, daher öffnet macOS sie ohne Sicherheitswarnung.",
     h_update="Aktualisieren",
-    update="Lade die neue DMG unter [Releases]({rel}) herunter, beende Magic Notch und ersetze die App im Ordner Programme. Einstellungen und Verlauf bleiben erhalten.",
+    update="Magic Notch sucht einmal täglich nach einer neuen Version und fragt vor der Installation nach. Du kannst auch über das Menüleistensymbol **Nach Updates suchen …** wählen. Automatische Updates gibt es ab 0.3.0: Wenn du 0.1.0 oder 0.2.0 verwendest, lade das neue DMG einmal unter [Releases]({rel}) herunter, beende Magic Notch und ersetze die App im Ordner „Programme“. Einstellungen und Verlauf bleiben erhalten.",
     h_req="Voraussetzungen",
     req=[
         "macOS 26 Tahoe oder neuer",
@@ -568,7 +568,7 @@ T["de"] = dict(
         "Kein Konto, keine Analysen. Alles bleibt auf deinem Mac.",
         "Der Zwischenablage-Verlauf wird mit AES-256-GCM verschlüsselt in `~/Library/Application Support/MagicNotch/` gespeichert, der Schlüssel liegt in deinem Schlüsselbund.",
         "Du kannst in den Einstellungen Apps ausschließen und den Verlauf über die Menüleiste pausieren.",
-        "Die einzige Netzwerkanfrage lädt Spotify-Cover.",
+        "Netzwerkanfragen: Spotify-Cover und eine tägliche Update-Prüfung, die die Update-Liste von GitHub lädt. Du kannst sie unter Einstellungen → Über ausschalten.",
     ],
     h_uninstall="Deinstallieren",
     uninstall=[
@@ -611,7 +611,7 @@ T["pt-BR"] = dict(
     ],
     note="O Magic Notch é assinado com um Developer ID e notarizado pela Apple, então o macOS o abre sem aviso de segurança.",
     h_update="Atualização",
-    update="Baixe o novo DMG em [Releases]({rel}), encerre o Magic Notch e substitua o app em Aplicativos. Seus ajustes e seu histórico são mantidos.",
+    update="O Magic Notch procura uma nova versão uma vez por dia e pergunta antes de instalar. Você também pode escolher **Buscar Atualizações…** no ícone da barra de menus. As atualizações automáticas começam na 0.3.0: se você usa a 0.1.0 ou a 0.2.0, baixe uma vez o novo DMG em [Releases]({rel}), encerre o Magic Notch e substitua o app em Aplicativos. Seus ajustes e seu histórico são mantidos.",
     h_req="Requisitos",
     req=[
         "macOS 26 Tahoe ou posterior",
@@ -637,7 +637,7 @@ T["pt-BR"] = dict(
         "Sem conta e sem coleta de dados de uso. Tudo fica no seu Mac.",
         "O histórico da área de transferência é salvo criptografado com AES-256-GCM em `~/Library/Application Support/MagicNotch/`, e a chave fica nas suas Chaves.",
         "Você pode excluir apps nos ajustes e pausar o histórico pela barra de menus.",
-        "A única solicitação de rede baixa as capas do Spotify.",
+        "Solicitações de rede: as capas do Spotify e uma verificação diária que lê a lista de atualizações no GitHub. Você pode desativá-la em Ajustes → Sobre.",
     ],
     h_uninstall="Desinstalação",
     uninstall=[
@@ -680,7 +680,7 @@ T["ru"] = dict(
     ],
     note="Magic Notch подписано Developer ID и заверено Apple, поэтому macOS открывает его без предупреждений безопасности.",
     h_update="Обновление",
-    update="Скачайте новый DMG в разделе [Releases]({rel}), закройте Magic Notch и замените приложение в папке «Программы». Настройки и история сохранятся.",
+    update="Magic Notch раз в день проверяет наличие новой версии и спрашивает перед установкой. Можно также выбрать **Проверить обновления…** в значке строки меню. Автообновление работает начиная с 0.3.0: если у вас 0.1.0 или 0.2.0, один раз скачайте новый DMG со страницы [Releases]({rel}), завершите Magic Notch и замените приложение в папке «Программы». Настройки и история сохранятся.",
     h_req="Системные требования",
     req=[
         "macOS 26 Tahoe или новее",
@@ -706,7 +706,7 @@ T["ru"] = dict(
         "Без учётной записи и без сбора статистики. Всё остаётся на вашем Mac.",
         "История буфера обмена хранится в `~/Library/Application Support/MagicNotch/` в зашифрованном виде (AES-256-GCM), а ключ — в связке ключей.",
         "В настройках можно исключить приложения, а запись истории — приостановить из строки меню.",
-        "Единственный сетевой запрос загружает обложки Spotify.",
+        "Сетевые запросы: обложки Spotify и ежедневная проверка обновлений, которая загружает список обновлений с GitHub. Её можно отключить в разделе Настройки → О программе.",
     ],
     h_uninstall="Удаление",
     uninstall=[

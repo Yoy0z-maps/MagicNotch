@@ -65,7 +65,7 @@ Die Bildschirmfotos zeigen Beispieldaten.
 
 ### Aktualisieren
 
-Lade die neue DMG unter [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) herunter, beende Magic Notch und ersetze die App im Ordner Programme. Einstellungen und Verlauf bleiben erhalten.
+Magic Notch sucht einmal täglich nach einer neuen Version und fragt vor der Installation nach. Du kannst auch über das Menüleistensymbol **Nach Updates suchen …** wählen. Automatische Updates gibt es ab 0.3.0: Wenn du 0.1.0 oder 0.2.0 verwendest, lade das neue DMG einmal unter [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) herunter, beende Magic Notch und ersetze die App im Ordner „Programme“. Einstellungen und Verlauf bleiben erhalten.
 
 ## Voraussetzungen
 
@@ -104,7 +104,7 @@ Ohne Bedienungshilfen wird ein gewählter Eintrag nur kopiert, und du setzt ihn 
 - Kein Konto, keine Analysen. Alles bleibt auf deinem Mac.
 - Der Zwischenablage-Verlauf wird mit AES-256-GCM verschlüsselt in `~/Library/Application Support/MagicNotch/` gespeichert, der Schlüssel liegt in deinem Schlüsselbund.
 - Du kannst in den Einstellungen Apps ausschließen und den Verlauf über die Menüleiste pausieren.
-- Die einzige Netzwerkanfrage lädt Spotify-Cover.
+- Netzwerkanfragen: Spotify-Cover und eine tägliche Update-Prüfung, die die Update-Liste von GitHub lädt. Du kannst sie unter Einstellungen → Über ausschalten.
 
 ## Deinstallieren
 

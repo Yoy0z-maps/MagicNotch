@@ -65,7 +65,7 @@ Las capturas usan datos de ejemplo.
 
 ### Actualizar
 
-Descarga el nuevo DMG desde [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest), cierra Magic Notch y reemplaza la app en Aplicaciones. Tus ajustes y tu historial se conservan.
+Magic Notch busca una nueva versión una vez al día y te pregunta antes de instalarla. También puedes elegir **Buscar actualizaciones…** en el icono de la barra de menús. Las actualizaciones automáticas empiezan en la 0.3.0: si usas la 0.1.0 o la 0.2.0, descarga una vez el nuevo DMG desde [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest), sal de Magic Notch y reemplaza la app en Aplicaciones. Tus ajustes y tu historial se conservan.
 
 ## Requisitos
 
@@ -104,7 +104,7 @@ Sin Accesibilidad, al elegir un elemento del portapapeles solo se copia, y lo pe
 - Sin cuenta ni analíticas. Todo se queda en tu Mac.
 - El historial del portapapeles se guarda cifrado con AES-256-GCM en `~/Library/Application Support/MagicNotch/`, y la clave se guarda en tu llavero.
 - Puedes excluir apps en los ajustes y pausar el historial desde la barra de menús.
-- La única petición de red descarga las carátulas de Spotify.
+- Peticiones de red: las carátulas de Spotify y una comprobación diaria que lee la lista de actualizaciones desde GitHub. Puedes desactivarla en Ajustes → Acerca de.
 
 ## Desinstalar
 

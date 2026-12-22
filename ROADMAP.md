@@ -66,7 +66,9 @@ ScreenCaptureKit으로 스크린샷과 녹화를 하고, 편집기, Vision OCR, 
 - [x] 꾸민 DMG 창 (배경·아이콘 위치, `dmgbuild`)
 - [x] 메뉴 막대 아이콘: 앱 아이콘과 같은 마법봉
 - [x] MIT 라이선스
-- [ ] 자동 업데이트: Sparkle 2 권장 (계획은 `docs/AUTO_UPDATE.md`)
+- [x] 자동 업데이트: Sparkle 2 (0.3.0, `docs/AUTO_UPDATE.md`)
+- [x] 마우스 감시를 노치 근처로 좁히기 (마우스를 움직일 때 CPU 사용 거의 0)
+- [ ] (선택) Homebrew 탭
 - [ ] Data Protection 키체인: 프로비저닝 프로파일(keychain-access-groups)을 붙여 이 기기 전용 키체인 쓰기
 
 ## 렌더링 개선 (진행하면서)
