@@ -46,7 +46,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Magic Notch</string>
+	<string>© 2026 Yoy0z-maps. MIT License.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Only checks the sound level to arrange app windows with a double clap. Nothing is recorded or saved.</string>
 	<key>NSPrincipalClass</key>
