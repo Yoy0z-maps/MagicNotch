@@ -69,6 +69,8 @@ final class NowPlayingService {
 
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
     @ObservationIgnored private var artworkTrackID: String?
+    /// 앨범 아트를 받지 못한 횟수 (곡마다). 몇 번까지만 다시 시도한다.
+    @ObservationIgnored private var artworkFailures: [String: Int] = [:]
     @ObservationIgnored private var enabled = true
 
     func start() {
@@ -191,10 +193,7 @@ final class NowPlayingService {
         var image: NSImage?
         switch player {
         case .spotify:
-            if let urlString = list.item(7)?.stringValue, let url = URL(string: urlString),
-               let (data, _) = try? await URLSession.shared.data(from: url) {
-                image = NSImage(data: data)
-            }
+            image = await Self.spotifyArtwork(urlString: list.item(7)?.stringValue, trackID: trackID)
         case .music:
             if case .success(let descriptor) = await AppleScriptRunner.run(
                 #"tell application "Music" to return raw data of artwork 1 of current track"#) {
@@ -203,6 +202,40 @@ final class NowPlayingService {
         }
         guard track?.id == trackID else { return }
         artwork = image
+        if image == nil {
+            // 네트워크가 잠깐 안 될 수 있으니 다음 갱신 때 두 번까지 다시 시도한다
+            let failures = (artworkFailures[trackID] ?? 0) + 1
+            artworkFailures = [trackID: failures]
+            if failures < 3 { artworkTrackID = nil }
+        }
+    }
+
+    /// Spotify 앨범 아트.
+    /// AppleScript의 artwork url은 http 주소일 때가 있는데, 앱은 https만 허용(ATS)하므로 https로 바꿔 받는다.
+    /// 그래도 안 되면 Spotify 공개 oEmbed(로그인 불필요)로 표지 주소를 찾는다.
+    nonisolated static func spotifyArtwork(urlString: String?, trackID: String) async -> NSImage? {
+        if let urlString, var components = URLComponents(string: urlString), components.host != nil {
+            if components.scheme == "http" { components.scheme = "https" }
+            if let url = components.url, let image = await image(at: url) { return image }
+        }
+        // spotify:track:ID → https://open.spotify.com/track/ID (광고 등 다른 종류는 표지가 없다)
+        let parts = trackID.split(separator: ":")
+        guard parts.count == 3, parts[0] == "spotify", ["track", "episode"].contains(parts[1]),
+              var oembed = URLComponents(string: "https://open.spotify.com/oembed") else { return nil }
+        oembed.queryItems = [URLQueryItem(name: "url", value: "https://open.spotify.com/\(parts[1])/\(parts[2])")]
+        guard let url = oembed.url,
+              let (data, response) = try? await URLSession.shared.data(from: url),
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let thumbnail = (json["thumbnail_url"] as? String).flatMap(URL.init(string:)) else { return nil }
+        return await image(at: thumbnail)
+    }
+
+    private nonisolated static func image(at url: URL) async -> NSImage? {
+        guard let (data, response) = try? await URLSession.shared.data(from: url),
+              (response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true,
+              let image = NSImage(data: data), image.isValid else { return nil }
+        return image
     }
 
     // MARK: 제어
