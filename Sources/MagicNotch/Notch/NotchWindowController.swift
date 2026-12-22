@@ -112,8 +112,16 @@ final class NotchWindowController {
             frame = compactFrame(for: size)
         }
         if panel.frame != frame {
-            panel.setFrame(frame, display: true)
+            setPanelFrame(frame)
         }
+    }
+
+    /// 창 크기를 바꾸고 SwiftUI 배치를 바로 맞춘다.
+    /// 바로 맞추지 않으면 바로 뒤의 withAnimation에 창 크기 변화가 섞여서, 노치가 큰 창의
+    /// 왼쪽 끝에서 출발해 가운데로 미끄러지며 커진다 (가운데에서 양옆으로 펼쳐지지 않음).
+    private func setPanelFrame(_ frame: NSRect) {
+        panel.setFrame(frame, display: true)
+        panel.contentView?.layoutSubtreeIfNeeded()
     }
 
     /// 접히는 애니메이션이 끝난 뒤 창을 줄인다
@@ -254,7 +262,7 @@ final class NotchWindowController {
         if model.state != .expanded {
             notchLog.debug("expand (keyboard: \(byKeyboard))")
             // 창을 먼저 키운 뒤 모양을 애니메이션
-            panel.setFrame(model.geometry.windowFrame, display: true)
+            setPanelFrame(model.geometry.windowFrame)
             shrinkWork?.cancel()
             withAnimation(Self.spring) {
                 model.state = .expanded
