@@ -36,6 +36,12 @@ cp "$BIN_DIR/$EXECUTABLE" "$BUNDLE/Contents/MacOS/$EXECUTABLE"
 cp Resources/Info.plist "$BUNDLE/Contents/Info.plist"
 cp Resources/AppIcon.icns "$BUNDLE/Contents/Resources/AppIcon.icns"
 
+# 지역화: 문자열 카탈로그(.xcstrings)를 언어별 .lproj/*.strings(dict)로 컴파일한다
+#   Localizable.xcstrings → 화면 문구, InfoPlist.xcstrings → 권한 안내문
+for CATALOG in Resources/Localizable.xcstrings Resources/InfoPlist.xcstrings; do
+    xcrun xcstringstool compile "$CATALOG" --output-directory "$BUNDLE/Contents/Resources" >/dev/null
+done
+
 if [ -z "${SIGN_IDENTITY:-}" ]; then
     SIGN_IDENTITY="$(security find-identity -p codesigning -v 2>/dev/null | grep -m1 '"Apple Development' | awk '{print $2}' || true)"
 fi

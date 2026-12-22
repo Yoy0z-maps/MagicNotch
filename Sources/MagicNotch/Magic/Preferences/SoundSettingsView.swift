@@ -39,7 +39,7 @@ struct SoundSettingsView: View {
                             if newVal { NativeChimeManager.disable() } else { NativeChimeManager.enable() }
                         }
                     Spacer()
-                    Text("v1.0")
+                    Text(verbatim: "v1.0")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
@@ -93,7 +93,7 @@ struct SoundEventRow: View {
         let path = soundManager.effectivePath(for: event)
         let name = URL(fileURLWithPath: path).lastPathComponent
         let isDefault = soundManager.soundPaths[event.rawValue] == nil
-        return isDefault ? "\(name) (기본)" : name
+        return isDefault ? String(localized: "\(name) (기본)") : name
     }
 
     var body: some View {
@@ -135,7 +135,7 @@ struct SoundEventRow: View {
 
     private func chooseSoundFile(for event: SoundEvent) {
         let panel = NSOpenPanel()
-        panel.title = "사운드 파일 선택 — \(event.displayName)"
+        panel.title = String(localized: "사운드 파일 선택 — \(event.displayName)")
         panel.allowedContentTypes = [.audio, .aiff, .mp3, UTType("public.aifc-audio")].compactMap { $0 }
         panel.canChooseFiles = true
         panel.canChooseDirectories = false

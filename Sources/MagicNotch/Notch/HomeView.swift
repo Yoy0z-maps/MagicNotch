@@ -72,7 +72,7 @@ private struct MusicOnlyHome: View {
                                 Button {
                                     player.open()
                                 } label: {
-                                    Label("\(player.appName) 열기", systemImage: "play.circle")
+                                    Label("\(player.displayName) 열기", systemImage: "play.circle")
                                         .font(.system(size: 11, weight: .medium))
                                         .padding(.horizontal, 10)
                                         .padding(.vertical, 5)
@@ -165,7 +165,7 @@ private struct StatusList: View {
                 symbol: network.connection.symbolName,
                 tint: network.connection == .offline ? .red : .white,
                 text: network.connection.title,
-                detail: network.isVPNActive ? "VPN 켜짐" : nil,
+                detail: network.isVPNActive ? String(localized: "VPN 켜짐") : nil,
                 detailTint: .green
             )
 
@@ -175,21 +175,24 @@ private struct StatusList: View {
                     tint: .white,
                     text: device.name,
                     detail: services.audio.bluetoothBattery?.summary
-                        ?? (services.audio.isMuted ? "음소거" : "\(Int((services.audio.volume * 100).rounded()))%")
+                        ?? (services.audio.isMuted ? String(localized: "음소거") : services.audio.volume.formatted(.percent.precision(.fractionLength(0))))
                 )
             }
 
             if !services.tray.items.isEmpty {
-                StatusRow(symbol: "tray.full", tint: .white, text: "트레이 파일 \(services.tray.items.count)개", detail: nil)
+                StatusRow(symbol: "tray.full", tint: .white, text: String(localized: "트레이 파일 \(services.tray.items.count)개"), detail: nil)
             }
         }
     }
 
     private func batteryDetail(_ battery: BatteryMonitor) -> String? {
-        let time = battery.minutesRemaining.map { m in m >= 60 ? "\(m / 60)시간 \(m % 60)분" : "\(m)분" }
-        if battery.isCharging { return time.map { "충전 중 · \($0)" } ?? "충전 중" }
-        if battery.isPluggedIn { return "전원 연결됨" }
-        return time.map { "\($0) 남음" }
+        // 남은 시간은 시스템 언어에 맞춰 "1시간 5분", "1 hr, 5 min"처럼 표시
+        let time = battery.minutesRemaining.map { m in
+            Duration.seconds(m * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+        }
+        if battery.isCharging { return time.map { String(localized: "충전 중 · \($0)") } ?? String(localized: "충전 중") }
+        if battery.isPluggedIn { return String(localized: "전원 연결됨") }
+        return time.map { String(localized: "\($0) 남음") }
     }
 }
 

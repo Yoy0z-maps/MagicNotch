@@ -97,9 +97,9 @@ enum NotchTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .home: "홈"
-        case .clipboard: "클립보드"
-        case .tray: "파일 트레이"
+        case .home: String(localized: "홈")
+        case .clipboard: String(localized: "클립보드")
+        case .tray: String(localized: "파일 트레이")
         }
     }
 

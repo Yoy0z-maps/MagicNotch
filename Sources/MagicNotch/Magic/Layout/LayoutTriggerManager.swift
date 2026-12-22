@@ -7,7 +7,7 @@ class LayoutTriggerManager: ObservableObject {
     /// Magic Notch: 카메라 손 제스처 (mac-magic gesture_watcher.py 이식)
     let gestureDetector = HandGestureDetector()
     /// Magic Notch: 배치가 시작될 때 (노치 피크 표시용). 인자는 무엇으로 시작됐는지.
-    var onTriggered: ((String) -> Void)?
+    var onTriggered: ((String?) -> Void)?   // nil이면 직접 실행(메뉴·테스트 버튼)
     private let windowPlacer  = WindowPlacer()
     private let displayLayout: DisplayLayoutManager
     let proximityMonitor = PhoneProximityMonitor()
@@ -42,10 +42,10 @@ class LayoutTriggerManager: ObservableObject {
 
         clapDetector.threshold = profile.clapThreshold
         clapDetector.onDoubleClap = { [weak self] in
-            self?.trigger(source: "박수")
+            self?.trigger(source: String(localized: "박수"))
         }
         gestureDetector.onGesture = { [weak self] in
-            self?.trigger(source: "제스처")
+            self?.trigger(source: String(localized: "제스처"))
         }
 
         proximityMonitor.setRegisteredDevice(
@@ -54,7 +54,7 @@ class LayoutTriggerManager: ObservableObject {
         )
         proximityMonitor.onDeviceArrived = { [weak self] in
             DisplayWaker.wake()
-            self?.trigger(source: "근접")
+            self?.trigger(source: String(localized: "근접"))
         }
     }
 
@@ -107,8 +107,8 @@ class LayoutTriggerManager: ObservableObject {
 
     // MARK: - Trigger
 
-    func trigger(source: String = "테스트") {
-        print("[LayoutTrigger] \(source)! 앱 배치 시작...")
+    func trigger(source: String? = nil) {
+        print("[LayoutTrigger] \(source ?? "manual")! 앱 배치 시작...")
         onTriggered?(source)
 
         // 트리거 사운드 재생 (재생 중에는 박수 감지 억제)

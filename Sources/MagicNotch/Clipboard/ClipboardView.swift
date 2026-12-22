@@ -14,8 +14,11 @@ struct ClipboardView: View {
 
         VStack(spacing: 8) {
             HStack(spacing: 8) {
+                // 안내 문구는 언어마다 길이가 달라, 칸에 들어가는 가장 긴 것을 보여 준다
                 SearchField(text: Bindable(state).query, focused: $searchFocused,
-                            placeholder: model.geometry.expandedSize.width < 600 ? "검색 (글자, 앱, #태그)" : "검색 (글자, 앱, #태그, 이미지 속 글자)")
+                            placeholders: [String(localized: "검색 (글자, 앱, #태그, 이미지 속 글자)"),
+                                           String(localized: "검색 (글자, 앱, #태그)"),
+                                           String(localized: "검색")])
                     .frame(width: model.geometry.expandedSize.width < 600 ? 180 : 210)
                 FilterChips(state: state, tags: service.search.allTags)
             }
@@ -107,7 +110,7 @@ struct ClipboardRow: View {
                 Image(systemName: "star.fill").font(.system(size: 9)).foregroundStyle(.yellow)
             }
             if let index, index < 9, !compact {
-                Text("⌘\(index + 1)")
+                Text(verbatim: "⌘\(index + 1)")
                     .font(.system(size: 10, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(isSelected ? 0.6 : 0.25))
             }
@@ -194,8 +197,9 @@ private struct RowMenu: View {
         }
         Button("복사만 하기") { service.use(item, paste: false) }
         Divider()
-        Button(item.isPinned ? "고정 해제" : "고정") { service.togglePin(item.id) }
-        Button(item.isFavorite ? "즐겨찾기 해제" : "즐겨찾기") { service.toggleFavorite(item.id) }
+        // "고정"·"즐겨찾기"는 필터 칩 이름과 같은 글자라, 다른 언어에서 동작 이름(Pin 등)으로 갈리도록 키를 따로 둔다
+        Button(item.isPinned ? String(localized: "고정 해제") : String(localized: "menu.pin", defaultValue: "고정")) { service.togglePin(item.id) }
+        Button(item.isFavorite ? String(localized: "즐겨찾기 해제") : String(localized: "menu.favorite", defaultValue: "즐겨찾기")) { service.toggleFavorite(item.id) }
         Button("태그 편집…") { model.clipboardState.editingTagsFor = item.id }
         if let ocr = service.recognizedText[item.id] {
             Button("인식한 글자 복사") {
@@ -216,17 +220,27 @@ private struct RowMenu: View {
 private struct SearchField: View {
     @Binding var text: String
     var focused: FocusState<Bool>.Binding
-    var placeholder: String
+    var placeholders: [String]   // 긴 것부터
 
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.5))
-            TextField(placeholder, text: $text)
+            TextField("", text: $text)
                 .textFieldStyle(.plain)
                 .font(.system(size: 12))
                 .focused(focused)
+                .overlay(alignment: .leading) {
+                    if text.isEmpty {
+                        ViewThatFits(in: .horizontal) {
+                            ForEach(placeholders, id: \.self) { Text($0).lineLimit(1) }
+                        }
+                        .font(.system(size: 12))
+                        .foregroundStyle(.white.opacity(0.4))
+                        .allowsHitTesting(false)
+                    }
+                }
             if !text.isEmpty {
                 Button {
                     text = ""
@@ -249,27 +263,27 @@ private struct FilterChips: View {
     var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 4) {
-                chip("전체", .all)
-                chip("고정", .pinned, symbol: "pin.fill")
-                chip("즐겨찾기", .favorites, symbol: "star.fill")
-                chip("이미지", .kind(.image), symbol: "photo")
-                chip("파일", .kind(.file), symbol: "doc")
+                chip(Text("전체"), .all)
+                chip(Text("고정"), .pinned, symbol: "pin.fill")
+                chip(Text("즐겨찾기"), .favorites, symbol: "star.fill")
+                chip(Text("이미지"), .kind(.image), symbol: "photo")
+                chip(Text("파일"), .kind(.file), symbol: "doc")
                 ForEach(tags, id: \.self) { tag in
-                    chip("#\(tag)", .tag(tag))
+                    chip(Text(verbatim: "#\(tag)"), .tag(tag))
                 }
             }
         }
         .scrollIndicators(.never)
     }
 
-    private func chip(_ title: String, _ filter: ClipboardFilter, symbol: String? = nil) -> some View {
+    private func chip(_ title: Text, _ filter: ClipboardFilter, symbol: String? = nil) -> some View {
         let selected = state.filter == filter
         return Button {
             state.filter = selected && filter != .all ? .all : filter
         } label: {
             HStack(spacing: 3) {
                 if let symbol { Image(systemName: symbol).font(.system(size: 8)) }
-                Text(title)
+                title
             }
             .font(.system(size: 11, weight: .medium))
             .foregroundStyle(selected ? Color.black : Color.white.opacity(0.7))

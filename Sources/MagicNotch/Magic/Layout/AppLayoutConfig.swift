@@ -3,7 +3,7 @@ import Foundation
 // MARK: - Placement region
 
 /// The area of the screen that a window should occupy.
-/// Raw values are Korean display strings used in the Preferences picker.
+/// Raw values are stored in settings (kept from MacMagic), so they never change. UI text is `displayName`.
 enum PlacementRegion: String, Codable, CaseIterable {
     case leftHalf    = "왼쪽 절반"
     case rightHalf   = "오른쪽 절반"
@@ -11,7 +11,15 @@ enum PlacementRegion: String, Codable, CaseIterable {
     case bottomHalf  = "아래쪽 절반"
     case fullScreen  = "전체화면"
 
-    var displayName: String { rawValue }
+    var displayName: String {
+        switch self {
+        case .leftHalf: String(localized: "왼쪽 절반")
+        case .rightHalf: String(localized: "오른쪽 절반")
+        case .topHalf: String(localized: "위쪽 절반")
+        case .bottomHalf: String(localized: "아래쪽 절반")
+        case .fullScreen: String(localized: "전체화면")
+        }
+    }
 }
 
 // MARK: - App placement entry

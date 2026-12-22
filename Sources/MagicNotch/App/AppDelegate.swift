@@ -80,7 +80,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.updateLayoutControls(active: active)
         }
         services.magic?.layoutTrigger.onTriggered = { [weak self] source in
-            self?.screens.showPeek(NotchPeek(kind: .layout, symbol: "wand.and.stars", tint: .purple, text: source == "테스트" ? "앱 배치" : source))
+            self?.screens.showPeek(NotchPeek(kind: .layout, symbol: "wand.and.stars", tint: .purple, text: source ?? String(localized: "앱 배치")))
         }
         hudObserver = NotificationCenter.default.addObserver(forName: .magicNotchHUDSettingsChanged, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -154,7 +154,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 kind: .vpn,
                 symbol: active ? "lock.shield.fill" : "lock.open",
                 tint: active ? .green : .white.opacity(0.7),
-                text: active ? "VPN 연결" : "VPN 해제"
+                text: active ? String(localized: "VPN 연결") : String(localized: "VPN 해제")
             ))
         }
     }
@@ -172,9 +172,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             case .file: "doc.fill"
             case .text, .richText: "doc.on.clipboard.fill"
             }
-            screens.showPeek(NotchPeek(kind: .clipboard, symbol: symbol, tint: .green, text: "복사됨"))
+            screens.showPeek(NotchPeek(kind: .clipboard, symbol: symbol, tint: .green, text: String(localized: "복사됨")))
         case .skipped(.secret):
-            screens.showPeek(NotchPeek(kind: .clipboard, symbol: "key.fill", tint: .orange, text: "저장 안 함"))
+            screens.showPeek(NotchPeek(kind: .clipboard, symbol: "key.fill", tint: .orange, text: String(localized: "저장 안 함")))
         case .skipped:
             break
         }
@@ -189,26 +189,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.button?.image?.isTemplate = true
 
         let menu = NSMenu()
-        menu.addItem(withTitle: "클립보드 열기", action: #selector(openClipboard), keyEquivalent: "v")
+        menu.addItem(withTitle: String(localized: "클립보드 열기"), action: #selector(openClipboard), keyEquivalent: "v")
             .keyEquivalentModifierMask = [.command, .shift]
-        menu.addItem(withTitle: "파일 트레이 열기", action: #selector(openTray), keyEquivalent: "")
-        let pause = menu.addItem(withTitle: "클립보드 기록 일시정지", action: #selector(togglePause(_:)), keyEquivalent: "")
+        menu.addItem(withTitle: String(localized: "파일 트레이 열기"), action: #selector(openTray), keyEquivalent: "")
+        let pause = menu.addItem(withTitle: String(localized: "클립보드 기록 일시정지"), action: #selector(togglePause(_:)), keyEquivalent: "")
         pause.state = .off
         if services.magic != nil {
             // 앱 배치를 켰을 때만 보인다
             let separator = NSMenuItem.separator()
             menu.addItem(separator)
-            let run = menu.addItem(withTitle: "지금 앱 배치", action: #selector(runLayout), keyEquivalent: "")
-            let clap = menu.addItem(withTitle: "박수 감지", action: #selector(toggleClap(_:)), keyEquivalent: "m")
+            let run = menu.addItem(withTitle: String(localized: "지금 앱 배치"), action: #selector(runLayout), keyEquivalent: "")
+            let clap = menu.addItem(withTitle: String(localized: "박수 감지"), action: #selector(toggleClap(_:)), keyEquivalent: "m")
             clap.keyEquivalentModifierMask = [.control, .option, .command]
             clapMenuItem = clap
             layoutMenuItems = [separator, run, clap]
             for item in layoutMenuItems { item.isHidden = !(services.magic?.layoutActive ?? false) }
         }
         menu.addItem(.separator())
-        menu.addItem(withTitle: "설정…", action: #selector(openSettings), keyEquivalent: ",")
+        menu.addItem(withTitle: String(localized: "설정…"), action: #selector(openSettings), keyEquivalent: ",")
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Magic Notch 종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: String(localized: "Magic Notch 종료"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         for menuItem in menu.items where menuItem.action != #selector(NSApplication.terminate(_:)) {
             menuItem.target = self
         }
@@ -228,7 +228,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             kind: .layout,
             symbol: trigger.isListening ? "hands.clap.fill" : "hands.clap",
             tint: trigger.isListening ? .green : .white.opacity(0.6),
-            text: trigger.isListening ? "박수 감지 켬" : "박수 감지 끔"
+            text: trigger.isListening ? String(localized: "박수 감지 켬") : String(localized: "박수 감지 끔")
         ))
     }
 

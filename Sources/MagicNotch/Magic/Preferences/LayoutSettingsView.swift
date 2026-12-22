@@ -70,7 +70,7 @@ struct PlacementListSection: View {
                 Spacer()
                 Button {
                     profile.placements.append(AppPlacement(
-                        displayName: "새 앱",
+                        displayName: String(localized: "새 앱"),
                         bundleName: "",
                         processName: "",
                         screenIndex: 0,
@@ -187,7 +187,7 @@ struct AppPickerButton: View {
                 }
 
                 // 앱 이름
-                Text(placement.displayName.isEmpty ? "앱 선택…" : placement.displayName)
+                Text(placement.displayName.isEmpty ? String(localized: "앱 선택…") : placement.displayName)
                     .lineLimit(1)
                     .truncationMode(.tail)
                     .foregroundColor(placement.bundleName.isEmpty ? .secondary : .primary)
@@ -245,8 +245,8 @@ struct AppPickerButton: View {
     /// - `processName`  — System Events `tell process "..."` target (CFBundleExecutable)
     private func pickApp() {
         let panel = NSOpenPanel()
-        panel.title = "앱 선택"
-        panel.message = "배치할 앱을 선택하세요"
+        panel.title = String(localized: "앱 선택")
+        panel.message = String(localized: "배치할 앱을 선택하세요")
         panel.allowedContentTypes = [UTType.applicationBundle]
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
@@ -291,7 +291,7 @@ struct TriggerSection: View {
 
                 if profile.clapEnabled {
                     HStack {
-                        Text("감도").frame(width: 40)
+                        Text("감도").fixedSize()
                         Slider(
                             value: Binding(
                                 get: { Double(1.0 - profile.clapThreshold) },
@@ -302,7 +302,7 @@ struct TriggerSection: View {
                         Text(sensitivityLabel)
                             .font(.caption)
                             .foregroundColor(.secondary)
-                            .frame(width: 40)
+                            .frame(minWidth: 64, alignment: .leading)   // 언어마다 길이가 달라 고정 폭 대신 최소 폭
                     }
                 }
 
@@ -344,15 +344,15 @@ struct TriggerSection: View {
     private var sensitivityLabel: String {
         let s = 1.0 - Double(profile.clapThreshold)
         switch s {
-        case 0..<0.3: return "낮음"
-        case 0.3..<0.6: return "보통"
-        default: return "높음"
+        case 0..<0.3: return String(localized: "낮음")
+        case 0.3..<0.6: return String(localized: "보통")
+        default: return String(localized: "높음")
         }
     }
 
     private func chooseSoundFile() {
         let panel = NSOpenPanel()
-        panel.title = "트리거 사운드 선택"
+        panel.title = String(localized: "트리거 사운드 선택")
         panel.allowedContentTypes = [.audio, .aiff, .mp3, UTType("public.aifc-audio")].compactMap { $0 }
         panel.canChooseFiles = true
         panel.canChooseDirectories = false

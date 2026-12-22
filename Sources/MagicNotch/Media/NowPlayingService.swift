@@ -15,11 +15,18 @@ final class NowPlayingService {
         case music = "com.apple.Music"
         case spotify = "com.spotify.client"
 
+        /// AppleScript에서 부르는 이름. 시스템 언어와 상관없이 고정이다.
         var appName: String {
             switch self {
             case .music: "Music"
             case .spotify: "Spotify"
             }
+        }
+
+        /// 화면에 보이는 이름. 시스템 언어에 맞춘 앱 이름("ミュージック", "音乐" 등)
+        var displayName: String {
+            guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: rawValue) else { return appName }
+            return FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: "")
         }
 
         var notificationName: Notification.Name {

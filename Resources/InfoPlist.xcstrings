@@ -1,0 +1,266 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "NSAppleEventsUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird für Cover und Wiedergabesteuerung von Musik und Spotify sowie zum Anordnen von App-Fenstern verwendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used for Music and Spotify album art and playback controls, and for arranging app windows."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para las carátulas y los controles de reproducción de Música y Spotify, y para organizar las ventanas de las apps."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisé pour les pochettes et les commandes de lecture de Musique et Spotify, ainsi que pour disposer les fenêtres des apps."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミュージックとSpotifyのアルバムアートや再生操作、アプリのウインドウ配置に使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music·Spotify의 앨범 아트와 재생 제어, 앱 창 배치에 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado para capas e controles de reprodução do Música e do Spotify, e para organizar as janelas dos apps."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используется для обложек и управления воспроизведением в «Музыке» и Spotify, а также для раскладки окон приложений."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于获取“音乐”和 Spotify 的专辑封面、控制播放以及排列应用窗口。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於取得「音樂」和 Spotify 的專輯封面、控制播放以及排列 App 視窗。"
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird verwendet, um den Bildschirm aufzuwecken und App-Fenster anzuordnen, wenn dein registriertes iPhone in der Nähe ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to wake the screen and arrange app windows when your registered iPhone comes nearby."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para activar la pantalla y organizar las ventanas cuando tu iPhone registrado está cerca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisé pour réveiller l’écran et disposer les fenêtres quand votre iPhone enregistré est à proximité."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登録したiPhoneが近づいたときに画面をスリープ解除し、アプリのウインドウを配置するために使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "등록한 iPhone이 가까이 오면 화면을 깨우고 앱 창을 배치하는 데 사용합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado para despertar a tela e organizar as janelas quando seu iPhone registrado estiver por perto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используется, чтобы будить экран и раскладывать окна, когда рядом ваш зарегистрированный iPhone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于在已添加的 iPhone 靠近时唤醒屏幕并排列应用窗口。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於在已加入的 iPhone 靠近時喚醒螢幕並排列 App 視窗。"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüft nur die Handposition, um App-Fenster per Handgeste anzuordnen. Es wird kein Video gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only checks hand positions to arrange app windows with a hand gesture. No video is saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo comprueba la posición de las manos para organizar ventanas con un gesto. No se guarda ningún vídeo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifie uniquement la position des mains pour disposer les fenêtres par un geste. Aucune vidéo n’est enregistrée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手のジェスチャーでウインドウを配置する機能で、手の位置だけを確認します。映像は保存しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손 제스처로 앱 창을 배치하는 기능에서 손 위치만 확인합니다. 영상을 저장하지 않습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica apenas a posição das mãos para organizar janelas com um gesto. Nenhum vídeo é salvo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверяет только положение рук, чтобы раскладывать окна жестом. Видео не сохраняется."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在通过手势排列应用窗口时检测手部位置，不会保存视频。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅在透過手勢排列 App 視窗時偵測手部位置，不會儲存影片。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüft nur die Lautstärke, um App-Fenster durch zweimaliges Klatschen anzuordnen. Es wird nichts aufgenommen oder gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only checks the sound level to arrange app windows with a double clap. Nothing is recorded or saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo comprueba el nivel de sonido para organizar ventanas con dos palmadas. No se graba ni se guarda nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifie uniquement le niveau sonore pour disposer les fenêtres en applaudissant deux fois. Rien n’est enregistré."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2回の拍手でウインドウを配置する機能で、音の大きさだけを確認します。録音や保存はしません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "박수 2번으로 앱 창을 배치하는 기능에서 소리 크기만 확인합니다. 녹음하거나 저장하지 않습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica apenas o nível de som para organizar janelas com duas palmas. Nada é gravado ou salvo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверяет только уровень звука, чтобы раскладывать окна двойным хлопком. Ничего не записывается и не сохраняется."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在通过拍手两次排列应用窗口时检测音量大小，不会录音或保存。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅在透過拍手兩次排列 App 視窗時偵測音量大小，不會錄音或儲存。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

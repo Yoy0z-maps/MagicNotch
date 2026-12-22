@@ -63,12 +63,12 @@ public struct ClipboardItem: Codable, Identifiable, Hashable, Sendable {
     public var title: String {
         switch kind {
         case .image:
-            if let w = imagePixelWidth, let h = imagePixelHeight { return "이미지 \(w)×\(h)" }
-            return "이미지"
+            if let w = imagePixelWidth, let h = imagePixelHeight { return String(localized: "이미지 \(w)×\(h)") }
+            return String(localized: "item.image", defaultValue: "이미지")
         case .file:
             let names = fileURLs.map(\.lastPathComponent)
-            if names.count <= 1 { return names.first ?? "파일" }
-            return "\(names[0]) 외 \(names.count - 1)개"
+            if names.count <= 1 { return names.first ?? String(localized: "item.file", defaultValue: "파일") }
+            return String(localized: "\(names[0]) 외 \(names.count - 1)개")
         case .text, .richText:
             let collapsed = (text ?? "")
                 .split(whereSeparator: \.isNewline)

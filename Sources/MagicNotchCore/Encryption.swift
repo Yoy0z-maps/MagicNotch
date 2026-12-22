@@ -156,7 +156,7 @@ public struct KeychainKeyProvider: EncryptionKeyProvider {
     private func add(_ data: Data, dataProtection: Bool) throws {
         var query = baseQuery(service: service, dataProtection: dataProtection)
         query[kSecValueData] = data
-        query[kSecAttrLabel] = "Magic Notch 클립보드 암호화 키"
+        query[kSecAttrLabel] = String(localized: "Magic Notch 클립보드 암호화 키")
         query[kSecAttrSynchronizable] = false
         if dataProtection {
             query[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly

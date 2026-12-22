@@ -11,11 +11,11 @@ final class NetworkStatusService {
 
         var title: String {
             switch self {
-            case .offline: "오프라인"
+            case .offline: String(localized: "오프라인")
             case .wifi: "Wi-Fi"
-            case .wired: "유선"
-            case .cellular: "핫스팟"
-            case .other: "연결됨"
+            case .wired: String(localized: "유선")
+            case .cellular: String(localized: "핫스팟")
+            case .other: String(localized: "연결됨")
             }
         }
 

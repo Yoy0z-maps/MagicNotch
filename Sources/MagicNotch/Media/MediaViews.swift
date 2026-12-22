@@ -101,7 +101,7 @@ struct MediaCard: View {
                         HStack(spacing: 4) {
                             EqualizerBars(isPlaying: media.isPlaying, color: .white.opacity(0.5))
                                 .scaleEffect(0.7, anchor: .leading)
-                            Text(track.player.appName)
+                            Text(track.player.displayName)
                                 .font(.system(size: 9, weight: .medium))
                                 .foregroundStyle(.white.opacity(0.35))
                         }
@@ -208,7 +208,7 @@ struct LargeMediaPlayer: View {
                     HStack(spacing: 5) {
                         EqualizerBars(isPlaying: media.isPlaying, color: .white.opacity(0.5))
                             .scaleEffect(0.75, anchor: .leading)
-                        Text(track.player.appName)
+                        Text(track.player.displayName)
                             .font(.system(size: 10, weight: .medium))
                             .foregroundStyle(.white.opacity(0.35))
                     }

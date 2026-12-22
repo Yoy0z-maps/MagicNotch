@@ -25,9 +25,9 @@ enum HomeLayout: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .auto: "자동"
-        case .full: "전체"
-        case .musicOnly: "음악만"
+        case .auto: String(localized: "자동")
+        case .full: String(localized: "home.full", defaultValue: "전체")
+        case .musicOnly: String(localized: "음악만")
         }
     }
 }
@@ -43,8 +43,8 @@ enum NotchAppearance: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .black: "검정"
-        case .glass: "리퀴드 글래스"
+        case .black: String(localized: "검정")
+        case .glass: String(localized: "리퀴드 글래스")
         }
     }
 }

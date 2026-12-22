@@ -70,7 +70,6 @@ struct NotchRootView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .environment(\.colorScheme, .dark)
         // 화면 글자가 한국어라 날짜·시간 표기도 한국어로 맞춘다
-        .environment(\.locale, Locale(identifier: "ko_KR"))
     }
 
     private var isGlass: Bool { model.services.settings.appearance == .glass }
@@ -248,10 +247,10 @@ struct NotchHeaderBar: View {
             if let peek = model.peek {
                 HeaderPeek(peek: peek).transition(.opacity)
             }
-            HeaderIconButton(symbol: model.keepOpen ? "pin.fill" : "pin", help: "열어 두기") {
+            HeaderIconButton(symbol: model.keepOpen ? "pin.fill" : "pin", help: String(localized: "열어 두기")) {
                 model.keepOpen.toggle()
             }
-            HeaderIconButton(symbol: "gearshape.fill", help: "설정") {
+            HeaderIconButton(symbol: "gearshape.fill", help: String(localized: "설정")) {
                 model.requestCollapse()
                 SettingsWindowController.shared.show(services: model.services)
             }

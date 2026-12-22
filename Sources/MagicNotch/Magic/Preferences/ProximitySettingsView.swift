@@ -169,7 +169,7 @@ private struct DeviceRow: View {
                 .frame(width: 24)
             VStack(alignment: .leading, spacing: 2) {
                 Text(device.name).fontWeight(isRegistered ? .semibold : .regular)
-                Text("RSSI \(device.rssi) dBm")
+                Text(verbatim: "RSSI \(device.rssi) dBm")
                     .font(.caption2)
                     .foregroundColor(.secondary)
             }

@@ -2,47 +2,54 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key>
-    <string>Magic Notch</string>
-    <key>CFBundleDisplayName</key>
-    <string>Magic Notch</string>
-    <key>CFBundleIdentifier</key>
-    <string>app.magicnotch.MagicNotch</string>
-    <key>CFBundleExecutable</key>
-    <string>MagicNotch</string>
-    <key>CFBundlePackageType</key>
-    <string>APPL</string>
-    <key>CFBundleIconFile</key>
-    <string>AppIcon</string>
-    <key>CFBundleShortVersionString</key>
-    <string>0.1.0</string>
-    <key>CFBundleVersion</key>
-    <string>1</string>
-    <key>CFBundleDevelopmentRegion</key>
-    <string>ko</string>
-    <key>CFBundleLocalizations</key>
-    <array>
-        <string>ko</string>
-    </array>
-    <key>LSMinimumSystemVersion</key>
-    <string>26.0</string>
-    <!-- 메뉴 막대 전용: Dock 아이콘 없음 -->
-    <key>LSUIElement</key>
-    <true/>
-    <key>NSPrincipalClass</key>
-    <string>NSApplication</string>
-    <key>NSHighResolutionCapable</key>
-    <true/>
-    <key>NSHumanReadableCopyright</key>
-    <string>Magic Notch</string>
-    <!-- 권한 안내 문구 -->
-    <key>NSAppleEventsUsageDescription</key>
-    <string>Music·Spotify의 앨범 아트와 재생 제어, 앱 창 배치에 사용합니다.</string>
-    <key>NSMicrophoneUsageDescription</key>
-    <string>박수 2번으로 앱 창을 배치하는 기능에서 소리 크기만 확인합니다. 녹음하거나 저장하지 않습니다.</string>
-    <key>NSCameraUsageDescription</key>
-    <string>손 제스처로 앱 창을 배치하는 기능에서 손 위치만 확인합니다. 영상을 저장하지 않습니다.</string>
-    <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>등록한 iPhone이 가까이 오면 화면을 깨우고 앱 창을 배치하는 데 사용합니다.</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Magic Notch</string>
+	<key>CFBundleExecutable</key>
+	<string>MagicNotch</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.MagicNotch</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ko</string>
+		<string>ja</string>
+		<string>zh-Hans</string>
+		<string>zh-Hant</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>pt-BR</string>
+		<string>ru</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>Magic Notch</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Used for Music and Spotify album art and playback controls, and for arranging app windows.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Used to wake the screen and arrange app windows when your registered iPhone comes nearby.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Only checks hand positions to arrange app windows with a hand gesture. No video is saved.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Magic Notch</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Only checks the sound level to arrange app windows with a double clap. Nothing is recorded or saved.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
 </dict>
 </plist>

@@ -16,7 +16,7 @@ final class SettingsWindowController {
             // 창 크기로 쓰려다가, 목록이 긴 화면(사운드·앱 배치)은 창보다 커져서 위아래가 잘렸다.
             hosting.sizingOptions = [.minSize]
             let window = NSWindow(contentViewController: hosting)
-            window.title = "Magic Notch 설정"
+            window.title = String(localized: "Magic Notch 설정")
             window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             window.toolbarStyle = .unified
             window.isReleasedWhenClosed = false
@@ -35,14 +35,14 @@ enum SettingsPane: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .general: "일반"
-        case .appearance: "모양"
-        case .mediaHUD: "미디어·HUD"
-        case .clipboard: "클립보드"
-        case .sound: "사운드"
-        case .layout: "앱 배치"
-        case .proximity: "근접 감지"
-        case .about: "정보"
+        case .general: String(localized: "일반")
+        case .appearance: String(localized: "모양")
+        case .mediaHUD: String(localized: "미디어·HUD")
+        case .clipboard: String(localized: "클립보드")
+        case .sound: String(localized: "사운드")
+        case .layout: String(localized: "앱 배치")
+        case .proximity: String(localized: "근접 감지")
+        case .about: String(localized: "정보")
         }
     }
 
@@ -93,7 +93,6 @@ struct SettingsView: View {
                 .navigationTitle(pane?.title ?? "")
         }
         .frame(minWidth: 760, maxWidth: .infinity, minHeight: 540, maxHeight: .infinity)
-        .environment(\.locale, Locale(identifier: "ko_KR"))
     }
 
     private func row(_ pane: SettingsPane) -> some View {
@@ -142,8 +141,8 @@ struct SettingsView: View {
 private struct MagicPane<Content: View>: View {
     @Binding var isOn: Bool
     let magic: MagicServices
-    let title: String
-    let detail: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -207,7 +206,7 @@ private struct GeneralSettings: View {
                             try LaunchAtLogin.set(enabled)
                             launchError = nil
                         } catch {
-                            launchError = "설정하지 못했습니다: \(error.localizedDescription)"
+                            launchError = String(localized: "설정하지 못했습니다: \(error.localizedDescription)")
                             launchAtLogin = LaunchAtLogin.isEnabled
                         }
                     }
@@ -220,7 +219,9 @@ private struct GeneralSettings: View {
                 Toggle("마우스를 올리면 펼치기", isOn: $settings.hoverToExpand)
                 LabeledContent("펼치기 지연") {
                     Slider(value: $settings.hoverDelay, in: 0...0.6, step: 0.05)
-                    Text(String(format: "%.2f초", settings.hoverDelay)).monospacedDigit().frame(width: 52)
+                    Text(Measurement(value: settings.hoverDelay, unit: UnitDuration.seconds),
+                         format: .measurement(width: .narrow, numberFormatStyle: .number.precision(.fractionLength(2))))
+                        .monospacedDigit().frame(width: 52)
                 }
                 .disabled(!settings.hoverToExpand)
             }
@@ -407,7 +408,7 @@ private struct MediaHUDSettings: View {
                     .font(.callout)
                 }
             } header: {
-                Text("HUD")
+                Text(verbatim: "HUD")
             } footer: {
                 Text("시스템 HUD 대신 쓰기를 끄면 화면 가운데의 기본 HUD도 같이 뜹니다. ⌥⇧를 누른 채 조절하면 1/4칸씩 움직입니다.")
                     .font(.caption).foregroundStyle(.secondary)
@@ -532,7 +533,7 @@ private struct AboutSettings: View {
     var body: some View {
         Form {
             Section("Magic Notch") {
-                LabeledContent("버전", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "개발 빌드")
+                LabeledContent("버전", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? String(localized: "개발 빌드"))
                 LabeledContent("클립보드 단축키", value: "⇧⌘V")
             }
             Section {
@@ -547,7 +548,7 @@ private struct AboutSettings: View {
                     NSWorkspace.shared.open(clipboard.dataDirectory)
                 }
             } header: {
-                Text("저장")
+                Text("저장소")
             } footer: {
                 Text("기록은 이 Mac 전용 키로 암호화됩니다. 다른 Mac으로 파일을 옮기면 열 수 없습니다.")
                     .font(.caption).foregroundStyle(.secondary)
@@ -558,10 +559,10 @@ private struct AboutSettings: View {
 
     private var keyStorageText: String {
         switch clipboard.keyStorage {
-        case .dataProtectionKeychain: "키체인 (이 기기 전용)"
-        case .legacyKeychain: "로그인 키체인"
-        case .memory: "메모리 (저장 안 함)"
-        case nil: "사용 못 함"
+        case .dataProtectionKeychain: String(localized: "키체인 (이 기기 전용)")
+        case .legacyKeychain: String(localized: "로그인 키체인")
+        case .memory: String(localized: "메모리 (저장 안 함)")
+        case nil: String(localized: "사용 못 함")
         }
     }
 }

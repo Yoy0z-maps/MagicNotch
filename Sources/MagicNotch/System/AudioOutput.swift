@@ -183,7 +183,7 @@ final class AudioOutputService {
         var size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
         guard AudioObjectGetPropertyData(id, &address, 0, nil, &size, &name) == noErr,
               let value = name?.takeRetainedValue()
-        else { return "출력 장치" }
+        else { return String(localized: "출력 장치") }
         return value as String
     }
 

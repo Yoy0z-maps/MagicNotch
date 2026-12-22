@@ -32,7 +32,7 @@ enum AppleScriptRunner {
 
     private static func runSync(_ source: String) -> Result<NSAppleEventDescriptor, ScriptError> {
         guard let script = NSAppleScript(source: source) else {
-            return .failure(ScriptError(number: -1, message: "스크립트를 만들 수 없음"))
+            return .failure(ScriptError(number: -1, message: String(localized: "스크립트를 만들 수 없음")))
         }
         var errorInfo: NSDictionary?
         let result = script.executeAndReturnError(&errorInfo)

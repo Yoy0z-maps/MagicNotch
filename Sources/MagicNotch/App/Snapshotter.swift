@@ -29,7 +29,7 @@ enum Snapshotter {
 
         let shots: [(String, NotchGeometry, NotchViewModel.State, NotchTab, (NotchViewModel) -> Void)] = [
             ("1-collapsed", notch, .collapsed, .home, { _ in }),
-            ("2-peek", notch, .peek, .home, { $0.peek = NotchPeek(kind: .clipboard, symbol: "doc.on.clipboard.fill", tint: .green, text: "복사됨") }),
+            ("2-peek", notch, .peek, .home, { $0.peek = NotchPeek(kind: .clipboard, symbol: "doc.on.clipboard.fill", tint: .green, text: String(localized: "복사됨")) }),
             ("2b-volume", notch, .peek, .home, { $0.peek = NotchPeek(kind: .volume, symbol: "speaker.wave.2.fill", tint: .white, progress: 0.56) }),
             ("2c-airpods", notch, .peek, .home, { $0.peek = NotchPeek(kind: .audioDevice, symbol: "airpods.pro", tint: .white, text: "L 80% · R 75%") }),
             ("3-home", notch, .expanded, .home, { _ in }),
@@ -42,7 +42,7 @@ enum Snapshotter {
             ("3i-small-paused", notchGeometry(.small), .expanded, .home, { _ in playSample(false) }),
             ("3g-header-hud", notch, .expanded, .clipboard, { $0.peek = NotchPeek(kind: .brightness, symbol: "sun.max.fill", tint: .yellow, progress: 0.8) }),
             ("4-clipboard", notch, .expanded, .clipboard, { $0.clipboardState.selectedIndex = 1 }),
-            ("5-clipboard-search", notch, .expanded, .clipboard, { $0.clipboardState.query = "영수증" }),
+            ("5-clipboard-search", notch, .expanded, .clipboard, { $0.clipboardState.query = SampleText.current.receipt.components(separatedBy: " ").first ?? "" }),
             ("6-tags", notch, .expanded, .clipboard, { model in
                 model.clipboardState.editingTagsFor = services.clipboard.items.first?.id
             }),
@@ -143,24 +143,25 @@ enum Snapshotter {
                           byteSize: value.utf8.count, createdAt: now.addingTimeInterval(-minutesAgo * 60),
                           sourceBundleID: bundle, sourceAppName: app, isPinned: pinned, isFavorite: favorite)
         }
+        let sample = SampleText.current
         let clipboard = services.clipboard
-        clipboard.insertSample(text("서울특별시 강남구 테헤란로 123, 5층", app: "메모", bundle: "com.apple.Notes", minutesAgo: 600, pinned: true), tags: ["주소"])
+        clipboard.insertSample(text(sample.address, app: sample.notes, bundle: "com.apple.Notes", minutesAgo: 600, pinned: true), tags: [sample.addressTag])
         clipboard.insertSample(text("https://developer.apple.com/documentation/swiftui/glass", app: "Safari", bundle: "com.apple.Safari", minutesAgo: 90))
 
         let image = NSImage(size: NSSize(width: 320, height: 200), flipped: false) { rect in
             NSColor.systemTeal.setFill(); rect.fill()
-            ("카페 영수증 4,500원" as NSString).draw(at: NSPoint(x: 20, y: 90), withAttributes: [.font: NSFont.boldSystemFont(ofSize: 26), .foregroundColor: NSColor.white])
+            (sample.receipt as NSString).draw(at: NSPoint(x: 20, y: 90), withAttributes: [.font: NSFont.boldSystemFont(ofSize: 26), .foregroundColor: NSColor.white])
             return true
         }
         if let tiff = image.tiffRepresentation, let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) {
             let item = ClipboardItem(kind: .image, text: nil, hasPayload: true, contentHash: SHA256.hex(png), byteSize: png.count,
                                      imagePixelWidth: 640, imagePixelHeight: 400, createdAt: now.addingTimeInterval(-40 * 60),
-                                     sourceBundleID: "com.apple.Preview", sourceAppName: "미리보기")
-            clipboard.insertSample(item, payload: ClipboardPayload(representations: [.init(type: "public.png", data: png)]), ocr: "카페 영수증 4,500원")
+                                     sourceBundleID: "com.apple.Preview", sourceAppName: sample.preview)
+            clipboard.insertSample(item, payload: ClipboardPayload(representations: [.init(type: "public.png", data: png)]), ocr: sample.receipt)
         }
-        clipboard.insertSample(text("let notch = NotchWindow(screen: screen)\nnotch.orderFrontRegardless()", app: "Xcode", bundle: "com.apple.dt.Xcode", minutesAgo: 12, favorite: true), tags: ["코드"])
-        clipboard.insertSample(text("내일 오후 3시 회의 — 디자인 리뷰 자료 준비", app: "캘린더", bundle: "com.apple.iCal", minutesAgo: 3, kind: .richText), tags: ["업무"])
-        clipboard.insertSample(text("안녕하세요! 보내주신 자료 잘 받았습니다.", app: "메시지", bundle: "com.apple.MobileSMS", minutesAgo: 0.5))
+        clipboard.insertSample(text("let notch = NotchWindow(screen: screen)\nnotch.orderFrontRegardless()", app: "Xcode", bundle: "com.apple.dt.Xcode", minutesAgo: 12, favorite: true), tags: [sample.codeTag])
+        clipboard.insertSample(text(sample.meeting, app: sample.calendar, bundle: "com.apple.iCal", minutesAgo: 3, kind: .richText), tags: [sample.workTag])
+        clipboard.insertSample(text(sample.message, app: sample.messages, bundle: "com.apple.MobileSMS", minutesAgo: 0.5))
 
         services.tray.add([
             URL(filePath: "/Applications/Safari.app"),
@@ -168,5 +169,49 @@ enum Snapshotter {
             URL(filePath: "/etc/hosts"),
         ])
     }
+}
+
+/// 스냅샷·README 스크린샷용 예시 클립보드 내용. 앱이 고른 언어(-AppleLanguages)에 맞춘다.
+/// 주소·내용은 모두 지어낸 예시다.
+struct SampleText {
+    let address, addressTag, notes, receipt, preview, codeTag, meeting, calendar, workTag, message, messages: String
+
+    static var current: SampleText {
+        let lang = Bundle.main.preferredLocalizations.first ?? "en"
+        return all[lang] ?? all["en"]!
+    }
+
+    static let all: [String: SampleText] = [
+        "ko": .init(address: "서울특별시 강남구 테헤란로 123, 5층", addressTag: "주소", notes: "메모", receipt: "카페 영수증 4,500원", preview: "미리보기",
+                    codeTag: "코드", meeting: "내일 오후 3시 회의 — 디자인 리뷰 자료 준비", calendar: "캘린더", workTag: "업무",
+                    message: "안녕하세요! 보내주신 자료 잘 받았습니다.", messages: "메시지"),
+        "en": .init(address: "123 Market Street, Suite 500, San Francisco, CA", addressTag: "address", notes: "Notes", receipt: "Café receipt $4.50", preview: "Preview",
+                    codeTag: "code", meeting: "Meeting tomorrow at 3 PM — prep the design review", calendar: "Calendar", workTag: "work",
+                    message: "Hi! Got the files you sent, thanks.", messages: "Messages"),
+        "ja": .init(address: "東京都渋谷区神南1-2-3 5階", addressTag: "住所", notes: "メモ", receipt: "カフェのレシート ¥480", preview: "プレビュー",
+                    codeTag: "コード", meeting: "明日15時の会議 — デザインレビュー資料を準備", calendar: "カレンダー", workTag: "仕事",
+                    message: "こんにちは！資料を受け取りました。", messages: "メッセージ"),
+        "zh-Hans": .init(address: "上海市浦东新区世纪大道 100 号 5 楼", addressTag: "地址", notes: "备忘录", receipt: "咖啡收据 ¥32", preview: "预览",
+                         codeTag: "代码", meeting: "明天下午 3 点开会 — 准备设计评审资料", calendar: "日历", workTag: "工作",
+                         message: "你好！资料已收到，谢谢。", messages: "信息"),
+        "zh-Hant": .init(address: "台北市信義區市府路 45 號 5 樓", addressTag: "地址", notes: "備忘錄", receipt: "咖啡收據 NT$120", preview: "預覽程式",
+                         codeTag: "程式碼", meeting: "明天下午 3 點開會 — 準備設計審查資料", calendar: "行事曆", workTag: "工作",
+                         message: "你好！資料已收到，謝謝。", messages: "訊息"),
+        "es": .init(address: "Calle Mayor 28, 5.º, Madrid", addressTag: "dirección", notes: "Notas", receipt: "Recibo del café 3,50 €", preview: "Vista Previa",
+                    codeTag: "código", meeting: "Reunión mañana a las 15:00 — preparar la revisión de diseño", calendar: "Calendario", workTag: "trabajo",
+                    message: "¡Hola! Recibí los archivos, gracias.", messages: "Mensajes"),
+        "fr": .init(address: "12 rue des Lilas, 75011 Paris", addressTag: "adresse", notes: "Notes", receipt: "Reçu café 3,50 €", preview: "Aperçu",
+                    codeTag: "code", meeting: "Réunion demain à 15 h — préparer la revue design", calendar: "Calendrier", workTag: "travail",
+                    message: "Bonjour ! J’ai bien reçu les fichiers.", messages: "Messages"),
+        "de": .init(address: "Lindenstraße 10, 10117 Berlin", addressTag: "Adresse", notes: "Notizen", receipt: "Café-Beleg 3,50 €", preview: "Vorschau",
+                    codeTag: "Code", meeting: "Meeting morgen um 15 Uhr – Design-Review vorbereiten", calendar: "Kalender", workTag: "Arbeit",
+                    message: "Hallo! Die Dateien sind angekommen, danke.", messages: "Nachrichten"),
+        "pt-BR": .init(address: "Rua das Flores, 1000, 5º andar, São Paulo", addressTag: "endereço", notes: "Notas", receipt: "Recibo do café R$ 9,50", preview: "Pré-Visualização",
+                       codeTag: "código", meeting: "Reunião amanhã às 15h — preparar a revisão de design", calendar: "Calendário", workTag: "trabalho",
+                       message: "Oi! Recebi os arquivos, obrigado.", messages: "Mensagens"),
+        "ru": .init(address: "Москва, ул. Садовая, д. 7, 5 этаж", addressTag: "адрес", notes: "Заметки", receipt: "Чек из кафе 250 ₽", preview: "Просмотр",
+                    codeTag: "код", meeting: "Встреча завтра в 15:00 — подготовить дизайн-ревью", calendar: "Календарь", workTag: "работа",
+                    message: "Привет! Файлы получил, спасибо.", messages: "Сообщения"),
+    ]
 }
 #endif

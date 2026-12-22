@@ -91,14 +91,14 @@ final class ClipboardService {
             } catch RepositoryError.locked {
                 let moved = try repository.quarantineAll()
                 history = ClipboardHistory(limit: settings.historyLimit)
-                notice = "이전 히스토리를 이 Mac의 키로 열 수 없어 \(moved.lastPathComponent) 폴더로 옮겨 두고 새로 시작했습니다."
+                notice = String(localized: "이전 히스토리를 이 Mac의 키로 열 수 없어 \(moved.lastPathComponent) 폴더로 옮겨 두고 새로 시작했습니다.")
             }
             tags = repository.loadTags()
             recognizedText = repository.loadRecognizedText()
             repository.removeOrphanPayloads(keeping: Set(history.items.filter(\.hasPayload).map(\.id)))
         } catch {
             repository = nil
-            notice = "암호화 키를 키체인에서 가져오지 못해 히스토리를 디스크에 저장하지 않습니다. (\(error))"
+            notice = String(localized: "암호화 키를 키체인에서 가져오지 못해 히스토리를 디스크에 저장하지 않습니다. (\(error.localizedDescription))")
         }
         items = history.items
     }

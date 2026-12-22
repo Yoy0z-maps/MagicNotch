@@ -55,7 +55,7 @@ enum ScreenshotStudio {
         let strips: [NotchViewModel] = [
             model(state: .collapsed),
             model(state: .peek) { $0.peek = NotchPeek(kind: .volume, symbol: "speaker.wave.2.fill", tint: .white, progress: 0.56) },
-            model(state: .peek) { $0.peek = NotchPeek(kind: .clipboard, symbol: "doc.on.clipboard.fill", tint: .green, text: "복사됨") },
+            model(state: .peek) { $0.peek = NotchPeek(kind: .clipboard, symbol: "doc.on.clipboard.fill", tint: .green, text: String(localized: "복사됨")) },
             model(state: .peek) { $0.peek = NotchPeek(kind: .audioDevice, symbol: "airpods.pro", tint: .white, text: "L 80% · R 75%") },
         ]
         let stripsSize = CGSize(width: strip.width + 80, height: CGFloat(strips.count) * (strip.height + 18) + 62)
@@ -152,7 +152,7 @@ private struct MenuBar: View {
             Image(systemName: "wifi").font(.system(size: 13, weight: .semibold))
             Image(systemName: "battery.75percent").font(.system(size: 15))
             Image(systemName: "switch.2").font(.system(size: 13, weight: .semibold))
-            Text("9:41").font(.system(size: 13, weight: .semibold)).monospacedDigit()
+            Text(verbatim: "9:41").font(.system(size: 13, weight: .semibold)).monospacedDigit()
         }
         .foregroundStyle(.white.opacity(0.92))
         .padding(.horizontal, 20)
