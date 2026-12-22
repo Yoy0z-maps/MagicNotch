@@ -7,8 +7,12 @@ let notchLog = Logger(subsystem: "app.magicnotch", category: "notch")
 /// 디스플레이 한 대의 노치 창: 호버 판정, 펼치기/접기, 피크 표시
 ///
 /// 창은 항상 클릭을 받는다(ignoresMouseEvents = false). 대신 창 크기를 상태에 맞춘다:
-/// 접힘·피크일 때는 노치 모양 크기, 펼칠 때만 크게. 그래서 노치 위 클릭은 늘 노치가 받고,
-/// 노치 밖의 메뉴 막대·앱은 그대로 클릭된다.
+/// 접힘·피크일 때는 노치 모양 크기(+ 호버 여백), 펼칠 때만 크게. 그래서 노치 위 클릭은 늘 노치가 받고,
+/// 노치 밖의 메뉴 막대·앱은 그대로 클릭된다 (여백은 투명해서 클릭이 통과한다).
+///
+/// 마우스: 창 전체에 추적 영역(NSTrackingArea)을 두어 포인터가 들어오고 나가는 것만 받는다.
+/// 포인터가 노치 근처에 있거나 펼쳐져 있을 때만 NotchScreenManager가 전역 마우스 이동 감시를 켠다.
+/// 투명한 픽셀 위에서도 추적 영역은 동작한다.
 @MainActor
 final class NotchWindowController {
     let panel: NotchPanel
@@ -23,6 +27,21 @@ final class NotchWindowController {
 
     private var settings: AppSettings { model.services.settings }
 
+    /// 접힘·피크 창을 노치 모양보다 넓히는 여백. 호버 판정 영역(hotRect)과 같다.
+    static let hoverMarginX: CGFloat = 12
+    static let hoverMarginBottom: CGFloat = 4
+
+    private let hoverTracker = HoverTracker()
+    /// 포인터가 이 창 위에 있는지 (추적 영역으로 판단)
+    private(set) var isPointerInside = false
+    /// 전역 마우스 이동 감시가 필요한지 다시 따져 달라는 요청 (NotchScreenManager가 연결)
+    var onTrackingNeedsUpdate: (() -> Void)?
+
+    /// 이 노치 때문에 전역 마우스 이동을 받아야 하는지
+    var wantsPreciseTracking: Bool {
+        isPointerInside || model.state == .expanded || expandWork != nil || collapseWork != nil
+    }
+
     init(screen: NSScreen, services: AppServices) {
         self.screen = screen
         let geometry = NotchGeometry.make(for: screen, settings: services.settings)
@@ -33,10 +52,22 @@ final class NotchWindowController {
         hosting.sizingOptions = [] // SwiftUI가 창 크기를 바꾸지 못하게
         hosting.frame = NSRect(origin: .zero, size: geometry.windowFrame.size)
         hosting.autoresizingMask = [.width, .height]
-        panel.contentView = hosting
+        // 추적 영역은 SwiftUI가 관리하지 않는 바깥 뷰에 단다
+        let container = NSView(frame: hosting.frame)
+        container.addSubview(hosting)
+        container.addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+                                                 owner: hoverTracker, userInfo: nil))
+        panel.contentView = container
         panel.onMouseDown = { [weak self] point in
             guard let self else { return }
             notchLog.debug("panel mouseDown at \(point.x), \(point.y) state=\(String(describing: self.model.state))")
+        }
+
+        hoverTracker.onChange = { [weak self] inside in
+            guard let self else { return }
+            self.isPointerInside = inside
+            self.mouseMoved(to: NSEvent.mouseLocation, dragging: false)
+            self.onTrackingNeedsUpdate?()
         }
 
         model.requestCollapse = { [weak self] in self?.collapse() }
@@ -57,13 +88,13 @@ final class NotchWindowController {
 
     // MARK: 창 크기
 
-    /// 접힘·피크 상태의 창: 지금 모양 크기 그대로 (위쪽 여백 포함)
+    /// 접힘·피크 상태의 창: 지금 모양 크기 + 위쪽 여백 + 호버 여백(양옆·아래, 투명)
     private func compactFrame(for size: CGSize) -> NSRect {
         let g = model.geometry
-        let height = size.height + g.topOffset
-        return NSRect(x: (g.screenFrame.midX - size.width / 2).rounded(.down),
+        let height = size.height + g.topOffset + Self.hoverMarginBottom
+        return NSRect(x: (g.screenFrame.midX - size.width / 2 - Self.hoverMarginX).rounded(.down),
                       y: g.screenFrame.maxY - height,
-                      width: size.width.rounded(.up), height: height)
+                      width: (size.width + Self.hoverMarginX * 2).rounded(.up), height: height)
     }
 
     /// 상태에 맞게 창 크기를 맞춘다. `minimum`이 주어지면 그보다 작아지지 않게(애니메이션 중 잘림 방지).
@@ -132,8 +163,8 @@ final class NotchWindowController {
         let g = model.geometry
         switch model.state {
         case .collapsed, .peek:
-            // 화면 맨 위 가장자리까지 포함해서 넉넉하게
-            var rect = g.rect(for: model.currentSize).insetBy(dx: -12, dy: -4)
+            // 화면 맨 위 가장자리까지 포함해서 넉넉하게 (창의 호버 여백과 같은 크기)
+            var rect = g.rect(for: model.currentSize).insetBy(dx: -Self.hoverMarginX, dy: -Self.hoverMarginBottom)
             rect.size.height += g.topOffset + 4
             return rect
         case .expanded:
@@ -224,6 +255,7 @@ final class NotchWindowController {
             panel.makeKeyAndOrderFront(nil)
             model.clipboardState.focusRequest += 1
         }
+        onTrackingNeedsUpdate?()
     }
 
     func collapse() {
@@ -241,6 +273,7 @@ final class NotchWindowController {
             model.peek = nil
         }
         shrinkAfterAnimation()
+        onTrackingNeedsUpdate?()
     }
 
     func toggle(tab: NotchTab) {
@@ -331,4 +364,11 @@ final class NotchWindowController {
             return false
         }
     }
+}
+
+/// 추적 영역의 주인: 포인터가 창에 들어오고 나가는 것만 알린다
+private final class HoverTracker: NSResponder {
+    var onChange: ((Bool) -> Void)?
+    override func mouseEntered(with event: NSEvent) { onChange?(true) }
+    override func mouseExited(with event: NSEvent) { onChange?(false) }
 }

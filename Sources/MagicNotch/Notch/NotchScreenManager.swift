@@ -8,6 +8,8 @@ final class NotchScreenManager {
     private let services: AppServices
     private var controllers: [CGDirectDisplayID: NotchWindowController] = [:]
     private var eventMonitors: [Any] = []
+    /// 노치 근처에 포인터가 있거나 펼쳐져 있을 때만 켜는 전역 마우스 이동 감시 (updateMoveMonitor)
+    private var moveMonitor: Any?
     private var observers: [NSObjectProtocol] = []
 
     init(services: AppServices) {
@@ -25,11 +27,16 @@ final class NotchScreenManager {
             MainActor.assumeIsolated { self?.rebuild() }
         })
 
-        // 마우스 이동은 손쉬운 사용 권한 없이 전역으로 받을 수 있다
-        if let global = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged], handler: { [weak self] event in
-            let dragging = event.type == .leftMouseDragged
-            MainActor.assumeIsolated { self?.mouseMoved(dragging: dragging) }
-        }) { eventMonitors.append(global) }
+        // 마우스 이동은 손쉬운 사용 권한 없이 전역으로 받을 수 있다.
+        // 평소에는 받지 않는다: 마우스가 움직일 때마다 앱이 깨어나기 때문. 노치 창의 추적 영역이
+        // 포인터가 근처에 왔다고 알리면 그때 켠다 (updateMoveMonitor).
+        // 파일을 끌어올 때는 추적 영역 알림이 오지 않으므로 끌기(drag)는 늘 받는다. 끌기는 드물다.
+        if let drag = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDragged], handler: { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.mouseMoved(dragging: true)
+                self?.updateMoveMonitor()
+            }
+        }) { eventMonitors.append(drag) }
 
         if let globalDown = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown], handler: { [weak self] _ in
             MainActor.assumeIsolated { self?.mouseDown() }
@@ -37,7 +44,10 @@ final class NotchScreenManager {
 
         if let local = NSEvent.addLocalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged], handler: { [weak self] event in
             let dragging = event.type == .leftMouseDragged
-            MainActor.assumeIsolated { self?.mouseMoved(dragging: dragging) }
+            MainActor.assumeIsolated {
+                self?.mouseMoved(dragging: dragging)
+                self?.updateMoveMonitor()
+            }
             return event
         }) { eventMonitors.append(local) }
 
@@ -62,12 +72,32 @@ final class NotchScreenManager {
             if let controller = controllers[id] {
                 controller.update(screen: screen)
             } else {
-                controllers[id] = NotchWindowController(screen: screen, services: services)
+                let controller = NotchWindowController(screen: screen, services: services)
+                controller.onTrackingNeedsUpdate = { [weak self] in self?.updateMoveMonitor() }
+                controllers[id] = controller
             }
         }
         for (id, controller) in controllers where !alive.contains(id) {
             controller.close()
             controllers[id] = nil
+        }
+        updateMoveMonitor()
+    }
+
+    /// 어느 노치든 정밀 추적이 필요할 때만 전역 마우스 이동 감시를 켠다
+    private func updateMoveMonitor() {
+        let needed = controllers.values.contains { $0.wantsPreciseTracking }
+        if needed, moveMonitor == nil {
+            moveMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved]) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    self?.mouseMoved(dragging: false)
+                    // 감시 처리 중에 감시를 지우지 않도록 다음 차례에 다시 따진다
+                    DispatchQueue.main.async { self?.updateMoveMonitor() }
+                }
+            }
+        } else if !needed, let monitor = moveMonitor {
+            NSEvent.removeMonitor(monitor)
+            moveMonitor = nil
         }
     }
 
