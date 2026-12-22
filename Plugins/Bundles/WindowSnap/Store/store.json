@@ -1,0 +1,87 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "windows",
+    "productivity"
+  ],
+  "keywords": [
+    "magnet",
+    "rectangle",
+    "snap",
+    "tile",
+    "split",
+    "layout",
+    "창",
+    "분할",
+    "ウインドウ",
+    "分割",
+    "窗口",
+    "分屏",
+    "視窗",
+    "ventana",
+    "fenêtre",
+    "Fenster",
+    "janela",
+    "окно"
+  ],
+  "description": {
+    "ko": "창을 화면 가장자리로 끌거나 단축키를 눌러 바로 정렬합니다.\n\n- **절반·4분의 1·3분의 1·3분의 2**, 최대화, 가운데로\n- 가장자리나 모서리로 끌면 놓일 자리를 미리 보여 줍니다\n- 단축키: ⌃⌥ + 화살표, U·I·J·K(4분의 1), D·F·G(3분의 1), E·R·T(3분의 2), ↩(최대화)\n- ⌃⌥⌘ + ←/→로 다른 디스플레이로 옮기고, ⌃⌥⌫로 원래 크기로\n- 손쉬운 사용 권한이 필요합니다",
+    "en": "Snap windows into place by dragging them to a screen edge or pressing a shortcut.\n\n- **Halves, quarters, thirds and two-thirds**, maximize and center\n- Drag to an edge or corner to preview where the window will go\n- Shortcuts: ⌃⌥ + arrows, U·I·J·K (quarters), D·F·G (thirds), E·R·T (two-thirds), ↩ (maximize)\n- ⌃⌥⌘ + ←/→ moves to another display, ⌃⌥⌫ restores the size\n- Needs Accessibility permission",
+    "ja": "ウインドウを画面の端へドラッグするか、ショートカットで素早く整列します。\n\n- **半分・4分の1・3分の1・3分の2**、最大化、中央へ\n- 端や角へドラッグすると配置先をプレビュー\n- ショートカット: ⌃⌥ + 矢印、U・I・J・K(4分の1)、D・F・G(3分の1)、E・R・T(3分の2)、↩(最大化)\n- ⌃⌥⌘ + ←/→ で別のディスプレイへ、⌃⌥⌫ で元のサイズに\n- アクセシビリティの許可が必要です",
+    "zh-Hans": "把窗口拖到屏幕边缘或按快捷键，即可快速排列。\n\n- **二分之一、四分之一、三分之一、三分之二**，最大化和居中\n- 拖到边缘或角落时会预览窗口位置\n- 快捷键：⌃⌥ + 方向键，U·I·J·K（四分之一），D·F·G（三分之一），E·R·T（三分之二），↩（最大化）\n- ⌃⌥⌘ + ←/→ 移到另一台显示器，⌃⌥⌫ 恢复原来大小\n- 需要“辅助功能”权限",
+    "zh-Hant": "把視窗拖到螢幕邊緣或按快速鍵，即可快速排列。\n\n- **二分之一、四分之一、三分之一、三分之二**，最大化和置中\n- 拖到邊緣或角落時會預覽視窗位置\n- 快速鍵：⌃⌥ + 方向鍵，U·I·J·K（四分之一），D·F·G（三分之一），E·R·T（三分之二），↩（最大化）\n- ⌃⌥⌘ + ←/→ 移到另一台顯示器，⌃⌥⌫ 恢復原來大小\n- 需要「輔助使用」權限",
+    "es": "Coloca ventanas en su sitio arrastrándolas a un borde de la pantalla o con un atajo.\n\n- **Mitades, cuartos, tercios y dos tercios**, maximizar y centrar\n- Al arrastrar a un borde o esquina se muestra dónde quedará\n- Atajos: ⌃⌥ + flechas, U·I·J·K (cuartos), D·F·G (tercios), E·R·T (dos tercios), ↩ (maximizar)\n- ⌃⌥⌘ + ←/→ la lleva a otra pantalla y ⌃⌥⌫ recupera su tamaño\n- Requiere permiso de Accesibilidad",
+    "fr": "Placez les fenêtres en les faisant glisser vers un bord de l’écran ou avec un raccourci.\n\n- **Moitiés, quarts, tiers et deux tiers**, agrandir et centrer\n- Faites glisser vers un bord ou un coin pour voir où ira la fenêtre\n- Raccourcis : ⌃⌥ + flèches, U·I·J·K (quarts), D·F·G (tiers), E·R·T (deux tiers), ↩ (agrandir)\n- ⌃⌥⌘ + ←/→ change d’écran, ⌃⌥⌫ rétablit la taille\n- Nécessite l’autorisation Accessibilité",
+    "de": "Fenster per Ziehen an den Bildschirmrand oder per Kurzbefehl anordnen.\n\n- **Hälften, Viertel, Drittel und Zweidrittel**, maximieren und zentrieren\n- Beim Ziehen an Rand oder Ecke siehst du vorab, wo das Fenster landet\n- Kurzbefehle: ⌃⌥ + Pfeile, U·I·J·K (Viertel), D·F·G (Drittel), E·R·T (Zweidrittel), ↩ (maximieren)\n- ⌃⌥⌘ + ←/→ wechselt den Bildschirm, ⌃⌥⌫ stellt die Größe wieder her\n- Benötigt die Bedienungshilfen-Berechtigung",
+    "pt-BR": "Organize janelas arrastando-as até a borda da tela ou com um atalho.\n\n- **Metades, quartos, terços e dois terços**, maximizar e centralizar\n- Ao arrastar para uma borda ou canto, você vê onde a janela vai ficar\n- Atalhos: ⌃⌥ + setas, U·I·J·K (quartos), D·F·G (terços), E·R·T (dois terços), ↩ (maximizar)\n- ⌃⌥⌘ + ←/→ leva para outra tela e ⌃⌥⌫ restaura o tamanho\n- Requer permissão de Acessibilidade",
+    "ru": "Расставляйте окна, перетаскивая их к краю экрана или нажимая сочетание клавиш.\n\n- **Половины, четверти, трети и две трети**, развернуть и по центру\n- При перетаскивании к краю или углу видно, где окажется окно\n- Клавиши: ⌃⌥ + стрелки, U·I·J·K (четверти), D·F·G (трети), E·R·T (две трети), ↩ (развернуть)\n- ⌃⌥⌘ + ←/→ — на другой дисплей, ⌃⌥⌫ — прежний размер\n- Нужен доступ к универсальному доступу"
+  },
+  "screenshots": [
+    {
+      "file": "1-snap.jpg",
+      "caption": {
+        "ko": "단축키 한 번으로 창을 나란히",
+        "en": "Put windows side by side with one shortcut",
+        "ja": "ショートカット一つでウインドウを並べる",
+        "zh-Hans": "一个快捷键让窗口并排",
+        "zh-Hant": "一個快速鍵讓視窗並排",
+        "es": "Ventanas lado a lado con un atajo",
+        "fr": "Des fenêtres côte à côte d’un raccourci",
+        "de": "Fenster mit einem Kurzbefehl nebeneinander",
+        "pt-BR": "Janelas lado a lado com um atalho",
+        "ru": "Окна рядом одним сочетанием клавиш"
+      }
+    },
+    {
+      "file": "2-layouts.jpg",
+      "caption": {
+        "ko": "절반·4분의 1·3분의 1 배치와 단축키",
+        "en": "Halves, quarters and thirds, each with a shortcut",
+        "ja": "半分・4分の1・3分の1 とそのショートカット",
+        "zh-Hans": "二分之一、四分之一、三分之一及对应快捷键",
+        "zh-Hant": "二分之一、四分之一、三分之一及對應快速鍵",
+        "es": "Mitades, cuartos y tercios, cada uno con su atajo",
+        "fr": "Moitiés, quarts et tiers, chacun avec son raccourci",
+        "de": "Hälften, Viertel und Drittel mit eigenem Kurzbefehl",
+        "pt-BR": "Metades, quartos e terços, cada um com atalho",
+        "ru": "Половины, четверти и трети — у каждой своё сочетание"
+      }
+    },
+    {
+      "file": "3-settings.jpg",
+      "caption": {
+        "ko": "단축키와 끌어서 정렬을 켜고 끕니다",
+        "en": "Turn shortcuts and drag-to-snap on or off",
+        "ja": "ショートカットとドラッグ整列のオン・オフ",
+        "zh-Hans": "开关快捷键和拖动排列",
+        "zh-Hant": "開關快速鍵和拖曳排列",
+        "es": "Activa o desactiva los atajos y el arrastre",
+        "fr": "Activez ou non les raccourcis et le glisser",
+        "de": "Kurzbefehle und Ziehen ein- oder ausschalten",
+        "pt-BR": "Ative ou desative atalhos e arrastar",
+        "ru": "Включайте и выключайте клавиши и перетаскивание"
+      }
+    }
+  ]
+}

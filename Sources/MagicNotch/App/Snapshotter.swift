@@ -1,5 +1,6 @@
 #if DEBUG
 import AppKit
+@preconcurrency import ScreenCaptureKit
 import CryptoKit
 import MagicNotchCore
 import SwiftUI
@@ -61,9 +62,20 @@ enum Snapshotter {
             render(model, to: outputDirectory.appending(path: "\(name).png"))
         }
         noMedia()
-        for pane in [SettingsPane.general, .appearance, .mediaHUD, .sound, .layout] {
-            renderView(SettingsView(services: services, initialPane: pane), size: CGSize(width: 780, height: 580),
+        for pane in SettingsPane.allCases {
+            let selection = SettingsSelection()
+            selection.pane = pane.rawValue
+            renderView(SettingsView(services: services, selection: selection), size: CGSize(width: 780, height: 580),
                        to: outputDirectory.appending(path: "settings-\(pane.rawValue).png"))
+        }
+        // 첫 실행 안내: 단계마다, 일부는 완료 표시가 켜진 상태로
+        for step in OnboardingModel.Step.allCases {
+            let onboarding = OnboardingModel(services: services)
+            onboarding.step = step
+            if step == .notch { onboarding.complete(step) }
+            renderView(OnboardingView(model: onboarding), size: CGSize(width: 600, height: 560),
+                       to: outputDirectory.appending(path: "onboarding-\(step.rawValue)-\(step).png"))
+            onboarding.stop()
         }
         print("snapshots → \(outputDirectory.path)")
     }
@@ -73,7 +85,7 @@ enum Snapshotter {
         let sandbox = FileManager.default.temporaryDirectory.appending(path: "magicnotch-snapshot-\(UUID().uuidString)")
         let defaults = UserDefaults(suiteName: "app.magicnotch.snapshot")!
         defaults.removePersistentDomain(forName: "app.magicnotch.snapshot")
-        let services = AppServices(sandboxDirectory: sandbox, defaults: defaults, withMagic: true)
+        let services = AppServices(sandboxDirectory: sandbox, defaults: defaults)
         services.clipboard.openRepository()
         services.battery.refresh(notify: false)
         seed(services)
@@ -119,7 +131,39 @@ enum Snapshotter {
         window.orderOut(nil)
     }
 
-    private static func renderView<V: View>(_ view: V, size: CGSize, to url: URL) {
+    /// 화면 밖에 띄운 창을 창 서버가 그린 모습 그대로 PNG로 (도구 막대 포함). 이 창만 찍고 실제 화면은 찍지 않는다.
+    static func captureWindow(_ window: NSWindow, to url: URL) {
+        window.setFrameOrigin(NSPoint(x: -30000, y: -30000))
+        window.orderFrontRegardless()
+        RunLoop.main.run(until: Date().addingTimeInterval(1.2))
+        let id = CGWindowID(window.windowNumber)
+        var captured: CGImage?
+        var done = false
+        Task.detached {
+            if let content = try? await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false),
+               let scWindow = content.windows.first(where: { $0.windowID == id }) {
+                let filter = SCContentFilter(desktopIndependentWindow: scWindow)
+                let config = SCStreamConfiguration()
+                config.width = Int(filter.contentRect.width * CGFloat(filter.pointPixelScale))
+                config.height = Int(filter.contentRect.height * CGFloat(filter.pointPixelScale))
+                config.ignoreShadowsSingleWindow = true
+                let image = try? await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+                await MainActor.run { captured = image }
+            }
+            await MainActor.run { done = true }
+        }
+        let deadline = Date().addingTimeInterval(10)
+        while !done, Date() < deadline { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+        if let captured {
+            try? NSBitmapImageRep(cgImage: captured).representation(using: .png, properties: [:])?.write(to: url)
+        } else if let view = window.contentView, let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+            view.cacheDisplay(in: view.bounds, to: rep)
+            try? rep.representation(using: .png, properties: [:])?.write(to: url)
+        }
+        window.orderOut(nil)
+    }
+
+    static func renderView<V: View>(_ view: V, size: CGSize, to url: URL) {
         let rect = NSRect(origin: .zero, size: size)
         let hosting = NSHostingView(rootView: view.frame(width: size.width, height: size.height))
         hosting.frame = rect

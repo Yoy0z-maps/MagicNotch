@@ -1,0 +1,76 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "fun",
+    "windows"
+  ],
+  "keywords": [
+    "clap",
+    "iphone",
+    "proximity",
+    "sound",
+    "chime",
+    "gesture",
+    "박수",
+    "근접",
+    "소리",
+    "제스처",
+    "拍手",
+    "近接",
+    "サウンド",
+    "鼓掌",
+    "声音",
+    "手势",
+    "聲音",
+    "aplauso",
+    "applaudissement",
+    "Klatschen",
+    "palmas",
+    "хлопок"
+  ],
+  "description": {
+    "ko": "박수 두 번, 다가오는 iPhone, 손짓으로 Mac을 움직입니다.\n\n- **앱 배치:** 박수를 두 번 치면 정해 둔 앱 창을 정해 둔 자리에 놓습니다\n- **근접 감지:** 등록한 iPhone이 가까이 오면 화면을 깨우고 앱을 배치합니다\n- **손 제스처:** 카메라 앞에서 손을 흔들어 배치합니다 (영상은 저장하지 않습니다)\n- **사운드:** 충전기 연결, 배터리 부족, 기기 연결, 잠자기 때 고른 소리를 냅니다\n- 켠 기능에 따라 마이크·블루투스·카메라·손쉬운 사용 권한을 묻습니다",
+    "en": "Move your Mac with a double clap, an approaching iPhone or a wave of your hand.\n\n- **App layout:** clap twice to put chosen app windows in chosen places\n- **Proximity:** when your registered iPhone comes near, the screen wakes and apps are arranged\n- **Hand gesture:** wave at the camera to arrange (no video is saved)\n- **Sounds:** play the sounds you pick for charging, low battery, device connections and sleep\n- Asks for microphone, Bluetooth, camera or Accessibility only for the features you turn on",
+    "ja": "2回の拍手、近づく iPhone、手振りで Mac を動かします。\n\n- **アプリ配置:** 2回拍手すると、決めておいたアプリのウインドウを決めた場所に置きます\n- **近接検出:** 登録した iPhone が近づくと画面を起こしてアプリを配置\n- **ハンドジェスチャ:** カメラの前で手を振って配置(映像は保存しません)\n- **サウンド:** 充電・バッテリー残量低下・デバイス接続・スリープ時に選んだ音を鳴らします\n- オンにした機能に応じてマイク・Bluetooth・カメラ・アクセシビリティの許可を確認します",
+    "zh-Hans": "拍两下手、靠近的 iPhone、挥挥手，就能操控 Mac。\n\n- **App 布局：**拍两下手，把指定 App 的窗口放到指定位置\n- **靠近检测：**注册的 iPhone 靠近时唤醒屏幕并排列 App\n- **手势：**在摄像头前挥手即可排列（不保存视频）\n- **声音：**充电、电量不足、设备连接和睡眠时播放你选的声音\n- 只会为你开启的功能请求麦克风、蓝牙、摄像头或辅助功能权限",
+    "zh-Hant": "拍兩下手、靠近的 iPhone、揮揮手，就能操控 Mac。\n\n- **App 佈局：**拍兩下手，把指定 App 的視窗放到指定位置\n- **靠近偵測：**登錄的 iPhone 靠近時喚醒螢幕並排列 App\n- **手勢：**在相機前揮手即可排列（不儲存影片）\n- **聲音：**充電、電量不足、裝置連接和睡眠時播放你選的聲音\n- 只會為你開啟的功能請求麥克風、藍牙、相機或輔助使用權限",
+    "es": "Mueve tu Mac con dos palmadas, un iPhone que se acerca o un gesto de la mano.\n\n- **Disposición de apps:** dos palmadas colocan las ventanas elegidas donde quieras\n- **Proximidad:** cuando tu iPhone registrado se acerca, la pantalla se activa y las apps se ordenan\n- **Gesto con la mano:** saluda a la cámara para ordenarlas (no se guarda vídeo)\n- **Sonidos:** reproduce los sonidos que elijas al cargar, con batería baja, al conectar dispositivos y al dormir\n- Solo pide micrófono, Bluetooth, cámara o Accesibilidad para las funciones que actives",
+    "fr": "Pilotez votre Mac d’un double clap, d’un iPhone qui approche ou d’un geste de la main.\n\n- **Disposition des apps :** deux claps placent les fenêtres choisies aux endroits choisis\n- **Proximité :** quand votre iPhone enregistré approche, l’écran se réveille et les apps se rangent\n- **Geste de la main :** faites signe à la caméra pour ranger (aucune vidéo enregistrée)\n- **Sons :** jouez les sons choisis à la charge, batterie faible, connexion d’appareils et mise en veille\n- Ne demande micro, Bluetooth, caméra ou Accessibilité que pour les fonctions activées",
+    "de": "Steuere deinen Mac mit zweimal Klatschen, einem nahenden iPhone oder einer Handbewegung.\n\n- **App-Anordnung:** zweimal klatschen legt gewählte App-Fenster an gewählte Stellen\n- **Nähe:** kommt dein registriertes iPhone näher, wird der Bildschirm geweckt und Apps angeordnet\n- **Handgeste:** vor der Kamera winken zum Anordnen (kein Video wird gespeichert)\n- **Töne:** gewählte Töne beim Laden, bei niedrigem Akku, beim Verbinden von Geräten und beim Ruhezustand\n- Fragt Mikrofon, Bluetooth, Kamera oder Bedienungshilfen nur für eingeschaltete Funktionen ab",
+    "pt-BR": "Comande o Mac com duas palmas, um iPhone que se aproxima ou um aceno.\n\n- **Disposição de apps:** duas palmas colocam as janelas escolhidas nos lugares escolhidos\n- **Proximidade:** quando o iPhone cadastrado se aproxima, a tela acorda e os apps se organizam\n- **Gesto com a mão:** acene para a câmera para organizar (nenhum vídeo é salvo)\n- **Sons:** toca os sons escolhidos ao carregar, com bateria fraca, ao conectar dispositivos e ao dormir\n- Só pede microfone, Bluetooth, câmera ou Acessibilidade para os recursos que você ativar",
+    "ru": "Управляйте Mac двумя хлопками, приближающимся iPhone или взмахом руки.\n\n- **Расстановка приложений:** два хлопка — и выбранные окна встают на свои места\n- **Близость:** когда ваш iPhone рядом, экран просыпается, а приложения расставляются\n- **Жест рукой:** помашите камере, чтобы расставить окна (видео не сохраняется)\n- **Звуки:** выбранные звуки при зарядке, низком заряде, подключении устройств и сне\n- Микрофон, Bluetooth, камера и универсальный доступ запрашиваются только для включённых функций"
+  },
+  "screenshots": [
+    {
+      "file": "1-clap.jpg",
+      "caption": {
+        "ko": "박수 두 번이나 iPhone이 다가오면 앱 창을 정해 둔 자리에",
+        "en": "Clap twice or bring your iPhone near to arrange app windows",
+        "ja": "2回拍手か iPhone が近づくとアプリのウインドウを配置",
+        "zh-Hans": "拍两下手或 iPhone 靠近即可排列 App 窗口",
+        "zh-Hant": "拍兩下手或 iPhone 靠近即可排列 App 視窗",
+        "es": "Dos palmadas o tu iPhone cerca y las ventanas se ordenan",
+        "fr": "Deux claps ou votre iPhone proche, et les fenêtres se rangent",
+        "de": "Zweimal klatschen oder iPhone nähern – Fenster ordnen sich",
+        "pt-BR": "Duas palmas ou o iPhone por perto e as janelas se organizam",
+        "ru": "Два хлопка или iPhone рядом — окна на местах"
+      }
+    },
+    {
+      "file": "2-sounds.jpg",
+      "caption": {
+        "ko": "충전기·배터리·기기 연결 때 나는 소리 고르기",
+        "en": "Pick sounds for charging, battery and devices",
+        "ja": "充電・バッテリー・デバイス接続の音を選ぶ",
+        "zh-Hans": "为充电、电池和设备连接选择声音",
+        "zh-Hant": "為充電、電池和裝置連接選擇聲音",
+        "es": "Elige sonidos para carga, batería y dispositivos",
+        "fr": "Choisissez les sons de charge, batterie et appareils",
+        "de": "Töne für Laden, Akku und Geräte wählen",
+        "pt-BR": "Escolha sons para carga, bateria e dispositivos",
+        "ru": "Звуки для зарядки, батареи и устройств"
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "capture",
+    "productivity"
+  ],
+  "keywords": [
+    "cleanshot",
+    "screenshot",
+    "screen recording",
+    "gif",
+    "annotate",
+    "ocr",
+    "스크린샷",
+    "캡처",
+    "녹화",
+    "スクリーンショット",
+    "キャプチャ",
+    "録画",
+    "截图",
+    "截屏",
+    "录屏",
+    "截圖",
+    "錄影",
+    "captura",
+    "capture d’écran",
+    "Bildschirmfoto",
+    "gravação",
+    "скриншот"
+  ],
+  "description": {
+    "ko": "영역·창·전체 화면을 찍고, 바로 꾸미고, 녹화까지 하는 캡처 도구입니다.\n\n- **캡처:** 영역(⌥⇧4), 창(⌥⇧5), 전체 화면(⌥⇧3), 긴 페이지 스크롤 캡처, 화면 위에 고정\n- **편집:** 화살표·번호·텍스트·형광펜, 민감한 정보 흐리게·가리기, 여백·그림자·배경\n- **녹화:** 시스템 소리·마이크·웹캠, 클릭·키 입력 표시, MP4·GIF와 구간 자르기\n- **그 밖에:** 글자 인식(OCR), 색상 추출, 지정한 폴더에 자동 저장\n- 화면 기록 권한이 필요하고, 녹화에 마이크·카메라를 넣을 때만 그 권한을 묻습니다",
+    "en": "Grab an area, a window or the whole screen, mark it up right away, or record a video.\n\n- **Capture:** area (⌥⇧4), window (⌥⇧5), full screen (⌥⇧3), scrolling capture for long pages, pin to screen\n- **Edit:** arrows, numbers, text, highlighter, blur or redact sensitive info, padding, shadow and backgrounds\n- **Record:** system audio, microphone and webcam, show clicks and keys, MP4 or GIF with trimming\n- **More:** text recognition (OCR), color picker, auto-save to a folder you choose\n- Needs Screen Recording; microphone and camera are only requested if you add them to recordings",
+    "ja": "範囲・ウインドウ・画面全体を撮って、すぐに注釈を付けたり録画したりできます。\n\n- **キャプチャ:** 範囲(⌥⇧4)、ウインドウ(⌥⇧5)、全画面(⌥⇧3)、長いページのスクロールキャプチャ、画面に固定\n- **編集:** 矢印・番号・テキスト・蛍光ペン、機密情報のぼかし・塗りつぶし、余白・影・背景\n- **録画:** システム音声・マイク・Web カメラ、クリックとキー入力の表示、MP4・GIF とトリミング\n- **その他:** 文字認識(OCR)、色の抽出、指定フォルダへの自動保存\n- 画面収録の許可が必要です。マイクとカメラは録画に加えるときだけ確認します",
+    "zh-Hans": "截取区域、窗口或整个屏幕，立即标注，或者录屏。\n\n- **截图：**区域（⌥⇧4）、窗口（⌥⇧5）、全屏（⌥⇧3）、长页面滚动截图、固定在屏幕上\n- **编辑：**箭头、编号、文字、荧光笔，模糊或遮盖敏感信息，留白、阴影和背景\n- **录屏：**系统声音、麦克风和摄像头，显示点按和按键，MP4 或 GIF 并可裁剪\n- **其他：**文字识别（OCR）、取色、自动保存到指定文件夹\n- 需要“屏幕录制”权限；只有在录屏中加入麦克风或摄像头时才会请求相应权限",
+    "zh-Hant": "擷取範圍、視窗或整個螢幕，立即標註，或者錄影。\n\n- **擷取：**範圍（⌥⇧4）、視窗（⌥⇧5）、全螢幕（⌥⇧3）、長頁面捲動擷取、固定在螢幕上\n- **編輯：**箭頭、編號、文字、螢光筆，模糊或遮蓋敏感資訊，留白、陰影和背景\n- **錄影：**系統聲音、麥克風和相機，顯示點按和按鍵，MP4 或 GIF 並可修剪\n- **其他：**文字辨識（OCR）、取色、自動儲存到指定檔案夾\n- 需要「螢幕錄影」權限；只有在錄影中加入麥克風或相機時才會請求相應權限",
+    "es": "Captura un área, una ventana o toda la pantalla, anótala al momento o graba un vídeo.\n\n- **Captura:** área (⌥⇧4), ventana (⌥⇧5), pantalla completa (⌥⇧3), captura con desplazamiento para páginas largas, fijar en pantalla\n- **Edición:** flechas, números, texto, rotulador, difuminar u ocultar datos sensibles, márgenes, sombra y fondos\n- **Grabación:** audio del sistema, micrófono y cámara, muestra clics y teclas, MP4 o GIF con recorte\n- **Además:** reconocimiento de texto (OCR), cuentagotas y guardado automático en la carpeta que elijas\n- Requiere Grabación de pantalla; micrófono y cámara solo se piden si los añades a la grabación",
+    "fr": "Capturez une zone, une fenêtre ou tout l’écran, annotez aussitôt ou enregistrez une vidéo.\n\n- **Capture :** zone (⌥⇧4), fenêtre (⌥⇧5), plein écran (⌥⇧3), capture défilante des pages longues, épingler à l’écran\n- **Édition :** flèches, numéros, texte, surligneur, flou ou masquage d’informations sensibles, marges, ombre et arrière-plans\n- **Enregistrement :** son du système, micro et webcam, affichage des clics et touches, MP4 ou GIF avec découpe\n- **Et aussi :** reconnaissance de texte (OCR), pipette, enregistrement automatique dans le dossier choisi\n- Nécessite l’enregistrement de l’écran ; micro et caméra ne sont demandés que si vous les ajoutez",
+    "de": "Nimm einen Bereich, ein Fenster oder den ganzen Bildschirm auf, kommentiere sofort oder nimm ein Video auf.\n\n- **Aufnahme:** Bereich (⌥⇧4), Fenster (⌥⇧5), Vollbild (⌥⇧3), Scroll-Aufnahme langer Seiten, am Bildschirm anheften\n- **Bearbeiten:** Pfeile, Nummern, Text, Textmarker, sensible Daten verwischen oder schwärzen, Rand, Schatten und Hintergründe\n- **Video:** Systemton, Mikrofon und Webcam, Klicks und Tasten anzeigen, MP4 oder GIF mit Zuschnitt\n- **Außerdem:** Texterkennung (OCR), Farbpipette, automatisches Sichern in einen Ordner deiner Wahl\n- Benötigt Bildschirmaufnahme; Mikrofon und Kamera werden nur abgefragt, wenn du sie hinzufügst",
+    "pt-BR": "Capture uma área, uma janela ou a tela inteira, faça anotações na hora ou grave um vídeo.\n\n- **Captura:** área (⌥⇧4), janela (⌥⇧5), tela inteira (⌥⇧3), captura com rolagem de páginas longas, fixar na tela\n- **Edição:** setas, números, texto, marca-texto, desfocar ou ocultar dados sensíveis, margens, sombra e fundos\n- **Gravação:** áudio do sistema, microfone e webcam, mostra cliques e teclas, MP4 ou GIF com corte\n- **E mais:** reconhecimento de texto (OCR), conta-gotas e salvamento automático na pasta escolhida\n- Requer Gravação de tela; microfone e câmera só são pedidos se você os incluir",
+    "ru": "Снимайте область, окно или весь экран, сразу добавляйте пометки или записывайте видео.\n\n- **Снимки:** область (⌥⇧4), окно (⌥⇧5), весь экран (⌥⇧3), прокручиваемый снимок длинных страниц, закрепление на экране\n- **Правка:** стрелки, номера, текст, маркер, размытие и скрытие личных данных, поля, тень и фон\n- **Запись:** звук системы, микрофон и веб-камера, показ щелчков и клавиш, MP4 или GIF с обрезкой\n- **Ещё:** распознавание текста (OCR), пипетка, автосохранение в выбранную папку\n- Нужна запись экрана; микрофон и камера запрашиваются, только если добавить их в запись"
+  },
+  "screenshots": [
+    {
+      "file": "1-editor.jpg",
+      "caption": {
+        "ko": "화살표·번호·텍스트·흐리게로 바로 편집",
+        "en": "Mark up with arrows, numbers, text and blur",
+        "ja": "矢印・番号・テキスト・ぼかしですぐに編集",
+        "zh-Hans": "用箭头、编号、文字和模糊立即编辑",
+        "zh-Hant": "用箭頭、編號、文字和模糊立即編輯",
+        "es": "Anota con flechas, números, texto y difuminado",
+        "fr": "Annotez avec flèches, numéros, texte et flou",
+        "de": "Mit Pfeilen, Nummern, Text und Weichzeichner markieren",
+        "pt-BR": "Anote com setas, números, texto e desfoque",
+        "ru": "Стрелки, номера, текст и размытие"
+      }
+    },
+    {
+      "file": "2-background.jpg",
+      "caption": {
+        "ko": "여백·그림자·배경을 넣어 보기 좋게",
+        "en": "Add padding, a shadow and a background",
+        "ja": "余白・影・背景を付けて見栄えよく",
+        "zh-Hans": "加上留白、阴影和背景",
+        "zh-Hant": "加上留白、陰影和背景",
+        "es": "Añade márgenes, sombra y fondo",
+        "fr": "Ajoutez marges, ombre et arrière-plan",
+        "de": "Rand, Schatten und Hintergrund hinzufügen",
+        "pt-BR": "Adicione margens, sombra e fundo",
+        "ru": "Поля, тень и фон"
+      }
+    },
+    {
+      "file": "3-quick-access.jpg",
+      "caption": {
+        "ko": "캡처하면 화면 구석에 빠른 미리보기",
+        "en": "Quick preview in the corner after each capture",
+        "ja": "撮影後は画面の隅にクイックプレビュー",
+        "zh-Hans": "截图后在屏幕角落快速预览",
+        "zh-Hant": "擷取後在螢幕角落快速預覽",
+        "es": "Vista previa rápida en la esquina tras cada captura",
+        "fr": "Aperçu rapide dans le coin après chaque capture",
+        "de": "Schnellvorschau in der Ecke nach jeder Aufnahme",
+        "pt-BR": "Prévia rápida no canto após cada captura",
+        "ru": "Быстрый просмотр в углу после снимка"
+      }
+    }
+  ]
+}

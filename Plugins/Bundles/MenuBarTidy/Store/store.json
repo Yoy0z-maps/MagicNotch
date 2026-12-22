@@ -1,0 +1,72 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "menubar"
+  ],
+  "keywords": [
+    "hidden bar",
+    "bartender",
+    "ice",
+    "menu bar",
+    "icons",
+    "hide",
+    "메뉴 막대",
+    "아이콘",
+    "숨기기",
+    "メニューバー",
+    "アイコン",
+    "菜单栏",
+    "選單列",
+    "图标",
+    "barra de menús",
+    "barre des menus",
+    "Menüleiste",
+    "barra de menus",
+    "строка меню"
+  ],
+  "description": {
+    "ko": "메뉴 막대가 아이콘으로 가득 찼다면 잘 안 쓰는 것을 화살표 뒤로 숨기세요.\n\n- 화살표를 누르면 구분선 왼쪽 아이콘이 숨겨지고, 다시 누르면 보입니다\n- ⌘를 누른 채 아이콘을 구분선 왼쪽으로 끌면 숨길 아이콘이 됩니다\n- 펼친 뒤 정해 둔 시간이 지나면 자동으로 다시 숨깁니다\n- 아이콘을 끄는 동안에는 노치가 펼쳐지지 않습니다\n- 권한이 필요 없습니다",
+    "en": "If your menu bar is crowded, tuck the icons you rarely use behind an arrow.\n\n- Click the arrow to hide the icons left of the divider; click again to show them\n- ⌘-drag an icon to the left of the divider to make it hideable\n- Hides again automatically after a time you choose\n- The notch won’t open while you’re dragging icons\n- No permissions needed",
+    "ja": "メニューバーがアイコンでいっぱいなら、あまり使わないものを矢印の後ろに隠しましょう。\n\n- 矢印をクリックすると区切り線の左のアイコンが隠れ、もう一度クリックで表示\n- ⌘ を押しながらアイコンを区切り線の左へドラッグすると隠す対象に\n- 表示してから決めた時間が経つと自動で再び隠します\n- アイコンをドラッグ中はノッチが開きません\n- 許可は不要です",
+    "zh-Hans": "菜单栏图标太多时，把不常用的藏到箭头后面。\n\n- 点按箭头即可隐藏分隔线左侧的图标，再次点按即可显示\n- 按住 ⌘ 把图标拖到分隔线左侧，即可设为隐藏\n- 展开后到了设定时间会自动再次隐藏\n- 拖动图标时刘海不会展开\n- 无需任何权限",
+    "zh-Hant": "選單列圖示太多時，把不常用的藏到箭頭後面。\n\n- 點一下箭頭即可隱藏分隔線左側的圖示，再點一下即可顯示\n- 按住 ⌘ 把圖示拖到分隔線左側，即可設為隱藏\n- 展開後到了設定時間會自動再次隱藏\n- 拖曳圖示時瀏海不會展開\n- 不需要任何權限",
+    "es": "Si tu barra de menús está llena, esconde tras una flecha los iconos que casi no usas.\n\n- Haz clic en la flecha para ocultar los iconos a la izquierda del separador; otro clic los muestra\n- Arrastra un icono con ⌘ a la izquierda del separador para poder ocultarlo\n- Se vuelven a ocultar solos tras el tiempo que elijas\n- El notch no se abre mientras arrastras iconos\n- No necesita permisos",
+    "fr": "Si votre barre des menus déborde, cachez derrière une flèche les icônes peu utilisées.\n\n- Cliquez sur la flèche pour masquer les icônes à gauche du séparateur ; recliquez pour les afficher\n- Faites glisser une icône avec ⌘ à gauche du séparateur pour pouvoir la masquer\n- Elles se masquent à nouveau après le délai choisi\n- L’encoche ne s’ouvre pas pendant que vous déplacez des icônes\n- Aucune autorisation requise",
+    "de": "Ist deine Menüleiste überfüllt, verstecke selten genutzte Symbole hinter einem Pfeil.\n\n- Klick auf den Pfeil blendet die Symbole links vom Trenner aus, ein weiterer Klick zeigt sie\n- Symbol mit ⌘ links neben den Trenner ziehen, um es ausblendbar zu machen\n- Wird nach der gewählten Zeit automatisch wieder ausgeblendet\n- Die Notch öffnet sich nicht, während du Symbole ziehst\n- Keine Berechtigungen nötig",
+    "pt-BR": "Se a barra de menus está cheia, esconda atrás de uma seta os ícones que você pouco usa.\n\n- Clique na seta para ocultar os ícones à esquerda do divisor; clique de novo para mostrar\n- Arraste um ícone com ⌘ para a esquerda do divisor para poder ocultá-lo\n- Eles voltam a se ocultar após o tempo escolhido\n- O notch não abre enquanto você arrasta ícones\n- Não precisa de permissões",
+    "ru": "Если строка меню переполнена, спрячьте редко используемые значки за стрелкой.\n\n- Нажмите на стрелку, чтобы скрыть значки слева от разделителя; ещё раз — чтобы показать\n- Перетащите значок с ⌘ левее разделителя, чтобы его можно было скрывать\n- Значки снова скрываются через выбранное время\n- Пока вы перетаскиваете значки, вырез не раскрывается\n- Разрешения не нужны"
+  },
+  "screenshots": [
+    {
+      "file": "1-menubar.jpg",
+      "caption": {
+        "ko": "화살표 하나로 메뉴 막대 아이콘 숨기기",
+        "en": "Hide menu bar icons behind one arrow",
+        "ja": "矢印一つでメニューバーのアイコンを隠す",
+        "zh-Hans": "用一个箭头隐藏菜单栏图标",
+        "zh-Hant": "用一個箭頭隱藏選單列圖示",
+        "es": "Oculta iconos de la barra de menús tras una flecha",
+        "fr": "Masquez les icônes derrière une seule flèche",
+        "de": "Symbole hinter einem Pfeil verstecken",
+        "pt-BR": "Esconda ícones da barra de menus atrás de uma seta",
+        "ru": "Значки строки меню прячутся за одной стрелкой"
+      }
+    },
+    {
+      "file": "2-settings.jpg",
+      "caption": {
+        "ko": "자동으로 다시 숨기기",
+        "en": "Hide again automatically",
+        "ja": "自動で再び隠す",
+        "zh-Hans": "自动再次隐藏",
+        "zh-Hant": "自動再次隱藏",
+        "es": "Ocultar de nuevo automáticamente",
+        "fr": "Masquer à nouveau automatiquement",
+        "de": "Automatisch wieder ausblenden",
+        "pt-BR": "Ocultar de novo automaticamente",
+        "ru": "Автоматически скрывать снова"
+      }
+    }
+  ]
+}
