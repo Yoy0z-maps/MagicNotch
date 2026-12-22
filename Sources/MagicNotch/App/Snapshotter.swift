@@ -12,14 +12,8 @@ enum Snapshotter {
         NSApplication.shared.setActivationPolicy(.prohibited)
         try? FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
 
-        let sandbox = FileManager.default.temporaryDirectory.appending(path: "magicnotch-snapshot-\(UUID().uuidString)")
+        let (services, sandbox) = makeServices()
         defer { try? FileManager.default.removeItem(at: sandbox) }
-        let defaults = UserDefaults(suiteName: "app.magicnotch.snapshot")!
-        defaults.removePersistentDomain(forName: "app.magicnotch.snapshot")
-        let services = AppServices(sandboxDirectory: sandbox, defaults: defaults, withMagic: true)
-        services.clipboard.openRepository()
-        services.battery.refresh(notify: false)
-        seed(services)
 
         let notchScreen = CGRect(x: 0, y: 0, width: 1512, height: 982)
         func notchGeometry(_ preset: NotchSizePreset) -> NotchGeometry {
@@ -30,16 +24,7 @@ enum Snapshotter {
         let island = NotchGeometry(hasNotch: false, collapsedSize: CGSize(width: 190, height: 32), topOffset: 6,
                                    expandedSize: NotchSizePreset.max.expandedSize, screenFrame: notchScreen)
 
-        let artwork = NSImage(size: NSSize(width: 300, height: 300), flipped: false) { rect in
-            NSGradient(colors: [.systemPink, .systemOrange, .systemPurple])?.draw(in: rect, angle: 45)
-            return true
-        }
-        func playSample(_ playing: Bool) {
-            services.media.setSample(
-                .init(id: "1", title: "밤편지", artist: "아이유", album: "팔레트", duration: 253, player: .music),
-                artwork: artwork, playing: playing, position: 96
-            )
-        }
+        func playSample(_ playing: Bool) { Snapshotter.playSample(services, playing: playing) }
         func noMedia() { services.media.setSample(nil, artwork: nil, playing: false, position: 0) }
 
         let shots: [(String, NotchGeometry, NotchViewModel.State, NotchTab, (NotchViewModel) -> Void)] = [
@@ -81,6 +66,30 @@ enum Snapshotter {
                        to: outputDirectory.appending(path: "settings-\(pane.rawValue).png"))
         }
         print("snapshots → \(outputDirectory.path)")
+    }
+
+    /// 실제 데이터·키체인과 분리된 임시 폴더·설정으로 서비스를 만들고 예시 데이터를 채운다
+    static func makeServices() -> (AppServices, URL) {
+        let sandbox = FileManager.default.temporaryDirectory.appending(path: "magicnotch-snapshot-\(UUID().uuidString)")
+        let defaults = UserDefaults(suiteName: "app.magicnotch.snapshot")!
+        defaults.removePersistentDomain(forName: "app.magicnotch.snapshot")
+        let services = AppServices(sandboxDirectory: sandbox, defaults: defaults, withMagic: true)
+        services.clipboard.openRepository()
+        services.battery.refresh(notify: false)
+        seed(services)
+        return (services, sandbox)
+    }
+
+    /// 예시 곡 (가상의 곡·가수)
+    static func playSample(_ services: AppServices, playing: Bool) {
+        let artwork = NSImage(size: NSSize(width: 300, height: 300), flipped: false) { rect in
+            NSGradient(colors: [.systemPink, .systemOrange, .systemPurple])?.draw(in: rect, angle: 45)
+            return true
+        }
+        services.media.setSample(
+            .init(id: "1", title: "Midnight Drive", artist: "Aurora Lane", album: "Afterglow", duration: 253, player: .music),
+            artwork: artwork, playing: playing, position: 96
+        )
     }
 
     private static func render(_ model: NotchViewModel, to url: URL) {

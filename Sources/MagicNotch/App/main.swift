@@ -9,6 +9,12 @@ MainActor.assumeIsolated {
         Snapshotter.run(outputDirectory: URL(filePath: arguments[index + 1]))
         exit(0)
     }
+    // MagicNotch --screenshots <폴더> : README용 스크린샷 (바탕화면 위 노치, 2배 해상도)
+    if let index = arguments.firstIndex(of: "--screenshots"), arguments.indices.contains(index + 1) {
+        _ = NSApplication.shared
+        ScreenshotStudio.run(outputDirectory: URL(filePath: arguments[index + 1]))
+        exit(0)
+    }
     #endif
 
     let app = NSApplication.shared
