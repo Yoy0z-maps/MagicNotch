@@ -154,13 +154,14 @@ private func tempDirectory() -> URL {
         #expect(filter.preflight(types: ["public.utf8-plain-text"], sourceBundleID: "com.apple.Safari") == .accept)
     }
 
+    // 가짜 토큰은 접두사를 떼어 적는다: GitHub secret scanning이 진짜 키로 오인하지 않도록
     @Test(arguments: [
         "-----BEGIN OPENSSH PRIVATE KEY-----\nabc",
         "AKIAIOSFODNN7EXAMPLE",
-        "token ghp_abcdefghijklmnopqrstuvwxyz0123456789",
-        "sk-ant-api03-abcdefghijklmnopqrstuvwxyz",
-        "AIzaSyA1234567890abcdefghijklmnopqrstuv",
-        "xoxb-1234567890-abcdefghij",
+        "token ghp_" + "abcdefghijklmnopqrstuvwxyz0123456789",
+        "sk-ant-" + "api03-abcdefghijklmnopqrstuvwxyz",
+        "AIza" + "SyA1234567890abcdefghijklmnopqrstuv",
+        "xoxb-" + "1234567890-abcdefghij",
     ])
     func secretsAreDetected(_ text: String) {
         #expect(filter.decision(types: ["public.utf8-plain-text"], sourceBundleID: nil, text: text, byteSize: text.utf8.count) == .skip(.secret))
