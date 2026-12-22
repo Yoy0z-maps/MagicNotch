@@ -15,7 +15,7 @@
 <p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <b>Português (Brasil)</b> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
 
 <p align="center">
-  <img src="../../docs/screenshots/home.jpg" alt="Início: tocando agora, status e cópias recentes"><br>
+  <img src="../../docs/screenshots/pt-BR/home.jpg" alt="Início: tocando agora, status e cópias recentes"><br>
   <sub>Início: tocando agora, status e cópias recentes</sub>
 </p>
 
@@ -32,25 +32,25 @@
 
 ## Capturas de tela
 
-As capturas usam dados de exemplo. Por enquanto, a interface do app está disponível só em coreano.
+As capturas usam dados de exemplo.
 
 <p align="center">
-  <img src="../../docs/screenshots/clipboard.jpg" alt="Histórico da área de transferência com busca, filtros, fixados e tags"><br>
+  <img src="../../docs/screenshots/pt-BR/clipboard.jpg" alt="Histórico da área de transferência com busca, filtros, fixados e tags"><br>
   <sub>Histórico da área de transferência com busca, filtros, fixados e tags</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/activities.jpg" alt="Ao lado do notch recolhido: tocando agora, volume, copiado, bateria dos AirPods"><br>
+  <img src="../../docs/screenshots/pt-BR/activities.jpg" alt="Ao lado do notch recolhido: tocando agora, volume, copiado, bateria dos AirPods"><br>
   <sub>Ao lado do notch recolhido: tocando agora, volume, copiado, bateria dos AirPods</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/music-only.jpg" alt="Início só de música no tamanho Small"><br>
+  <img src="../../docs/screenshots/pt-BR/music-only.jpg" alt="Início só de música no tamanho Small"><br>
   <sub>Início só de música no tamanho Small</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/island-tray.jpg" alt="Dynamic Island em uma tela sem notch, com a bandeja de arquivos"><br>
+  <img src="../../docs/screenshots/pt-BR/island-tray.jpg" alt="Dynamic Island em uma tela sem notch, com a bandeja de arquivos"><br>
   <sub>Dynamic Island em uma tela sem notch, com a bandeja de arquivos</sub>
 </p>
 
@@ -58,7 +58,7 @@ As capturas usam dados de exemplo. Por enquanto, a interface do app está dispon
 
 1. Baixe **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** da [versão mais recente](https://github.com/Yoy0z-maps/MagicNotch/releases/latest).
 2. Abra o DMG e arraste o **Magic Notch** para **Aplicativos**.
-3. Abra o Magic Notch em Aplicativos. Ele fica na barra de menus, não no Dock.
+3. Abra o Magic Notch em Aplicativos. Ele fica na barra de menus (ícone de varinha mágica), não no Dock.
 4. Passe o ponteiro sobre o notch ou clique nele para abrir. Pressione **⇧⌘V** em qualquer lugar para ver o histórico da área de transferência.
 
 > O Magic Notch é assinado com um Developer ID e notarizado pela Apple, então o macOS o abre sem aviso de segurança.
@@ -71,7 +71,7 @@ Baixe o novo DMG em [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases
 
 - macOS 26 Tahoe ou posterior
 - Um Mac com Apple silicon. Feito para MacBooks com notch; em outras telas, aparece no estilo Dynamic Island.
-- Por enquanto, a interface está disponível só em coreano.
+- Disponível em inglês, coreano, japonês, chinês simplificado e tradicional, espanhol, francês, alemão, português (Brasil) e russo; segue o idioma do seu Mac.
 
 ## Permissões
 
@@ -108,10 +108,14 @@ Sem Acessibilidade, escolher um item da área de transferência apenas o copia; 
 
 ## Desinstalação
 
-1. Encerre pelo ícone da barra de menus (**Magic Notch 종료**).
+1. Encerre pelo ícone da barra de menus (**Encerrar Magic Notch**).
 2. Mova o **Magic Notch** de Aplicativos para o Lixo.
-3. Para apagar também seus dados, remova `~/Library/Application Support/MagicNotch`, execute `defaults delete app.magicnotch.MagicNotch` no Terminal e apague o item **Magic Notch 클립보드 암호화 키** no Acesso às Chaves.
+3. Para apagar também seus dados, remova `~/Library/Application Support/MagicNotch`, execute `defaults delete app.magicnotch.MagicNotch` no Terminal e apague o item **Chave de criptografia da área de transferência do Magic Notch** no Acesso às Chaves.
 
 ## Compilar a partir do código-fonte
 
 Veja [DEVELOPMENT.md](../../DEVELOPMENT.md) (em coreano).
+
+## Licença
+
+O Magic Notch é de código aberto sob a [licença MIT](../../LICENSE).

@@ -15,7 +15,7 @@
 <p align="center"><b>English</b> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.de.md">Deutsch</a> · <a href="docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/i18n/README.ru.md">Русский</a></p>
 
 <p align="center">
-  <img src="docs/screenshots/home.jpg" alt="Home: now playing, status and recent copies"><br>
+  <img src="docs/screenshots/en/home.jpg" alt="Home: now playing, status and recent copies"><br>
   <sub>Home: now playing, status and recent copies</sub>
 </p>
 
@@ -32,25 +32,25 @@
 
 ## Screenshots
 
-Screenshots use sample data. The app's interface is currently in Korean.
+Screenshots use sample data.
 
 <p align="center">
-  <img src="docs/screenshots/clipboard.jpg" alt="Clipboard history with search, filters, pins and tags"><br>
+  <img src="docs/screenshots/en/clipboard.jpg" alt="Clipboard history with search, filters, pins and tags"><br>
   <sub>Clipboard history with search, filters, pins and tags</sub>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/activities.jpg" alt="Beside the collapsed notch: now playing, volume, copied, AirPods battery"><br>
+  <img src="docs/screenshots/en/activities.jpg" alt="Beside the collapsed notch: now playing, volume, copied, AirPods battery"><br>
   <sub>Beside the collapsed notch: now playing, volume, copied, AirPods battery</sub>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/music-only.jpg" alt="Music-only home at the Small size"><br>
+  <img src="docs/screenshots/en/music-only.jpg" alt="Music-only home at the Small size"><br>
   <sub>Music-only home at the Small size</sub>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/island-tray.jpg" alt="Dynamic Island on a display without a notch, showing the file tray"><br>
+  <img src="docs/screenshots/en/island-tray.jpg" alt="Dynamic Island on a display without a notch, showing the file tray"><br>
   <sub>Dynamic Island on a display without a notch, showing the file tray</sub>
 </p>
 
@@ -58,7 +58,7 @@ Screenshots use sample data. The app's interface is currently in Korean.
 
 1. Download **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** from the [latest release](https://github.com/Yoy0z-maps/MagicNotch/releases/latest).
 2. Open the DMG and drag **Magic Notch** into **Applications**.
-3. Open Magic Notch from Applications. It lives in the menu bar, not the Dock.
+3. Open Magic Notch from Applications. It lives in the menu bar (the magic wand icon), not the Dock.
 4. Hover over the notch or click it to open. Press **⇧⌘V** anywhere for clipboard history.
 
 > Magic Notch is signed with a Developer ID and notarized by Apple, so macOS opens it without a security warning.
@@ -71,7 +71,7 @@ Download the new DMG from [Releases](https://github.com/Yoy0z-maps/MagicNotch/re
 
 - macOS 26 Tahoe or later
 - A Mac with Apple silicon. It's made for MacBooks with a notch; other displays get the Dynamic Island style.
-- The interface is currently in Korean.
+- Available in English, Korean, Japanese, Simplified and Traditional Chinese, Spanish, French, German, Portuguese (Brazil) and Russian. It follows your Mac’s language.
 
 ## Permissions
 
@@ -108,10 +108,14 @@ Without Accessibility, choosing a clipboard item copies it so you can paste it y
 
 ## Uninstall
 
-1. Quit from the menu bar icon (**Magic Notch 종료**).
+1. Quit from the menu bar icon (**Quit Magic Notch**).
 2. Move **Magic Notch** from Applications to the Trash.
-3. To delete your data too, remove `~/Library/Application Support/MagicNotch`, run `defaults delete app.magicnotch.MagicNotch` in Terminal, and delete the **Magic Notch 클립보드 암호화 키** item in Keychain Access.
+3. To delete your data too, remove `~/Library/Application Support/MagicNotch`, run `defaults delete app.magicnotch.MagicNotch` in Terminal, and delete the **Magic Notch Clipboard Encryption Key** item in Keychain Access.
 
 ## Build from source
 
 See [DEVELOPMENT.md](DEVELOPMENT.md) (Korean).
+
+## License
+
+Magic Notch is open source under the [MIT License](LICENSE).

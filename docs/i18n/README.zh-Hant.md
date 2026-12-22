@@ -15,7 +15,7 @@
 <p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <b>繁體中文</b> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
 
 <p align="center">
-  <img src="../../docs/screenshots/home.jpg" alt="主畫面：正在播放、狀態和最近拷貝"><br>
+  <img src="../../docs/screenshots/zh-Hant/home.jpg" alt="主畫面：正在播放、狀態和最近拷貝"><br>
   <sub>主畫面：正在播放、狀態和最近拷貝</sub>
 </p>
 
@@ -32,25 +32,25 @@
 
 ## 截圖
 
-截圖使用範例資料。App 介面目前僅提供韓文。
+截圖使用範例資料。
 
 <p align="center">
-  <img src="../../docs/screenshots/clipboard.jpg" alt="支援搜尋、篩選、釘選和標籤的剪貼簿記錄"><br>
+  <img src="../../docs/screenshots/zh-Hant/clipboard.jpg" alt="支援搜尋、篩選、釘選和標籤的剪貼簿記錄"><br>
   <sub>支援搜尋、篩選、釘選和標籤的剪貼簿記錄</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/activities.jpg" alt="收合的瀏海兩側：正在播放、音量、已拷貝、AirPods 電量"><br>
+  <img src="../../docs/screenshots/zh-Hant/activities.jpg" alt="收合的瀏海兩側：正在播放、音量、已拷貝、AirPods 電量"><br>
   <sub>收合的瀏海兩側：正在播放、音量、已拷貝、AirPods 電量</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/music-only.jpg" alt="Small 尺寸的僅音樂主畫面"><br>
+  <img src="../../docs/screenshots/zh-Hant/music-only.jpg" alt="Small 尺寸的僅音樂主畫面"><br>
   <sub>Small 尺寸的僅音樂主畫面</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/island-tray.jpg" alt="無瀏海顯示器上的動態島（檔案托盤）"><br>
+  <img src="../../docs/screenshots/zh-Hant/island-tray.jpg" alt="無瀏海顯示器上的動態島（檔案托盤）"><br>
   <sub>無瀏海顯示器上的動態島（檔案托盤）</sub>
 </p>
 
@@ -58,7 +58,7 @@
 
 1. 從[最新版本](https://github.com/Yoy0z-maps/MagicNotch/releases/latest)下載 **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)**。
 2. 打開 DMG，把 **Magic Notch** 拖到 **應用程式** 檔案夾。
-3. 從「應用程式」打開 Magic Notch。它在選單列中執行，不會出現在 Dock 裡。
+3. 從「應用程式」打開 Magic Notch。它在選單列（魔杖圖像）中執行，不會出現在 Dock 裡。
 4. 將指標移到瀏海上或按一下瀏海即可展開。在任何地方按 **⇧⌘V** 打開剪貼簿記錄。
 
 > Magic Notch 使用 Developer ID 簽署並經過 Apple 公證，打開時不會出現安全性警告。
@@ -71,7 +71,7 @@
 
 - macOS 26 Tahoe 或以上版本
 - 搭載 Apple 晶片的 Mac。專為有瀏海的 MacBook 設計，其他顯示器上會顯示為動態島樣式。
-- App 介面目前僅提供韓文。
+- 支援英文、韓文、日文、簡體中文、繁體中文、西班牙文、法文、德文、葡萄牙文（巴西）和俄文，依循 Mac 的語言設定。
 
 ## 權限
 
@@ -108,10 +108,14 @@
 
 ## 解除安裝
 
-1. 在選單列圖像中選擇 **Magic Notch 종료**（結束）。
+1. 在選單列圖像中選擇 **結束 Magic Notch**。
 2. 將「應用程式」中的 **Magic Notch** 移到垃圾桶。
-3. 若也要刪除資料：刪除 `~/Library/Application Support/MagicNotch`，在終端機執行 `defaults delete app.magicnotch.MagicNotch`，並在「鑰匙圈存取」中刪除 **Magic Notch 클립보드 암호화 키** 項目。
+3. 若也要刪除資料：刪除 `~/Library/Application Support/MagicNotch`，在終端機執行 `defaults delete app.magicnotch.MagicNotch`，並在「鑰匙圈存取」中刪除 **Magic Notch 剪貼板加密金鑰** 項目。
 
 ## 從原始碼建置
 
 請參閱 [DEVELOPMENT.md](../../DEVELOPMENT.md)（韓文）。
+
+## 授權
+
+Magic Notch 是採用 [MIT 授權](../../LICENSE) 的開源軟體。

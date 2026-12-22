@@ -15,7 +15,7 @@
 <p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <b>Français</b> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
 
 <p align="center">
-  <img src="../../docs/screenshots/home.jpg" alt="Accueil : lecture en cours, état et dernières copies"><br>
+  <img src="../../docs/screenshots/fr/home.jpg" alt="Accueil : lecture en cours, état et dernières copies"><br>
   <sub>Accueil : lecture en cours, état et dernières copies</sub>
 </p>
 
@@ -32,25 +32,25 @@
 
 ## Captures d’écran
 
-Les captures utilisent des données d’exemple. L’interface de l’app est pour l’instant uniquement en coréen.
+Les captures utilisent des données d’exemple.
 
 <p align="center">
-  <img src="../../docs/screenshots/clipboard.jpg" alt="Historique du presse-papiers avec recherche, filtres, épingles et étiquettes"><br>
+  <img src="../../docs/screenshots/fr/clipboard.jpg" alt="Historique du presse-papiers avec recherche, filtres, épingles et étiquettes"><br>
   <sub>Historique du presse-papiers avec recherche, filtres, épingles et étiquettes</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/activities.jpg" alt="À côté de l’encoche repliée : lecture en cours, volume, copié, batterie des AirPods"><br>
+  <img src="../../docs/screenshots/fr/activities.jpg" alt="À côté de l’encoche repliée : lecture en cours, volume, copié, batterie des AirPods"><br>
   <sub>À côté de l’encoche repliée : lecture en cours, volume, copié, batterie des AirPods</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/music-only.jpg" alt="Accueil musique seule en taille Small"><br>
+  <img src="../../docs/screenshots/fr/music-only.jpg" alt="Accueil musique seule en taille Small"><br>
   <sub>Accueil musique seule en taille Small</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/island-tray.jpg" alt="Dynamic Island sur un écran sans encoche, avec le plateau de fichiers"><br>
+  <img src="../../docs/screenshots/fr/island-tray.jpg" alt="Dynamic Island sur un écran sans encoche, avec le plateau de fichiers"><br>
   <sub>Dynamic Island sur un écran sans encoche, avec le plateau de fichiers</sub>
 </p>
 
@@ -58,7 +58,7 @@ Les captures utilisent des données d’exemple. L’interface de l’app est po
 
 1. Téléchargez **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** depuis la [dernière version](https://github.com/Yoy0z-maps/MagicNotch/releases/latest).
 2. Ouvrez le DMG et faites glisser **Magic Notch** dans **Applications**.
-3. Ouvrez Magic Notch depuis Applications. L’app vit dans la barre des menus, pas dans le Dock.
+3. Ouvrez Magic Notch depuis Applications. L’app vit dans la barre des menus (l’icône de baguette magique), pas dans le Dock.
 4. Survolez l’encoche ou cliquez dessus pour l’ouvrir. Appuyez sur **⇧⌘V** n’importe où pour l’historique du presse-papiers.
 
 > Magic Notch est signée avec un Developer ID et notarisée par Apple : macOS l’ouvre sans avertissement de sécurité.
@@ -71,7 +71,7 @@ Téléchargez le nouveau DMG depuis les [Releases](https://github.com/Yoy0z-maps
 
 - macOS 26 Tahoe ou ultérieur
 - Un Mac avec puce Apple. Conçue pour les MacBook à encoche ; sur les autres écrans, elle prend le style Dynamic Island.
-- L’interface est pour l’instant uniquement en coréen.
+- Disponible en anglais, coréen, japonais, chinois simplifié et traditionnel, espagnol, français, allemand, portugais (Brésil) et russe ; l’app suit la langue de votre Mac.
 
 ## Autorisations
 
@@ -108,10 +108,14 @@ Sans Accessibilité, choisir un élément du presse-papiers le copie seulement ;
 
 ## Désinstallation
 
-1. Quittez depuis l’icône de la barre des menus (**Magic Notch 종료**).
+1. Quittez depuis l’icône de la barre des menus (**Quitter Magic Notch**).
 2. Placez **Magic Notch** d’Applications dans la Corbeille.
-3. Pour supprimer aussi vos données, supprimez `~/Library/Application Support/MagicNotch`, exécutez `defaults delete app.magicnotch.MagicNotch` dans Terminal, puis supprimez l’élément **Magic Notch 클립보드 암호화 키** dans Trousseaux d’accès.
+3. Pour supprimer aussi vos données, supprimez `~/Library/Application Support/MagicNotch`, exécutez `defaults delete app.magicnotch.MagicNotch` dans Terminal, puis supprimez l’élément **Clé de chiffrement du presse-papiers Magic Notch** dans Trousseaux d’accès.
 
 ## Compiler depuis les sources
 
 Voir [DEVELOPMENT.md](../../DEVELOPMENT.md) (en coréen).
+
+## Licence
+
+Magic Notch est un logiciel libre sous [licence MIT](../../LICENSE).

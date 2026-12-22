@@ -45,7 +45,7 @@ T["en"] = dict(
         ("Magic (optional)", "Sounds for events like plugging in a charger, automatic app-window layouts when you clap twice, bring your iPhone close or make a hand gesture, and a switch to mute the charging chime. Off by default."),
     ],
     h_screens="Screenshots",
-    shots_note="Screenshots use sample data. The app's interface is currently in Korean.",
+    shots_note="Screenshots use sample data.",
     cap_clipboard="Clipboard history with search, filters, pins and tags",
     cap_activities="Beside the collapsed notch: now playing, volume, copied, AirPods battery",
     cap_music="Music-only home at the Small size",
@@ -54,7 +54,7 @@ T["en"] = dict(
     install=[
         "Download **[MagicNotch.dmg]({dl})** from the [latest release]({rel}).",
         "Open the DMG and drag **Magic Notch** into **Applications**.",
-        "Open Magic Notch from Applications. It lives in the menu bar, not the Dock.",
+        "Open Magic Notch from Applications. It lives in the menu bar (the magic wand icon), not the Dock.",
         "Hover over the notch or click it to open. Press **⇧⌘V** anywhere for clipboard history.",
     ],
     note="Magic Notch is signed with a Developer ID and notarized by Apple, so macOS opens it without a security warning.",
@@ -64,7 +64,7 @@ T["en"] = dict(
     req=[
         "macOS 26 Tahoe or later",
         "A Mac with Apple silicon. It's made for MacBooks with a notch; other displays get the Dynamic Island style.",
-        "The interface is currently in Korean.",
+        "Available in English, Korean, Japanese, Simplified and Traditional Chinese, Spanish, French, German, Portuguese (Brazil) and Russian. It follows your Mac’s language.",
     ],
     h_perm="Permissions",
     perm_intro="macOS asks for each permission the first time you use a feature that needs it.",
@@ -89,9 +89,9 @@ T["en"] = dict(
     ],
     h_uninstall="Uninstall",
     uninstall=[
-        "Quit from the menu bar icon (**Magic Notch 종료**).",
+        "Quit from the menu bar icon (**Quit Magic Notch**).",
         "Move **Magic Notch** from Applications to the Trash.",
-        "To delete your data too, remove `~/Library/Application Support/MagicNotch`, run `defaults delete app.magicnotch.MagicNotch` in Terminal, and delete the **Magic Notch 클립보드 암호화 키** item in Keychain Access.",
+        "To delete your data too, remove `~/Library/Application Support/MagicNotch`, run `defaults delete app.magicnotch.MagicNotch` in Terminal, and delete the **Magic Notch Clipboard Encryption Key** item in Keychain Access.",
     ],
     h_dev="Build from source",
     dev="See [DEVELOPMENT.md]({dev}) (Korean).",
@@ -123,7 +123,7 @@ T["ko"] = dict(
     install=[
         "[최신 릴리스]({rel})에서 **[MagicNotch.dmg]({dl})** 를 내려받습니다.",
         "DMG를 열고 **Magic Notch**를 **응용 프로그램** 폴더로 끌어 놓습니다.",
-        "응용 프로그램에서 Magic Notch를 엽니다. Dock이 아니라 메뉴 막대에서 실행됩니다.",
+        "응용 프로그램에서 Magic Notch를 엽니다. Dock이 아니라 메뉴 막대(마법봉 아이콘)에서 실행됩니다.",
         "노치에 마우스를 올리거나 클릭하면 펼쳐집니다. 어디서든 **⇧⌘V**를 누르면 클립보드 기록이 열립니다.",
     ],
     note="Magic Notch는 Developer ID로 서명하고 Apple 공증을 받아서, 보안 경고 없이 바로 열립니다.",
@@ -133,6 +133,7 @@ T["ko"] = dict(
     req=[
         "macOS 26 Tahoe 이상",
         "Apple Silicon Mac. 노치가 있는 맥북에 맞춰 만들었고, 다른 화면에서는 다이내믹 아일랜드 모양으로 나옵니다.",
+        "영어, 한국어, 일본어, 중국어(간체·번체), 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어를 지원하며, Mac의 언어 설정을 따릅니다.",
     ],
     h_perm="권한",
     perm_intro="각 권한은 그 권한이 필요한 기능을 처음 쓸 때 macOS가 묻습니다.",
@@ -182,7 +183,7 @@ T["ja"] = dict(
         ("マジック(オプション)", "充電器の接続などのイベントサウンド、2 回の拍手・iPhone を近づける・ハンドジェスチャーによるアプリのウインドウの自動配置、標準の充電音のオフ。初期設定ではオフです。"),
     ],
     h_screens="スクリーンショット",
-    shots_note="スクリーンショットはサンプルデータで作成しています。現在、アプリの表示言語は韓国語のみです。",
+    shots_note="スクリーンショットはサンプルデータで作成しています。",
     cap_clipboard="検索、フィルタ、固定、タグに対応したクリップボード履歴",
     cap_activities="閉じたノッチの横:再生中、音量、コピー完了、AirPods のバッテリー",
     cap_music="Small サイズの音楽のみのホーム",
@@ -191,7 +192,7 @@ T["ja"] = dict(
     install=[
         "[最新リリース]({rel})から **[MagicNotch.dmg]({dl})** をダウンロードします。",
         "DMG を開き、**Magic Notch** を **アプリケーション** フォルダにドラッグします。",
-        "アプリケーションから Magic Notch を開きます。Dock ではなくメニューバーで動作します。",
+        "アプリケーションから Magic Notch を開きます。Dock ではなくメニューバー（魔法の杖のアイコン）で動作します。",
         "ノッチにポインタを合わせるかクリックすると開きます。どこからでも **⇧⌘V** でクリップボード履歴を開けます。",
     ],
     note="Magic Notch は Developer ID で署名され、Apple の公証を受けているため、警告なしで開けます。",
@@ -201,7 +202,7 @@ T["ja"] = dict(
     req=[
         "macOS 26 Tahoe 以降",
         "Apple シリコン搭載の Mac。ノッチのある MacBook 向けに作られていますが、ほかのディスプレイでは Dynamic Island 風に表示されます。",
-        "現在、アプリの表示言語は韓国語のみです。",
+        "英語、韓国語、日本語、中国語（簡体字・繁体字）、スペイン語、フランス語、ドイツ語、ポルトガル語（ブラジル）、ロシア語に対応し、Mac の言語設定に従います。",
     ],
     h_perm="アクセス権",
     perm_intro="各アクセス権は、それを必要とする機能を初めて使うときに macOS が確認します。",
@@ -226,9 +227,9 @@ T["ja"] = dict(
     ],
     h_uninstall="アンインストール",
     uninstall=[
-        "メニューバーのアイコンから **Magic Notch 종료**(終了)を選びます。",
+        "メニューバーのアイコンから **Magic Notch を終了** を選びます。",
         "アプリケーションから **Magic Notch** をゴミ箱に入れます。",
-        "データも削除するには、`~/Library/Application Support/MagicNotch` を削除し、ターミナルで `defaults delete app.magicnotch.MagicNotch` を実行して、キーチェーンアクセスで **Magic Notch 클립보드 암호화 키** の項目を削除します。",
+        "データも削除するには、`~/Library/Application Support/MagicNotch` を削除し、ターミナルで `defaults delete app.magicnotch.MagicNotch` を実行して、キーチェーンアクセスで **Magic Notch クリップボード暗号化キー** の項目を削除します。",
     ],
     h_dev="ソースからビルド",
     dev="[DEVELOPMENT.md]({dev})(韓国語)を参照してください。",
@@ -251,7 +252,7 @@ T["zh-Hans"] = dict(
         ("魔法（可选）", "插入充电器等事件的提示音；拍手两次、iPhone 靠近或做出手势时自动排列应用窗口；关闭系统充电提示音。默认关闭。"),
     ],
     h_screens="截图",
-    shots_note="截图使用示例数据。应用界面目前仅提供韩语。",
+    shots_note="截图使用示例数据。",
     cap_clipboard="支持搜索、筛选、置顶和标签的剪贴板历史",
     cap_activities="收起的刘海两侧：正在播放、音量、已复制、AirPods 电量",
     cap_music="Small 尺寸下的仅音乐主页",
@@ -260,7 +261,7 @@ T["zh-Hans"] = dict(
     install=[
         "从[最新版本]({rel})下载 **[MagicNotch.dmg]({dl})**。",
         "打开 DMG，把 **Magic Notch** 拖到 **应用程序** 文件夹。",
-        "从“应用程序”打开 Magic Notch。它在菜单栏中运行，不会出现在程序坞里。",
+        "从“应用程序”打开 Magic Notch。它在菜单栏（魔杖图标）中运行，不会出现在程序坞里。",
         "将指针移到刘海上或点按刘海即可展开。在任何地方按 **⇧⌘V** 打开剪贴板历史。",
     ],
     note="Magic Notch 使用 Developer ID 签名并经过 Apple 公证，打开时不会出现安全警告。",
@@ -270,7 +271,7 @@ T["zh-Hans"] = dict(
     req=[
         "macOS 26 Tahoe 或更高版本",
         "搭载 Apple 芯片的 Mac。专为带刘海的 MacBook 设计，其他显示器上会显示为灵动岛样式。",
-        "应用界面目前仅提供韩语。",
+        "支持英语、韩语、日语、简体中文、繁体中文、西班牙语、法语、德语、葡萄牙语（巴西）和俄语，跟随 Mac 的语言设置。",
     ],
     h_perm="权限",
     perm_intro="首次使用需要某项权限的功能时，macOS 才会请求该权限。",
@@ -295,9 +296,9 @@ T["zh-Hans"] = dict(
     ],
     h_uninstall="卸载",
     uninstall=[
-        "在菜单栏图标中选择 **Magic Notch 종료**（退出）。",
+        "在菜单栏图标中选择 **退出 Magic Notch**。",
         "将“应用程序”中的 **Magic Notch** 移到废纸篓。",
-        "如需同时删除数据：删除 `~/Library/Application Support/MagicNotch`，在终端运行 `defaults delete app.magicnotch.MagicNotch`，并在“钥匙串访问”中删除 **Magic Notch 클립보드 암호화 키** 项目。",
+        "如需同时删除数据：删除 `~/Library/Application Support/MagicNotch`，在终端运行 `defaults delete app.magicnotch.MagicNotch`，并在“钥匙串访问”中删除 **Magic Notch 剪贴板加密密钥** 项目。",
     ],
     h_dev="从源码构建",
     dev="请参阅 [DEVELOPMENT.md]({dev})（韩语）。",
@@ -320,7 +321,7 @@ T["zh-Hant"] = dict(
         ("魔法（選用）", "接上充電器等事件的提示音；拍手兩次、iPhone 靠近或做出手勢時自動排列 App 視窗；關閉系統充電提示音。預設為關閉。"),
     ],
     h_screens="截圖",
-    shots_note="截圖使用範例資料。App 介面目前僅提供韓文。",
+    shots_note="截圖使用範例資料。",
     cap_clipboard="支援搜尋、篩選、釘選和標籤的剪貼簿記錄",
     cap_activities="收合的瀏海兩側：正在播放、音量、已拷貝、AirPods 電量",
     cap_music="Small 尺寸的僅音樂主畫面",
@@ -329,7 +330,7 @@ T["zh-Hant"] = dict(
     install=[
         "從[最新版本]({rel})下載 **[MagicNotch.dmg]({dl})**。",
         "打開 DMG，把 **Magic Notch** 拖到 **應用程式** 檔案夾。",
-        "從「應用程式」打開 Magic Notch。它在選單列中執行，不會出現在 Dock 裡。",
+        "從「應用程式」打開 Magic Notch。它在選單列（魔杖圖像）中執行，不會出現在 Dock 裡。",
         "將指標移到瀏海上或按一下瀏海即可展開。在任何地方按 **⇧⌘V** 打開剪貼簿記錄。",
     ],
     note="Magic Notch 使用 Developer ID 簽署並經過 Apple 公證，打開時不會出現安全性警告。",
@@ -339,7 +340,7 @@ T["zh-Hant"] = dict(
     req=[
         "macOS 26 Tahoe 或以上版本",
         "搭載 Apple 晶片的 Mac。專為有瀏海的 MacBook 設計，其他顯示器上會顯示為動態島樣式。",
-        "App 介面目前僅提供韓文。",
+        "支援英文、韓文、日文、簡體中文、繁體中文、西班牙文、法文、德文、葡萄牙文（巴西）和俄文，依循 Mac 的語言設定。",
     ],
     h_perm="權限",
     perm_intro="第一次使用需要某項權限的功能時，macOS 才會要求該權限。",
@@ -364,9 +365,9 @@ T["zh-Hant"] = dict(
     ],
     h_uninstall="解除安裝",
     uninstall=[
-        "在選單列圖像中選擇 **Magic Notch 종료**（結束）。",
+        "在選單列圖像中選擇 **結束 Magic Notch**。",
         "將「應用程式」中的 **Magic Notch** 移到垃圾桶。",
-        "若也要刪除資料：刪除 `~/Library/Application Support/MagicNotch`，在終端機執行 `defaults delete app.magicnotch.MagicNotch`，並在「鑰匙圈存取」中刪除 **Magic Notch 클립보드 암호화 키** 項目。",
+        "若也要刪除資料：刪除 `~/Library/Application Support/MagicNotch`，在終端機執行 `defaults delete app.magicnotch.MagicNotch`，並在「鑰匙圈存取」中刪除 **Magic Notch 剪貼板加密金鑰** 項目。",
     ],
     h_dev="從原始碼建置",
     dev="請參閱 [DEVELOPMENT.md]({dev})（韓文）。",
@@ -389,7 +390,7 @@ T["es"] = dict(
         ("Magia (opcional)", "Sonidos para eventos como conectar el cargador, colocación automática de las ventanas de tus apps al dar dos palmadas, acercar el iPhone o hacer un gesto con las manos, y una opción para silenciar el sonido de carga. Desactivada por defecto."),
     ],
     h_screens="Capturas de pantalla",
-    shots_note="Las capturas usan datos de ejemplo. Por ahora, la interfaz de la app está solo en coreano.",
+    shots_note="Las capturas usan datos de ejemplo.",
     cap_clipboard="Historial del portapapeles con búsqueda, filtros, fijados y etiquetas",
     cap_activities="Junto al notch cerrado: reproduciendo, volumen, copiado y batería de los AirPods",
     cap_music="Inicio solo con música en el tamaño Small",
@@ -398,7 +399,7 @@ T["es"] = dict(
     install=[
         "Descarga **[MagicNotch.dmg]({dl})** de la [última versión]({rel}).",
         "Abre el DMG y arrastra **Magic Notch** a **Aplicaciones**.",
-        "Abre Magic Notch desde Aplicaciones. Funciona en la barra de menús, no en el Dock.",
+        "Abre Magic Notch desde Aplicaciones. Funciona en la barra de menús (el icono de la varita mágica), no en el Dock.",
         "Pasa el puntero sobre el notch o haz clic para abrirlo. Pulsa **⇧⌘V** en cualquier lugar para ver el historial del portapapeles.",
     ],
     note="Magic Notch está firmada con un Developer ID y notarizada por Apple, así que macOS la abre sin avisos de seguridad.",
@@ -408,7 +409,7 @@ T["es"] = dict(
     req=[
         "macOS 26 Tahoe o posterior",
         "Un Mac con Apple silicon. Está pensada para MacBook con notch; en otras pantallas se usa el estilo Dynamic Island.",
-        "Por ahora, la interfaz está solo en coreano.",
+        "Disponible en inglés, coreano, japonés, chino simplificado y tradicional, español, francés, alemán, portugués (Brasil) y ruso; usa el idioma de tu Mac.",
     ],
     h_perm="Permisos",
     perm_intro="macOS pide cada permiso la primera vez que usas una función que lo necesita.",
@@ -433,9 +434,9 @@ T["es"] = dict(
     ],
     h_uninstall="Desinstalar",
     uninstall=[
-        "Sal desde el icono de la barra de menús (**Magic Notch 종료**).",
+        "Sal desde el icono de la barra de menús (**Salir de Magic Notch**).",
         "Mueve **Magic Notch** de Aplicaciones a la Papelera.",
-        "Para borrar también tus datos, elimina `~/Library/Application Support/MagicNotch`, ejecuta `defaults delete app.magicnotch.MagicNotch` en Terminal y borra el elemento **Magic Notch 클립보드 암호화 키** en Acceso a Llaveros.",
+        "Para borrar también tus datos, elimina `~/Library/Application Support/MagicNotch`, ejecuta `defaults delete app.magicnotch.MagicNotch` en Terminal y borra el elemento **Clave de cifrado del portapapeles de Magic Notch** en Acceso a Llaveros.",
     ],
     h_dev="Compilar desde el código fuente",
     dev="Consulta [DEVELOPMENT.md]({dev}) (en coreano).",
@@ -458,7 +459,7 @@ T["fr"] = dict(
         ("Magie (facultatif)", "Des sons pour des événements comme le branchement du chargeur, la disposition automatique des fenêtres de vos apps quand vous tapez deux fois dans vos mains, approchez votre iPhone ou faites un geste de la main, et une option pour couper le son de charge. Désactivée par défaut."),
     ],
     h_screens="Captures d’écran",
-    shots_note="Les captures utilisent des données d’exemple. L’interface de l’app est pour l’instant uniquement en coréen.",
+    shots_note="Les captures utilisent des données d’exemple.",
     cap_clipboard="Historique du presse-papiers avec recherche, filtres, épingles et étiquettes",
     cap_activities="À côté de l’encoche repliée : lecture en cours, volume, copié, batterie des AirPods",
     cap_music="Accueil musique seule en taille Small",
@@ -467,7 +468,7 @@ T["fr"] = dict(
     install=[
         "Téléchargez **[MagicNotch.dmg]({dl})** depuis la [dernière version]({rel}).",
         "Ouvrez le DMG et faites glisser **Magic Notch** dans **Applications**.",
-        "Ouvrez Magic Notch depuis Applications. L’app vit dans la barre des menus, pas dans le Dock.",
+        "Ouvrez Magic Notch depuis Applications. L’app vit dans la barre des menus (l’icône de baguette magique), pas dans le Dock.",
         "Survolez l’encoche ou cliquez dessus pour l’ouvrir. Appuyez sur **⇧⌘V** n’importe où pour l’historique du presse-papiers.",
     ],
     note="Magic Notch est signée avec un Developer ID et notarisée par Apple : macOS l’ouvre sans avertissement de sécurité.",
@@ -477,7 +478,7 @@ T["fr"] = dict(
     req=[
         "macOS 26 Tahoe ou ultérieur",
         "Un Mac avec puce Apple. Conçue pour les MacBook à encoche ; sur les autres écrans, elle prend le style Dynamic Island.",
-        "L’interface est pour l’instant uniquement en coréen.",
+        "Disponible en anglais, coréen, japonais, chinois simplifié et traditionnel, espagnol, français, allemand, portugais (Brésil) et russe ; l’app suit la langue de votre Mac.",
     ],
     h_perm="Autorisations",
     perm_intro="macOS demande chaque autorisation la première fois que vous utilisez une fonction qui en a besoin.",
@@ -502,9 +503,9 @@ T["fr"] = dict(
     ],
     h_uninstall="Désinstallation",
     uninstall=[
-        "Quittez depuis l’icône de la barre des menus (**Magic Notch 종료**).",
+        "Quittez depuis l’icône de la barre des menus (**Quitter Magic Notch**).",
         "Placez **Magic Notch** d’Applications dans la Corbeille.",
-        "Pour supprimer aussi vos données, supprimez `~/Library/Application Support/MagicNotch`, exécutez `defaults delete app.magicnotch.MagicNotch` dans Terminal, puis supprimez l’élément **Magic Notch 클립보드 암호화 키** dans Trousseaux d’accès.",
+        "Pour supprimer aussi vos données, supprimez `~/Library/Application Support/MagicNotch`, exécutez `defaults delete app.magicnotch.MagicNotch` dans Terminal, puis supprimez l’élément **Clé de chiffrement du presse-papiers Magic Notch** dans Trousseaux d’accès.",
     ],
     h_dev="Compiler depuis les sources",
     dev="Voir [DEVELOPMENT.md]({dev}) (en coréen).",
@@ -527,7 +528,7 @@ T["de"] = dict(
         ("Magie (optional)", "Töne für Ereignisse wie das Anschließen des Ladegeräts, automatische Anordnung deiner App-Fenster, wenn du zweimal klatschst, dein iPhone näherst oder eine Handgeste machst, und eine Option, den Ladeton stummzuschalten. Standardmäßig aus."),
     ],
     h_screens="Bildschirmfotos",
-    shots_note="Die Bildschirmfotos zeigen Beispieldaten. Die App-Oberfläche gibt es derzeit nur auf Koreanisch.",
+    shots_note="Die Bildschirmfotos zeigen Beispieldaten.",
     cap_clipboard="Zwischenablage-Verlauf mit Suche, Filtern, Anheften und Tags",
     cap_activities="Neben der eingeklappten Notch: aktuelle Wiedergabe, Lautstärke, kopiert, AirPods-Akku",
     cap_music="Reine Musikansicht in der Größe Small",
@@ -536,7 +537,7 @@ T["de"] = dict(
     install=[
         "Lade **[MagicNotch.dmg]({dl})** aus dem [neuesten Release]({rel}) herunter.",
         "Öffne die DMG und ziehe **Magic Notch** in den Ordner **Programme**.",
-        "Öffne Magic Notch aus dem Ordner Programme. Die App läuft in der Menüleiste, nicht im Dock.",
+        "Öffne Magic Notch aus dem Ordner Programme. Die App läuft in der Menüleiste (Zauberstab-Symbol), nicht im Dock.",
         "Bewege den Zeiger über die Notch oder klicke darauf, um sie zu öffnen. Drücke überall **⇧⌘V** für den Zwischenablage-Verlauf.",
     ],
     note="Magic Notch ist mit einer Developer ID signiert und von Apple notarisiert, daher öffnet macOS sie ohne Sicherheitswarnung.",
@@ -546,7 +547,7 @@ T["de"] = dict(
     req=[
         "macOS 26 Tahoe oder neuer",
         "Ein Mac mit Apple Chip. Gemacht für MacBooks mit Notch; auf anderen Displays erscheint der Dynamic-Island-Stil.",
-        "Die Oberfläche ist derzeit nur auf Koreanisch verfügbar.",
+        "Verfügbar auf Englisch, Koreanisch, Japanisch, vereinfachtem und traditionellem Chinesisch, Spanisch, Französisch, Deutsch, Portugiesisch (Brasilien) und Russisch – passend zur Sprache deines Mac.",
     ],
     h_perm="Berechtigungen",
     perm_intro="macOS fragt nach jeder Berechtigung erst, wenn du eine Funktion zum ersten Mal nutzt, die sie braucht.",
@@ -571,9 +572,9 @@ T["de"] = dict(
     ],
     h_uninstall="Deinstallieren",
     uninstall=[
-        "Beende die App über das Menüleistensymbol (**Magic Notch 종료**).",
+        "Beende die App über das Menüleistensymbol (**Magic Notch beenden**).",
         "Bewege **Magic Notch** aus dem Ordner Programme in den Papierkorb.",
-        "Um auch deine Daten zu löschen, entferne `~/Library/Application Support/MagicNotch`, führe `defaults delete app.magicnotch.MagicNotch` im Terminal aus und lösche den Eintrag **Magic Notch 클립보드 암호화 키** in der Schlüsselbundverwaltung.",
+        "Um auch deine Daten zu löschen, entferne `~/Library/Application Support/MagicNotch`, führe `defaults delete app.magicnotch.MagicNotch` im Terminal aus und lösche den Eintrag **Magic Notch – Schlüssel zur Verschlüsselung der Zwischenablage** in der Schlüsselbundverwaltung.",
     ],
     h_dev="Aus dem Quellcode bauen",
     dev="Siehe [DEVELOPMENT.md]({dev}) (auf Koreanisch).",
@@ -596,7 +597,7 @@ T["pt-BR"] = dict(
         ("Mágica (opcional)", "Sons para eventos como conectar o carregador, organização automática das janelas dos apps quando você bate palmas duas vezes, aproxima o iPhone ou faz um gesto com as mãos, e uma opção para silenciar o som de carregamento. Desativada por padrão."),
     ],
     h_screens="Capturas de tela",
-    shots_note="As capturas usam dados de exemplo. Por enquanto, a interface do app está disponível só em coreano.",
+    shots_note="As capturas usam dados de exemplo.",
     cap_clipboard="Histórico da área de transferência com busca, filtros, fixados e tags",
     cap_activities="Ao lado do notch recolhido: tocando agora, volume, copiado, bateria dos AirPods",
     cap_music="Início só de música no tamanho Small",
@@ -605,7 +606,7 @@ T["pt-BR"] = dict(
     install=[
         "Baixe **[MagicNotch.dmg]({dl})** da [versão mais recente]({rel}).",
         "Abra o DMG e arraste o **Magic Notch** para **Aplicativos**.",
-        "Abra o Magic Notch em Aplicativos. Ele fica na barra de menus, não no Dock.",
+        "Abra o Magic Notch em Aplicativos. Ele fica na barra de menus (ícone de varinha mágica), não no Dock.",
         "Passe o ponteiro sobre o notch ou clique nele para abrir. Pressione **⇧⌘V** em qualquer lugar para ver o histórico da área de transferência.",
     ],
     note="O Magic Notch é assinado com um Developer ID e notarizado pela Apple, então o macOS o abre sem aviso de segurança.",
@@ -615,7 +616,7 @@ T["pt-BR"] = dict(
     req=[
         "macOS 26 Tahoe ou posterior",
         "Um Mac com Apple silicon. Feito para MacBooks com notch; em outras telas, aparece no estilo Dynamic Island.",
-        "Por enquanto, a interface está disponível só em coreano.",
+        "Disponível em inglês, coreano, japonês, chinês simplificado e tradicional, espanhol, francês, alemão, português (Brasil) e russo; segue o idioma do seu Mac.",
     ],
     h_perm="Permissões",
     perm_intro="O macOS pede cada permissão na primeira vez que você usa um recurso que precisa dela.",
@@ -640,9 +641,9 @@ T["pt-BR"] = dict(
     ],
     h_uninstall="Desinstalação",
     uninstall=[
-        "Encerre pelo ícone da barra de menus (**Magic Notch 종료**).",
+        "Encerre pelo ícone da barra de menus (**Encerrar Magic Notch**).",
         "Mova o **Magic Notch** de Aplicativos para o Lixo.",
-        "Para apagar também seus dados, remova `~/Library/Application Support/MagicNotch`, execute `defaults delete app.magicnotch.MagicNotch` no Terminal e apague o item **Magic Notch 클립보드 암호화 키** no Acesso às Chaves.",
+        "Para apagar também seus dados, remova `~/Library/Application Support/MagicNotch`, execute `defaults delete app.magicnotch.MagicNotch` no Terminal e apague o item **Chave de criptografia da área de transferência do Magic Notch** no Acesso às Chaves.",
     ],
     h_dev="Compilar a partir do código-fonte",
     dev="Veja [DEVELOPMENT.md]({dev}) (em coreano).",
@@ -665,7 +666,7 @@ T["ru"] = dict(
         ("Магия (по желанию)", "Звуки для событий вроде подключения зарядки, автоматическая раскладка окон приложений по двойному хлопку, приближению iPhone или жесту рукой, а также отключение звука зарядки. По умолчанию выключено."),
     ],
     h_screens="Снимки экрана",
-    shots_note="На снимках — примерные данные. Интерфейс приложения пока доступен только на корейском.",
+    shots_note="На снимках — примерные данные.",
     cap_clipboard="История буфера обмена с поиском, фильтрами, закреплением и тегами",
     cap_activities="Рядом со свёрнутым вырезом: что играет, громкость, «скопировано», заряд AirPods",
     cap_music="Главная только с музыкой в размере Small",
@@ -674,7 +675,7 @@ T["ru"] = dict(
     install=[
         "Скачайте **[MagicNotch.dmg]({dl})** из [последнего релиза]({rel}).",
         "Откройте DMG и перетащите **Magic Notch** в папку **Программы**.",
-        "Откройте Magic Notch из папки «Программы». Приложение работает в строке меню, а не в Dock.",
+        "Откройте Magic Notch из папки «Программы». Приложение работает в строке меню (значок волшебной палочки), а не в Dock.",
         "Наведите указатель на вырез или нажмите на него, чтобы открыть. Нажмите **⇧⌘V** где угодно, чтобы открыть историю буфера обмена.",
     ],
     note="Magic Notch подписано Developer ID и заверено Apple, поэтому macOS открывает его без предупреждений безопасности.",
@@ -684,7 +685,7 @@ T["ru"] = dict(
     req=[
         "macOS 26 Tahoe или новее",
         "Mac с Apple silicon. Создано для MacBook с вырезом; на других мониторах используется стиль Dynamic Island.",
-        "Интерфейс пока доступен только на корейском.",
+        "Доступно на английском, корейском, японском, упрощённом и традиционном китайском, испанском, французском, немецком, португальском (Бразилия) и русском — язык выбирается по настройкам Mac.",
     ],
     h_perm="Разрешения",
     perm_intro="macOS запрашивает каждое разрешение, когда вы впервые используете функцию, которой оно нужно.",
@@ -709,9 +710,9 @@ T["ru"] = dict(
     ],
     h_uninstall="Удаление",
     uninstall=[
-        "Завершите приложение через значок в строке меню (**Magic Notch 종료**).",
+        "Завершите приложение через значок в строке меню (**Завершить Magic Notch**).",
         "Переместите **Magic Notch** из папки «Программы» в Корзину.",
-        "Чтобы удалить и данные, удалите `~/Library/Application Support/MagicNotch`, выполните `defaults delete app.magicnotch.MagicNotch` в Терминале и удалите элемент **Magic Notch 클립보드 암호화 키** в «Связке ключей».",
+        "Чтобы удалить и данные, удалите `~/Library/Application Support/MagicNotch`, выполните `defaults delete app.magicnotch.MagicNotch` в Терминале и удалите элемент **Ключ шифрования буфера обмена Magic Notch** в «Связке ключей».",
     ],
     h_dev="Сборка из исходного кода",
     dev="См. [DEVELOPMENT.md]({dev}) (на корейском).",
@@ -722,14 +723,29 @@ def shields_text(text):
     return quote(text.replace("-", "--").replace("_", "__"), safe="")
 
 
+# 라이선스 항목 (제목, 문장)
+LICENSE_TEXT = {
+    "en": ("License", "Magic Notch is open source under the [MIT License]({license})."),
+    "ko": ("라이선스", "Magic Notch는 [MIT 라이선스]({license})로 공개된 오픈 소스입니다."),
+    "ja": ("ライセンス", "Magic Notch は [MIT ライセンス]({license}) のオープンソースです。"),
+    "zh-Hans": ("许可证", "Magic Notch 是采用 [MIT 许可证]({license}) 的开源软件。"),
+    "zh-Hant": ("授權", "Magic Notch 是採用 [MIT 授權]({license}) 的開源軟體。"),
+    "es": ("Licencia", "Magic Notch es de código abierto bajo la [licencia MIT]({license})."),
+    "fr": ("Licence", "Magic Notch est un logiciel libre sous [licence MIT]({license})."),
+    "de": ("Lizenz", "Magic Notch ist Open Source unter der [MIT-Lizenz]({license})."),
+    "pt-BR": ("Licença", "O Magic Notch é de código aberto sob a [licença MIT]({license})."),
+    "ru": ("Лицензия", "Magic Notch — проект с открытым исходным кодом под [лицензией MIT]({license})."),
+}
+
+
 def build(code, path):
     t = T[code]
     depth = path.count("/")
     up = "../" * depth
     icon = f"{up}Design/AppIcon/AppIcon.png"
-    shots = f"{up}docs/screenshots"
+    shots = f"{up}docs/screenshots/{code}"   # 스크린샷도 언어별 (scripts/screenshots.sh)
     dev = f"{up}DEVELOPMENT.md"
-    fmt = dict(dl=DL, rel=REL, dev=dev)
+    fmt = dict(dl=DL, rel=REL, dev=dev, license=f"{up}LICENSE")
 
     links = []
     for other, name, other_path in LANGS:
@@ -785,6 +801,8 @@ def build(code, path):
     lines += ["", f"## {t['h_privacy']}", ""] + [f"- {p}" for p in t["privacy"]]
     lines += ["", f"## {t['h_uninstall']}", ""] + [f"{i}. {u}" for i, u in enumerate(t["uninstall"], 1)]
     lines += ["", f"## {t['h_dev']}", "", t["dev"].format(**fmt), ""]
+    h_license, license_text = LICENSE_TEXT[code]
+    lines += [f"## {h_license}", "", license_text.format(**fmt), ""]
     return "\n".join(line for line in lines if line is not None)
 
 

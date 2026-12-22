@@ -15,7 +15,7 @@
 <p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <b>Русский</b></p>
 
 <p align="center">
-  <img src="../../docs/screenshots/home.jpg" alt="Главная: что играет, состояние и последние копии"><br>
+  <img src="../../docs/screenshots/ru/home.jpg" alt="Главная: что играет, состояние и последние копии"><br>
   <sub>Главная: что играет, состояние и последние копии</sub>
 </p>
 
@@ -32,25 +32,25 @@
 
 ## Снимки экрана
 
-На снимках — примерные данные. Интерфейс приложения пока доступен только на корейском.
+На снимках — примерные данные.
 
 <p align="center">
-  <img src="../../docs/screenshots/clipboard.jpg" alt="История буфера обмена с поиском, фильтрами, закреплением и тегами"><br>
+  <img src="../../docs/screenshots/ru/clipboard.jpg" alt="История буфера обмена с поиском, фильтрами, закреплением и тегами"><br>
   <sub>История буфера обмена с поиском, фильтрами, закреплением и тегами</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/activities.jpg" alt="Рядом со свёрнутым вырезом: что играет, громкость, «скопировано», заряд AirPods"><br>
+  <img src="../../docs/screenshots/ru/activities.jpg" alt="Рядом со свёрнутым вырезом: что играет, громкость, «скопировано», заряд AirPods"><br>
   <sub>Рядом со свёрнутым вырезом: что играет, громкость, «скопировано», заряд AirPods</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/music-only.jpg" alt="Главная только с музыкой в размере Small"><br>
+  <img src="../../docs/screenshots/ru/music-only.jpg" alt="Главная только с музыкой в размере Small"><br>
   <sub>Главная только с музыкой в размере Small</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/island-tray.jpg" alt="Dynamic Island на мониторе без выреза, с лотком для файлов"><br>
+  <img src="../../docs/screenshots/ru/island-tray.jpg" alt="Dynamic Island на мониторе без выреза, с лотком для файлов"><br>
   <sub>Dynamic Island на мониторе без выреза, с лотком для файлов</sub>
 </p>
 
@@ -58,7 +58,7 @@
 
 1. Скачайте **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** из [последнего релиза](https://github.com/Yoy0z-maps/MagicNotch/releases/latest).
 2. Откройте DMG и перетащите **Magic Notch** в папку **Программы**.
-3. Откройте Magic Notch из папки «Программы». Приложение работает в строке меню, а не в Dock.
+3. Откройте Magic Notch из папки «Программы». Приложение работает в строке меню (значок волшебной палочки), а не в Dock.
 4. Наведите указатель на вырез или нажмите на него, чтобы открыть. Нажмите **⇧⌘V** где угодно, чтобы открыть историю буфера обмена.
 
 > Magic Notch подписано Developer ID и заверено Apple, поэтому macOS открывает его без предупреждений безопасности.
@@ -71,7 +71,7 @@
 
 - macOS 26 Tahoe или новее
 - Mac с Apple silicon. Создано для MacBook с вырезом; на других мониторах используется стиль Dynamic Island.
-- Интерфейс пока доступен только на корейском.
+- Доступно на английском, корейском, японском, упрощённом и традиционном китайском, испанском, французском, немецком, португальском (Бразилия) и русском — язык выбирается по настройкам Mac.
 
 ## Разрешения
 
@@ -108,10 +108,14 @@ macOS запрашивает каждое разрешение, когда вы 
 
 ## Удаление
 
-1. Завершите приложение через значок в строке меню (**Magic Notch 종료**).
+1. Завершите приложение через значок в строке меню (**Завершить Magic Notch**).
 2. Переместите **Magic Notch** из папки «Программы» в Корзину.
-3. Чтобы удалить и данные, удалите `~/Library/Application Support/MagicNotch`, выполните `defaults delete app.magicnotch.MagicNotch` в Терминале и удалите элемент **Magic Notch 클립보드 암호화 키** в «Связке ключей».
+3. Чтобы удалить и данные, удалите `~/Library/Application Support/MagicNotch`, выполните `defaults delete app.magicnotch.MagicNotch` в Терминале и удалите элемент **Ключ шифрования буфера обмена Magic Notch** в «Связке ключей».
 
 ## Сборка из исходного кода
 
 См. [DEVELOPMENT.md](../../DEVELOPMENT.md) (на корейском).
+
+## Лицензия
+
+Magic Notch — проект с открытым исходным кодом под [лицензией MIT](../../LICENSE).

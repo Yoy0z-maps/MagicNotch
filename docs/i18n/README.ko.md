@@ -15,7 +15,7 @@
 <p align="center"><a href="../../README.md">English</a> · <b>한국어</b> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
 
 <p align="center">
-  <img src="../../docs/screenshots/home.jpg" alt="홈: 재생 중인 음악, 상태, 최근 복사"><br>
+  <img src="../../docs/screenshots/ko/home.jpg" alt="홈: 재생 중인 음악, 상태, 최근 복사"><br>
   <sub>홈: 재생 중인 음악, 상태, 최근 복사</sub>
 </p>
 
@@ -35,22 +35,22 @@
 스크린샷은 예시 데이터로 그렸습니다.
 
 <p align="center">
-  <img src="../../docs/screenshots/clipboard.jpg" alt="검색, 필터, 고정, 태그가 있는 클립보드 기록"><br>
+  <img src="../../docs/screenshots/ko/clipboard.jpg" alt="검색, 필터, 고정, 태그가 있는 클립보드 기록"><br>
   <sub>검색, 필터, 고정, 태그가 있는 클립보드 기록</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/activities.jpg" alt="접힌 노치 양옆: 재생 중, 볼륨, 복사됨, AirPods 배터리"><br>
+  <img src="../../docs/screenshots/ko/activities.jpg" alt="접힌 노치 양옆: 재생 중, 볼륨, 복사됨, AirPods 배터리"><br>
   <sub>접힌 노치 양옆: 재생 중, 볼륨, 복사됨, AirPods 배터리</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/music-only.jpg" alt="Small 크기의 음악만 보기"><br>
+  <img src="../../docs/screenshots/ko/music-only.jpg" alt="Small 크기의 음악만 보기"><br>
   <sub>Small 크기의 음악만 보기</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/island-tray.jpg" alt="노치 없는 화면의 다이내믹 아일랜드 (파일 트레이)"><br>
+  <img src="../../docs/screenshots/ko/island-tray.jpg" alt="노치 없는 화면의 다이내믹 아일랜드 (파일 트레이)"><br>
   <sub>노치 없는 화면의 다이내믹 아일랜드 (파일 트레이)</sub>
 </p>
 
@@ -58,7 +58,7 @@
 
 1. [최신 릴리스](https://github.com/Yoy0z-maps/MagicNotch/releases/latest)에서 **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** 를 내려받습니다.
 2. DMG를 열고 **Magic Notch**를 **응용 프로그램** 폴더로 끌어 놓습니다.
-3. 응용 프로그램에서 Magic Notch를 엽니다. Dock이 아니라 메뉴 막대에서 실행됩니다.
+3. 응용 프로그램에서 Magic Notch를 엽니다. Dock이 아니라 메뉴 막대(마법봉 아이콘)에서 실행됩니다.
 4. 노치에 마우스를 올리거나 클릭하면 펼쳐집니다. 어디서든 **⇧⌘V**를 누르면 클립보드 기록이 열립니다.
 
 > Magic Notch는 Developer ID로 서명하고 Apple 공증을 받아서, 보안 경고 없이 바로 열립니다.
@@ -71,6 +71,7 @@
 
 - macOS 26 Tahoe 이상
 - Apple Silicon Mac. 노치가 있는 맥북에 맞춰 만들었고, 다른 화면에서는 다이내믹 아일랜드 모양으로 나옵니다.
+- 영어, 한국어, 일본어, 중국어(간체·번체), 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어를 지원하며, Mac의 언어 설정을 따릅니다.
 
 ## 권한
 
@@ -114,3 +115,7 @@
 ## 직접 빌드하기
 
 [DEVELOPMENT.md](../../DEVELOPMENT.md)를 보세요.
+
+## 라이선스
+
+Magic Notch는 [MIT 라이선스](../../LICENSE)로 공개된 오픈 소스입니다.

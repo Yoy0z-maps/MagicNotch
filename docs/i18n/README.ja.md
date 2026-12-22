@@ -15,7 +15,7 @@
 <p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <b>日本語</b> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
 
 <p align="center">
-  <img src="../../docs/screenshots/home.jpg" alt="ホーム:再生中の曲、ステータス、最近のコピー"><br>
+  <img src="../../docs/screenshots/ja/home.jpg" alt="ホーム:再生中の曲、ステータス、最近のコピー"><br>
   <sub>ホーム:再生中の曲、ステータス、最近のコピー</sub>
 </p>
 
@@ -32,25 +32,25 @@
 
 ## スクリーンショット
 
-スクリーンショットはサンプルデータで作成しています。現在、アプリの表示言語は韓国語のみです。
+スクリーンショットはサンプルデータで作成しています。
 
 <p align="center">
-  <img src="../../docs/screenshots/clipboard.jpg" alt="検索、フィルタ、固定、タグに対応したクリップボード履歴"><br>
+  <img src="../../docs/screenshots/ja/clipboard.jpg" alt="検索、フィルタ、固定、タグに対応したクリップボード履歴"><br>
   <sub>検索、フィルタ、固定、タグに対応したクリップボード履歴</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/activities.jpg" alt="閉じたノッチの横:再生中、音量、コピー完了、AirPods のバッテリー"><br>
+  <img src="../../docs/screenshots/ja/activities.jpg" alt="閉じたノッチの横:再生中、音量、コピー完了、AirPods のバッテリー"><br>
   <sub>閉じたノッチの横:再生中、音量、コピー完了、AirPods のバッテリー</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/music-only.jpg" alt="Small サイズの音楽のみのホーム"><br>
+  <img src="../../docs/screenshots/ja/music-only.jpg" alt="Small サイズの音楽のみのホーム"><br>
   <sub>Small サイズの音楽のみのホーム</sub>
 </p>
 
 <p align="center">
-  <img src="../../docs/screenshots/island-tray.jpg" alt="ノッチのないディスプレイの Dynamic Island(ファイルトレイ)"><br>
+  <img src="../../docs/screenshots/ja/island-tray.jpg" alt="ノッチのないディスプレイの Dynamic Island(ファイルトレイ)"><br>
   <sub>ノッチのないディスプレイの Dynamic Island(ファイルトレイ)</sub>
 </p>
 
@@ -58,7 +58,7 @@
 
 1. [最新リリース](https://github.com/Yoy0z-maps/MagicNotch/releases/latest)から **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** をダウンロードします。
 2. DMG を開き、**Magic Notch** を **アプリケーション** フォルダにドラッグします。
-3. アプリケーションから Magic Notch を開きます。Dock ではなくメニューバーで動作します。
+3. アプリケーションから Magic Notch を開きます。Dock ではなくメニューバー（魔法の杖のアイコン）で動作します。
 4. ノッチにポインタを合わせるかクリックすると開きます。どこからでも **⇧⌘V** でクリップボード履歴を開けます。
 
 > Magic Notch は Developer ID で署名され、Apple の公証を受けているため、警告なしで開けます。
@@ -71,7 +71,7 @@
 
 - macOS 26 Tahoe 以降
 - Apple シリコン搭載の Mac。ノッチのある MacBook 向けに作られていますが、ほかのディスプレイでは Dynamic Island 風に表示されます。
-- 現在、アプリの表示言語は韓国語のみです。
+- 英語、韓国語、日本語、中国語（簡体字・繁体字）、スペイン語、フランス語、ドイツ語、ポルトガル語（ブラジル）、ロシア語に対応し、Mac の言語設定に従います。
 
 ## アクセス権
 
@@ -108,10 +108,14 @@
 
 ## アンインストール
 
-1. メニューバーのアイコンから **Magic Notch 종료**(終了)を選びます。
+1. メニューバーのアイコンから **Magic Notch を終了** を選びます。
 2. アプリケーションから **Magic Notch** をゴミ箱に入れます。
-3. データも削除するには、`~/Library/Application Support/MagicNotch` を削除し、ターミナルで `defaults delete app.magicnotch.MagicNotch` を実行して、キーチェーンアクセスで **Magic Notch 클립보드 암호화 키** の項目を削除します。
+3. データも削除するには、`~/Library/Application Support/MagicNotch` を削除し、ターミナルで `defaults delete app.magicnotch.MagicNotch` を実行して、キーチェーンアクセスで **Magic Notch クリップボード暗号化キー** の項目を削除します。
 
 ## ソースからビルド
 
 [DEVELOPMENT.md](../../DEVELOPMENT.md)(韓国語)を参照してください。
+
+## ライセンス
+
+Magic Notch は [MIT ライセンス](../../LICENSE) のオープンソースです。
