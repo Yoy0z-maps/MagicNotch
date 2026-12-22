@@ -117,6 +117,64 @@
         }
       }
     },
+    "⌘를 누른 채 숨길 아이콘을 화살표 왼쪽으로 끌어 두거나, 위 목록에서 켭니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte ⌘ gedrückt und ziehe die Symbole, die du ausblenden willst, links neben den Pfeil, oder schalte sie in der Liste oben ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold ⌘ and drag the icons you want to hide to the left of the arrow, or turn them on in the list above."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén pulsada ⌘ y arrastra los iconos que quieras ocultar a la izquierda de la flecha, o actívalos en la lista de arriba."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenez ⌘ et faites glisser les icônes à masquer à gauche de la flèche, ou activez-les dans la liste ci-dessus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘ を押しながら隠したいアイコンを矢印の左へドラッグするか、上のリストでオンにします。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha ⌘ pressionado e arraste os ícones que deseja ocultar para a esquerda da seta, ou ative-os na lista acima."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удерживая ⌘, перетащите значки, которые нужно скрыть, левее стрелки или включите их в списке выше."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住 ⌘，将要隐藏的图标拖到箭头左侧，或在上方列表中打开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住 ⌘，將要隱藏的圖像拖到箭頭左側，或在上方列表中開啟。"
+          }
+        }
+      }
+    },
     "⌘를 누른 채 아이콘을 이 선 왼쪽으로 끌어 두면 숨길 수 있습니다": {
       "localizations": {
         "de": {
@@ -229,6 +287,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "請將分隔線放在箭頭左側"
+          }
+        }
+      }
+    },
+    "권한 허용": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlauben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允許"
           }
         }
       }
@@ -349,6 +465,180 @@
         }
       }
     },
+    "메뉴 막대가 꽉 차면 macOS가 넘치는 아이콘을 « 버튼 안에 넣습니다. 화살표가 보이지 않으면 «를 눌러 보세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ist die Menüleiste voll, legt macOS überzählige Symbole in seine «-Taste. Siehst du den Pfeil nicht, klicke auf «."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When the menu bar is full, macOS puts the icons that don’t fit inside its « button. If you can’t see the arrow, click «."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando la barra de menús está llena, macOS mete los iconos que no caben en su botón «. Si no ves la flecha, haz clic en «."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand la barre des menus est pleine, macOS range les icônes en trop dans son bouton «. Si vous ne voyez pas la flèche, cliquez sur «."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニューバーがいっぱいになると、macOS は入りきらないアイコンを « ボタンの中に入れます。矢印が見えないときは « をクリックしてください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando a barra de menus fica cheia, o macOS coloca os ícones que não cabem no botão «. Se não vir a seta, clique em «."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда строка меню заполнена, macOS убирает лишние значки в свою кнопку «. Если стрелки не видно, нажмите «."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单栏满了时，macOS 会把放不下的图标放进 « 按钮。如果看不到箭头，请点按 «。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選單列滿了時，macOS 會把放不下的圖像放進 « 按鈕。如果看不到箭頭，請按一下 «。"
+          }
+        }
+      }
+    },
+    "메뉴 막대에 아이콘이 있는 앱이 없습니다": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine App hat Symbole in der Menüleiste"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No apps have icons in the menu bar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna app tiene iconos en la barra de menús"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune app n’a d’icône dans la barre des menus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニューバーにアイコンがあるアプリはありません"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum app tem ícones na barra de menus"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет приложений со значками в строке меню"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有在菜单栏中显示图标的应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有在選單列中顯示圖像的 App"
+          }
+        }
+      }
+    },
+    "메뉴 막대의 마법봉 왼쪽에 화살표가 있습니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Pfeil befindet sich links neben dem Zauberstab in der Menüleiste."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The arrow sits to the left of the magic wand in the menu bar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La flecha está a la izquierda de la varita mágica en la barra de menús."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La flèche se trouve à gauche de la baguette magique dans la barre des menus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニューバーの魔法の杖の左に矢印があります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A seta fica à esquerda da varinha mágica na barra de menus."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стрелка находится слева от волшебной палочки в строке меню."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单栏中魔杖图标的左侧有一个箭头。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選單列中魔杖圖像的左側有一個箭頭。"
+          }
+        }
+      }
+    },
     "메뉴 막대의 마법봉 왼쪽에 화살표와 구분선(|)이 있습니다.": {
       "localizations": {
         "en": {
@@ -465,6 +755,64 @@
         }
       }
     },
+    "불러오는 중…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geladen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み中…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carregando…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在载入…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在載入…"
+          }
+        }
+      }
+    },
     "사용법": {
       "localizations": {
         "de": {
@@ -519,6 +867,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用方式"
+          }
+        }
+      }
+    },
+    "새로 고침": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновить"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新整理"
           }
         }
       }
@@ -581,6 +987,180 @@
         }
       }
     },
+    "숨길 아이콘이 없습니다. ⌘를 누른 채 아이콘을 화살표 왼쪽으로 끌어 두세요": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts auszublenden. Halte ⌘ gedrückt und ziehe Symbole links neben den Pfeil"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to hide. Hold ⌘ and drag icons to the left of the arrow"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay nada que ocultar. Mantén ⌘ y arrastra iconos a la izquierda de la flecha"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à masquer. Maintenez ⌘ et faites glisser des icônes à gauche de la flèche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隠すアイコンがありません。⌘ を押しながらアイコンを矢印の左へドラッグしてください"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada para ocultar. Mantenha ⌘ e arraste ícones para a esquerda da seta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нечего скрывать. Удерживая ⌘, перетащите значки левее стрелки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有要隐藏的图标。请按住 ⌘ 将图标拖到箭头左侧"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有要隱藏的圖像。請按住 ⌘ 將圖像拖到箭頭左側"
+          }
+        }
+      }
+    },
+    "숨길 앱": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auszublendende Apps"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps to Hide"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps que ocultar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps à masquer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隠すアプリ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps para ocultar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрываемые приложения"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要隐藏的应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要隱藏的 App"
+          }
+        }
+      }
+    },
+    "실행 중 아님": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht geöffnet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not running"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No abierta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non ouverte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未起動"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não aberto"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не запущено"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未运行"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未執行"
+          }
+        }
+      }
+    },
     "아이콘을 끌어 옮기는 동안에는 노치가 펼쳐지지 않습니다.": {
       "localizations": {
         "de": {
@@ -639,6 +1219,64 @@
         }
       }
     },
+    "아이콘을 숨기지 못했습니다": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbole konnten nicht ausgeblendet werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t hide the icons"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron ocultar los iconos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de masquer les icônes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイコンを隠せませんでした"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ocultar os ícones"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось скрыть значки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法隐藏图标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法隱藏圖像"
+          }
+        }
+      }
+    },
     "안 함": {
       "localizations": {
         "de": {
@@ -693,6 +1331,180 @@
           "stringUnit": {
             "state": "translated",
             "value": "永不"
+          }
+        }
+      }
+    },
+    "앱 목록을 보려면 손쉬운 사용 권한이 필요합니다": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für die App-Liste wird die Berechtigung „Bedienungshilfen“ benötigt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibility permission is needed to list the apps"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se necesita el permiso de Accesibilidad para ver la lista de apps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’autorisation Accessibilité est nécessaire pour afficher la liste des apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリの一覧を表示するにはアクセシビリティの権限が必要です"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É necessária a permissão de Acessibilidade para ver a lista de apps"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы показать список приложений, нужно разрешение «Универсальный доступ»"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示应用列表需要辅助功能权限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示 App 列表需要輔助使用權限"
+          }
+        }
+      }
+    },
+    "응용 프로그램 폴더에서 실행해야 아이콘을 숨길 수 있습니다": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Notch muss aus dem Ordner „Programme“ gestartet werden, um Symbole auszublenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Notch must run from the Applications folder to hide icons"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Notch debe abrirse desde la carpeta Aplicaciones para ocultar iconos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic Notch doit être ouvert depuis le dossier Applications pour masquer des icônes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイコンを隠すには、Magic Notch を「アプリケーション」フォルダから起動してください"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Magic Notch precisa ser aberto da pasta Aplicativos para ocultar ícones"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы скрывать значки, Magic Notch нужно запускать из папки «Программы»"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要隐藏图标，Magic Notch 必须从“应用程序”文件夹运行"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要隱藏圖像，Magic Notch 必須從「應用程式」檔案夾執行"
+          }
+        }
+      }
+    },
+    "이 macOS에서는 아이콘 숨기기를 쓸 수 없습니다": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese macOS-Version erlaubt das Ausblenden von Symbolen nicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version of macOS doesn’t allow hiding icons"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta versión de macOS no permite ocultar iconos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette version de macOS ne permet pas de masquer les icônes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この macOS ではアイコンを隠せません"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta versão do macOS não permite ocultar ícones"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эта версия macOS не позволяет скрывать значки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本 macOS 不允许隐藏图标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本 macOS 不允許隱藏圖像"
           }
         }
       }
@@ -929,6 +1741,64 @@
         }
       }
     },
+    "켠 앱의 아이콘은 화살표를 누르면 사라집니다. ⌘를 누른 채 아이콘을 화살표 왼쪽으로 끌어 두어도 여기에 켜집니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbole der hier eingeschalteten Apps verschwinden, wenn du auf den Pfeil klickst. Ziehst du ein Symbol mit ⌘ links neben den Pfeil, wird es hier ebenfalls eingeschaltet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icons of the apps turned on here disappear when you click the arrow. Dragging an icon to the left of the arrow with ⌘ also turns it on here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los iconos de las apps activadas aquí desaparecen al hacer clic en la flecha. Arrastrar un icono con ⌘ a la izquierda de la flecha también la activa aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les icônes des apps activées ici disparaissent quand vous cliquez sur la flèche. Faire glisser une icône avec ⌘ à gauche de la flèche l’active aussi ici."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ここでオンにしたアプリのアイコンは、矢印をクリックすると消えます。⌘ を押しながらアイコンを矢印の左へドラッグしても、ここでオンになります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os ícones dos apps ativados aqui somem ao clicar na seta. Arrastar um ícone com ⌘ para a esquerda da seta também o ativa aqui."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Значки включённых здесь приложений исчезают при нажатии на стрелку. Если перетащить значок с ⌘ левее стрелки, он тоже включится здесь."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在此打开的应用，点按箭头后其图标会消失。按住 ⌘ 将图标拖到箭头左侧，也会在此打开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在此開啟的 App，按一下箭頭後其圖像會消失。按住 ⌘ 將圖像拖到箭頭左側，也會在此開啟。"
+          }
+        }
+      }
+    },
     "화살표를 누르면 구분선 왼쪽 아이콘이 숨겨지고, 다시 누르면 보입니다.": {
       "localizations": {
         "de": {
@@ -983,6 +1853,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "按一下箭頭會隱藏分隔線左側的圖像，再按一下則顯示。"
+          }
+        }
+      }
+    },
+    "화살표를 누르면 그 아이콘들이 사라지고, 다시 누르면 돌아옵니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf den Pfeil, damit diese Symbole verschwinden, und erneut, um sie zurückzuholen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click the arrow to make those icons disappear; click again to bring them back."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en la flecha para que esos iconos desaparezcan; vuelve a hacer clic para recuperarlos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur la flèche pour faire disparaître ces icônes ; cliquez à nouveau pour les faire revenir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "矢印をクリックするとそのアイコンが消え、もう一度クリックすると戻ります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique na seta para esses ícones sumirem; clique de novo para trazê-los de volta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите стрелку, чтобы эти значки исчезли; нажмите ещё раз, чтобы вернуть их."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按箭头会隐藏这些图标，再次点按则恢复。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下箭頭會隱藏這些圖像，再按一下則恢復。"
           }
         }
       }

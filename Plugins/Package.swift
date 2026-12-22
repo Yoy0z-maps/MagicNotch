@@ -25,8 +25,9 @@ let package = Package(
         .target(name: "WindowSnap", dependencies: [kit, "WindowSnapCore"], path: "Sources/WindowSnap", swiftSettings: v5),
         .testTarget(name: "WindowSnapCoreTests", dependencies: ["WindowSnapCore"], path: "Tests/WindowSnapCoreTests", swiftSettings: v5),
 
-        // 메뉴 막대 아이콘 숨기기 (Hidden Bar 방식)
+        // 메뉴 막대 아이콘 숨기기 (Hidden Bar 방식. macOS 27은 메뉴 막대 허용 목록)
         .target(name: "MenuBarTidy", dependencies: [kit], path: "Sources/MenuBarTidy", swiftSettings: v5),
+        .testTarget(name: "MenuBarTidyTests", dependencies: ["MenuBarTidy"], path: "Tests/MenuBarTidyTests", swiftSettings: v5),
 
         // 매직: 앱 창 배치(박수·근접·제스처)와 이벤트 사운드 (예전 MacMagic)
         .target(name: "Magic", dependencies: [kit], path: "Sources/Magic", swiftSettings: v5,

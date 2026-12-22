@@ -72,61 +72,61 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "화살표를 눌러 메뉴 막대 아이콘을 숨기거나 보입니다. ⌘를 누른 채 아이콘을 구분선 왼쪽으로 끌면 숨길 아이콘이 됩니다."
+            "value": "화살표를 눌러 잘 안 쓰는 메뉴 막대 아이콘을 숨기거나 보입니다. 숨길 아이콘은 ⌘를 누른 채 끌어 정하고, macOS 27에서는 설정에서도 고를 수 있습니다."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click the arrow to hide or show menu bar icons. ⌘-drag an icon to the left of the divider to make it hideable."
+            "value": "Click the arrow to hide or show the menu bar icons you rarely use. Choose them by ⌘-dragging, or on macOS 27 also in Settings."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "矢印をクリックしてメニューバーのアイコンを隠したり表示したりします。⌘ を押しながらアイコンを区切り線の左へドラッグすると隠す対象になります。"
+            "value": "矢印をクリックして、あまり使わないメニューバーのアイコンを隠したり表示したりします。隠すアイコンは ⌘ を押しながらドラッグして決め、macOS 27 では設定でも選べます。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "点按箭头即可隐藏或显示菜单栏图标。按住 ⌘ 将图标拖到分隔线左侧，即可设为可隐藏。"
+            "value": "点按箭头即可隐藏或显示不常用的菜单栏图标。按住 ⌘ 拖动来选择要隐藏的图标；在 macOS 27 上也可以在设置中选择。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "按一下箭頭即可隱藏或顯示選單列圖像。按住 ⌘ 將圖像拖到分隔線左側，即可設為可隱藏。"
+            "value": "按一下箭頭即可隱藏或顯示不常用的選單列圖像。按住 ⌘ 拖曳來選擇要隱藏的圖像；在 macOS 27 上也可以在設定中選擇。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz clic en la flecha para ocultar o mostrar los iconos de la barra de menús. Arrastra un icono con ⌘ a la izquierda del separador para poder ocultarlo."
+            "value": "Haz clic en la flecha para ocultar o mostrar los iconos de la barra de menús que casi no usas. Elígelos arrastrando con ⌘ o, en macOS 27, también en Ajustes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez sur la flèche pour masquer ou afficher les icônes de la barre des menus. Faites glisser une icône avec ⌘ à gauche du séparateur pour pouvoir la masquer."
+            "value": "Cliquez sur la flèche pour masquer ou afficher les icônes peu utilisées de la barre des menus. Choisissez-les en les faisant glisser avec ⌘ ou, sous macOS 27, aussi dans les réglages."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klicke auf den Pfeil, um Menüleistensymbole aus- oder einzublenden. Ziehe ein Symbol mit ⌘ links neben die Trennlinie, damit es ausgeblendet werden kann."
+            "value": "Klicke auf den Pfeil, um selten genutzte Menüleistensymbole aus- oder einzublenden. Wähle sie durch Ziehen mit ⌘ aus – unter macOS 27 auch in den Einstellungen."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clique na seta para ocultar ou mostrar ícones da barra de menus. Arraste um ícone com ⌘ para a esquerda do divisor para poder ocultá-lo."
+            "value": "Clique na seta para ocultar ou mostrar os ícones da barra de menus que você pouco usa. Escolha-os arrastando com ⌘ ou, no macOS 27, também nos Ajustes."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нажмите стрелку, чтобы скрыть или показать значки строки меню. Перетащите значок с ⌘ левее разделителя, чтобы его можно было скрывать."
+            "value": "Нажмите стрелку, чтобы скрыть или показать редко используемые значки строки меню. Выберите их перетаскиванием с ⌘, а в macOS 27 — ещё и в настройках."
           }
         }
       }
