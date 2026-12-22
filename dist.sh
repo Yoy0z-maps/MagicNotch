@@ -86,5 +86,5 @@ if [ "$NOTARIZE" = 1 ]; then
     spctl --assess --type execute --verbose=2 "$APP"
 fi
 
-shasum -a 256 "$DMG" | tee "$DMG.sha256"
+(cd "$DIST_DIR" && shasum -a 256 "$(basename "$DMG")" | tee "$(basename "$DMG").sha256")
 echo "✅ $DMG"

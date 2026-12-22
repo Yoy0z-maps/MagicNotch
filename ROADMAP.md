@@ -59,7 +59,7 @@ ScreenCaptureKit으로 스크린샷과 녹화를 하고, 편집기, Vision OCR, 
 
 - [x] 앱 아이콘 (`Design/AppIcon`, 노치 + 마법봉 + 무지개 빛)
 - [x] Developer ID 서명 + 공증 + DMG (`dist.sh`)
-- [ ] 공증 자격 증명 등록 후 첫 공증 DMG
+- [x] 첫 공증 DMG (0.1.0, 앱·DMG 모두 공증·스테이플, Gatekeeper 통과)
 - [ ] GitHub Releases에 올리기
 - [ ] 자동 업데이트 (Sparkle 등)
 - [ ] Data Protection 키체인: 프로비저닝 프로파일(keychain-access-groups)을 붙여 이 기기 전용 키체인 쓰기
