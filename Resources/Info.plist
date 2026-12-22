@@ -30,9 +30,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.3.0</string>
+	<string>1.0.0</string>
 	<key>CFBundleVersion</key>
-	<string>3</string>
+	<string>4</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
 	<key>LSUIElement</key>
@@ -42,13 +42,13 @@
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Used to wake the screen and arrange app windows when your registered iPhone comes nearby.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Only checks hand positions to arrange app windows with a hand gesture. No video is saved.</string>
+	<string>Used only by features you turn on: arranging windows with a hand gesture (no video is saved) and showing your webcam in screen recordings.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Yoy0z-maps. MIT License.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Only checks the sound level to arrange app windows with a double clap. Nothing is recorded or saved.</string>
+	<string>Used only by features you turn on: arranging windows with a double clap (only the sound level is checked) and adding your microphone to screen recordings.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>SUEnableAutomaticChecks</key>
@@ -59,5 +59,37 @@
 	<string>wlAMnelbOZ8ZKxq7O72sBe4Jbs7wknE7JBQ4XVtipNs=</string>
 	<key>SUScheduledCheckInterval</key>
 	<integer>86400</integer>
+	<key>MNPluginCatalogURL</key>
+	<string>https://github.com/Yoy0z-maps/MagicNotch/releases/download/plugins/catalog.json</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Archive</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.zip-archive</string>
+				<string>org.7-zip.7-zip-archive</string>
+				<string>com.rarlab.rar-archive</string>
+				<string>public.tar-archive</string>
+				<string>org.gnu.gnu-zip-tar-archive</string>
+				<string>public.tar-bzip2-archive</string>
+				<string>org.tukaani.tar-xz-archive</string>
+				<string>org.gnu.gnu-zip-archive</string>
+				<string>public.bzip2-archive</string>
+				<string>org.tukaani.xz-archive</string>
+				<string>org.tukaani.lzma-archive</string>
+				<string>public.iso-image</string>
+				<string>com.microsoft.cab</string>
+				<string>cx.c3.lha-archive</string>
+				<string>public.cpio-archive</string>
+				<string>com.apple.xar-archive</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

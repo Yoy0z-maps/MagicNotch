@@ -134,64 +134,64 @@
     "NSCameraUsageDescription": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
+        "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prüft nur die Handposition, um App-Fenster per Handgeste anzuordnen. Es wird kein Video gespeichert."
+            "value": "켠 기능에서만 씁니다: 손 제스처로 앱 창 배치(영상은 저장하지 않음), 화면 녹화에 웹캠 화면 넣기."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only checks hand positions to arrange app windows with a hand gesture. No video is saved."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo comprueba la posición de las manos para organizar ventanas con un gesto. No se guarda ningún vídeo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vérifie uniquement la position des mains pour disposer les fenêtres par un geste. Aucune vidéo n’est enregistrée."
+            "value": "Used only by features you turn on: arranging windows with a hand gesture (no video is saved) and showing your webcam in screen recordings."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "手のジェスチャーでウインドウを配置する機能で、手の位置だけを確認します。映像は保存しません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "손 제스처로 앱 창을 배치하는 기능에서 손 위치만 확인합니다. 영상을 저장하지 않습니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verifica apenas a posição das mãos para organizar janelas com um gesto. Nenhum vídeo é salvo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Проверяет только положение рук, чтобы раскладывать окна жестом. Видео не сохраняется."
+            "value": "オンにした機能でのみ使用します: 手のジェスチャーでのウインドウ配置 (映像は保存しません) と、画面収録への Web カメラ映像の追加。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅在通过手势排列应用窗口时检测手部位置，不会保存视频。"
+            "value": "仅用于你打开的功能：用手势排列窗口（不存储视频），以及在屏幕录制中显示摄像头画面。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "僅在透過手勢排列 App 視窗時偵測手部位置，不會儲存影片。"
+            "value": "僅用於你打開的功能：用手勢排列視窗（不儲存影片），以及在螢幕錄影中顯示網路攝影機畫面。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lo usan las funciones que actives: organizar ventanas con un gesto de la mano (no se guarda vídeo) y mostrar la cámara web en las grabaciones de pantalla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisé uniquement par les fonctions que vous activez : disposer les fenêtres d’un geste de la main (aucune vidéo n’est enregistrée) et afficher la webcam dans les enregistrements de l’écran."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird nur von Funktionen genutzt, die du einschaltest: Fenster per Handgeste anordnen (es wird kein Video gespeichert) und Webcam in Bildschirmaufnahmen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado só pelos recursos que você ativar: organizar janelas com um gesto (nenhum vídeo é salvo) e mostrar a webcam nas gravações de tela."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используется только включёнными функциями: расстановка окон жестом руки (видео не сохраняется) и веб-камера в записи экрана."
           }
         }
       }
@@ -199,64 +199,64 @@
     "NSMicrophoneUsageDescription": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
+        "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prüft nur die Lautstärke, um App-Fenster durch zweimaliges Klatschen anzuordnen. Es wird nichts aufgenommen oder gespeichert."
+            "value": "켠 기능에서만 씁니다: 두 번 박수로 앱 창 배치(소리 크기만 확인), 화면 녹화에 마이크 소리 넣기."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only checks the sound level to arrange app windows with a double clap. Nothing is recorded or saved."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo comprueba el nivel de sonido para organizar ventanas con dos palmadas. No se graba ni se guarda nada."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vérifie uniquement le niveau sonore pour disposer les fenêtres en applaudissant deux fois. Rien n’est enregistré."
+            "value": "Used only by features you turn on: arranging windows with a double clap (only the sound level is checked) and adding your microphone to screen recordings."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "2回の拍手でウインドウを配置する機能で、音の大きさだけを確認します。録音や保存はしません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "박수 2번으로 앱 창을 배치하는 기능에서 소리 크기만 확인합니다. 녹음하거나 저장하지 않습니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verifica apenas o nível de som para organizar janelas com duas palmas. Nada é gravado ou salvo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Проверяет только уровень звука, чтобы раскладывать окна двойным хлопком. Ничего не записывается и не сохраняется."
+            "value": "オンにした機能でのみ使用します: 2回の拍手でのウインドウ配置 (音量のみ確認) と、画面収録へのマイク音声の追加。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅在通过拍手两次排列应用窗口时检测音量大小，不会录音或保存。"
+            "value": "仅用于你打开的功能：拍两下手排列窗口（只检测音量），以及在屏幕录制中加入麦克风声音。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "僅在透過拍手兩次排列 App 視窗時偵測音量大小，不會錄音或儲存。"
+            "value": "僅用於你打開的功能：拍兩下手排列視窗（只偵測音量），以及在螢幕錄影中加入麥克風聲音。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lo usan las funciones que actives: organizar ventanas con dos palmadas (solo se comprueba el volumen) y añadir el micrófono a las grabaciones de pantalla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisé uniquement par les fonctions que vous activez : disposer les fenêtres d’un double clap (seul le niveau sonore est analysé) et ajouter le micro aux enregistrements de l’écran."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird nur von Funktionen genutzt, die du einschaltest: Fenster per Doppelklatschen anordnen (nur die Lautstärke wird geprüft) und Mikrofon in Bildschirmaufnahmen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado só pelos recursos que você ativar: organizar janelas com duas palmas (só o volume é verificado) e incluir o microfone nas gravações de tela."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используется только включёнными функциями: расстановка окон двойным хлопком (проверяется только громкость) и звук микрофона в записи экрана."
           }
         }
       }

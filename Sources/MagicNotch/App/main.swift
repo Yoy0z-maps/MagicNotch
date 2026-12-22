@@ -15,6 +15,32 @@ MainActor.assumeIsolated {
         ScreenshotStudio.run(outputDirectory: URL(filePath: arguments[index + 1]))
         exit(0)
     }
+    // MagicNotch --plugin-check <플러그인 폴더> [그림 폴더] : 플러그인을 실제 방식대로 불러와 본다
+    if let index = arguments.firstIndex(of: "--plugin-check"), arguments.indices.contains(index + 1) {
+        _ = NSApplication.shared
+        let output = arguments.indices.contains(index + 2) ? URL(filePath: arguments[index + 2]) : nil
+        exit(PluginCheck.run(directory: URL(filePath: arguments[index + 1]), output: output))
+    }
+    // MagicNotch --store-art <플러그인 폴더> <출력 폴더> : 플러그인 스토어 그림
+    if let index = arguments.firstIndex(of: "--store-art"), arguments.indices.contains(index + 2) {
+        _ = NSApplication.shared
+        exit(StoreArt.run(plugins: URL(filePath: arguments[index + 1]), output: URL(filePath: arguments[index + 2])))
+    }
+    // MagicNotch --store-check <catalog.json 주소> <그림 폴더> : 플러그인 스토어 창을 그려 본다
+    if let index = arguments.firstIndex(of: "--store-check"), arguments.indices.contains(index + 2),
+       let url = URL(string: arguments[index + 1]) {
+        _ = NSApplication.shared
+        let output = URL(filePath: arguments[index + 2])
+        Task { exit(await PluginCheck.runStore(catalog: url, output: output)) }
+        RunLoop.main.run()
+    }
+    // MagicNotch --plugin-install-check <catalog.json 주소> : 앱의 플러그인 설치 과정을 임시 폴더에서 해 본다
+    if let index = arguments.firstIndex(of: "--plugin-install-check"), arguments.indices.contains(index + 1),
+       let url = URL(string: arguments[index + 1]) {
+        _ = NSApplication.shared
+        Task { exit(await PluginCheck.runInstall(catalog: url)) }
+        RunLoop.main.run()
+    }
     #endif
 
     let app = NSApplication.shared
