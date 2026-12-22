@@ -58,20 +58,15 @@ As capturas usam dados de exemplo.
 
 Abra **Loja de plugins…** no ícone da barra de menus para buscar plugins, ler a descrição e ver capturas, e clique em **Instalar extensão**. Também é possível instalar em **Ajustes → Plugins** ou durante a configuração. Eles vêm das versões deste projeto, são assinados pelo desenvolvedor do Magic Notch e se atualizam sozinhos, sem atualizar o app.
 
-| Plugin | O que faz | Atalhos |
-|---|---|---|
-| **Ajuste de janelas** | Arraste uma janela para uma borda ou canto da tela, ou use um atalho, para ajustá-la em metades, quartos ou terços, maximizar, centralizar ou levá-la para outra tela. | `⌃⌥` + setas, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→` |
-| **Organizar barra de menus** | Esconde ícones da barra de menus atrás de uma seta. Arraste ícones com ⌘ para a esquerda do divisor e clique na seta para escondê-los ou mostrá-los. O notch não abre enquanto você arrasta ícones. | — |
-| **Captura** | Capturas de área, janela, tela inteira e com rolagem; fixe uma captura sobre outras janelas; setas, números, texto, destaque, desfoque e tarja; margem, sombra e fundo; gravação de tela com áudio do sistema, microfone, webcam, cliques e teclas; MP4 ou GIF com corte; texto (OCR) e conta-gotas. As capturas são salvas automaticamente na pasta que você escolher. | `⌥⇧3` tela inteira · `⌥⇧4` área · `⌥⇧5` janela · `⌥⇧6` rolagem · `⌥⇧7` gravar · `⌥⇧8` texto · `⌥⇧9` cor |
-| **Compactar** | Cria zips que abrem certinho no Windows (nomes UTF-8, sem .DS_Store nem __MACOSX), extrai zips do Windows com nomes em coreano, japonês ou chinês sem caracteres quebrados e conserta nomes que o Utilitário de Compactação já estragou. Também extrai 7z, rar, tar, gz, bz2, xz, iso, cab, lzh e zips com senha. Solte arquivos na janela, clique com o botão direito na bandeja ou use “Abrir com” no Finder. | — |
-| **Mágica** | Sons para eventos como conectar o carregador, organização automática das janelas com duas palmas, ao aproximar o iPhone ou com um gesto, e uma opção para silenciar o som de carregamento. | `⌃⌥⌘M` ativar/desativar palmas |
+| Plugin | O que faz |
+|---|---|
+| [**Ajuste de janelas**](../../docs/plugins/pt-BR/windowsnap.md) | Encaixe janelas em metades, quartos ou terços arrastando ou com um atalho. |
+| [**Organizar barra de menus**](../../docs/plugins/pt-BR/menubartidy.md) | Esconda atrás de uma seta os ícones da barra de menus que você quase não usa. |
+| [**Captura**](../../docs/plugins/pt-BR/capture.md) | Capturas de tela, anotações e gravação de tela no estilo do CleanShot. |
+| [**Compactar**](../../docs/plugins/pt-BR/compress.md) | Zips que abrem direitinho no Windows, e zips do Windows sem nomes embaralhados. |
+| [**Mágica**](../../docs/plugins/pt-BR/magic.md) | Organize janelas com palmas, com o iPhone ou com um gesto, e toque sons para eventos. |
 
-<p align="center">
-  <img src="../../docs/screenshots/pt-BR/capture.jpg" alt="Editor de capturas: setas, números, texto, destaque, desfoque e tarja"><br>
-  <sub>Editor de capturas: setas, números, texto, destaque, desfoque e tarja</sub>
-</p>
-
-Atualizando da 0.x? Se você usava os recursos de Mágica embutidos, o plugin Mágica é instalado automaticamente. Se um plugin causar problemas, mantenha ⌥ pressionada ao abrir o Magic Notch para iniciar sem plugins.
+Cada guia explica como usar o plugin, com capturas, atalhos, ajustes e permissões. Instalação, atualizações e solução de problemas: [Todos os plugins](../../docs/plugins/pt-BR/README.md).
 
 ## Instalação
 
@@ -118,7 +113,7 @@ Sem Acessibilidade, escolher um item da área de transferência apenas o copia; 
 | `⌘1` – `⌘9` | Colar um dos nove primeiros itens |
 | `esc` | Fechar |
 
-Os atalhos dos plugins estão em [Plugins](#plugins).
+Os atalhos de cada plugin estão no guia dele (veja [Plugins](#plugins)).
 
 ## Privacidade
 

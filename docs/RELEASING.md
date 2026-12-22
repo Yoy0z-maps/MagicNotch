@@ -48,6 +48,7 @@ swift test --package-path Plugins   # 플러그인 로직 테스트
 ```bash
 ./scripts/update-strings.sh    # 새 문구를 Resources/Localizable.xcstrings에 넣는다 → 번역을 채운다
 ./scripts/screenshots.sh       # README 스크린샷 (10개 언어)
+python3 docs/plugins/generate.py  # 플러그인 안내 (설정 기본값·단축키를 바꿨다면 먼저 generate.py를 고친다)
 python3 docs/i18n/generate.py  # README 10개
 ```
 

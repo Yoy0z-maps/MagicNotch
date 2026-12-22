@@ -58,20 +58,15 @@ Die Bildschirmfotos zeigen Beispieldaten.
 
 Öffne **Plug-in-Store …** über das Menüleistensymbol, um Plug-ins zu suchen, Beschreibungen und Bildschirmfotos anzusehen, und klicke auf **Erweiterung installieren**. Du kannst sie auch unter **Einstellungen → Plug-ins** oder bei der Einrichtung installieren. Sie stammen aus den Releases dieses Projekts, sind vom Entwickler von Magic Notch signiert und aktualisieren sich ohne App-Update selbst.
 
-| Plug-in | Funktion | Kurzbefehle |
-|---|---|---|
-| **Fensteranordnung** | Ziehe ein Fenster an einen Bildschirmrand oder in eine Ecke oder nutze einen Kurzbefehl, um es auf Hälften, Viertel oder Drittel zu setzen, zu maximieren, zu zentrieren oder auf einen anderen Bildschirm zu schieben. | `⌃⌥` + Pfeile, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→` |
-| **Menüleiste aufräumen** | Versteckt Menüleistensymbole hinter einem Pfeil. Ziehe Symbole mit ⌘ links neben den Trennstrich und klicke auf den Pfeil, um sie aus- oder einzublenden. Die Notch öffnet sich nicht, während du Symbole ziehst. | — |
-| **Aufnahme** | Bereichs-, Fenster-, Vollbild- und Scroll-Aufnahmen; Aufnahmen über anderen Fenstern anheften; Pfeile, Nummern, Text, Markierung, Weichzeichnen und Schwärzen; Rand, Schatten und Hintergrund; Bildschirmaufnahme mit Systemton, Mikrofon, Webcam, Klicks und Tastatureingaben; MP4 oder GIF mit Zuschnitt; Text (OCR) und Farbpipette. Aufnahmen werden automatisch in einem Ordner deiner Wahl gesichert. | `⌥⇧3` Vollbild · `⌥⇧4` Bereich · `⌥⇧5` Fenster · `⌥⇧6` Scrollen · `⌥⇧7` Aufnehmen · `⌥⇧8` Text · `⌥⇧9` Farbe |
-| **Komprimieren** | Erstellt zips, die unter Windows sauber aufgehen (UTF-8-Namen, ohne .DS_Store und __MACOSX), entpackt Windows-zips mit koreanischen, japanischen oder chinesischen Namen ohne Zeichensalat und repariert Namen, die das Archivierungsprogramm schon zerstört hat. Entpackt auch 7z, rar, tar, gz, bz2, xz, iso, cab, lzh und passwortgeschützte zips. Dateien ins Fenster ziehen, in der Dateiablage rechtsklicken oder im Finder „Öffnen mit“ nutzen. | — |
-| **Magie** | Töne für Ereignisse wie das Anschließen des Ladegeräts, automatische Fensteranordnung per Doppelklatschen, wenn dein iPhone in die Nähe kommt oder per Handgeste, und ein Schalter, um den Ladeton stummzuschalten. | `⌃⌥⌘M` Klatscherkennung ein/aus |
+| Plug-in | Funktion |
+|---|---|
+| [**Fensteranordnung**](../../docs/plugins/de/windowsnap.md) | Fenster per Ziehen oder Tastenkürzel auf Hälften, Viertel oder Drittel setzen. |
+| [**Menüleiste aufräumen**](../../docs/plugins/de/menubartidy.md) | Selten genutzte Menüleistensymbole hinter einem Pfeil verstecken. |
+| [**Aufnahme**](../../docs/plugins/de/capture.md) | Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot. |
+| [**Komprimieren**](../../docs/plugins/de/compress.md) | Zips, die unter Windows sauber aufgehen, und Windows-Zips ohne Zeichensalat. |
+| [**Magie**](../../docs/plugins/de/magic.md) | Fenster per Klatschen, iPhone oder Handgeste anordnen und Töne für Ereignisse abspielen. |
 
-<p align="center">
-  <img src="../../docs/screenshots/de/capture.jpg" alt="Aufnahme-Editor: Pfeile, Nummern, Text, Markierung, Weichzeichnen und Schwärzen"><br>
-  <sub>Aufnahme-Editor: Pfeile, Nummern, Text, Markierung, Weichzeichnen und Schwärzen</sub>
-</p>
-
-Update von 0.x? Wenn du die eingebauten Magie-Funktionen genutzt hast, wird das Magie-Plug-in automatisch installiert. Macht ein Plug-in Probleme, halte beim Öffnen von Magic Notch ⌥ gedrückt, um ohne Plug-ins zu starten.
+Jede Anleitung erklärt die Bedienung mit Bildschirmfotos, Tastenkürzeln, Einstellungen und Berechtigungen. Installation, Updates und Fehlerbehebung: [Alle Plug-ins](../../docs/plugins/de/README.md).
 
 ## Installation
 
@@ -118,7 +113,7 @@ Ohne Bedienungshilfen wird ein gewählter Eintrag nur kopiert, und du setzt ihn 
 | `⌘1` – `⌘9` | Einen der ersten neun Einträge direkt einsetzen |
 | `esc` | Schließen |
 
-Kurzbefehle der Plug-ins stehen unter [Plug-ins](#plug-ins).
+Die Kurzbefehle der Plug-ins stehen in der jeweiligen Anleitung (siehe [Plug-ins](#plug-ins)).
 
 ## Datenschutz
 

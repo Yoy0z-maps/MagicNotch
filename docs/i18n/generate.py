@@ -6,6 +6,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
+# 플러그인 이름·한 줄 소개는 플러그인 안내 문서(docs/plugins)와 같은 자료에서 가져온다
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "plugins"))
+from plugindata import PLUGINS as PLUGIN_IDS, bundle as plugin_bundle, text as plugin_text  # noqa: E402
 REPO = "https://github.com/Yoy0z-maps/MagicNotch"
 DL = f"{REPO}/releases/latest/download/MagicNotch.dmg"
 REL = f"{REPO}/releases/latest"
@@ -98,18 +101,9 @@ T["en"] = dict(
     plugins_intro="Open **Plugin Store…** from the menu bar icon to search plugins, read about them and see screenshots, then click **Install Extension**. You can also install them in **Settings → Plugins** or during setup. They come from this project's releases, are signed by the Magic Notch developer, and update on their own without an app update.",
     th_plugin='Plugin',
     th_what='What it does',
-    th_keys='Shortcuts',
-    plugins_note='Updating from 0.x? If you used the built-in Magic features, the Magic plugin is installed for you. If a plugin causes trouble, hold ⌥ while opening Magic Notch to start without plugins.',
-    keys_note='Plugin shortcuts are listed under [Plugins](#plugins).',
+    keys_note="Plugin shortcuts are in each plugin's guide (see [Plugins](#plugins)).",
+    plugins_more='Each guide explains how to use the plugin, with screenshots, shortcuts, settings and permissions. Installing, updates and troubleshooting: [All plugins]({plugins_index}).',
     update_plugins='Plugins update separately, in the background.',
-    cap_capture='Capture editor: arrows, numbers, text, highlight, blur and redaction',
-    plugins=[
-        ('Window Snap', 'Drag a window to a screen edge or corner, or use a shortcut, to snap it to halves, quarters or thirds, maximize it, center it or move it to another display.', '`⌃⌥` + arrows, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→`'),
-        ('Menu Bar Tidy', 'Hides menu bar icons behind an arrow. ⌘-drag icons to the left of the divider, then click the arrow to hide or show them. The notch stays closed while you drag icons.', '—'),
-        ('Capture', 'Area, window, full-screen and scrolling captures; pin a capture on top of other windows; arrows, numbers, text, highlight, blur and redaction; padding, shadow and background; screen recording with system audio, microphone, webcam, clicks and keystrokes; MP4 or GIF with trimming; text (OCR) and color picker. Captures save automatically to a folder you choose.', '`⌥⇧3` full screen · `⌥⇧4` area · `⌥⇧5` window · `⌥⇧6` scrolling · `⌥⇧7` record · `⌥⇧8` text · `⌥⇧9` color'),
-        ('Compress', 'Makes zips that open cleanly on Windows (UTF-8 names, no .DS_Store or __MACOSX), extracts Windows zips with Korean, Japanese or Chinese names without garbled text, and fixes names that Archive Utility already garbled. Also extracts 7z, rar, tar, gz, bz2, xz, iso, cab, lzh and password-protected zips. Drop files on its window, right-click them in the file tray, or use Finder’s Open With.', '—'),
-        ('Magic', 'Sounds for events like plugging in a charger, automatic app-window layouts when you clap twice, bring your iPhone close or make a hand gesture, and a switch to mute the charging chime.', '`⌃⌥⌘M` clap detection on/off'),
-    ],
 )
 
 T["ko"] = dict(
@@ -183,18 +177,9 @@ T["ko"] = dict(
     plugins_intro='메뉴 막대 아이콘의 **플러그인 스토어…**에서 플러그인을 검색하고, 소개와 스크린샷을 본 뒤 **확장 프로그램 설치**를 누르세요. **설정 → 플러그인**이나 처음 실행할 때의 안내에서도 설치할 수 있습니다. 이 저장소의 릴리스에서 내려받고, Magic Notch 개발자가 서명한 것만 설치되며, 앱 업데이트 없이 따로 업데이트됩니다.',
     th_plugin='플러그인',
     th_what='하는 일',
-    th_keys='단축키',
-    plugins_note='0.x에서 업데이트했나요? 앱에 있던 매직 기능을 쓰고 있었다면 매직 플러그인이 자동으로 설치됩니다. 플러그인 때문에 문제가 생기면 ⌥ 키를 누른 채 Magic Notch를 실행하세요. 플러그인 없이 시작합니다.',
-    keys_note='플러그인 단축키는 [플러그인](#플러그인) 항목에 있습니다.',
+    keys_note='플러그인 단축키는 플러그인별 안내에 있습니다([플러그인](#플러그인) 참고).',
+    plugins_more='안내마다 사용법을 스크린샷, 단축키, 설정, 권한과 함께 자세히 설명합니다. 설치·업데이트·문제 해결은 [플러그인 전체 안내]({plugins_index})를 보세요.',
     update_plugins='플러그인은 앱과 따로 백그라운드에서 업데이트됩니다.',
-    cap_capture='캡처 편집기: 화살표, 번호, 텍스트, 형광펜, 흐리게, 가리기',
-    plugins=[
-        ('창 정렬', '창을 화면 가장자리나 모서리로 끌거나 단축키를 눌러 절반, 4분의 1, 3분의 1 크기로 맞추고, 최대화하거나 가운데로 옮기거나 다른 디스플레이로 보냅니다.', '`⌃⌥` + 화살표, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→`'),
-        ('메뉴 막대 정리', '메뉴 막대 아이콘을 화살표 뒤로 숨깁니다. ⌘를 누른 채 아이콘을 구분선 왼쪽으로 끌어 두고, 화살표를 눌러 숨기거나 보이게 합니다. 아이콘을 끄는 동안에는 노치가 펼쳐지지 않습니다.', '—'),
-        ('캡처', '영역·창·전체 화면·스크롤 캡처, 다른 창 위에 띄워 두는 고정, 화살표·번호·텍스트·형광펜·흐리게·가리기, 여백·그림자·배경, 시스템 소리·마이크·웹캠·클릭·키 입력을 담는 화면 녹화, MP4·GIF와 구간 자르기, 글자 인식(OCR)과 색상 추출. 캡처는 지정한 폴더에 자동으로 저장됩니다.', '`⌥⇧3` 전체 화면 · `⌥⇧4` 영역 · `⌥⇧5` 창 · `⌥⇧6` 스크롤 · `⌥⇧7` 녹화 · `⌥⇧8` 글자 · `⌥⇧9` 색상'),
-        ('압축', 'Windows에서도 이름이 깨지지 않는 zip을 만들고(UTF-8 이름, .DS_Store·__MACOSX 제외), Windows에서 만든 한국어·일본어·중국어 이름의 zip을 깨지지 않게 풀며, 압축 해제 유틸리티가 이미 깨뜨린 이름도 되돌립니다. 7z, rar, tar, gz, bz2, xz, iso, cab, lzh와 암호 걸린 zip도 풉니다. 압축 창에 끌어다 놓거나, 파일 트레이에서 오른쪽 클릭하거나, Finder의 다음으로 열기를 쓰세요.', '—'),
-        ('매직', '충전기 연결 같은 이벤트 사운드, 박수 두 번·iPhone 가까이 대기·손 제스처로 앱 창 자동 배치, 기본 충전음 끄기.', '`⌃⌥⌘M` 박수 감지 켜기/끄기'),
-    ],
 )
 
 T["ja"] = dict(
@@ -268,18 +253,9 @@ T["ja"] = dict(
     plugins_intro='メニューバーアイコンの **プラグインストア…** でプラグインを検索し、紹介とスクリーンショットを見てから **拡張機能をインストール** をクリックします。**設定 → プラグイン** や初回起動時のガイドからもインストールできます。このリポジトリのリリースから配布され、Magic Notch の開発元が署名したものだけがインストールされ、App とは別に自動でアップデートされます。',
     th_plugin='プラグイン',
     th_what='できること',
-    th_keys='ショートカット',
-    plugins_note='0.x からアップデートしましたか？App に内蔵されていたマジック機能を使っていた場合、マジックプラグインが自動でインストールされます。プラグインで問題が起きたときは、⌥ キーを押しながら Magic Notch を起動するとプラグインなしで起動します。',
-    keys_note='プラグインのショートカットは[プラグイン](#プラグイン)にあります。',
+    keys_note='プラグインのショートカットは各プラグインの案内にあります（[プラグイン](#プラグイン)を参照）。',
+    plugins_more='各案内では、使い方をスクリーンショット・ショートカット・設定・権限とあわせて詳しく説明しています。インストール、アップデート、トラブルの対処は[プラグインの案内トップ]({plugins_index})をご覧ください。',
     update_plugins='プラグインは App とは別に、バックグラウンドでアップデートされます。',
-    cap_capture='キャプチャエディタ: 矢印、番号、テキスト、ハイライト、ぼかし、塗りつぶし',
-    plugins=[
-        ('ウインドウ整列', 'ウインドウを画面の端や角にドラッグするか、ショートカットで半分・4分の1・3分の1に整列。最大化、中央へ移動、別のディスプレイへの移動もできます。', '`⌃⌥` + 矢印、`U` `I` `J` `K`、`D` `F` `G`、`E` `R` `T`、`↩`、`C`、`⌫` · `⌃⌥⌘` `←` `→`'),
-        ('メニューバー整理', 'メニューバーのアイコンを矢印の後ろに隠します。⌘ を押しながらアイコンを区切り線の左へドラッグし、矢印をクリックして表示・非表示を切り替えます。アイコンをドラッグしている間はノッチが開きません。', '—'),
-        ('キャプチャ', '範囲・ウインドウ・全画面・スクロールキャプチャ、ほかのウインドウの上に固定表示、矢印・番号・テキスト・ハイライト・ぼかし・塗りつぶし、余白・影・背景、システム音声・マイク・Web カメラ・クリック・キー入力を含む画面収録、MP4・GIF とトリミング、文字認識 (OCR) とカラーピッカー。キャプチャは指定したフォルダに自動保存されます。', '`⌥⇧3` 全画面 · `⌥⇧4` 範囲 · `⌥⇧5` ウインドウ · `⌥⇧6` スクロール · `⌥⇧7` 収録 · `⌥⇧8` 文字 · `⌥⇧9` カラー'),
-        ('圧縮', 'Windows でも名前が文字化けしない zip を作り(UTF-8 の名前、.DS_Store・__MACOSX を除外)、Windows で作られた日本語・中国語・韓国語の名前の zip を文字化けせずに展開し、アーカイブユーティリティで文字化けした名前も元に戻します。7z、rar、tar、gz、bz2、xz、iso、cab、lzh、パスワード付き zip も展開できます。圧縮ウインドウにドロップするか、ファイルトレイで右クリック、または Finder の「このアプリケーションで開く」を使います。', '—'),
-        ('マジック', '充電器の接続などのイベントサウンド、2回の拍手・iPhone の接近・手のジェスチャーによる App ウインドウの自動配置、充電音のミュート。', '`⌃⌥⌘M` 拍手検出のオン/オフ'),
-    ],
 )
 
 T["zh-Hans"] = dict(
@@ -353,18 +329,9 @@ T["zh-Hans"] = dict(
     plugins_intro='从菜单栏图标打开 **插件商店…**，搜索插件、查看介绍和截图，然后点按 **安装扩展**。也可以在 **设置 → 插件** 或首次启动的引导中安装。插件来自本项目的发布页面，只会安装由 Magic Notch 开发者签名的插件，并且无需更新 App 即可自动更新。',
     th_plugin='插件',
     th_what='功能',
-    th_keys='快捷键',
-    plugins_note='从 0.x 更新？如果你用过 App 内置的魔法功能，会自动为你安装魔法插件。如果插件导致问题，请按住 ⌥ 键启动 Magic Notch，它将不载入插件。',
-    keys_note='插件快捷键请见[插件](#插件)。',
+    keys_note='插件快捷键见各插件的说明（[插件](#插件)）。',
+    plugins_more='每篇说明都详细介绍用法，并附有截图、快捷键、设置和权限。安装、更新和故障排除请见[插件总览]({plugins_index})。',
     update_plugins='插件会在后台单独更新。',
-    cap_capture='截图编辑器：箭头、编号、文字、高亮、模糊、遮盖',
-    plugins=[
-        ('窗口排列', '将窗口拖到屏幕边缘或角落，或使用快捷键，将其排列为一半、四分之一或三分之一，也可以最大化、居中或移到另一台显示器。', '`⌃⌥` + 方向键、`U` `I` `J` `K`、`D` `F` `G`、`E` `R` `T`、`↩`、`C`、`⌫` · `⌃⌥⌘` `←` `→`'),
-        ('菜单栏整理', '把菜单栏图标藏在箭头后面。按住 ⌘ 将图标拖到分隔线左侧，点按箭头即可隐藏或显示。拖动图标时刘海不会展开。', '—'),
-        ('截图', '区域、窗口、全屏和滚动截图；将截图固定在其他窗口之上；箭头、编号、文字、高亮、模糊和遮盖；边距、阴影和背景；可录入系统声音、麦克风、摄像头、点按和按键的屏幕录制；MP4 或 GIF 及剪辑；文字识别 (OCR) 和取色器。截图会自动存储到你选择的文件夹。', '`⌥⇧3` 全屏 · `⌥⇧4` 区域 · `⌥⇧5` 窗口 · `⌥⇧6` 滚动 · `⌥⇧7` 录制 · `⌥⇧8` 文字 · `⌥⇧9` 颜色'),
-        ('压缩', '创建在 Windows 上名称不会乱码的 zip（UTF-8 名称，不含 .DS_Store 和 __MACOSX），正确解压在 Windows 上创建、含中文、日文或韩文名称的 zip，并修正归档实用工具已解压出的乱码名称。还能解压 7z、rar、tar、gz、bz2、xz、iso、cab、lzh 以及有密码的 zip。拖到压缩窗口、在文件托盘中右键点按，或使用访达的“打开方式”。', '—'),
-        ('魔法', '插入充电器等事件的提示音；拍两下手、iPhone 靠近或做手势时自动排列 App 窗口；关闭充电提示音。', '`⌃⌥⌘M` 打开/关闭拍手检测'),
-    ],
 )
 
 T["zh-Hant"] = dict(
@@ -438,18 +405,9 @@ T["zh-Hant"] = dict(
     plugins_intro='從選單列圖示打開 **外掛商店…**，搜尋外掛、查看介紹和截圖，然後點一下 **安裝延伸功能**。也可以在 **設定 → 外掛** 或首次啟動的引導中安裝。外掛來自本專案的發佈頁面，只會安裝由 Magic Notch 開發者簽署的外掛，並且無須更新 App 即可自動更新。',
     th_plugin='外掛',
     th_what='功能',
-    th_keys='快速鍵',
-    plugins_note='從 0.x 更新？如果你用過 App 內建的魔法功能，會自動為你安裝魔法外掛。若外掛導致問題，請按住 ⌥ 鍵啟動 Magic Notch，它將不載入外掛。',
-    keys_note='外掛快速鍵請見[外掛](#外掛)。',
+    keys_note='外掛快速鍵請見各外掛的說明（[外掛](#外掛)）。',
+    plugins_more='每篇說明都詳細介紹用法，並附有截圖、快速鍵、設定和權限。安裝、更新和疑難排解請見[外掛總覽]({plugins_index})。',
     update_plugins='外掛會在背景單獨更新。',
-    cap_capture='擷取編輯器：箭頭、編號、文字、螢光筆、模糊、遮蓋',
-    plugins=[
-        ('視窗排列', '將視窗拖到螢幕邊緣或角落，或使用快速鍵，將其排列為一半、四分之一或三分之一，也可以最大化、置中或移到另一台顯示器。', '`⌃⌥` + 方向鍵、`U` `I` `J` `K`、`D` `F` `G`、`E` `R` `T`、`↩`、`C`、`⌫` · `⌃⌥⌘` `←` `→`'),
-        ('選單列整理', '把選單列圖像藏在箭頭後面。按住 ⌘ 將圖像拖到分隔線左側，按一下箭頭即可隱藏或顯示。拖移圖像時瀏海不會展開。', '—'),
-        ('擷取', '範圍、視窗、全螢幕和捲動擷取；將擷取畫面釘選在其他視窗之上；箭頭、編號、文字、螢光筆、模糊和遮蓋；邊距、陰影和背景；可錄入系統聲音、麥克風、網路攝影機、按一下和按鍵的螢幕錄影；MP4 或 GIF 及剪輯；文字辨識 (OCR) 和顏色選擇器。擷取畫面會自動儲存到你選擇的檔案夾。', '`⌥⇧3` 全螢幕 · `⌥⇧4` 範圍 · `⌥⇧5` 視窗 · `⌥⇧6` 捲動 · `⌥⇧7` 錄影 · `⌥⇧8` 文字 · `⌥⇧9` 顏色'),
-        ('壓縮', '製作在 Windows 上名稱不會亂碼的 zip（UTF-8 名稱，不含 .DS_Store 和 __MACOSX），正確解壓縮在 Windows 上製作、含中文、日文或韓文名稱的 zip，並修正「封存工具程式」已解壓縮出的亂碼名稱。還能解壓縮 7z、rar、tar、gz、bz2、xz、iso、cab、lzh 以及有密碼的 zip。拖到壓縮視窗、在檔案托盤中按右鍵，或使用 Finder 的「打開檔案的應用程式」。', '—'),
-        ('魔法', '連接充電器等事件的提示音；拍兩下手、iPhone 靠近或做手勢時自動排列 App 視窗；關閉充電提示音。', '`⌃⌥⌘M` 開啟/關閉拍手偵測'),
-    ],
 )
 
 T["es"] = dict(
@@ -523,18 +481,9 @@ T["es"] = dict(
     plugins_intro='Abre **Tienda de plugins…** desde el icono de la barra de menús para buscar plugins, leer su descripción y ver capturas, y pulsa **Instalar extensión**. También puedes instalarlos en **Ajustes → Plugins** o durante la configuración inicial. Se descargan de las versiones de este proyecto, están firmados por el desarrollador de Magic Notch y se actualizan solos, sin actualizar la app.',
     th_plugin='Plugin',
     th_what='Qué hace',
-    th_keys='Atajos',
-    plugins_note='¿Vienes de la 0.x? Si usabas las funciones de Magia integradas, el plugin Magia se instala automáticamente. Si un plugin da problemas, mantén pulsada ⌥ al abrir Magic Notch para iniciarla sin plugins.',
-    keys_note='Los atajos de los plugins están en [Plugins](#plugins).',
+    keys_note='Los atajos de cada plugin están en su guía (ver [Plugins](#plugins)).',
+    plugins_more='Cada guía explica cómo usar el plugin, con capturas, atajos, ajustes y permisos. Instalación, actualizaciones y solución de problemas: [Todos los plugins]({plugins_index}).',
     update_plugins='Los plugins se actualizan por separado, en segundo plano.',
-    cap_capture='Editor de capturas: flechas, números, texto, resaltado, desenfoque y tachado',
-    plugins=[
-        ('Ajuste de ventanas', 'Arrastra una ventana a un borde o esquina de la pantalla, o usa un atajo, para ajustarla a mitades, cuartos o tercios, maximizarla, centrarla o pasarla a otra pantalla.', '`⌃⌥` + flechas, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→`'),
-        ('Ordenar barra de menús', 'Oculta iconos de la barra de menús tras una flecha. Arrastra con ⌘ los iconos a la izquierda del separador y haz clic en la flecha para ocultarlos o mostrarlos. El notch no se abre mientras arrastras iconos.', '—'),
-        ('Captura', 'Capturas de área, ventana, pantalla completa y con desplazamiento; fija una captura sobre otras ventanas; flechas, números, texto, resaltado, desenfoque y tachado; margen, sombra y fondo; grabación de pantalla con audio del sistema, micrófono, cámara web, clics y teclas; MP4 o GIF con recorte; texto (OCR) y cuentagotas. Las capturas se guardan solas en la carpeta que elijas.', '`⌥⇧3` pantalla completa · `⌥⇧4` área · `⌥⇧5` ventana · `⌥⇧6` desplazamiento · `⌥⇧7` grabar · `⌥⇧8` texto · `⌥⇧9` color'),
-        ('Comprimir', 'Crea zip que se abren bien en Windows (nombres UTF-8, sin .DS_Store ni __MACOSX), extrae zip de Windows con nombres en coreano, japonés o chino sin caracteres ilegibles y arregla los nombres que Utilidad de Archivo ya estropeó. También extrae 7z, rar, tar, gz, bz2, xz, iso, cab, lzh y zip con contraseña. Suelta archivos en su ventana, haz clic derecho en la bandeja o usa «Abrir con» en Finder.', '—'),
-        ('Magia', 'Sonidos para eventos como conectar el cargador, organización automática de ventanas con dos palmadas, al acercar tu iPhone o con un gesto de la mano, y un interruptor para silenciar el sonido de carga.', '`⌃⌥⌘M` activar/desactivar palmadas'),
-    ],
 )
 
 T["fr"] = dict(
@@ -608,18 +557,9 @@ T["fr"] = dict(
     plugins_intro='Ouvrez **Boutique de plug-ins…** depuis l’icône de la barre des menus pour chercher des plug-ins, lire leur présentation et voir des captures, puis cliquez sur **Installer l’extension**. Vous pouvez aussi les installer dans **Réglages → Plug-ins** ou pendant la configuration. Ils proviennent des versions de ce projet, sont signés par le développeur de Magic Notch et se mettent à jour seuls, sans mise à jour de l’app.',
     th_plugin='Plug-in',
     th_what='Fonction',
-    th_keys='Raccourcis',
-    plugins_note='Vous venez de la 0.x ? Si vous utilisiez les fonctions Magie intégrées, le plug-in Magie est installé pour vous. Si un plug-in pose problème, maintenez ⌥ en ouvrant Magic Notch pour démarrer sans plug-ins.',
-    keys_note='Les raccourcis des plug-ins figurent dans [Plug-ins](#plug-ins).',
+    keys_note='Les raccourcis de chaque plug-in figurent dans son guide (voir [Plug-ins](#plug-ins)).',
+    plugins_more='Chaque guide explique comment utiliser le plug-in, avec captures, raccourcis, réglages et autorisations. Installation, mises à jour et dépannage : [Tous les plug-ins]({plugins_index}).',
     update_plugins='Les plug-ins se mettent à jour séparément, en arrière-plan.',
-    cap_capture='Éditeur de captures : flèches, numéros, texte, surlignage, flou et masquage',
-    plugins=[
-        ('Ajustement des fenêtres', 'Faites glisser une fenêtre vers un bord ou un coin de l’écran, ou utilisez un raccourci, pour l’ajuster en moitiés, quarts ou tiers, l’agrandir, la centrer ou l’envoyer sur un autre écran.', '`⌃⌥` + flèches, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→`'),
-        ('Barre des menus épurée', 'Cache des icônes de la barre des menus derrière une flèche. Faites glisser les icônes avec ⌘ à gauche du séparateur, puis cliquez sur la flèche pour les masquer ou les afficher. L’encoche ne s’ouvre pas pendant que vous déplacez des icônes.', '—'),
-        ('Capture', 'Captures de zone, de fenêtre, de plein écran et défilantes ; épinglez une capture au-dessus des autres fenêtres ; flèches, numéros, texte, surlignage, flou et masquage ; marge, ombre et arrière-plan ; enregistrement de l’écran avec son du système, micro, webcam, clics et frappes ; MP4 ou GIF avec découpe ; texte (OCR) et pipette. Les captures s’enregistrent automatiquement dans le dossier de votre choix.', '`⌥⇧3` plein écran · `⌥⇧4` zone · `⌥⇧5` fenêtre · `⌥⇧6` défilante · `⌥⇧7` enregistrer · `⌥⇧8` texte · `⌥⇧9` couleur'),
-        ('Compression', 'Crée des zip qui s’ouvrent proprement sous Windows (noms UTF-8, sans .DS_Store ni __MACOSX), extrait les zip Windows aux noms coréens, japonais ou chinois sans caractères illisibles et répare les noms déjà abîmés par Utilitaire d’archive. Extrait aussi 7z, rar, tar, gz, bz2, xz, iso, cab, lzh et les zip protégés par mot de passe. Déposez des fichiers dans sa fenêtre, cliquez droit dans l’étagère ou utilisez « Ouvrir avec » dans le Finder.', '—'),
-        ('Magie', 'Sons pour des événements comme le branchement du chargeur, disposition automatique des fenêtres d’un double clap, en approchant votre iPhone ou d’un geste de la main, et un interrupteur pour couper le son de charge.', '`⌃⌥⌘M` activer/désactiver le clap'),
-    ],
 )
 
 T["de"] = dict(
@@ -693,18 +633,9 @@ T["de"] = dict(
     plugins_intro='Öffne **Plug-in-Store …** über das Menüleistensymbol, um Plug-ins zu suchen, Beschreibungen und Bildschirmfotos anzusehen, und klicke auf **Erweiterung installieren**. Du kannst sie auch unter **Einstellungen → Plug-ins** oder bei der Einrichtung installieren. Sie stammen aus den Releases dieses Projekts, sind vom Entwickler von Magic Notch signiert und aktualisieren sich ohne App-Update selbst.',
     th_plugin='Plug-in',
     th_what='Funktion',
-    th_keys='Kurzbefehle',
-    plugins_note='Update von 0.x? Wenn du die eingebauten Magie-Funktionen genutzt hast, wird das Magie-Plug-in automatisch installiert. Macht ein Plug-in Probleme, halte beim Öffnen von Magic Notch ⌥ gedrückt, um ohne Plug-ins zu starten.',
-    keys_note='Kurzbefehle der Plug-ins stehen unter [Plug-ins](#plug-ins).',
+    keys_note='Die Kurzbefehle der Plug-ins stehen in der jeweiligen Anleitung (siehe [Plug-ins](#plug-ins)).',
+    plugins_more='Jede Anleitung erklärt die Bedienung mit Bildschirmfotos, Tastenkürzeln, Einstellungen und Berechtigungen. Installation, Updates und Fehlerbehebung: [Alle Plug-ins]({plugins_index}).',
     update_plugins='Plug-ins werden separat im Hintergrund aktualisiert.',
-    cap_capture='Aufnahme-Editor: Pfeile, Nummern, Text, Markierung, Weichzeichnen und Schwärzen',
-    plugins=[
-        ('Fensteranordnung', 'Ziehe ein Fenster an einen Bildschirmrand oder in eine Ecke oder nutze einen Kurzbefehl, um es auf Hälften, Viertel oder Drittel zu setzen, zu maximieren, zu zentrieren oder auf einen anderen Bildschirm zu schieben.', '`⌃⌥` + Pfeile, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→`'),
-        ('Menüleiste aufräumen', 'Versteckt Menüleistensymbole hinter einem Pfeil. Ziehe Symbole mit ⌘ links neben den Trennstrich und klicke auf den Pfeil, um sie aus- oder einzublenden. Die Notch öffnet sich nicht, während du Symbole ziehst.', '—'),
-        ('Aufnahme', 'Bereichs-, Fenster-, Vollbild- und Scroll-Aufnahmen; Aufnahmen über anderen Fenstern anheften; Pfeile, Nummern, Text, Markierung, Weichzeichnen und Schwärzen; Rand, Schatten und Hintergrund; Bildschirmaufnahme mit Systemton, Mikrofon, Webcam, Klicks und Tastatureingaben; MP4 oder GIF mit Zuschnitt; Text (OCR) und Farbpipette. Aufnahmen werden automatisch in einem Ordner deiner Wahl gesichert.', '`⌥⇧3` Vollbild · `⌥⇧4` Bereich · `⌥⇧5` Fenster · `⌥⇧6` Scrollen · `⌥⇧7` Aufnehmen · `⌥⇧8` Text · `⌥⇧9` Farbe'),
-        ('Komprimieren', 'Erstellt zips, die unter Windows sauber aufgehen (UTF-8-Namen, ohne .DS_Store und __MACOSX), entpackt Windows-zips mit koreanischen, japanischen oder chinesischen Namen ohne Zeichensalat und repariert Namen, die das Archivierungsprogramm schon zerstört hat. Entpackt auch 7z, rar, tar, gz, bz2, xz, iso, cab, lzh und passwortgeschützte zips. Dateien ins Fenster ziehen, in der Dateiablage rechtsklicken oder im Finder „Öffnen mit“ nutzen.', '—'),
-        ('Magie', 'Töne für Ereignisse wie das Anschließen des Ladegeräts, automatische Fensteranordnung per Doppelklatschen, wenn dein iPhone in die Nähe kommt oder per Handgeste, und ein Schalter, um den Ladeton stummzuschalten.', '`⌃⌥⌘M` Klatscherkennung ein/aus'),
-    ],
 )
 
 T["pt-BR"] = dict(
@@ -778,18 +709,9 @@ T["pt-BR"] = dict(
     plugins_intro='Abra **Loja de plugins…** no ícone da barra de menus para buscar plugins, ler a descrição e ver capturas, e clique em **Instalar extensão**. Também é possível instalar em **Ajustes → Plugins** ou durante a configuração. Eles vêm das versões deste projeto, são assinados pelo desenvolvedor do Magic Notch e se atualizam sozinhos, sem atualizar o app.',
     th_plugin='Plugin',
     th_what='O que faz',
-    th_keys='Atalhos',
-    plugins_note='Atualizando da 0.x? Se você usava os recursos de Mágica embutidos, o plugin Mágica é instalado automaticamente. Se um plugin causar problemas, mantenha ⌥ pressionada ao abrir o Magic Notch para iniciar sem plugins.',
-    keys_note='Os atalhos dos plugins estão em [Plugins](#plugins).',
+    keys_note='Os atalhos de cada plugin estão no guia dele (veja [Plugins](#plugins)).',
+    plugins_more='Cada guia explica como usar o plugin, com capturas, atalhos, ajustes e permissões. Instalação, atualizações e solução de problemas: [Todos os plugins]({plugins_index}).',
     update_plugins='Os plugins se atualizam separadamente, em segundo plano.',
-    cap_capture='Editor de capturas: setas, números, texto, destaque, desfoque e tarja',
-    plugins=[
-        ('Ajuste de janelas', 'Arraste uma janela para uma borda ou canto da tela, ou use um atalho, para ajustá-la em metades, quartos ou terços, maximizar, centralizar ou levá-la para outra tela.', '`⌃⌥` + setas, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→`'),
-        ('Organizar barra de menus', 'Esconde ícones da barra de menus atrás de uma seta. Arraste ícones com ⌘ para a esquerda do divisor e clique na seta para escondê-los ou mostrá-los. O notch não abre enquanto você arrasta ícones.', '—'),
-        ('Captura', 'Capturas de área, janela, tela inteira e com rolagem; fixe uma captura sobre outras janelas; setas, números, texto, destaque, desfoque e tarja; margem, sombra e fundo; gravação de tela com áudio do sistema, microfone, webcam, cliques e teclas; MP4 ou GIF com corte; texto (OCR) e conta-gotas. As capturas são salvas automaticamente na pasta que você escolher.', '`⌥⇧3` tela inteira · `⌥⇧4` área · `⌥⇧5` janela · `⌥⇧6` rolagem · `⌥⇧7` gravar · `⌥⇧8` texto · `⌥⇧9` cor'),
-        ('Compactar', 'Cria zips que abrem certinho no Windows (nomes UTF-8, sem .DS_Store nem __MACOSX), extrai zips do Windows com nomes em coreano, japonês ou chinês sem caracteres quebrados e conserta nomes que o Utilitário de Compactação já estragou. Também extrai 7z, rar, tar, gz, bz2, xz, iso, cab, lzh e zips com senha. Solte arquivos na janela, clique com o botão direito na bandeja ou use “Abrir com” no Finder.', '—'),
-        ('Mágica', 'Sons para eventos como conectar o carregador, organização automática das janelas com duas palmas, ao aproximar o iPhone ou com um gesto, e uma opção para silenciar o som de carregamento.', '`⌃⌥⌘M` ativar/desativar palmas'),
-    ],
 )
 
 T["ru"] = dict(
@@ -863,18 +785,9 @@ T["ru"] = dict(
     plugins_intro='Откройте **Магазин плагинов…** из значка в строке меню, найдите плагин, прочитайте описание, посмотрите снимки экрана и нажмите **Установить расширение**. Установить их можно и в **Настройках → Плагины** или при первой настройке. Они берутся из релизов этого проекта, подписаны разработчиком Magic Notch и обновляются сами, без обновления приложения.',
     th_plugin='Плагин',
     th_what='Что делает',
-    th_keys='Сочетания клавиш',
-    plugins_note='Обновились с 0.x? Если вы пользовались встроенной Магией, плагин «Магия» установится автоматически. Если плагин мешает, удерживайте ⌥ при запуске Magic Notch — приложение запустится без плагинов.',
-    keys_note='Сочетания клавиш плагинов — в разделе [Плагины](#плагины).',
+    keys_note='Сочетания клавиш плагинов — в руководстве к каждому плагину (см. [Плагины](#плагины)).',
+    plugins_more='В каждом руководстве — как пользоваться плагином, снимки экрана, сочетания клавиш, настройки и разрешения. Установка, обновления и решение проблем: [Все плагины]({plugins_index}).',
     update_plugins='Плагины обновляются отдельно, в фоне.',
-    cap_capture='Редактор снимков: стрелки, номера, текст, выделение, размытие и закрашивание',
-    plugins=[
-        ('Упорядочивание окон', 'Перетащите окно к краю или в угол экрана либо нажмите сочетание клавиш, чтобы разместить его на половине, четверти или трети экрана, развернуть, поставить по центру или перенести на другой дисплей.', '`⌃⌥` + стрелки, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→`'),
-        ('Порядок в строке меню', 'Прячет значки строки меню за стрелкой. Перетащите значки с ⌘ левее разделителя и нажимайте стрелку, чтобы скрыть или показать их. Пока вы перетаскиваете значки, вырез не раскрывается.', '—'),
-        ('Снимки', 'Снимки области, окна, всего экрана и с прокруткой; закрепление снимка поверх окон; стрелки, номера, текст, выделение, размытие и закрашивание; поля, тень и фон; запись экрана со звуком системы, микрофоном, веб-камерой, щелчками и нажатиями клавиш; MP4 или GIF с обрезкой; распознавание текста (OCR) и пипетка. Снимки автоматически сохраняются в выбранную папку.', '`⌥⇧3` весь экран · `⌥⇧4` область · `⌥⇧5` окно · `⌥⇧6` прокрутка · `⌥⇧7` запись · `⌥⇧8` текст · `⌥⇧9` цвет'),
-        ('Архиватор', 'Создаёт zip, которые без проблем открываются в Windows (имена в UTF-8, без .DS_Store и __MACOSX), распаковывает zip из Windows с корейскими, японскими или китайскими именами без «кракозябр» и чинит имена, уже испорченные Утилитой архивов. Также распаковывает 7z, rar, tar, gz, bz2, xz, iso, cab, lzh и zip с паролем. Перетащите файлы в его окно, щёлкните правой кнопкой на полке или выберите «Открыть в программе» в Finder.', '—'),
-        ('Магия', 'Звуки событий, например подключения зарядки, автоматическая расстановка окон двойным хлопком, приближением iPhone или жестом руки, и выключение звука зарядки.', '`⌃⌥⌘M` вкл./выкл. распознавание хлопков'),
-    ],
 )
 
 
@@ -947,10 +860,13 @@ def build(code, path):
     for name, key in [("clipboard", "cap_clipboard"), ("activities", "cap_activities"),
                       ("music-only", "cap_music"), ("island-tray", "cap_island")]:
         lines += [figure(name, t[key]), ""]
+    guides = f"{up}docs/plugins/{code}"
     lines += [f"## {t['h_plugins']}", "", t["plugins_intro"], "",
-              f"| {t['th_plugin']} | {t['th_what']} | {t['th_keys']} |", "|---|---|---|"]
-    lines += [f"| **{name}** | {what} | {keys} |" for name, what, keys in t["plugins"]]
-    lines += ["", figure("capture", t["cap_capture"]), "", t["plugins_note"], ""]
+              f"| {t['th_plugin']} | {t['th_what']} |", "|---|---|"]
+    for pid in PLUGIN_IDS:
+        name = plugin_bundle(ROOT, pid).name(code)
+        lines.append(f"| [**{name}**]({guides}/{pid}.md) | {plugin_text(ROOT, code)['plugins'][pid]['one']} |")
+    lines += ["", t["plugins_more"].format(plugins_index=f"{guides}/README.md"), ""]
     lines += [f"## {t['h_install']}", ""]
     lines += [f"{i}. {step.format(**fmt)}" for i, step in enumerate(t["install"], 1)]
     lines += ["", f"> {t['note']}", "", f"### {t['h_update']}", "", t["update"].format(**fmt) + " " + t["update_plugins"], ""]
@@ -972,7 +888,6 @@ def build(code, path):
 
 for code, _, path in LANGS:
     assert len(T[code]["features"]) == 8 and len(T[code]["keys"]) == 6 and len(T[code]["perms"]) == 6, code
-    assert len(T[code]["plugins"]) == 5, code
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(build(code, path))

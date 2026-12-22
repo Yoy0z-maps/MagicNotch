@@ -1,0 +1,35 @@
+<p align="center"><a href="../en/README.md">English</a> · <a href="../ko/README.md">한국어</a> · <a href="../ja/README.md">日本語</a> · <a href="../zh-Hans/README.md">简体中文</a> · <a href="../zh-Hant/README.md">繁體中文</a> · <a href="../es/README.md">Español</a> · <b>Français</b> · <a href="../de/README.md">Deutsch</a> · <a href="../pt-BR/README.md">Português</a> · <a href="../ru/README.md">Русский</a></p>
+
+# Plug-ins de Magic Notch
+
+Les plug-ins ajoutent des fonctions à Magic Notch. Installez seulement ceux qui vous intéressent depuis la Boutique de plug-ins, sans mettre à jour l’app. Chaque guide explique ce que fait le plug-in, avec des captures, des raccourcis et des réglages.
+
+| Plug-in | Ce qu’il fait |
+|---|---|
+| [Ajustement des fenêtres](windowsnap.md) | Placez les fenêtres en moitiés, quarts ou tiers en les glissant ou avec un raccourci. |
+| [Barre des menus épurée](menubartidy.md) | Rangez derrière une flèche les icônes de la barre des menus dont vous vous servez peu. |
+| [Capture](capture.md) | Captures d’écran, annotations et enregistrement de l’écran, façon CleanShot. |
+| [Compression](compress.md) | Des zip qui s’ouvrent proprement sous Windows, et des zip Windows sans noms illisibles. |
+| [Magie](magic.md) | Placez les fenêtres d’un claquement de mains, avec votre iPhone ou d’un geste, et jouez des sons lors d’événements. |
+
+## Installer un plug-in
+
+1. Cliquez sur la baguette magique dans la barre des menus et choisissez **Boutique de plug-ins…**.
+2. Choisissez un plug-in, ou cherchez par nom ou par ce que vous voulez faire (par exemple « zip » ou « capture »). Chaque plug-in a une description et des captures.
+3. Cliquez sur **Installer l’extension**. Le plug-in s’active aussitôt. Certains demandent une autorisation à la première utilisation.
+
+Pour désactiver un plug-in, ouvrir ses réglages ou le retirer, utilisez la Boutique de plug-ins ou **Réglages → Plug-ins**. Les réglages de chaque plug-in apparaissent dans la barre latérale des Réglages, sous son nom.
+
+## Mises à jour
+
+Magic Notch vérifie les mises à jour des plug-ins une fois par jour et les télécharge en arrière-plan (désactivable dans Réglages → Plug-ins). Une mise à jour téléchargée s’applique à la prochaine ouverture de Magic Notch. Seuls les plug-ins signés par le développeur de Magic Notch sont installés, après vérification.
+
+## En cas de problème
+
+- Maintenez ⌥ (Option) en ouvrant Magic Notch pour démarrer sans aucun plug-in. Désactivez ou retirez ensuite le plug-in dans Réglages → Plug-ins.
+- Si Magic Notch se ferme pendant le chargement d’un plug-in, ce plug-in est désactivé automatiquement à la prochaine ouverture et l’encoche vous indique lequel.
+- Vous venez de la 0.x ? Si vous utilisiez les fonctions Magie intégrées, le plug-in Magie est installé pour vous, avec vos réglages.
+
+---
+
+[README de Magic Notch](../../../docs/i18n/README.fr.md)

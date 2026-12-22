@@ -58,6 +58,28 @@ Xcode에서 작업하려면 `Package.swift`를 엽니다.
 
 `README.md`(영어)와 `docs/i18n/README.<언어>.md`는 `docs/i18n/generate.py`가 만듭니다. 내용을 바꿀 때는 md 파일이 아니라 이 스크립트의 문장을 고친 뒤 `python3 docs/i18n/generate.py`를 실행합니다.
 
+README의 플러그인 항목은 플러그인 이름(안내 문서 링크)과 한 줄 소개만 보여 줍니다. 자세한 설명은 플러그인 안내 문서에 있습니다.
+
+### 플러그인 안내 문서 (10개 언어)
+
+`docs/plugins/<언어>/<플러그인 ID>.md`(플러그인마다 하나)와 `docs/plugins/<언어>/README.md`(목록·설치·업데이트·문제 해결)는 `docs/plugins/generate.py`가 만듭니다. 고친 뒤에는 두 스크립트를 모두 실행합니다.
+
+```bash
+python3 docs/plugins/generate.py   # 플러그인 안내 60개
+python3 docs/i18n/generate.py      # README 10개 (플러그인 이름·한 줄 소개를 같은 자료에서 가져옴)
+```
+
+| 내용 | 가져오는 곳 |
+|---|---|
+| 플러그인 이름 | `Plugins/Bundles/<이름>/InfoPlist.xcstrings`의 `CFBundleDisplayName` |
+| 소개 글, 스크린샷과 설명 | `Plugins/Bundles/<이름>/Store/store.json`, `Store/*.jpg` (스토어와 같은 것) |
+| 단축키·설정 이름 | `Plugins/Bundles/<이름>/Localizable.xcstrings` (앱 화면과 같은 말) |
+| 단축키 목록, 설정 기본값 | `docs/plugins/generate.py`의 `KEYS`, `SETTINGS`. 코드의 기본값을 바꾸면 여기도 고칩니다 |
+| 한 줄 소개, 사용법, 권한, 알아 두면 좋은 점 | `docs/plugins/text/<언어>.py` |
+
+- 캡처의 편집기 그림은 스토어 이미지(영어 화면) 대신 언어별 README 스크린샷(`docs/screenshots/<언어>/capture.jpg`)을 씁니다 (`REPLACED_SHOTS`).
+- 카탈로그에 없는 문구를 쓰면 스크립트가 어느 키인지 알려 주며 멈춥니다.
+
 플러그인 문구는 각 플러그인의 `Plugins/Bundles/<이름>/Localizable.xcstrings`(화면)와 `InfoPlist.xcstrings`(이름·설명)에 있습니다. 코드에서는 `String(localized:)` 대신 `L("…")`을 씁니다. 플러그인 번들에서 문구를 찾기 때문입니다.
 
 ### UI 스냅샷 (디버그 빌드 전용)
@@ -244,7 +266,8 @@ xcrun notarytool store-credentials "MagicNotch" \
 2. `@objc(<클래스>) final class …: NSObject, MagicNotchPlugin`을 만들고, `Plugins/Bundles/<이름>/Info.plist`에 `NSPrincipalClass`로 적습니다.
 3. `plugins.sh`의 플러그인 목록과 카탈로그 순서에 추가합니다.
 4. `Plugins/Bundles/<이름>/Store/store.json`에 스토어 소개를 쓰고, `scripts/store-art.sh`(또는 직접 만든 그림)로 `Store/*.jpg`를 넣습니다.
-5. `./plugins.sh && …/MagicNotch --plugin-check build/plugins`로 확인합니다.
+5. 안내 문서: `docs/plugins/plugindata.py`의 `PLUGINS`에 추가하고, `docs/plugins/generate.py`의 `KEYS`·`SETTINGS`와 `docs/plugins/text/<언어>.py` 10개에 내용을 쓴 뒤 두 생성 스크립트를 실행합니다. README 표에 자동으로 들어갑니다.
+6. `./plugins.sh && …/MagicNotch --plugin-check build/plugins`로 확인합니다.
 
 ## 구조
 

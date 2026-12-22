@@ -1,0 +1,180 @@
+# Magic Notch 플러그인 안내 문서를 언어별로 만든다.
+#   python3 docs/plugins/generate.py
+# docs/plugins/<언어>/README.md(플러그인 목록·설치·문제 해결)와 docs/plugins/<언어>/<플러그인 ID>.md를 다시 쓴다.
+# 이름·한 줄 소개·스토어 소개·스크린샷 설명은 플러그인 번들(Plugins/Bundles/<이름>/)에서,
+# 단축키·설정 이름은 플러그인 문구 카탈로그(Localizable.xcstrings)에서 가져온다. 사용법 같은 문장은 text/<언어>.py에 있다.
+import json
+import plistlib
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parents[1]
+sys.path.insert(0, str(HERE))
+from plugindata import LANGS, PLUGINS, README_PATH, text, bundle  # noqa: E402
+
+ON, OFF = True, False
+
+# 단축키 (키, 카탈로그 키 또는 ("text", 이름))
+KEYS = {
+    "windowsnap": [
+        ("⌃⌥←", "왼쪽 절반"), ("⌃⌥→", "오른쪽 절반"), ("⌃⌥↑", "위쪽 절반"), ("⌃⌥↓", "아래쪽 절반"),
+        ("⌃⌥U", "왼쪽 위"), ("⌃⌥I", "오른쪽 위"), ("⌃⌥J", "왼쪽 아래"), ("⌃⌥K", "오른쪽 아래"),
+        ("⌃⌥D", "왼쪽 3분의 1"), ("⌃⌥F", "가운데 3분의 1"), ("⌃⌥G", "오른쪽 3분의 1"),
+        ("⌃⌥E", "왼쪽 3분의 2"), ("⌃⌥R", "가운데 3분의 2"), ("⌃⌥T", "오른쪽 3분의 2"),
+        ("⌃⌥↩", "최대화"), ("⌃⌥C", "가운데로"), ("⌃⌥⌫", "원래대로"),
+        ("⌃⌥⌘←", "이전 디스플레이"), ("⌃⌥⌘→", "다음 디스플레이"),
+    ],
+    "capture": [
+        ("⌥⇧3", "전체 화면 캡처"), ("⌥⇧4", "영역 캡처"), ("⌥⇧5", "창 캡처"), ("⌥⇧6", "스크롤 캡처"),
+        ("⌥⇧7", "화면 녹화"), ("⌥⇧8", "글자 인식 (OCR)"), ("⌥⇧9", "색상 추출"),
+    ],
+    "magic": [("⌃⌥⌘M", ("text", "clap_toggle"))],
+}
+
+# 설정 (이름, 기본값). 이름은 카탈로그 키, (구역, 키) 또는 ("text", 이름). 기본값은 켬/끔, ("cat", 키), ("lit", 글자), ("text", 이름), ("fmt", 키, 값)
+SETTINGS = {
+    "windowsnap": [("키보드 단축키로 창 정렬", ON), ("창을 화면 가장자리로 끌어 정렬", ON)],
+    "menubartidy": [("자동으로 다시 숨기기", ("fmt", "%lld초 뒤", 10))],
+    "capture": [
+        ("키보드 단축키 사용", ON),
+        (("캡처한 뒤", "클립보드에 복사"), ON),
+        (("캡처한 뒤", "저장 폴더에 자동으로 저장"), ON),
+        (("캡처한 뒤", ("text", "save_folder")), ("text", "desktop")),
+        (("캡처한 뒤", "빠른 미리보기 띄우기"), ON),
+        (("캡처한 뒤", "캡처하자마자 편집기 열기"), OFF),
+        (("캡처한 뒤", "셔터 소리"), ON),
+        (("캡처한 뒤", "이미지 형식"), ("lit", "PNG")),
+        (("캡처한 뒤", "창 캡처에 그림자 넣기"), ON),
+        (("화면 녹화", "형식"), ("lit", "MP4")),
+        (("화면 녹화", "초당 프레임"), ("lit", "30")),
+        (("화면 녹화", "시스템 소리 녹음"), ON),
+        (("화면 녹화", "마이크 녹음"), OFF),
+        (("화면 녹화", "웹캠 함께 녹화"), OFF),
+        (("화면 녹화", "마우스 포인터 보이기"), ON),
+        (("화면 녹화", "클릭 표시"), ON),
+        (("화면 녹화", "키 입력 표시"), OFF),
+        (("화면 녹화", "시작 전 3초 카운트다운"), ON),
+    ],
+    "compress": [
+        (("압축하기", "파일 이름 인코딩"), ("cat", "UTF-8 (권장)")),
+        (("압축하기", "Mac 전용 파일 빼기 (.DS_Store, __MACOSX, ._파일)"), ON),
+        (("압축하기", "한글 자모 합치기 (NFC)"), ON),
+        (("압축하기", "Windows에서 못 쓰는 글자 바꾸기 (: ? * 등)"), ON),
+        (("압축하기", "사진·동영상처럼 이미 압축된 파일은 그대로 담기"), ON),
+        (("압축 풀기", "이름 인코딩"), ("cat", "자동으로 알아내기")),
+        (("압축 풀기", "Mac 전용 파일 빼기 (.DS_Store, __MACOSX, ._파일)"), ON),
+        (("압축 풀기", "다 풀면 압축 파일을 휴지통으로"), OFF),
+        (("저장 위치", "만든 파일 두기"), ("cat", "원래 파일 옆")),
+        (("저장 위치", "끝나면 Finder에서 보기"), ON),
+    ],
+    "magic": [
+        (("사운드", "이벤트 사운드 사용"), OFF),
+        (("사운드", "macOS 기본 충전음 끄기 (이 앱 소리만 재생)"), OFF),
+        (("앱 배치", "앱 창 배치 사용"), OFF),
+        (("앱 배치", "박수 2번으로 앱 배치 트리거"), ON),
+        (("앱 배치", "카메라: 양손을 모았다가 벌리면 앱 배치"), OFF),
+        (("근접 감지", "등록된 기기가 근처에 오면 화면 깨우기 + 앱 배치"), OFF),
+    ],
+}
+
+
+COLON = {"ja": "：", "zh-Hans": "：", "zh-Hant": "："}
+
+# 설정 이름을 문장 안에서 인용할 때 쓰는 따옴표
+QUOTES = {"ja": ("「", "」"), "zh-Hant": ("「", "」"), "fr": ("« ", " »"), "ru": ("«", "»"), "de": ("„", "“")}
+
+# 언어별 스크린샷(extra_shots)이 대신하는 스토어 이미지. 스토어 이미지는 영어 화면이라 같은 장면이면 언어별 것을 보여 준다.
+REPLACED_SHOTS = {"capture": ("1-editor.jpg",)}
+
+
+def langbar(code, filename):
+    parts = []
+    for other, name in LANGS:
+        parts.append(f"<b>{name}</b>" if other == code else f'<a href="../{other}/{filename}">{name}</a>')
+    return '<p align="center">' + " · ".join(parts) + "</p>"
+
+
+def readme_link(code):
+    # docs/plugins/<언어>/ 에서 그 언어의 README까지
+    return "../../../" + README_PATH[code]
+
+
+def figure(src, caption):
+    return f'<p align="center">\n  <img src="{src}" alt="{caption}"><br>\n  <sub>{caption}</sub>\n</p>'
+
+
+def build_plugin(code, pid):
+    t, p, b = text(ROOT, code), text(ROOT, code)["plugins"][pid], bundle(ROOT, pid)
+    name = b.name(code)
+
+    def cat(key):
+        return b.string(key, code) if not isinstance(key, tuple) else t["ui"][key[1]]
+
+    def label(item):
+        if isinstance(item, tuple) and len(item) == 2 and not (item[0] == "text"):
+            return f"{cat(item[0])} › {cat(item[1])}"
+        return cat(item)
+
+    def default(value):
+        if value is True: return t["ui"]["on"]
+        if value is False: return t["ui"]["off"]
+        kind = value[0]
+        if kind == "cat": return b.string(value[1], code)
+        if kind == "lit": return value[1]
+        if kind == "text": return t["ui"][value[1]]
+        if kind == "fmt": return b.string(value[1], code).replace("%lld", str(value[2]))
+        raise ValueError(value)
+
+    ui = t["ui"]
+    open_q, close_q = QUOTES.get(code, ("“", "”"))
+    chime = open_q + b.string("macOS 기본 충전음 끄기 (이 앱 소리만 재생)", code) + close_q if pid == "magic" else ""
+    p = {k: ([x.replace("{chime}", chime) for x in v] if isinstance(v, list) and k != "extra_shots" else
+             v.replace("{chime}", chime) if isinstance(v, str) else v) for k, v in p.items()}
+    lines = [langbar(code, f"{pid}.md"), "", f"# {name}", "", f"**{p['one']}**", "",
+             "> " + ui["install_line"].format(name=name), "", b.description(code), ""]
+    lines += [f"## {ui['h_shots']}", ""]
+    for src, caption in p.get("extra_shots", []):
+        lines += [figure(src.format(code=code), caption), ""]
+    for file, caption in b.screenshots(code):
+        if file in REPLACED_SHOTS.get(pid, ()):
+            continue
+        lines += [figure(f"../../../Plugins/Bundles/{b.folder}/Store/{file}", caption), ""]
+    lines += [f"## {ui['h_how']}", ""] + [f"{i}. {s}" for i, s in enumerate(p["steps"], 1)] + [""]
+    if pid in KEYS:
+        lines += [f"## {ui['h_keys']}", "", f"| {ui['th_key']} | {ui['th_action']} |", "|---|---|"]
+        lines += [f"| `{k}` | {cat(a)} |" for k, a in KEYS[pid]] + [""]
+        if p.get("keys_note"): lines += [p["keys_note"], ""]
+    lines += [f"## {ui['h_settings']}", "", ui["settings_intro"].format(name=name), "",
+              f"| {ui['th_setting']} | {ui['th_default']} |", "|---|---|"]
+    lines += [f"| {label(n)} | {default(v)} |" for n, v in SETTINGS[pid]] + [""]
+    lines += [f"## {ui['h_perms']}", "", p["perms"], ""]
+    lines += [f"## {ui['h_notes']}", ""] + [f"- {n}" for n in p["notes"]] + [""]
+    others = [f"[{bundle(ROOT, o).name(code)}]({o}.md)" for o in PLUGINS if o != pid]
+    lines += ["---", "", ui["others"] + COLON.get(code, ": ") + " · ".join(others), "",
+              f"[{ui['all_plugins']}](README.md) · [{ui['back']}]({readme_link(code)})", ""]
+    return "\n".join(lines)
+
+
+def build_index(code):
+    t = text(ROOT, code)
+    ui, idx = t["ui"], t["index"]
+    lines = [langbar(code, "README.md"), "", f"# {idx['title']}", "", idx["intro"], "",
+             f"| {ui['th_plugin']} | {ui['th_what']} |", "|---|---|"]
+    for pid in PLUGINS:
+        lines.append(f"| [{bundle(ROOT, pid).name(code)}]({pid}.md) | {t['plugins'][pid]['one']} |")
+    lines += ["", f"## {idx['h_install']}", ""] + [f"{i}. {s}" for i, s in enumerate(idx["install"], 1)]
+    lines += ["", idx["manage"], "", f"## {idx['h_updates']}", "", idx["updates"], ""]
+    lines += [f"## {idx['h_trouble']}", ""] + [f"- {s}" for s in idx["trouble"]]
+    lines += ["", "---", "", f"[{ui['back']}]({readme_link(code)})", ""]
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    for code, _ in LANGS:
+        folder = ROOT / "docs/plugins" / code
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "README.md").write_text(build_index(code))
+        for pid in PLUGINS:
+            (folder / f"{pid}.md").write_text(build_plugin(code, pid))
+        print("wrote docs/plugins/" + code)

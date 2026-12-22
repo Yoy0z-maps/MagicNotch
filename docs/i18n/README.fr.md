@@ -58,20 +58,15 @@ Les captures utilisent des données d’exemple.
 
 Ouvrez **Boutique de plug-ins…** depuis l’icône de la barre des menus pour chercher des plug-ins, lire leur présentation et voir des captures, puis cliquez sur **Installer l’extension**. Vous pouvez aussi les installer dans **Réglages → Plug-ins** ou pendant la configuration. Ils proviennent des versions de ce projet, sont signés par le développeur de Magic Notch et se mettent à jour seuls, sans mise à jour de l’app.
 
-| Plug-in | Fonction | Raccourcis |
-|---|---|---|
-| **Ajustement des fenêtres** | Faites glisser une fenêtre vers un bord ou un coin de l’écran, ou utilisez un raccourci, pour l’ajuster en moitiés, quarts ou tiers, l’agrandir, la centrer ou l’envoyer sur un autre écran. | `⌃⌥` + flèches, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→` |
-| **Barre des menus épurée** | Cache des icônes de la barre des menus derrière une flèche. Faites glisser les icônes avec ⌘ à gauche du séparateur, puis cliquez sur la flèche pour les masquer ou les afficher. L’encoche ne s’ouvre pas pendant que vous déplacez des icônes. | — |
-| **Capture** | Captures de zone, de fenêtre, de plein écran et défilantes ; épinglez une capture au-dessus des autres fenêtres ; flèches, numéros, texte, surlignage, flou et masquage ; marge, ombre et arrière-plan ; enregistrement de l’écran avec son du système, micro, webcam, clics et frappes ; MP4 ou GIF avec découpe ; texte (OCR) et pipette. Les captures s’enregistrent automatiquement dans le dossier de votre choix. | `⌥⇧3` plein écran · `⌥⇧4` zone · `⌥⇧5` fenêtre · `⌥⇧6` défilante · `⌥⇧7` enregistrer · `⌥⇧8` texte · `⌥⇧9` couleur |
-| **Compression** | Crée des zip qui s’ouvrent proprement sous Windows (noms UTF-8, sans .DS_Store ni __MACOSX), extrait les zip Windows aux noms coréens, japonais ou chinois sans caractères illisibles et répare les noms déjà abîmés par Utilitaire d’archive. Extrait aussi 7z, rar, tar, gz, bz2, xz, iso, cab, lzh et les zip protégés par mot de passe. Déposez des fichiers dans sa fenêtre, cliquez droit dans l’étagère ou utilisez « Ouvrir avec » dans le Finder. | — |
-| **Magie** | Sons pour des événements comme le branchement du chargeur, disposition automatique des fenêtres d’un double clap, en approchant votre iPhone ou d’un geste de la main, et un interrupteur pour couper le son de charge. | `⌃⌥⌘M` activer/désactiver le clap |
+| Plug-in | Fonction |
+|---|---|
+| [**Ajustement des fenêtres**](../../docs/plugins/fr/windowsnap.md) | Placez les fenêtres en moitiés, quarts ou tiers en les glissant ou avec un raccourci. |
+| [**Barre des menus épurée**](../../docs/plugins/fr/menubartidy.md) | Rangez derrière une flèche les icônes de la barre des menus dont vous vous servez peu. |
+| [**Capture**](../../docs/plugins/fr/capture.md) | Captures d’écran, annotations et enregistrement de l’écran, façon CleanShot. |
+| [**Compression**](../../docs/plugins/fr/compress.md) | Des zip qui s’ouvrent proprement sous Windows, et des zip Windows sans noms illisibles. |
+| [**Magie**](../../docs/plugins/fr/magic.md) | Placez les fenêtres d’un claquement de mains, avec votre iPhone ou d’un geste, et jouez des sons lors d’événements. |
 
-<p align="center">
-  <img src="../../docs/screenshots/fr/capture.jpg" alt="Éditeur de captures : flèches, numéros, texte, surlignage, flou et masquage"><br>
-  <sub>Éditeur de captures : flèches, numéros, texte, surlignage, flou et masquage</sub>
-</p>
-
-Vous venez de la 0.x ? Si vous utilisiez les fonctions Magie intégrées, le plug-in Magie est installé pour vous. Si un plug-in pose problème, maintenez ⌥ en ouvrant Magic Notch pour démarrer sans plug-ins.
+Chaque guide explique comment utiliser le plug-in, avec captures, raccourcis, réglages et autorisations. Installation, mises à jour et dépannage : [Tous les plug-ins](../../docs/plugins/fr/README.md).
 
 ## Installation
 
@@ -118,7 +113,7 @@ Sans Accessibilité, choisir un élément du presse-papiers le copie seulement ;
 | `⌘1` – `⌘9` | Coller l’un des neuf premiers éléments |
 | `esc` | Fermer |
 
-Les raccourcis des plug-ins figurent dans [Plug-ins](#plug-ins).
+Les raccourcis de chaque plug-in figurent dans son guide (voir [Plug-ins](#plug-ins)).
 
 ## Confidentialité
 

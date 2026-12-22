@@ -58,20 +58,15 @@ Screenshots use sample data.
 
 Open **Plugin Store…** from the menu bar icon to search plugins, read about them and see screenshots, then click **Install Extension**. You can also install them in **Settings → Plugins** or during setup. They come from this project's releases, are signed by the Magic Notch developer, and update on their own without an app update.
 
-| Plugin | What it does | Shortcuts |
-|---|---|---|
-| **Window Snap** | Drag a window to a screen edge or corner, or use a shortcut, to snap it to halves, quarters or thirds, maximize it, center it or move it to another display. | `⌃⌥` + arrows, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→` |
-| **Menu Bar Tidy** | Hides menu bar icons behind an arrow. ⌘-drag icons to the left of the divider, then click the arrow to hide or show them. The notch stays closed while you drag icons. | — |
-| **Capture** | Area, window, full-screen and scrolling captures; pin a capture on top of other windows; arrows, numbers, text, highlight, blur and redaction; padding, shadow and background; screen recording with system audio, microphone, webcam, clicks and keystrokes; MP4 or GIF with trimming; text (OCR) and color picker. Captures save automatically to a folder you choose. | `⌥⇧3` full screen · `⌥⇧4` area · `⌥⇧5` window · `⌥⇧6` scrolling · `⌥⇧7` record · `⌥⇧8` text · `⌥⇧9` color |
-| **Compress** | Makes zips that open cleanly on Windows (UTF-8 names, no .DS_Store or __MACOSX), extracts Windows zips with Korean, Japanese or Chinese names without garbled text, and fixes names that Archive Utility already garbled. Also extracts 7z, rar, tar, gz, bz2, xz, iso, cab, lzh and password-protected zips. Drop files on its window, right-click them in the file tray, or use Finder’s Open With. | — |
-| **Magic** | Sounds for events like plugging in a charger, automatic app-window layouts when you clap twice, bring your iPhone close or make a hand gesture, and a switch to mute the charging chime. | `⌃⌥⌘M` clap detection on/off |
+| Plugin | What it does |
+|---|---|
+| [**Window Snap**](docs/plugins/en/windowsnap.md) | Snap windows to halves, quarters or thirds by dragging or with a shortcut. |
+| [**Menu Bar Tidy**](docs/plugins/en/menubartidy.md) | Hide the menu bar icons you rarely use behind an arrow. |
+| [**Capture**](docs/plugins/en/capture.md) | Screenshots, markup and screen recording, in the style of CleanShot. |
+| [**Compress**](docs/plugins/en/compress.md) | Zips that open cleanly on Windows, and Windows zips without garbled names. |
+| [**Magic**](docs/plugins/en/magic.md) | Arrange windows with a clap, your iPhone or a hand gesture, and play sounds for events. |
 
-<p align="center">
-  <img src="docs/screenshots/en/capture.jpg" alt="Capture editor: arrows, numbers, text, highlight, blur and redaction"><br>
-  <sub>Capture editor: arrows, numbers, text, highlight, blur and redaction</sub>
-</p>
-
-Updating from 0.x? If you used the built-in Magic features, the Magic plugin is installed for you. If a plugin causes trouble, hold ⌥ while opening Magic Notch to start without plugins.
+Each guide explains how to use the plugin, with screenshots, shortcuts, settings and permissions. Installing, updates and troubleshooting: [All plugins](docs/plugins/en/README.md).
 
 ## Install
 
@@ -118,7 +113,7 @@ Without Accessibility, choosing a clipboard item copies it so you can paste it y
 | `⌘1` – `⌘9` | Quick paste one of the first nine items |
 | `esc` | Close |
 
-Plugin shortcuts are listed under [Plugins](#plugins).
+Plugin shortcuts are in each plugin's guide (see [Plugins](#plugins)).
 
 ## Privacy
 

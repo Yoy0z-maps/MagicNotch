@@ -1,0 +1,35 @@
+<p align="center"><a href="../en/README.md">English</a> · <a href="../ko/README.md">한국어</a> · <a href="../ja/README.md">日本語</a> · <a href="../zh-Hans/README.md">简体中文</a> · <a href="../zh-Hant/README.md">繁體中文</a> · <b>Español</b> · <a href="../fr/README.md">Français</a> · <a href="../de/README.md">Deutsch</a> · <a href="../pt-BR/README.md">Português</a> · <a href="../ru/README.md">Русский</a></p>
+
+# Plugins de Magic Notch
+
+Los plugins añaden funciones a Magic Notch. Instala solo los que quieras desde la Tienda de plugins, sin actualizar la app. Cada guía explica qué hace el plugin, con capturas, atajos y ajustes.
+
+| Plugin | Qué hace |
+|---|---|
+| [Ajuste de ventanas](windowsnap.md) | Coloca ventanas en mitades, cuartos o tercios arrastrándolas o con un atajo. |
+| [Ordenar barra de menús](menubartidy.md) | Esconde detrás de una flecha los iconos de la barra de menús que casi no usas. |
+| [Captura](capture.md) | Capturas, anotaciones y grabación de pantalla al estilo de CleanShot. |
+| [Comprimir](compress.md) | Zip que se abren bien en Windows, y zip de Windows sin nombres ilegibles. |
+| [Magia](magic.md) | Coloca ventanas con una palmada, tu iPhone o un gesto, y reproduce sonidos para eventos. |
+
+## Instalar un plugin
+
+1. Haz clic en la varita mágica de la barra de menús y elige **Tienda de plugins…**.
+2. Elige un plugin o busca por nombre o por lo que quieres hacer (por ejemplo, “zip” o “captura”). Cada plugin tiene una descripción y capturas.
+3. Haz clic en **Instalar extensión**. El plugin se activa al momento. Algunos piden un permiso la primera vez que los usas.
+
+Para desactivar un plugin, abrir sus ajustes o quitarlo, usa la Tienda de plugins o **Ajustes → Plugins**. Los ajustes de cada plugin aparecen en la barra lateral de Ajustes con su nombre.
+
+## Actualizaciones
+
+Magic Notch busca actualizaciones de plugins una vez al día y las descarga en segundo plano (puedes desactivarlo en Ajustes → Plugins). Una actualización descargada se aplica la próxima vez que abras Magic Notch. Solo se instalan plugins firmados por el desarrollador de Magic Notch, después de verificarlos.
+
+## Si algo falla
+
+- Mantén pulsada ⌥ (Opción) al abrir Magic Notch para arrancar sin plugins. Después desactiva o quita el plugin en Ajustes → Plugins.
+- Si Magic Notch se cierra al cargar un plugin, ese plugin se desactiva automáticamente la próxima vez que lo abras y el notch te dice cuál fue.
+- ¿Vienes de la 0.x? Si usabas las funciones de Magia integradas, el plugin Magia se instala solo, con tus ajustes.
+
+---
+
+[README de Magic Notch](../../../docs/i18n/README.es.md)
