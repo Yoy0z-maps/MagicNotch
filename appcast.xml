@@ -7,6 +7,22 @@
     <description>Magic Notch updates</description>
     <language>en</language>
     <item>
+      <title>1.1.0</title>
+      <pubDate>Tue, 22 Dec 2026 13:22:40 GMT</pubDate>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/Yoy0z-maps/MagicNotch/releases</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<h3>Magic Notch 1.1</h3>
+<ul>
+  <li><b>Everything that's playing.</b> Browsers (YouTube and more), Music, Spotify, Podcasts and any app in macOS Now Playing now show in the notch, with artwork and controls.</li>
+  <li><b>The notch opens from the center</b> instead of sliding in from the left.</li>
+  <li><b>Menu Bar Tidy 1.1</b> works on macOS 27: pick apps to hide in Settings → Menu Bar. Update it from the Plugin Store.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Yoy0z-maps/MagicNotch/releases/download/v1.1.0/MagicNotch-1.1.0.dmg" length="5829199" type="application/octet-stream"
+                 sparkle:edSignature="xE4fyR2CxQliCeaGR/+8xZhF3kAYpHVHj/gp99euYglYTL6BaTvGuGKFr7QIpj/QhtWsUuyZRNWkw1bwRHDACg=="/>
+    </item>
+    <item>
       <title>1.0.0</title>
       <pubDate>Tue, 22 Dec 2026 08:29:51 GMT</pubDate>
       <sparkle:version>4</sparkle:version>
