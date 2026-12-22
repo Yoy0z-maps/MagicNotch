@@ -1,0 +1,218 @@
+import AppKit
+import MMNotchCore
+import Observation
+import SwiftUI
+
+/// 디스플레이 한 대의 노치 치수 (모두 포인트, AppKit 화면 좌표: 원점 왼쪽 아래)
+struct NotchGeometry: Equatable {
+    /// 실제 노치가 있는 화면인지. 없으면 다이내믹 아일랜드 모양.
+    var hasNotch: Bool
+    /// 접힌 상태 크기 (노치 화면은 하드웨어 노치 크기)
+    var collapsedSize: CGSize
+    /// 화면 위쪽에서 떨어진 거리 (아일랜드만)
+    var topOffset: CGFloat
+    var expandedSize: CGSize
+    var screenFrame: CGRect
+
+    /// 피크 상태에서 노치 양옆으로 늘어나는 폭
+    static let peekWing: CGFloat = 96
+    /// 재생 중 표시(앨범 아트·이퀄라이저)가 노치 양옆으로 늘어나는 폭
+    static let activityWing: CGFloat = 42
+    /// 펼친 모양 아래·옆 그림자 여유
+    static let shadowPadding: CGFloat = 28
+
+    var peekSize: CGSize {
+        CGSize(width: collapsedSize.width + Self.peekWing * 2, height: collapsedSize.height)
+    }
+
+    /// 펼쳤을 때 위쪽 막대 높이: 노치 화면은 노치 높이에 맞춘다
+    var headerHeight: CGFloat { hasNotch ? max(collapsedSize.height, 28) : 34 }
+
+    var windowFrame: CGRect {
+        let width = expandedSize.width + Self.shadowPadding * 2
+        let height = expandedSize.height + topOffset + Self.shadowPadding
+        return CGRect(x: screenFrame.midX - width / 2, y: screenFrame.maxY - height, width: width, height: height)
+    }
+
+    /// 상태별 모양의 화면 좌표 사각형
+    func rect(for size: CGSize) -> CGRect {
+        CGRect(x: screenFrame.midX - size.width / 2,
+               y: screenFrame.maxY - topOffset - size.height,
+               width: size.width, height: size.height)
+    }
+
+    @MainActor
+    static func make(for screen: NSScreen, settings: AppSettings) -> NotchGeometry {
+        let frame = screen.frame
+        let preset = settings.sizePreset.expandedSize
+        let expanded = CGSize(width: min(preset.width, frame.width - 40), height: min(preset.height, frame.height * 0.6))
+        let notchHeight = screen.safeAreaInsets.top
+        if notchHeight > 0, let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea {
+            let notchWidth = frame.width - left.width - right.width
+            return NotchGeometry(
+                hasNotch: true,
+                collapsedSize: CGSize(width: notchWidth, height: notchHeight),
+                topOffset: 0,
+                expandedSize: expanded,
+                screenFrame: frame
+            )
+        }
+        return NotchGeometry(
+            hasNotch: false,
+            collapsedSize: CGSize(width: settings.islandWidth, height: settings.islandHeight),
+            topOffset: settings.islandTopOffset,
+            expandedSize: expanded,
+            screenFrame: frame
+        )
+    }
+}
+
+extension NSScreen {
+    var displayID: CGDirectDisplayID? {
+        deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID
+    }
+
+    var hasNotch: Bool { safeAreaInsets.top > 0 && auxiliaryTopLeftArea != nil }
+}
+
+/// 잠깐 노치 양옆에 띄우는 알림 (복사됨, 충전, 볼륨·밝기 HUD 등)
+struct NotchPeek: Equatable {
+    enum Kind: String {
+        case clipboard, power, volume, brightness, network, vpn, audioDevice, layout
+    }
+
+    /// 같은 종류가 연달아 오면 새로 튀어나오지 않고 내용만 바뀐다
+    var kind: Kind
+    var symbol: String
+    var tint: Color
+    /// 오른쪽 날개의 짧은 글
+    var text: String?
+    /// 0...1이면 오른쪽 날개에 막대로 표시 (볼륨·밝기)
+    var progress: Double?
+}
+
+enum NotchTab: String, CaseIterable, Identifiable {
+    case home, clipboard, tray
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .home: "홈"
+        case .clipboard: "클립보드"
+        case .tray: "파일 트레이"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .home: "house.fill"
+        case .clipboard: "doc.on.clipboard.fill"
+        case .tray: "tray.full.fill"
+        }
+    }
+}
+
+/// 클립보드 탭 화면 상태 (검색어, 필터, 선택 줄)
+@MainActor
+@Observable
+final class ClipboardPanelState {
+    var query = ""
+    var filter: ClipboardFilter = .all
+    var selectedIndex = 0
+    var editingTagsFor: UUID?
+    /// 값이 바뀌면 검색창에 포커스
+    var focusRequest = 0
+
+    func reset() {
+        query = ""
+        filter = .all
+        selectedIndex = 0
+        editingTagsFor = nil
+    }
+}
+
+/// 노치 창 하나의 상태
+@MainActor
+@Observable
+final class NotchViewModel {
+    enum State: Equatable {
+        case collapsed, peek, expanded
+    }
+
+    var state: State = .collapsed
+    var tab: NotchTab = .home
+    var peek: NotchPeek?
+    var geometry: NotchGeometry
+    var isDropTargeted = false
+    /// 사용자가 핀을 눌러 열어 둔 상태 (마우스가 나가도 안 접힘)
+    var keepOpen = false
+    /// 단축키로 열었는지 (마우스가 밖에 있어도 접지 않음)
+    var openedByKeyboard = false
+
+    let clipboardState = ClipboardPanelState()
+    let services: AppServices
+
+    /// 컨트롤러가 채워 넣는 동작들
+    @ObservationIgnored var requestCollapse: () -> Void = {}
+    @ObservationIgnored var requestExpand: (NotchTab?) -> Void = { _ in }
+
+    init(geometry: NotchGeometry, services: AppServices) {
+        self.geometry = geometry
+        self.services = services
+    }
+
+    /// 음악이 재생 중이면 접힌 상태에서도 양옆에 앨범 아트·이퀄라이저를 보여준다
+    var showsLiveActivity: Bool {
+        let settings = services.settings
+        return settings.mediaEnabled && settings.showLiveActivity
+            && services.media.isPlaying && services.media.track != nil
+    }
+
+    var currentSize: CGSize {
+        switch state {
+        case .collapsed:
+            guard showsLiveActivity else { return geometry.collapsedSize }
+            return CGSize(width: geometry.collapsedSize.width + NotchGeometry.activityWing * 2,
+                          height: geometry.collapsedSize.height)
+        case .peek: return geometry.peekSize
+        case .expanded: return geometry.expandedSize
+        }
+    }
+
+    /// 노치 화면: 위쪽이 바깥으로 휘는 모서리, 아래는 둥근 모서리
+    var topRadius: CGFloat {
+        guard geometry.hasNotch else { return 0 }
+        return state == .expanded ? 14 : 6
+    }
+
+    var bottomRadius: CGFloat {
+        switch state {
+        case .expanded: return geometry.hasNotch ? 26 : 28
+        case .peek, .collapsed: return geometry.hasNotch ? 10 : geometry.collapsedSize.height / 2
+        }
+    }
+
+    /// 클립보드 항목 선택 → 붙여넣기
+    func choose(_ item: ClipboardItem, plainTextOnly: Bool = false) {
+        let paste = services.settings.pasteOnSelect
+        requestCollapse()
+        services.clipboard.use(item, paste: paste, plainTextOnly: plainTextOnly)
+    }
+
+    func handleDrop(_ providers: [NSItemProvider]) -> Bool {
+        let fileProviders = providers.filter { $0.canLoadObject(ofClass: URL.self) }
+        guard !fileProviders.isEmpty else { return false }
+        for provider in fileProviders {
+            _ = provider.loadObject(ofClass: URL.self) { [weak self] url, _ in
+                guard let url, url.isFileURL else { return }
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        self?.services.tray.add([url])
+                        self?.tab = .tray
+                    }
+                }
+            }
+        }
+        return true
+    }
+}

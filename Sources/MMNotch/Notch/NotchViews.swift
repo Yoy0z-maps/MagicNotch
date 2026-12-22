@@ -1,0 +1,305 @@
+import SwiftUI
+import UniformTypeIdentifiers
+
+/// 노치 모양: 위쪽 모서리는 바깥으로 휘고(메뉴 막대와 이어지게), 아래쪽은 둥글다.
+/// topRadius가 0이면 다이내믹 아일랜드처럼 네 모서리가 모두 둥근 모양.
+struct NotchShape: Shape {
+    var topRadius: CGFloat
+    var bottomRadius: CGFloat
+
+    var animatableData: AnimatablePair<CGFloat, CGFloat> {
+        get { AnimatablePair(topRadius, bottomRadius) }
+        set {
+            topRadius = newValue.first
+            bottomRadius = newValue.second
+        }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        if topRadius <= 0.5 {
+            return RoundedRectangle(cornerRadius: min(bottomRadius, rect.height / 2), style: .continuous).path(in: rect)
+        }
+        let t = topRadius
+        let b = max(0, min(bottomRadius, rect.height - t, (rect.width - 2 * t) / 2))
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
+        path.addQuadCurve(to: CGPoint(x: rect.minX + t, y: rect.minY + t),
+                          control: CGPoint(x: rect.minX + t, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.minX + t, y: rect.maxY - b))
+        path.addQuadCurve(to: CGPoint(x: rect.minX + t + b, y: rect.maxY),
+                          control: CGPoint(x: rect.minX + t, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.maxX - t - b, y: rect.maxY))
+        path.addQuadCurve(to: CGPoint(x: rect.maxX - t, y: rect.maxY - b),
+                          control: CGPoint(x: rect.maxX - t, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.maxX - t, y: rect.minY + t))
+        path.addQuadCurve(to: CGPoint(x: rect.maxX, y: rect.minY),
+                          control: CGPoint(x: rect.maxX - t, y: rect.minY))
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// 노치 창 전체 내용
+struct NotchRootView: View {
+    @Bindable var model: NotchViewModel
+
+    var body: some View {
+        let shape = NotchShape(topRadius: model.topRadius, bottomRadius: model.bottomRadius)
+        let size = model.currentSize
+        let expanded = model.state == .expanded
+
+        ZStack(alignment: .top) {
+            NotchBackground(model: model, shape: shape)
+            content
+                // 위쪽 휘는 모서리 폭만큼 안쪽에 배치
+                .padding(.horizontal, model.topRadius)
+        }
+        .frame(width: size.width, height: size.height)
+        .clipShape(shape)
+        .shadow(color: .black.opacity(expanded ? (isGlass ? 0.25 : 0.45) : 0), radius: 16, y: 8)
+        .animation(NotchWindowController.spring, value: model.showsLiveActivity)
+        .overlay {
+            if model.isDropTargeted {
+                shape.stroke(Color.accentColor.opacity(0.9), lineWidth: 2)
+            }
+        }
+        .onDrop(of: [.fileURL], isTargeted: dropTargetBinding) { providers in
+            model.handleDrop(providers)
+        }
+        .padding(.top, model.geometry.topOffset)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .environment(\.colorScheme, .dark)
+        // 화면 글자가 한국어라 날짜·시간 표기도 한국어로 맞춘다
+        .environment(\.locale, Locale(identifier: "ko_KR"))
+    }
+
+    private var isGlass: Bool { model.services.settings.appearance == .glass }
+
+    @ViewBuilder
+    private var content: some View {
+        switch model.state {
+        case .collapsed:
+            Group {
+                if model.showsLiveActivity {
+                    LiveActivityView(media: model.services.media, collapsedWidth: model.geometry.collapsedSize.width)
+                        .transition(.opacity)
+                } else {
+                    Color.clear
+                }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { model.requestExpand(nil) }
+        case .peek:
+            if let peek = model.peek {
+                PeekView(peek: peek, collapsedWidth: model.geometry.collapsedSize.width)
+                    .transition(.opacity)
+                    .contentShape(Rectangle())
+                    .onTapGesture { model.requestExpand(nil) }
+            }
+        case .expanded:
+            ExpandedNotchView(model: model)
+                .transition(.opacity.combined(with: .scale(scale: 0.94, anchor: .top)))
+        }
+    }
+
+    private var dropTargetBinding: Binding<Bool> {
+        Binding(
+            get: { model.isDropTargeted },
+            set: { targeted in
+                model.isDropTargeted = targeted
+                if targeted { model.requestExpand(.tray) }
+            }
+        )
+    }
+}
+
+/// 노치 바탕: 검정 또는 리퀴드 글래스
+struct NotchBackground: View {
+    @Bindable var model: NotchViewModel
+    let shape: NotchShape
+
+    var body: some View {
+        let appearance = model.services.settings.appearance
+        // 유리는 펼쳤을 때만. 접힘·재생 중 표시·피크(복사됨 등 옆으로만 늘어나는 상태)는
+        // 하드웨어 노치와 이어지도록 글래스 모드에서도 검정으로 둔다.
+        if appearance == .black || model.state != .expanded {
+            shape.fill(Color.black)
+        } else {
+            shape
+                .fill(Color.black.opacity(0.18))
+                .glassEffect(.regular.tint(Color.black.opacity(0.35)), in: shape)
+        }
+    }
+}
+
+/// 피크: 노치 왼쪽 날개에 아이콘, 오른쪽 날개에 짧은 글이나 막대
+struct PeekView: View {
+    let peek: NotchPeek
+    let collapsedWidth: CGFloat
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Image(systemName: peek.symbol)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(peek.tint)
+                .contentTransition(.symbolEffect(.replace))
+                .frame(maxWidth: .infinity)
+            Color.clear.frame(width: collapsedWidth)
+            Group {
+                if let progress = peek.progress {
+                    LevelBar(value: progress, tint: peek.tint)
+                        .frame(height: 5)
+                        .padding(.horizontal, 16)
+                } else if let text = peek.text {
+                    Text(text)
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .frame(maxHeight: .infinity)
+    }
+}
+
+/// 볼륨·밝기 막대
+struct LevelBar: View {
+    let value: Double
+    var tint: Color = .white
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color.white.opacity(0.18))
+                Capsule()
+                    .fill(tint)
+                    .frame(width: max(0, min(1, value)) * proxy.size.width)
+            }
+        }
+        .animation(.easeOut(duration: 0.12), value: value)
+    }
+}
+
+/// 펼친 상태에서 HUD가 오면 위쪽 막대에 작게 표시
+struct HeaderPeek: View {
+    let peek: NotchPeek
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: peek.symbol)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(peek.tint)
+                .contentTransition(.symbolEffect(.replace))
+            if let progress = peek.progress {
+                LevelBar(value: progress, tint: peek.tint).frame(width: 64, height: 4)
+            } else if let text = peek.text {
+                Text(text).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white).lineLimit(1)
+            }
+        }
+        .padding(.horizontal, 9)
+        .padding(.vertical, 4)
+        .background(Color.white.opacity(0.1), in: Capsule())
+    }
+}
+
+/// 펼친 노치: 위쪽 막대(탭) + 탭 내용
+struct ExpandedNotchView: View {
+    @Bindable var model: NotchViewModel
+
+    var body: some View {
+        VStack(spacing: 0) {
+            NotchHeaderBar(model: model)
+                .frame(height: model.geometry.headerHeight)
+            Group {
+                switch model.tab {
+                case .home: HomeView(model: model)
+                case .clipboard: ClipboardView(model: model)
+                case .tray: FileTrayView(model: model)
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.top, 6)
+            .padding(.bottom, 14)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+    }
+}
+
+struct NotchHeaderBar: View {
+    @Bindable var model: NotchViewModel
+
+    var body: some View {
+        HStack(spacing: 6) {
+            HStack(spacing: 2) {
+                ForEach(NotchTab.allCases) { tab in
+                    TabButton(tab: tab, isSelected: model.tab == tab) {
+                        model.tab = tab
+                    }
+                }
+            }
+            .padding(3)
+            .glassEffect(.regular, in: Capsule())
+
+            // 하드웨어 노치 자리는 비워 둔다
+            Spacer(minLength: model.geometry.hasNotch ? model.geometry.collapsedSize.width + 8 : 8)
+
+            if let peek = model.peek {
+                HeaderPeek(peek: peek).transition(.opacity)
+            }
+            HeaderIconButton(symbol: model.keepOpen ? "pin.fill" : "pin", help: "열어 두기") {
+                model.keepOpen.toggle()
+            }
+            HeaderIconButton(symbol: "gearshape.fill", help: "설정") {
+                model.requestCollapse()
+                SettingsWindowController.shared.show(services: model.services)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.top, model.geometry.hasNotch ? 0 : 6)
+    }
+}
+
+private struct TabButton: View {
+    let tab: NotchTab
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: tab.symbol)
+                if isSelected {
+                    Text(tab.title).lineLimit(1)
+                }
+            }
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(isSelected ? Color.white : Color.white.opacity(0.55))
+            .padding(.horizontal, 9)
+            .padding(.vertical, 4)
+            .background(isSelected ? Color.white.opacity(0.16) : Color.clear, in: Capsule())
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .help(tab.title)
+    }
+}
+
+struct HeaderIconButton: View {
+    let symbol: String
+    let help: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(.white.opacity(0.75))
+                .frame(width: 26, height: 22)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(help)
+    }
+}

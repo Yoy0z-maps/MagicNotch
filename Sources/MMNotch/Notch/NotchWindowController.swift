@@ -1,0 +1,334 @@
+import AppKit
+import OSLog
+import SwiftUI
+
+let notchLog = Logger(subsystem: "app.mmnotch", category: "notch")
+
+/// 디스플레이 한 대의 노치 창: 호버 판정, 펼치기/접기, 피크 표시
+///
+/// 창은 항상 클릭을 받는다(ignoresMouseEvents = false). 대신 창 크기를 상태에 맞춘다:
+/// 접힘·피크일 때는 노치 모양 크기, 펼칠 때만 크게. 그래서 노치 위 클릭은 늘 노치가 받고,
+/// 노치 밖의 메뉴 막대·앱은 그대로 클릭된다.
+@MainActor
+final class NotchWindowController {
+    let panel: NotchPanel
+    let model: NotchViewModel
+    private(set) var screen: NSScreen
+
+    private var expandWork: DispatchWorkItem?
+    private var collapseWork: DispatchWorkItem?
+    private var peekWork: DispatchWorkItem?
+    /// 접는 애니메이션이 끝난 뒤 창을 줄이는 작업
+    private var shrinkWork: DispatchWorkItem?
+
+    private var settings: AppSettings { model.services.settings }
+
+    init(screen: NSScreen, services: AppServices) {
+        self.screen = screen
+        let geometry = NotchGeometry.make(for: screen, settings: services.settings)
+        model = NotchViewModel(geometry: geometry, services: services)
+        panel = NotchPanel(contentRect: geometry.windowFrame)
+
+        let hosting = NSHostingView(rootView: NotchRootView(model: model))
+        hosting.sizingOptions = [] // SwiftUI가 창 크기를 바꾸지 못하게
+        hosting.frame = NSRect(origin: .zero, size: geometry.windowFrame.size)
+        hosting.autoresizingMask = [.width, .height]
+        panel.contentView = hosting
+        panel.onMouseDown = { [weak self] point in
+            guard let self else { return }
+            notchLog.debug("panel mouseDown at \(point.x), \(point.y) state=\(String(describing: self.model.state))")
+        }
+
+        model.requestCollapse = { [weak self] in self?.collapse() }
+        model.requestExpand = { [weak self] tab in self?.expand(tab: tab) }
+
+        fitWindow()
+        panel.orderFrontRegardless()
+        observeLiveActivity()
+    }
+
+    func update(screen: NSScreen) {
+        self.screen = screen
+        let geometry = NotchGeometry.make(for: screen, settings: settings)
+        guard geometry != model.geometry else { return }
+        model.geometry = geometry
+        fitWindow()
+    }
+
+    // MARK: 창 크기
+
+    /// 접힘·피크 상태의 창: 지금 모양 크기 그대로 (위쪽 여백 포함)
+    private func compactFrame(for size: CGSize) -> NSRect {
+        let g = model.geometry
+        let height = size.height + g.topOffset
+        return NSRect(x: (g.screenFrame.midX - size.width / 2).rounded(.down),
+                      y: g.screenFrame.maxY - height,
+                      width: size.width.rounded(.up), height: height)
+    }
+
+    /// 상태에 맞게 창 크기를 맞춘다. `minimum`이 주어지면 그보다 작아지지 않게(애니메이션 중 잘림 방지).
+    private func fitWindow(minimum: CGSize? = nil) {
+        shrinkWork?.cancel()
+        shrinkWork = nil
+        let frame: NSRect
+        if model.state == .expanded {
+            frame = model.geometry.windowFrame
+        } else {
+            var size = model.currentSize
+            if let minimum {
+                size = CGSize(width: max(size.width, minimum.width), height: max(size.height, minimum.height))
+            }
+            frame = compactFrame(for: size)
+        }
+        if panel.frame != frame {
+            panel.setFrame(frame, display: true)
+        }
+    }
+
+    /// 접히는 애니메이션이 끝난 뒤 창을 줄인다
+    private func shrinkAfterAnimation() {
+        shrinkWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self, self.model.state != .expanded else { return }
+            self.fitWindow()
+        }
+        shrinkWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.55, execute: work)
+    }
+
+    /// 재생 중 표시가 켜지고 꺼질 때 창 크기를 따라가게
+    private func observeLiveActivity() {
+        withObservationTracking {
+            _ = model.showsLiveActivity
+        } onChange: { [weak self] in
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    if self.model.state == .collapsed {
+                        if self.model.showsLiveActivity {
+                            self.fitWindow()
+                        } else {
+                            // 줄어드는 애니메이션이 잘리지 않도록 잠시 큰 창 유지
+                            self.shrinkAfterAnimation()
+                        }
+                    }
+                    self.observeLiveActivity()
+                }
+            }
+        }
+    }
+
+    func close() {
+        panel.orderOut(nil)
+        panel.close()
+    }
+
+    var isExpanded: Bool { model.state == .expanded }
+
+    // MARK: 마우스
+
+    /// 마우스가 반응하는 영역 (화면 좌표)
+    private var hotRect: CGRect {
+        let g = model.geometry
+        switch model.state {
+        case .collapsed, .peek:
+            // 화면 맨 위 가장자리까지 포함해서 넉넉하게
+            var rect = g.rect(for: model.currentSize).insetBy(dx: -12, dy: -4)
+            rect.size.height += g.topOffset + 4
+            return rect
+        case .expanded:
+            return g.rect(for: g.expandedSize).insetBy(dx: -10, dy: -10)
+        }
+    }
+
+    func mouseMoved(to point: CGPoint, dragging: Bool) {
+        let inside = hotRect.contains(point)
+        switch model.state {
+        case .collapsed, .peek:
+            if inside, settings.hoverToExpand || dragging {
+                scheduleExpand(delay: dragging ? 0.05 : settings.hoverDelay)
+            } else {
+                cancelExpand()
+            }
+        case .expanded:
+            if inside {
+                cancelCollapse()
+            } else if shouldStayOpen == false {
+                scheduleCollapse(after: dragging ? 0.6 : 0.3)
+            }
+        }
+    }
+
+    /// 다른 앱 쪽을 클릭했을 때 (전역 모니터). 노치 위 클릭은 노치 창이 직접 받으므로 여기 오지 않는다.
+    func mouseDown(at point: CGPoint) {
+        if model.state == .expanded, !hotRect.contains(point), !model.keepOpen {
+            collapse()
+        }
+    }
+
+    private var shouldStayOpen: Bool {
+        model.keepOpen || model.openedByKeyboard || model.isDropTargeted || model.clipboardState.editingTagsFor != nil
+    }
+
+    private func scheduleExpand(delay: TimeInterval) {
+        guard expandWork == nil else { return }
+        let work = DispatchWorkItem { [weak self] in
+            self?.expandWork = nil
+            self?.expand()
+        }
+        expandWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+    }
+
+    private func cancelExpand() {
+        expandWork?.cancel()
+        expandWork = nil
+    }
+
+    private func scheduleCollapse(after delay: TimeInterval) {
+        guard collapseWork == nil else { return }
+        let work = DispatchWorkItem { [weak self] in
+            self?.collapseWork = nil
+            self?.collapse()
+        }
+        collapseWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+    }
+
+    private func cancelCollapse() {
+        collapseWork?.cancel()
+        collapseWork = nil
+    }
+
+    // MARK: 상태 전환
+
+    static let spring = Animation.spring(response: 0.42, dampingFraction: 0.78)
+
+    func expand(tab: NotchTab? = nil, byKeyboard: Bool = false) {
+        cancelExpand()
+        cancelCollapse()
+        peekWork?.cancel()
+        if let tab { model.tab = tab }
+        if byKeyboard { model.openedByKeyboard = true }
+        if model.state != .expanded {
+            notchLog.debug("expand (keyboard: \(byKeyboard))")
+            // 창을 먼저 키운 뒤 모양을 애니메이션
+            panel.setFrame(model.geometry.windowFrame, display: true)
+            shrinkWork?.cancel()
+            withAnimation(Self.spring) {
+                model.state = .expanded
+                model.peek = nil
+            }
+        }
+        if byKeyboard {
+            panel.makeKeyAndOrderFront(nil)
+            model.clipboardState.focusRequest += 1
+        }
+    }
+
+    func collapse() {
+        cancelExpand()
+        cancelCollapse()
+        guard model.state != .collapsed else { return }
+        model.openedByKeyboard = false
+        model.keepOpen = false
+        model.clipboardState.editingTagsFor = nil
+        model.clipboardState.selectedIndex = 0
+        panel.relinquishKey()
+        notchLog.debug("collapse")
+        withAnimation(Self.spring) {
+            model.state = .collapsed
+            model.peek = nil
+        }
+        shrinkAfterAnimation()
+    }
+
+    func toggle(tab: NotchTab) {
+        if model.state == .expanded, model.tab == tab {
+            collapse()
+        } else {
+            expand(tab: tab, byKeyboard: true)
+        }
+    }
+
+    /// 노치 양옆에 잠깐 띄운다. 펼쳐져 있으면 위쪽 막대에 작게 띄운다.
+    /// 같은 종류(예: 볼륨)가 이어서 오면 다시 튀어나오지 않고 내용만 바꾼다.
+    func showPeek(_ peek: NotchPeek, duration: TimeInterval = 1.6) {
+        peekWork?.cancel()
+        switch model.state {
+        case .expanded:
+            withAnimation(.easeOut(duration: 0.15)) { model.peek = peek }
+        case .peek where model.peek?.kind == peek.kind:
+            withAnimation(.easeOut(duration: 0.12)) { model.peek = peek }
+        case .peek, .collapsed:
+            fitWindow(minimum: model.geometry.peekSize)
+            withAnimation(Self.spring) {
+                model.peek = peek
+                model.state = .peek
+            }
+        }
+        let work = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            switch self.model.state {
+            case .peek:
+                withAnimation(Self.spring) {
+                    self.model.state = .collapsed
+                    self.model.peek = nil
+                }
+                self.shrinkAfterAnimation()
+            case .expanded:
+                withAnimation(.easeOut(duration: 0.2)) { self.model.peek = nil }
+            case .collapsed:
+                break
+            }
+        }
+        peekWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + duration, execute: work)
+    }
+
+    // MARK: 키보드 (패널이 키 창일 때만 호출됨)
+
+    /// 처리했으면 true
+    func handleKeyDown(_ event: NSEvent) -> Bool {
+        guard model.state == .expanded else { return false }
+        let state = model.clipboardState
+
+        if event.keyCode == 53 { // esc
+            if state.editingTagsFor != nil {
+                state.editingTagsFor = nil
+            } else if model.tab == .clipboard, !state.query.isEmpty {
+                state.query = ""
+            } else {
+                collapse()
+            }
+            return true
+        }
+        guard model.tab == .clipboard, state.editingTagsFor == nil else { return false }
+
+        let results = model.services.clipboard.results(query: state.query, filter: state.filter)
+        let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+
+        // ⌘1 ~ ⌘9 빠른 붙여넣기
+        if flags == .command, let chars = event.charactersIgnoringModifiers,
+           let digit = Int(chars), (1...9).contains(digit) {
+            if digit <= results.count { model.choose(results[digit - 1]) }
+            return true
+        }
+
+        switch event.keyCode {
+        case 125: // ↓
+            state.selectedIndex = min(state.selectedIndex + 1, max(0, results.count - 1))
+            return true
+        case 126: // ↑
+            state.selectedIndex = max(state.selectedIndex - 1, 0)
+            return true
+        case 36, 76: // return, enter — ⇧ 누르면 서식 없이
+            if results.indices.contains(state.selectedIndex) {
+                model.choose(results[state.selectedIndex], plainTextOnly: flags.contains(.shift))
+            }
+            return true
+        default:
+            return false
+        }
+    }
+}
