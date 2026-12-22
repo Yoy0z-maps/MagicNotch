@@ -10,6 +10,10 @@
   <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white" alt="Télécharger MagicNotch.dmg"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest"><img src="https://img.shields.io/github/downloads/Yoy0z-maps/MagicNotch/MagicNotch.dmg?label=t%C3%A9l%C3%A9chargements&color=7C3AED&logo=github" alt="téléchargements"></a>
+</p>
+
 <p align="center"><sub>macOS 26 Tahoe ou ultérieur · puce Apple · notarisée par Apple</sub></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <b>Français</b> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
@@ -21,7 +25,7 @@
 
 ## Fonctionnalités
 
-- **Lecture en cours** — Pochette, progression et commandes pour Musique et Spotify. Pendant la lecture, l’encoche repliée affiche la pochette et un égaliseur animé.
+- **Lecture en cours** — Pochette, progression et commandes pour tout ce qui apparaît dans « À l’écoute » de macOS : Musique, Spotify, navigateurs (YouTube, etc.) et autres apps. Pendant la lecture, l’encoche repliée affiche la pochette et un égaliseur animé.
 - **Historique du presse-papiers** — Retrouvez tout ce que vous copiez, y compris le texte dans les images (OCR). Épinglez, ajoutez aux favoris et étiquetez, puis collez avec ↩ ou ⌘1–⌘9.
 - **Confidentielle par défaut** — L’historique est chiffré sur votre Mac. Les mots de passe, les éléments masqués, les clés d’API et les clés privées ne sont jamais enregistrés.
 - **Plateau de fichiers** — Déposez des fichiers sur l’encoche pour les garder sous la main, puis faites-les glisser vers n’importe quelle app.
@@ -61,7 +65,7 @@ Ouvrez **Boutique de plug-ins…** depuis l’icône de la barre des menus pour 
 | Plug-in | Fonction |
 |---|---|
 | [**Ajustement des fenêtres**](../../docs/plugins/fr/windowsnap.md) | Placez les fenêtres en moitiés, quarts ou tiers en les glissant ou avec un raccourci. |
-| [**Barre des menus épurée**](../../docs/plugins/fr/menubartidy.md) | Rangez derrière une flèche les icônes de la barre des menus dont vous vous servez peu. |
+| [**Barre des menus épurée**](../../docs/plugins/fr/menubartidy.md) | Cachez derrière une flèche les icônes de la barre des menus que vous utilisez peu. |
 | [**Capture**](../../docs/plugins/fr/capture.md) | Captures d’écran, annotations et enregistrement de l’écran, façon CleanShot. |
 | [**Compression**](../../docs/plugins/fr/compress.md) | Des zip qui s’ouvrent proprement sous Windows, et des zip Windows sans noms illisibles. |
 | [**Magie**](../../docs/plugins/fr/magic.md) | Placez les fenêtres d’un claquement de mains, avec votre iPhone ou d’un geste, et jouez des sons lors d’événements. |
@@ -94,7 +98,7 @@ macOS demande chaque autorisation la première fois que vous utilisez une foncti
 | Autorisation | Utilisée pour |
 |---|---|
 | Accessibilité | Coller dans l’app au premier plan, volume et luminosité dans l’encoche, Ajustement des fenêtres, défilement automatique et frappes dans Capture |
-| Automatisation | Lire le morceau en cours et la pochette dans Musique et Spotify, disposition des fenêtres dans Magie |
+| Automatisation | Disposition des fenêtres dans Magie. Musique et Spotify seulement si « À l’écoute » de macOS est illisible |
 | Enregistrement de l’écran | Capture |
 | Micro | Micro dans les enregistrements de l’écran (Capture), détection du clap (Magie) |
 | Caméra | Webcam dans les enregistrements de l’écran (Capture), geste de la main (Magie) |
@@ -120,13 +124,25 @@ Les raccourcis de chaque plug-in figurent dans son guide (voir [Plug-ins](#plug-
 - Pas de compte, pas de statistiques d’usage. Tout reste sur votre Mac.
 - L’historique du presse-papiers est chiffré en AES-256-GCM dans `~/Library/Application Support/MagicNotch/`, et la clé est conservée dans votre trousseau.
 - Vous pouvez exclure des apps dans les réglages et mettre l’historique en pause depuis la barre des menus.
-- Requêtes réseau : pochettes Spotify, une vérification quotidienne de la liste des mises à jour et de la liste des plug-ins sur GitHub, et les plug-ins que vous choisissez de télécharger. Désactivez la vérification dans Réglages → À propos et les mises à jour des plug-ins dans Réglages → Plug-ins.
+- Requêtes réseau : pochettes Spotify (seulement si « À l’écoute » de macOS est illisible), une vérification quotidienne de la liste des mises à jour et de la liste des plug-ins sur GitHub, et les plug-ins que vous choisissez de télécharger. Désactivez la vérification dans Réglages → À propos et les mises à jour des plug-ins dans Réglages → Plug-ins.
 
 ## Désinstallation
 
 1. Quittez depuis l’icône de la barre des menus (**Quitter Magic Notch**).
-2. Placez **Magic Notch** d’Applications dans la Corbeille.
-3. Pour supprimer aussi vos données, supprimez `~/Library/Application Support/MagicNotch`, exécutez `defaults delete app.magicnotch.MagicNotch` dans Terminal, puis supprimez l’élément **Clé de chiffrement du presse-papiers Magic Notch** dans Trousseaux d’accès.
+2. Placez **Magic Notch** d’Applications dans la Corbeille. Seule l’app est supprimée : l’historique du presse-papiers, les plug-ins et les réglages restent sur le Mac, et une réinstallation reprend là où vous en étiez.
+3. Pour supprimer complètement Magic Notch (historique du presse-papiers, plug-ins, réglages, caches, clé de chiffrement du trousseau et autorisations), exécutez les commandes ci-dessous dans Terminal.
+
+   ```bash
+   rm -rf ~/Library/Application\ Support/MagicNotch ~/Library/Caches/app.magicnotch.MagicNotch \
+          ~/Library/WebKit/app.magicnotch.MagicNotch ~/Library/HTTPStorages/app.magicnotch.MagicNotch \
+          ~/Library/HTTPStorages/app.magicnotch.MagicNotch.binarycookies
+   defaults delete app.magicnotch.MagicNotch
+   security delete-generic-password -s app.magicnotch.clipboard >/dev/null
+   tccutil reset All app.magicnotch.MagicNotch
+   ```
+
+4. Si vous aviez activé **Ouvrir à la connexion** et que Magic Notch figure encore dans Réglages Système → Général → Ouverture et extensions, retirez-le.
+5. Ensuite, une nouvelle installation repart de l’écran de bienvenue.
 
 ## Compiler depuis les sources
 

@@ -2,17 +2,17 @@
 
 # Ordenar barra de menús
 
-**Esconde detrás de una flecha los iconos de la barra de menús que casi no usas.**
+**Esconde tras una flecha los iconos de la barra de menús que casi no usas.**
 
 > Instálalo desde el icono de la barra de menús → **Tienda de plugins…** → **Ordenar barra de menús** → **Instalar extensión**.
 
 Si tu barra de menús está llena, esconde tras una flecha los iconos que casi no usas.
 
-- Haz clic en la flecha para ocultar los iconos a la izquierda del separador; otro clic los muestra
-- Arrastra un icono con ⌘ a la izquierda del separador para poder ocultarlo
+- Haz clic en la flecha para que desaparezcan los iconos elegidos; otro clic los recupera
+- Arrastra un icono con ⌘ a la izquierda de la flecha o elige apps en la lista «Apps que ocultar» de Ajustes (en macOS 26, arrástralo a la izquierda del separador)
 - Se vuelven a ocultar solos tras el tiempo que elijas
 - El notch no se abre mientras arrastras iconos
-- No necesita permisos
+- En macOS 27 se usa el permiso de Accesibilidad para leer la posición de los iconos
 
 ## Capturas de pantalla
 
@@ -28,13 +28,13 @@ Si tu barra de menús está llena, esconde tras una flecha los iconos que casi n
 
 ## Cómo se usa
 
-1. Al instalarlo aparecen una flecha y un separador (|) a la izquierda de la varita mágica en la barra de menús.
-2. Mantén pulsada ⌘ y arrastra los iconos que quieras ocultar a la izquierda del separador.
-3. Haz clic en la flecha para ocultarlos y otra vez para mostrarlos.
+1. Al instalarlo, aparece una flecha a la izquierda de la varita mágica en la barra de menús. En macOS 26 también aparece un separador (|).
+2. Mantén pulsada ⌘ y arrastra los iconos que quieras ocultar a la izquierda de la flecha. En macOS 27 también puedes activarlos en la lista **Apps que ocultar** de **Ajustes → Barra de menús**. En macOS 26, arrástralos a la izquierda del separador.
+3. Haz clic en la flecha para ocultarlos. Vuelve a hacer clic para mostrarlos.
 
 ## Ajustes
 
-Ábrelos en **Ajustes → Ordenar barra de menús**. Abajo están los valores por omisión.
+Ábrelos en **Ajustes → Barra de menús**. Abajo están los valores por omisión.
 
 | Ajuste | Por omisión |
 |---|---|
@@ -42,12 +42,16 @@ Si tu barra de menús está llena, esconde tras una flecha los iconos que casi n
 
 ## Permisos
 
-Ninguno.
+En macOS 27 se usa **Accesibilidad** para leer la posición de los iconos y qué apps tienen iconos en la barra de menús. En macOS 26 no hace falta.
 
 ## Conviene saber
 
-- Deja el separador a la izquierda de la flecha. Solo se ocultan los iconos que quedan a la izquierda del separador.
-- Después de mostrarlos, los iconos vuelven a ocultarse solos a los 10 segundos. Si el puntero está en la barra de menús, espera un poco más. Cambia el tiempo o desactívalo en Ajustes.
+- En macOS 27, los iconos ocultos salen por completo de la barra de menús. Una app que abras mientras están ocultos se ve normalmente, salvo que esté en Apps que ocultar.
+- Cuando la barra de menús está llena, macOS mete los iconos que no caben en su botón «. Si la flecha también acaba ahí, haz clic en « y luego en la flecha, o usa la lista Apps que ocultar de Ajustes.
+- En macOS 27, Magic Notch debe estar en la carpeta Aplicaciones para ocultar iconos.
+- Los elementos propios de macOS, como el reloj o el Centro de control, nunca se ocultan. Los que macOS muestra un rato, como el indicador del Modo Juego, pueden desaparecer también mientras los iconos están ocultos.
+- En macOS 26, deja el separador a la izquierda de la flecha. Solo se ocultan los iconos que quedan a la izquierda del separador.
+- Después de mostrarlos, los iconos se ocultan solos a los 10 segundos. Si el puntero está en la barra de menús, espera un poco más. Cambia el tiempo o desactívalo en Ajustes.
 - El notch no se abre mientras arrastras iconos de la barra de menús o ventanas. Solo se abre al arrastrar archivos o texto.
 
 ---

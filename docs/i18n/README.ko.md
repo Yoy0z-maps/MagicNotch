@@ -10,6 +10,10 @@
   <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg"><img src="https://img.shields.io/badge/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white" alt="다운로드 MagicNotch.dmg"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest"><img src="https://img.shields.io/github/downloads/Yoy0z-maps/MagicNotch/MagicNotch.dmg?label=%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C&color=7C3AED&logo=github" alt="다운로드"></a>
+</p>
+
 <p align="center"><sub>macOS 26 Tahoe 이상 · Apple Silicon · Apple 공증 완료</sub></p>
 
 <p align="center"><a href="../../README.md">English</a> · <b>한국어</b> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
@@ -21,7 +25,7 @@
 
 ## 기능
 
-- **재생 중인 음악** — Music과 Spotify의 앨범 아트, 진행 막대, 재생 버튼을 보여 줍니다. 재생 중에는 접힌 노치 양옆에 앨범 아트와 이퀄라이저가 보입니다.
+- **재생 중인 음악** — Music, Spotify, 브라우저(YouTube 등)처럼 macOS의 '지금 재생 중'에 나오는 앱의 앨범 아트, 진행 막대, 재생 버튼을 보여 줍니다. 재생 중에는 접힌 노치 양옆에 앨범 아트와 이퀄라이저가 보입니다.
 - **클립보드 기록** — 복사한 것을 모두 검색합니다. 이미지 속 글자(OCR)도 찾습니다. 고정, 즐겨찾기, 태그를 달고 ↩ 또는 ⌘1–⌘9로 붙여넣습니다.
 - **기본부터 안전하게** — 기록은 Mac 안에 암호화해 저장합니다. 비밀번호, 숨김 항목, API 키, 개인 키는 저장하지 않습니다.
 - **파일 트레이** — 파일을 노치에 끌어다 놓아 두었다가, 필요한 앱으로 끌어 옮깁니다.
@@ -94,7 +98,7 @@ Magic Notch는 하루에 한 번 새 버전을 확인하고, 설치하기 전에
 | 권한 | 쓰는 곳 |
 |---|---|
 | 손쉬운 사용 | 앞에 있는 앱에 붙여넣기, 볼륨·밝기를 노치에 표시, 창 정렬, 캡처의 자동 스크롤·키 입력 표시 |
-| 자동화 | Music·Spotify의 재생 정보와 앨범 아트 읽기, 매직의 창 배치 |
+| 자동화 | 매직의 창 배치. macOS의 지금 재생 중을 읽지 못할 때만 Music·Spotify 재생 정보 읽기 |
 | 화면 기록 | 캡처 |
 | 마이크 | 화면 녹화의 마이크 소리 (캡처), 박수 감지 (매직) |
 | 카메라 | 화면 녹화의 웹캠 (캡처), 손 제스처 (매직) |
@@ -120,13 +124,25 @@ Magic Notch는 하루에 한 번 새 버전을 확인하고, 설치하기 전에
 - 계정도, 사용 통계 수집도 없습니다. 모든 데이터는 Mac 안에만 있습니다.
 - 클립보드 기록은 `~/Library/Application Support/MagicNotch/`에 AES-256-GCM으로 암호화해 저장하고, 키는 키체인에 둡니다.
 - 설정에서 특정 앱을 제외하거나, 메뉴 막대에서 기록을 일시정지할 수 있습니다.
-- 네트워크 요청은 Spotify 앨범 아트 내려받기, 하루 한 번 GitHub에서 업데이트 목록과 플러그인 목록 확인, 직접 고른 플러그인 내려받기뿐입니다. 업데이트 확인은 설정 → 정보에서, 플러그인 업데이트는 설정 → 플러그인에서 끌 수 있습니다.
+- 네트워크 요청은 Spotify 앨범 아트 내려받기(macOS의 지금 재생 중을 읽지 못할 때만), 하루 한 번 GitHub에서 업데이트 목록과 플러그인 목록 확인, 직접 고른 플러그인 내려받기뿐입니다. 업데이트 확인은 설정 → 정보에서, 플러그인 업데이트는 설정 → 플러그인에서 끌 수 있습니다.
 
 ## 삭제
 
 1. 메뉴 막대 아이콘에서 **Magic Notch 종료**를 누릅니다.
-2. 응용 프로그램에서 **Magic Notch**를 휴지통으로 옮깁니다.
-3. 데이터까지 지우려면 `~/Library/Application Support/MagicNotch` 폴더를 지우고, 터미널에서 `defaults delete app.magicnotch.MagicNotch`를 실행한 뒤, 키체인 접근에서 **Magic Notch 클립보드 암호화 키** 항목을 지웁니다.
+2. 응용 프로그램에서 **Magic Notch**를 휴지통으로 옮깁니다. 이것만으로는 앱만 지워집니다. 클립보드 기록·플러그인·설정은 Mac에 남아 있어서 다시 설치하면 그대로 이어집니다.
+3. Magic Notch를 완전히 지우려면(클립보드 기록, 플러그인, 설정, 캐시, 키체인의 암호화 키, 권한 기록) 터미널에서 아래 명령을 실행합니다.
+
+   ```bash
+   rm -rf ~/Library/Application\ Support/MagicNotch ~/Library/Caches/app.magicnotch.MagicNotch \
+          ~/Library/WebKit/app.magicnotch.MagicNotch ~/Library/HTTPStorages/app.magicnotch.MagicNotch \
+          ~/Library/HTTPStorages/app.magicnotch.MagicNotch.binarycookies
+   defaults delete app.magicnotch.MagicNotch
+   security delete-generic-password -s app.magicnotch.clipboard >/dev/null
+   tccutil reset All app.magicnotch.MagicNotch
+   ```
+
+4. **로그인 시 실행**을 켜 두었다면, 시스템 설정 → 일반 → 로그인 항목 및 확장 프로그램에 Magic Notch가 남아 있는지 보고 지웁니다.
+5. 이렇게 지운 뒤 다시 설치하면 처음처럼 환영 화면부터 시작합니다.
 
 ## 직접 빌드하기
 

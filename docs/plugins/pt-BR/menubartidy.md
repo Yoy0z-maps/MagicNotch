@@ -2,17 +2,17 @@
 
 # Organizar barra de menus
 
-**Esconda atrás de uma seta os ícones da barra de menus que você quase não usa.**
+**Esconda atrás de uma seta os ícones da barra de menus que você pouco usa.**
 
 > Instale pelo ícone da barra de menus → **Loja de plugins…** → **Organizar barra de menus** → **Instalar extensão**.
 
 Se a barra de menus está cheia, esconda atrás de uma seta os ícones que você pouco usa.
 
-- Clique na seta para ocultar os ícones à esquerda do divisor; clique de novo para mostrar
-- Arraste um ícone com ⌘ para a esquerda do divisor para poder ocultá-lo
+- Clique na seta para os ícones escolhidos sumirem; clique de novo para trazê-los de volta
+- Arraste um ícone com ⌘ para a esquerda da seta ou escolha apps na lista “Apps para ocultar” dos Ajustes (no macOS 26, arraste para a esquerda do divisor)
 - Eles voltam a se ocultar após o tempo escolhido
 - O notch não abre enquanto você arrasta ícones
-- Não precisa de permissões
+- No macOS 27, a permissão de Acessibilidade é usada para ler a posição dos ícones
 
 ## Capturas de tela
 
@@ -28,13 +28,13 @@ Se a barra de menus está cheia, esconda atrás de uma seta os ícones que você
 
 ## Como usar
 
-1. Depois de instalar, uma seta e um divisor (|) aparecem à esquerda da varinha mágica na barra de menus.
-2. Mantenha ⌘ pressionada e arraste os ícones que quer esconder para a esquerda do divisor.
-3. Clique na seta para escondê-los e de novo para mostrá-los.
+1. Depois de instalar, aparece uma seta à esquerda da varinha mágica na barra de menus. No macOS 26 também aparece um divisor (|).
+2. Mantenha ⌘ pressionado e arraste os ícones que deseja ocultar para a esquerda da seta. No macOS 27 você também pode ativá-los na lista **Apps para ocultar** em **Ajustes → Barra de menus**. No macOS 26, arraste-os para a esquerda do divisor.
+3. Clique na seta para ocultá-los. Clique de novo para mostrá-los.
 
 ## Ajustes
 
-Abra **Ajustes → Organizar barra de menus**. Os valores padrão estão abaixo.
+Abra **Ajustes → Barra de menus**. Os valores padrão estão abaixo.
 
 | Ajuste | Padrão |
 |---|---|
@@ -42,12 +42,16 @@ Abra **Ajustes → Organizar barra de menus**. Os valores padrão estão abaixo.
 
 ## Permissões
 
-Nenhuma.
+No macOS 27, a permissão de **Acessibilidade** é usada para ler a posição dos ícones e quais apps têm ícones na barra de menus. Não é necessária no macOS 26.
 
 ## Bom saber
 
-- Deixe o divisor à esquerda da seta. Só os ícones à esquerda do divisor são escondidos.
-- Depois de mostrados, os ícones voltam a se esconder sozinhos após 10 segundos. Se o ponteiro estiver na barra de menus, ele espera um pouco mais. Mude o tempo ou desative nos Ajustes.
+- No macOS 27, os ícones ocultos saem totalmente da barra de menus. Um app aberto enquanto estão ocultos continua visível, a menos que esteja em Apps para ocultar.
+- Quando a barra de menus fica cheia, o macOS coloca os ícones que não cabem no botão «. Se a seta também for parar lá, clique em « e depois na seta, ou use a lista Apps para ocultar dos Ajustes.
+- No macOS 27, o Magic Notch precisa estar na pasta Aplicativos para ocultar ícones.
+- Itens do próprio macOS, como o relógio e a Central de Controle, nunca são ocultados. Itens que o macOS mostra por um tempo, como o indicador do Modo de Jogo, podem sumir também enquanto os ícones estão ocultos.
+- No macOS 26, mantenha o divisor à esquerda da seta. Só são ocultados os ícones à esquerda do divisor.
+- Depois de mostrados, os ícones se ocultam sozinhos após 10 segundos. Se o ponteiro estiver na barra de menus, espera um pouco mais. Mude o tempo ou desative nos Ajustes.
 - O notch não abre enquanto você arrasta ícones da barra de menus ou janelas. Ele só abre ao arrastar arquivos ou texto.
 
 ---

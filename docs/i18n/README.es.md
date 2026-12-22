@@ -10,6 +10,10 @@
   <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg"><img src="https://img.shields.io/badge/Descargar-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white" alt="Descargar MagicNotch.dmg"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest"><img src="https://img.shields.io/github/downloads/Yoy0z-maps/MagicNotch/MagicNotch.dmg?label=descargas&color=7C3AED&logo=github" alt="descargas"></a>
+</p>
+
 <p align="center"><sub>macOS 26 Tahoe o posterior · Apple silicon · Notarizada por Apple</sub></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <b>Español</b> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
@@ -21,7 +25,7 @@
 
 ## Funciones
 
-- **Reproduciendo ahora** — Carátula, progreso y controles para Música y Spotify. Mientras suena una canción, el notch cerrado muestra la carátula y un ecualizador en vivo.
+- **Reproduciendo ahora** — Carátula, progreso y controles para todo lo que aparece en «Ahora suena» de macOS: Música, Spotify, navegadores (YouTube y más) y otras apps. Mientras algo suena, el notch cerrado muestra la carátula y un ecualizador en vivo.
 - **Historial del portapapeles** — Busca todo lo que copias, incluso el texto dentro de imágenes (OCR). Fija, marca como favorito y etiqueta elementos, y pégalos con ↩ o ⌘1–⌘9.
 - **Privado por defecto** — El historial se cifra en tu Mac. Las contraseñas, los elementos ocultos, las claves de API y las claves privadas nunca se guardan.
 - **Bandeja de archivos** — Suelta archivos en el notch para tenerlos a mano y luego arrástralos a cualquier app.
@@ -61,7 +65,7 @@ Abre **Tienda de plugins…** desde el icono de la barra de menús para buscar p
 | Plugin | Qué hace |
 |---|---|
 | [**Ajuste de ventanas**](../../docs/plugins/es/windowsnap.md) | Coloca ventanas en mitades, cuartos o tercios arrastrándolas o con un atajo. |
-| [**Ordenar barra de menús**](../../docs/plugins/es/menubartidy.md) | Esconde detrás de una flecha los iconos de la barra de menús que casi no usas. |
+| [**Ordenar barra de menús**](../../docs/plugins/es/menubartidy.md) | Esconde tras una flecha los iconos de la barra de menús que casi no usas. |
 | [**Captura**](../../docs/plugins/es/capture.md) | Capturas, anotaciones y grabación de pantalla al estilo de CleanShot. |
 | [**Comprimir**](../../docs/plugins/es/compress.md) | Zip que se abren bien en Windows, y zip de Windows sin nombres ilegibles. |
 | [**Magia**](../../docs/plugins/es/magic.md) | Coloca ventanas con una palmada, tu iPhone o un gesto, y reproduce sonidos para eventos. |
@@ -94,7 +98,7 @@ macOS pide cada permiso la primera vez que usas una función que lo necesita. So
 | Permiso | Para qué se usa |
 |---|---|
 | Accesibilidad | Pegar en la app activa, mostrar volumen y brillo en el notch, Ajuste de ventanas, desplazamiento automático y teclas en Captura |
-| Automatización | Leer la pista actual y la carátula de Música y Spotify, organización de ventanas en Magia |
+| Automatización | Organización de ventanas en Magia. Música y Spotify solo si no se puede leer «Ahora suena» de macOS |
 | Grabación de pantalla | Captura |
 | Micrófono | Micrófono en grabaciones de pantalla (Captura), detección de palmadas (Magia) |
 | Cámara | Cámara web en grabaciones de pantalla (Captura), gesto de la mano (Magia) |
@@ -120,13 +124,25 @@ Los atajos de cada plugin están en su guía (ver [Plugins](#plugins)).
 - Sin cuenta ni analíticas. Todo se queda en tu Mac.
 - El historial del portapapeles se guarda cifrado con AES-256-GCM en `~/Library/Application Support/MagicNotch/`, y la clave se guarda en tu llavero.
 - Puedes excluir apps en los ajustes y pausar el historial desde la barra de menús.
-- Peticiones de red: carátulas de Spotify, una comprobación diaria de la lista de actualizaciones y de plugins en GitHub, y los plugins que decidas descargar. Puedes desactivar la comprobación en Ajustes → Acerca de y las actualizaciones de plugins en Ajustes → Plugins.
+- Peticiones de red: carátulas de Spotify (solo si no se puede leer «Ahora suena» de macOS), una comprobación diaria de la lista de actualizaciones y de plugins en GitHub, y los plugins que decidas descargar. Puedes desactivar la comprobación en Ajustes → Acerca de y las actualizaciones de plugins en Ajustes → Plugins.
 
 ## Desinstalar
 
 1. Sal desde el icono de la barra de menús (**Salir de Magic Notch**).
-2. Mueve **Magic Notch** de Aplicaciones a la Papelera.
-3. Para borrar también tus datos, elimina `~/Library/Application Support/MagicNotch`, ejecuta `defaults delete app.magicnotch.MagicNotch` en Terminal y borra el elemento **Clave de cifrado del portapapeles de Magic Notch** en Acceso a Llaveros.
+2. Mueve **Magic Notch** de Aplicaciones a la Papelera. Así solo se borra la app: el historial del portapapeles, los plugins y los ajustes se quedan en el Mac, y una reinstalación continúa donde lo dejaste.
+3. Para eliminar Magic Notch por completo (historial del portapapeles, plugins, ajustes, cachés, la clave de cifrado del llavero y los registros de permisos), ejecuta los comandos de abajo en Terminal.
+
+   ```bash
+   rm -rf ~/Library/Application\ Support/MagicNotch ~/Library/Caches/app.magicnotch.MagicNotch \
+          ~/Library/WebKit/app.magicnotch.MagicNotch ~/Library/HTTPStorages/app.magicnotch.MagicNotch \
+          ~/Library/HTTPStorages/app.magicnotch.MagicNotch.binarycookies
+   defaults delete app.magicnotch.MagicNotch
+   security delete-generic-password -s app.magicnotch.clipboard >/dev/null
+   tccutil reset All app.magicnotch.MagicNotch
+   ```
+
+4. Si activaste **Abrir al iniciar sesión** y Magic Notch sigue en Ajustes del Sistema → General → Ítems de inicio y extensiones, quítalo de ahí.
+5. Después, una instalación nueva vuelve a empezar desde la pantalla de bienvenida.
 
 ## Compilar desde el código fuente
 

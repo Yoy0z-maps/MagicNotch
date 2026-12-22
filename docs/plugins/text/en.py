@@ -50,13 +50,17 @@ plugins = dict(
     menubartidy=dict(
         one="Hide the menu bar icons you rarely use behind an arrow.",
         steps=[
-            "After you install it, an arrow and a divider (|) appear to the left of the magic wand in the menu bar.",
-            "Hold ⌘ and drag the icons you want to hide to the left of the divider.",
+            "After you install it, an arrow appears to the left of the magic wand in the menu bar. On macOS 26, a divider (|) appears too.",
+            "Hold ⌘ and drag the icons you want to hide to the left of the arrow. On macOS 27 you can also turn them on in the **Apps to Hide** list in **Settings → Menu Bar**. On macOS 26, drag them to the left of the divider.",
             "Click the arrow to hide them. Click it again to show them.",
         ],
-        perms="None.",
+        perms="On macOS 27, **Accessibility** is used to read icon positions and which apps have menu bar icons. Not needed on macOS 26.",
         notes=[
-            "Keep the divider to the left of the arrow. Icons are hidden only when they sit left of the divider.",
+            "On macOS 27, hidden icons leave the menu bar completely. An app you open while icons are hidden stays visible unless it's in your Apps to Hide list.",
+            "When the menu bar is full, macOS puts the icons that don't fit inside its « button. If the arrow ends up in there too, click « and then the arrow, or use the Apps to Hide list in Settings.",
+            "On macOS 27, Magic Notch must be in the Applications folder to hide icons.",
+            "macOS's own items, such as the clock and Control Center, are never hidden. Items macOS shows for a while, such as the Game Mode indicator, may disappear too while icons are hidden.",
+            "On macOS 26, keep the divider to the left of the arrow. Icons are hidden only when they sit left of the divider.",
             "After you show them, the icons hide again on their own after 10 seconds. If the pointer is on the menu bar, it waits a little longer. Change the time or turn it off in Settings.",
             "The notch doesn't open while you drag menu bar icons or windows. It opens only when you drag files or text.",
         ],

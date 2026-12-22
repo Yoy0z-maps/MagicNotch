@@ -10,6 +10,10 @@
   <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg"><img src="https://img.shields.io/badge/Download-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white" alt="Download MagicNotch.dmg"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest"><img src="https://img.shields.io/github/downloads/Yoy0z-maps/MagicNotch/MagicNotch.dmg?label=downloads&color=7C3AED&logo=github" alt="downloads"></a>
+</p>
+
 <p align="center"><sub>macOS 26 Tahoe or later · Apple silicon · Notarized by Apple</sub></p>
 
 <p align="center"><b>English</b> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.de.md">Deutsch</a> · <a href="docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/i18n/README.ru.md">Русский</a></p>
@@ -21,7 +25,7 @@
 
 ## Features
 
-- **Now playing** — Album art, progress and playback controls for Music and Spotify. While a song plays, the collapsed notch shows the artwork and a live equalizer.
+- **Now playing** — Album art, progress and playback controls for anything in macOS Now Playing: Music, Spotify, browsers (YouTube and more) and other apps. While something plays, the collapsed notch shows the artwork and a live equalizer.
 - **Clipboard history** — Search everything you copy, including text inside images (OCR). Pin, favorite and tag items, then paste with ↩ or ⌘1–⌘9.
 - **Private by default** — History is encrypted on your Mac. Passwords, concealed items, API keys and private keys are never saved.
 - **File tray** — Drop files on the notch to keep them close, then drag them into any app.
@@ -94,7 +98,7 @@ macOS asks for each permission the first time you use a feature that needs it. O
 | Permission | Used for |
 |---|---|
 | Accessibility | Pasting into the front app, showing volume and brightness in the notch, Window Snap, auto-scroll and keystroke display in Capture |
-| Automation | Reading the current track and artwork from Music and Spotify, window layouts in Magic |
+| Automation | Window layouts in Magic. Music and Spotify only when macOS Now Playing can’t be read |
 | Screen Recording | Capture |
 | Microphone | Microphone in screen recordings (Capture), clap detection (Magic) |
 | Camera | Webcam in screen recordings (Capture), hand gesture (Magic) |
@@ -120,13 +124,25 @@ Plugin shortcuts are in each plugin's guide (see [Plugins](#plugins)).
 - No account and no analytics. Everything stays on your Mac.
 - Clipboard history is encrypted with AES-256-GCM in `~/Library/Application Support/MagicNotch/`, and the key is kept in your Keychain.
 - You can exclude apps in Settings and pause history from the menu bar.
-- Network requests: Spotify album artwork, a once-a-day check of the update list and the plugin list on GitHub, and plugins you choose to download. You can turn off update checks in Settings → About and plugin updates in Settings → Plugins.
+- Network requests: Spotify album artwork (only when macOS Now Playing can’t be read), a once-a-day check of the update list and the plugin list on GitHub, and plugins you choose to download. You can turn off update checks in Settings → About and plugin updates in Settings → Plugins.
 
 ## Uninstall
 
 1. Quit from the menu bar icon (**Quit Magic Notch**).
-2. Move **Magic Notch** from Applications to the Trash.
-3. To delete your data too, remove `~/Library/Application Support/MagicNotch`, run `defaults delete app.magicnotch.MagicNotch` in Terminal, and delete the **Magic Notch Clipboard Encryption Key** item in Keychain Access.
+2. Move **Magic Notch** from Applications to the Trash. This removes only the app: your clipboard history, plugins and settings stay on your Mac, so a reinstall picks up where you left off.
+3. To remove Magic Notch completely (clipboard history, plugins, settings, caches, the encryption key in your keychain and permission records), run the commands below in Terminal.
+
+   ```bash
+   rm -rf ~/Library/Application\ Support/MagicNotch ~/Library/Caches/app.magicnotch.MagicNotch \
+          ~/Library/WebKit/app.magicnotch.MagicNotch ~/Library/HTTPStorages/app.magicnotch.MagicNotch \
+          ~/Library/HTTPStorages/app.magicnotch.MagicNotch.binarycookies
+   defaults delete app.magicnotch.MagicNotch
+   security delete-generic-password -s app.magicnotch.clipboard >/dev/null
+   tccutil reset All app.magicnotch.MagicNotch
+   ```
+
+4. If you turned on **Open at Login** and Magic Notch is still listed in System Settings → General → Login Items & Extensions, remove it there.
+5. After that, a fresh install starts from the welcome screen again.
 
 ## Build from source
 

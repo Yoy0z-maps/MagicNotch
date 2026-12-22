@@ -19,7 +19,9 @@ swift test --package-path Plugins   # 플러그인 로직 테스트 (창 배치 
 
 Xcode에서 작업하려면 `Package.swift`를 엽니다.
 
-`build.sh`는 키체인에 `Apple Development` 인증서가 있으면 그걸로 서명합니다. 서명이 고정되어 있으면 다시 빌드해도 손쉬운 사용 권한과 키체인 접근 허용이 유지됩니다. 인증서가 없으면 ad-hoc으로 서명합니다.
+`build.sh`는 키체인에 `Developer ID Application` 인증서가 있으면 그걸로, 없으면 `Apple Development`, 그것도 없으면 ad-hoc으로 서명합니다. 서명이 고정되어 있으면 다시 빌드해도 손쉬운 사용 권한과 키체인 접근 허용이 유지됩니다.
+
+macOS 권한(손쉬운 사용·화면 기록·자동화)은 서명 인증서에 묶입니다. 개발 빌드를 `Apple Development`로, 배포판을 `Developer ID`로 서명하면 시스템 설정에는 Magic Notch가 켜져 있는데도 한쪽은 권한이 없는 것으로 처리됩니다. 로그에는 `Failed to match existing code requirement`가 남습니다. 그래서 개발 빌드도 Developer ID로 서명합니다. 예전 서명으로 남은 항목은 `tccutil reset All app.magicnotch.MagicNotch`로 지운 뒤 다시 허용합니다.
 
 ### 지역화 (10개 언어)
 
@@ -59,6 +61,8 @@ Xcode에서 작업하려면 `Package.swift`를 엽니다.
 `README.md`(영어)와 `docs/i18n/README.<언어>.md`는 `docs/i18n/generate.py`가 만듭니다. 내용을 바꿀 때는 md 파일이 아니라 이 스크립트의 문장을 고친 뒤 `python3 docs/i18n/generate.py`를 실행합니다.
 
 README의 플러그인 항목은 플러그인 이름(안내 문서 링크)과 한 줄 소개만 보여 줍니다. 자세한 설명은 플러그인 안내 문서에 있습니다.
+
+README 위쪽의 다운로드 수 배지는 모든 버전의 `MagicNotch.dmg`(README 다운로드 버튼이 받는 파일)를 받은 횟수의 합입니다. 앱 안의 자동 업데이트와 업데이트·플러그인 목록 확인은 세지 않습니다. 같은 사람이 여러 번 받으면 여러 번 셉니다.
 
 ### 플러그인 안내 문서 (10개 언어)
 
@@ -129,7 +133,7 @@ App Store 밖에서 배포합니다. 손쉬운 사용 권한, 이벤트 탭, 다
 4. DMG를 서명, 공증, 스테이플한 뒤 Gatekeeper로 확인합니다.
 5. DMG를 Sparkle 키로 서명해 자동 업데이트 목록(`appcast.xml`)에 넣습니다 ([docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md)).
 
-배포 빌드는 `dist/app/`에 따로 만들어서 개발용 `build/` 앱(Apple Development 서명)의 권한 허용을 건드리지 않습니다.
+배포 빌드는 `dist/app/`에 따로 만들어서 개발용 `build/` 앱을 덮어쓰지 않습니다. 둘 다 Developer ID로 서명하므로 권한 허용은 함께 씁니다.
 
 **공증 자격 증명 (한 번만):**
 
@@ -175,7 +179,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 |---|---|
 | 모양 | 설정 → 모양에서 **검정 / 리퀴드 글래스**, 펼친 크기 **Small(500×230) · Medium(580×275) · Max(660×320)**. 유리는 펼쳤을 때만 쓰고, 접힘·피크(복사됨, 볼륨 등 옆으로만 늘어나는 표시)는 노치와 같은 검정 |
 | 홈 구성 | 자동(Small은 음악만) / 전체 / 음악만. 음악만 보기는 앨범 아트와 재생 버튼을 크게, 재생 중이 아니면 시계와 Music·Spotify 열기 |
-| 미디어 | Music·Spotify 곡 정보, 앨범 아트, 진행 막대, 이전/재생/다음. 재생 중이면 접힌 노치 양옆에 앨범 아트와 이퀄라이저 |
+| 미디어 | 곡 정보, 앨범 아트, 진행 막대, 이전/재생/다음. 재생 중이면 접힌 노치 양옆에 앨범 아트와 이퀄라이저. 1.1부터 브라우저(YouTube 등)를 포함해 macOS '지금 재생 중'에 나오는 앱을 모두 지원 (아래 "1.1") |
 | HUD | 볼륨·밝기 키를 가로채 노치에 막대로 표시(시스템 HUD 대신). 출력 장치·AirPods 배터리, Wi‑Fi·VPN 변경 표시 |
 | 매직 | MacMagic 기능 전부: 이벤트 사운드, 박수·iPhone 근접·손 제스처로 앱 창 배치(`⌃⌥⌘M` 박수 감지 켜기/끄기). 1.0부터는 **매직 플러그인**입니다(아래 "플러그인"). |
 
@@ -190,14 +194,21 @@ xcrun notarytool store-credentials "MagicNotch" \
 | 메뉴 막대 아이콘 끌기 | 끌기 중에는 끌기 전용 붙여넣기 보드(`NSPasteboard(name: .drag)`)가 바뀌었을 때만, 즉 파일·글자 같은 내용을 끌 때만 노치를 펼칩니다. ⌘를 누른 채 메뉴 막대 아이콘이나 창을 끌 때는 펼쳐지지 않습니다 (`DragContent`). |
 | Spotify 앨범 아트 | `artwork url`이 http이거나 비어 있으면 https로 바꾸거나 Spotify oEmbed로 다시 찾습니다(최대 3번). |
 
+## 1.1
+
+| 영역 | 내용 |
+|---|---|
+| 지금 재생 중 | macOS 15.4부터 일반 앱은 MediaRemote(시스템 '지금 재생 중')를 읽을 수 없습니다. Apple이 서명한 `/usr/bin/perl` 안에서는 아직 읽을 수 있어서, 앱이 perl로 `Contents/Frameworks/libMagicNotchMediaRemote.dylib`(소스 `Helpers/MediaRemote/MediaRemoteBridge.m`, `build.sh`가 clang으로 빌드·서명)를 불러 도우미 프로세스로 실행합니다. 도우미는 재생 정보가 바뀔 때마다 JSON 한 줄(표지는 바뀔 때만 base64)을 보내고, 표준 입력으로 `toggle`·`next`·`previous`·`seek <초>`를 받습니다. 앱이 끝나면 표준 입력이 닫혀 함께 끝납니다 (`NowPlayingBridge`). perl이 없거나 도우미가 1분 안에 세 번 끝나면 예전 방식(Music·Spotify 알림 + AppleScript)으로 돌아갑니다. 자동화 권한은 예전 방식에서만 씁니다. |
+| 메뉴 막대 정리 1.1 | macOS 27은 메뉴 막대 아이콘을 한 창에 그려서 구분선을 늘려 밀어내는 방법(Hidden Bar 방식)이 듣지 않습니다. 27에서는 `MenuBarClientCore`(비공개)의 허용 목록(`MBAssessmentModeAssertion`)으로 '숨길 앱'의 아이콘을 숨기고, 펼칠 때 허용 목록을 풉니다(Hidden Bar(MIT) 1.11 이후 방식을 참고). 숨길 앱은 설정 목록이나, 숨길 때 손쉬운 사용으로 읽은 아이콘 위치(화살표 왼쪽)로 정합니다. macOS의 « 버튼 왼쪽(넘친 아이콘)과 노치 밑은 위치를 믿을 수 없어 건너뜁니다. 응용 프로그램 폴더 밖에서 실행하면 macOS가 이 앱의 화살표까지 숨겨서 숨기지 않습니다. 26에서는 예전처럼 구분선을 씁니다. |
+
 ### 권한
 
 권한은 앱이 요청하지만(번들 ID 하나), 실제로 쓰는 것은 대부분 플러그인입니다. 그래서 `Info.plist`의 마이크·카메라 안내문과 엔타이틀먼트는 앱에 있습니다.
 
 | 권한 | 쓰는 곳 | 없으면 |
 |---|---|---|
-| 손쉬운 사용 | 바로 붙여넣기, 볼륨·밝기 키 가로채기, 창 정렬(플러그인), 캡처의 자동 스크롤·키 입력 표시, 매직의 창 배치 | 클립보드에만 올림 / 시스템 HUD와 같이 뜸 / 정렬 안 됨 |
-| 자동화(Music·Spotify·System Events) | 앨범 아트·재생 제어, 매직의 창 배치 | 곡 이름만 표시 |
+| 손쉬운 사용 | 바로 붙여넣기, 볼륨·밝기 키 가로채기, 창 정렬(플러그인), 메뉴 막대 정리의 아이콘 위치 읽기(macOS 27), 캡처의 자동 스크롤·키 입력 표시, 매직의 창 배치 | 클립보드에만 올림 / 시스템 HUD와 같이 뜸 / 정렬 안 됨 |
+| 자동화(Music·Spotify·System Events) | 매직의 창 배치. 지금 재생 중 도우미를 쓸 수 없을 때만 Music·Spotify의 앨범 아트·재생 제어 | 창 배치 안 됨 / 곡 이름만 표시 |
 | 화면 기록 | 캡처 | 캡처 안 됨 (설정에 권한 요청 버튼) |
 | 마이크 | 화면 녹화의 마이크(캡처, 켰을 때만), 박수 감지(매직) | 마이크 소리 없이 녹화 / 박수 감지 안 됨 |
 | 카메라 | 화면 녹화의 웹캠(캡처, 켰을 때만), 손 제스처(매직) | 웹캠 없이 녹화 / 제스처 안 됨 |
@@ -274,6 +285,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 ```
 Kit/                         MagicNotchKit (앱·플러그인 공용 동적 라이브러리)
 Plugins/                     플러그인 패키지 (WindowSnap, MenuBarTidy, Capture, Compress, Magic)
+Helpers/MediaRemote/         지금 재생 중 도우미 라이브러리 (Objective-C, build.sh가 빌드해 앱 번들에 넣음)
 Sources/
   MagicNotchCore/            UI와 무관한 로직 (테스트 대상)
     ClipboardItem.swift       항목·페이로드 모델
@@ -290,7 +302,7 @@ Sources/
     Clipboard/  감시 서비스, NSPasteboard 읽기/쓰기, OCR, 클립보드 탭
     FileTray/   트레이 저장소와 화면
     System/     ⌘V 합성, 배터리, 로그인 항목, CoreAudio 볼륨, 밝기, 미디어 키 탭, 네트워크·VPN (전역 단축키는 Kit)
-    Media/      Music·Spotify 재생 정보와 미디어 카드·라이브 액티비티
+    Media/      지금 재생 중 도우미(NowPlayingBridge), 재생 정보와 미디어 카드·라이브 액티비티
     HUD/        볼륨·밝기 HUD
     Settings/   설정 값과 설정 창
 ```

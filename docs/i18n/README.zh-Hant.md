@@ -10,6 +10,10 @@
   <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white" alt="下載 MagicNotch.dmg"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest"><img src="https://img.shields.io/github/downloads/Yoy0z-maps/MagicNotch/MagicNotch.dmg?label=%E4%B8%8B%E8%BC%89%E6%AC%A1%E6%95%B8&color=7C3AED&logo=github" alt="下載次數"></a>
+</p>
+
 <p align="center"><sub>macOS 26 Tahoe 或以上版本 · Apple 晶片 · 已通過 Apple 公證</sub></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <b>繁體中文</b> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
@@ -21,7 +25,7 @@
 
 ## 功能
 
-- **正在播放** — 為「音樂」和 Spotify 顯示專輯封面、播放進度和播放控制。播放時，收合的瀏海兩側會顯示封面和動態等化器。
+- **正在播放** — 為「音樂」、Spotify、瀏覽器（YouTube 等）等出現在 macOS「正在播放」中的內容顯示專輯封面、播放進度和播放控制。播放時，收合的瀏海兩側會顯示封面和動態等化器。
 - **剪貼簿記錄** — 搜尋你拷貝過的所有內容，包括圖片中的文字（OCR）。可以釘選、加入最愛和加上標籤，再用 ↩ 或 ⌘1–⌘9 貼上。
 - **預設保護隱私** — 記錄在 Mac 上加密儲存。密碼、隱藏項目、API 金鑰和私密金鑰不會被儲存。
 - **檔案托盤** — 把檔案拖到瀏海上暫放，需要時再拖到任何 App。
@@ -61,7 +65,7 @@
 | 外掛 | 功能 |
 |---|---|
 | [**視窗排列**](../../docs/plugins/zh-Hant/windowsnap.md) | 拖移視窗或按快速鍵，把視窗排列為二分之一、四分之一或三分之一。 |
-| [**選單列整理**](../../docs/plugins/zh-Hant/menubartidy.md) | 把不常用的選單列圖像藏到箭頭後面。 |
+| [**選單列整理**](../../docs/plugins/zh-Hant/menubartidy.md) | 把不常用的選單列圖示藏到箭頭後面。 |
 | [**擷取**](../../docs/plugins/zh-Hant/capture.md) | 像 CleanShot 一樣截圖、標註並錄製螢幕。 |
 | [**壓縮**](../../docs/plugins/zh-Hant/compress.md) | 製作在 Windows 上不亂碼的 zip，也能正確解壓縮 Windows 製作的 zip。 |
 | [**魔法**](../../docs/plugins/zh-Hant/magic.md) | 用拍手、iPhone 或手勢排列視窗，並在發生事件時播放聲音。 |
@@ -94,7 +98,7 @@ Magic Notch 每天檢查一次新版本，安裝前會先詢問你。也可以�
 | 權限 | 用途 |
 |---|---|
 | 輔助使用 | 貼到最前面的 App、在瀏海中顯示音量和亮度、視窗排列、擷取的自動捲動和按鍵顯示 |
-| 自動化 | 讀取 Music 和 Spotify 的目前曲目與封面、魔法的視窗排列 |
+| 自動化 | 魔法的視窗排列。僅在無法讀取 macOS「正在播放」時讀取 Music 和 Spotify 的播放資訊 |
 | 螢幕錄影 | 擷取 |
 | 麥克風 | 螢幕錄影中的麥克風（擷取）、拍手偵測（魔法） |
 | 相機 | 螢幕錄影中的網路攝影機（擷取）、手勢（魔法） |
@@ -120,13 +124,25 @@ Magic Notch 每天檢查一次新版本，安裝前會先詢問你。也可以�
 - 不需要帳號，也不收集使用資料。所有資料都留在你的 Mac 上。
 - 剪貼簿記錄以 AES-256-GCM 加密儲存在 `~/Library/Application Support/MagicNotch/`，金鑰存放在鑰匙圈中。
 - 可以在設定中排除特定 App，也可以在選單列中暫停記錄。
-- 網路請求僅包括：下載 Spotify 專輯封面、每天一次在 GitHub 上檢查更新列表和外掛列表，以及下載你選擇的外掛。可在「設定」→「關於」中關閉更新檢查，在「設定」→「外掛」中關閉外掛更新。
+- 網路請求僅包括：下載 Spotify 專輯封面（僅在無法讀取 macOS「正在播放」時）、每天一次在 GitHub 上檢查更新列表和外掛列表，以及下載你選擇的外掛。可在「設定」→「關於」中關閉更新檢查，在「設定」→「外掛」中關閉外掛更新。
 
 ## 解除安裝
 
 1. 在選單列圖像中選擇 **結束 Magic Notch**。
-2. 將「應用程式」中的 **Magic Notch** 移到垃圾桶。
-3. 若也要刪除資料：刪除 `~/Library/Application Support/MagicNotch`，在終端機執行 `defaults delete app.magicnotch.MagicNotch`，並在「鑰匙圈存取」中刪除 **Magic Notch 剪貼板加密金鑰** 項目。
+2. 將「應用程式」中的 **Magic Notch** 移到垃圾桶。這樣只會刪除 App 本身，剪貼板記錄、外掛和設定仍留在 Mac 上，重新安裝後會接著使用。
+3. 若要徹底刪除 Magic Notch（剪貼板記錄、外掛、設定、快取、鑰匙圈中的加密金鑰和權限記錄），請在終端機執行下面的指令。
+
+   ```bash
+   rm -rf ~/Library/Application\ Support/MagicNotch ~/Library/Caches/app.magicnotch.MagicNotch \
+          ~/Library/WebKit/app.magicnotch.MagicNotch ~/Library/HTTPStorages/app.magicnotch.MagicNotch \
+          ~/Library/HTTPStorages/app.magicnotch.MagicNotch.binarycookies
+   defaults delete app.magicnotch.MagicNotch
+   security delete-generic-password -s app.magicnotch.clipboard >/dev/null
+   tccutil reset All app.magicnotch.MagicNotch
+   ```
+
+4. 如果你打開過 **登入時打開**，請到「系統設定」→「一般」→「登入項目與延伸功能」中查看，若仍有 Magic Notch 就將其移除。
+5. 之後重新安裝，會像第一次一樣從歡迎畫面開始。
 
 ## 從原始碼建置
 

@@ -85,6 +85,9 @@ COLON = {"ja": "：", "zh-Hans": "：", "zh-Hant": "："}
 QUOTES = {"ja": ("「", "」"), "zh-Hant": ("「", "」"), "fr": ("« ", " »"), "ru": ("«", "»"), "de": ("„", "“")}
 
 # 언어별 스크린샷(extra_shots)이 대신하는 스토어 이미지. 스토어 이미지는 영어 화면이라 같은 장면이면 언어별 것을 보여 준다.
+# 설정 창 사이드바에 플러그인 이름 대신 보이는 이름 (Localizable.xcstrings 키)
+PANE_TITLE = {"menubartidy": "메뉴 막대"}
+
 REPLACED_SHOTS = {"capture": ("1-editor.jpg",)}
 
 
@@ -145,7 +148,9 @@ def build_plugin(code, pid):
         lines += [f"## {ui['h_keys']}", "", f"| {ui['th_key']} | {ui['th_action']} |", "|---|---|"]
         lines += [f"| `{k}` | {cat(a)} |" for k, a in KEYS[pid]] + [""]
         if p.get("keys_note"): lines += [p["keys_note"], ""]
-    lines += [f"## {ui['h_settings']}", "", ui["settings_intro"].format(name=name), "",
+    # 설정 창 사이드바의 이름 (플러그인 이름과 다를 때)
+    pane = b.string(PANE_TITLE[pid], code) if pid in PANE_TITLE else name
+    lines += [f"## {ui['h_settings']}", "", ui["settings_intro"].format(name=pane), "",
               f"| {ui['th_setting']} | {ui['th_default']} |", "|---|---|"]
     lines += [f"| {label(n)} | {default(v)} |" for n, v in SETTINGS[pid]] + [""]
     lines += [f"## {ui['h_perms']}", "", p["perms"], ""]

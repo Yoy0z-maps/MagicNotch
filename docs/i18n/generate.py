@@ -37,7 +37,7 @@ T["en"] = dict(
     cap_home="Home: now playing, status and recent copies",
     h_features="Features",
     features=[
-        ("Now playing", "Album art, progress and playback controls for Music and Spotify. While a song plays, the collapsed notch shows the artwork and a live equalizer."),
+        ("Now playing", "Album art, progress and playback controls for anything in macOS Now Playing: Music, Spotify, browsers (YouTube and more) and other apps. While something plays, the collapsed notch shows the artwork and a live equalizer."),
         ("Clipboard history", "Search everything you copy, including text inside images (OCR). Pin, favorite and tag items, then paste with ↩ or ⌘1–⌘9."),
         ("Private by default", "History is encrypted on your Mac. Passwords, concealed items, API keys and private keys are never saved."),
         ("File tray", "Drop files on the notch to keep them close, then drag them into any app."),
@@ -73,7 +73,7 @@ T["en"] = dict(
     th_perm="Permission", th_use="Used for",
     perms=[
         ('Accessibility', 'Pasting into the front app, showing volume and brightness in the notch, Window Snap, auto-scroll and keystroke display in Capture'),
-        ('Automation', 'Reading the current track and artwork from Music and Spotify, window layouts in Magic'),
+        ('Automation', 'Window layouts in Magic. Music and Spotify only when macOS Now Playing can’t be read'),
         ('Screen Recording', 'Capture'),
         ('Microphone', 'Microphone in screen recordings (Capture), clap detection (Magic)'),
         ('Camera', 'Webcam in screen recordings (Capture), hand gesture (Magic)'),
@@ -87,13 +87,15 @@ T["en"] = dict(
         "No account and no analytics. Everything stays on your Mac.",
         "Clipboard history is encrypted with AES-256-GCM in `~/Library/Application Support/MagicNotch/`, and the key is kept in your Keychain.",
         "You can exclude apps in Settings and pause history from the menu bar.",
-        'Network requests: Spotify album artwork, a once-a-day check of the update list and the plugin list on GitHub, and plugins you choose to download. You can turn off update checks in Settings → About and plugin updates in Settings → Plugins.',
+        'Network requests: Spotify album artwork (only when macOS Now Playing can’t be read), a once-a-day check of the update list and the plugin list on GitHub, and plugins you choose to download. You can turn off update checks in Settings → About and plugin updates in Settings → Plugins.',
     ],
     h_uninstall="Uninstall",
     uninstall=[
         "Quit from the menu bar icon (**Quit Magic Notch**).",
-        "Move **Magic Notch** from Applications to the Trash.",
-        "To delete your data too, remove `~/Library/Application Support/MagicNotch`, run `defaults delete app.magicnotch.MagicNotch` in Terminal, and delete the **Magic Notch Clipboard Encryption Key** item in Keychain Access.",
+        "Move **Magic Notch** from Applications to the Trash. This removes only the app: your clipboard history, plugins and settings stay on your Mac, so a reinstall picks up where you left off.",
+        "To remove Magic Notch completely (clipboard history, plugins, settings, caches, the encryption key in your keychain and permission records), run the commands below in Terminal.{script}",
+        "If you turned on **Open at Login** and Magic Notch is still listed in System Settings → General → Login Items & Extensions, remove it there.",
+        "After that, a fresh install starts from the welcome screen again.",
     ],
     h_dev="Build from source",
     dev="See [DEVELOPMENT.md]({dev}) (Korean).",
@@ -113,7 +115,7 @@ T["ko"] = dict(
     cap_home="홈: 재생 중인 음악, 상태, 최근 복사",
     h_features="기능",
     features=[
-        ("재생 중인 음악", "Music과 Spotify의 앨범 아트, 진행 막대, 재생 버튼을 보여 줍니다. 재생 중에는 접힌 노치 양옆에 앨범 아트와 이퀄라이저가 보입니다."),
+        ("재생 중인 음악", "Music, Spotify, 브라우저(YouTube 등)처럼 macOS의 '지금 재생 중'에 나오는 앱의 앨범 아트, 진행 막대, 재생 버튼을 보여 줍니다. 재생 중에는 접힌 노치 양옆에 앨범 아트와 이퀄라이저가 보입니다."),
         ("클립보드 기록", "복사한 것을 모두 검색합니다. 이미지 속 글자(OCR)도 찾습니다. 고정, 즐겨찾기, 태그를 달고 ↩ 또는 ⌘1–⌘9로 붙여넣습니다."),
         ("기본부터 안전하게", "기록은 Mac 안에 암호화해 저장합니다. 비밀번호, 숨김 항목, API 키, 개인 키는 저장하지 않습니다."),
         ("파일 트레이", "파일을 노치에 끌어다 놓아 두었다가, 필요한 앱으로 끌어 옮깁니다."),
@@ -149,7 +151,7 @@ T["ko"] = dict(
     th_perm="권한", th_use="쓰는 곳",
     perms=[
         ('손쉬운 사용', '앞에 있는 앱에 붙여넣기, 볼륨·밝기를 노치에 표시, 창 정렬, 캡처의 자동 스크롤·키 입력 표시'),
-        ('자동화', 'Music·Spotify의 재생 정보와 앨범 아트 읽기, 매직의 창 배치'),
+        ('자동화', '매직의 창 배치. macOS의 지금 재생 중을 읽지 못할 때만 Music·Spotify 재생 정보 읽기'),
         ('화면 기록', '캡처'),
         ('마이크', '화면 녹화의 마이크 소리 (캡처), 박수 감지 (매직)'),
         ('카메라', '화면 녹화의 웹캠 (캡처), 손 제스처 (매직)'),
@@ -163,13 +165,15 @@ T["ko"] = dict(
         "계정도, 사용 통계 수집도 없습니다. 모든 데이터는 Mac 안에만 있습니다.",
         "클립보드 기록은 `~/Library/Application Support/MagicNotch/`에 AES-256-GCM으로 암호화해 저장하고, 키는 키체인에 둡니다.",
         "설정에서 특정 앱을 제외하거나, 메뉴 막대에서 기록을 일시정지할 수 있습니다.",
-        '네트워크 요청은 Spotify 앨범 아트 내려받기, 하루 한 번 GitHub에서 업데이트 목록과 플러그인 목록 확인, 직접 고른 플러그인 내려받기뿐입니다. 업데이트 확인은 설정 → 정보에서, 플러그인 업데이트는 설정 → 플러그인에서 끌 수 있습니다.',
+        '네트워크 요청은 Spotify 앨범 아트 내려받기(macOS의 지금 재생 중을 읽지 못할 때만), 하루 한 번 GitHub에서 업데이트 목록과 플러그인 목록 확인, 직접 고른 플러그인 내려받기뿐입니다. 업데이트 확인은 설정 → 정보에서, 플러그인 업데이트는 설정 → 플러그인에서 끌 수 있습니다.',
     ],
     h_uninstall="삭제",
     uninstall=[
         "메뉴 막대 아이콘에서 **Magic Notch 종료**를 누릅니다.",
-        "응용 프로그램에서 **Magic Notch**를 휴지통으로 옮깁니다.",
-        "데이터까지 지우려면 `~/Library/Application Support/MagicNotch` 폴더를 지우고, 터미널에서 `defaults delete app.magicnotch.MagicNotch`를 실행한 뒤, 키체인 접근에서 **Magic Notch 클립보드 암호화 키** 항목을 지웁니다.",
+        "응용 프로그램에서 **Magic Notch**를 휴지통으로 옮깁니다. 이것만으로는 앱만 지워집니다. 클립보드 기록·플러그인·설정은 Mac에 남아 있어서 다시 설치하면 그대로 이어집니다.",
+        "Magic Notch를 완전히 지우려면(클립보드 기록, 플러그인, 설정, 캐시, 키체인의 암호화 키, 권한 기록) 터미널에서 아래 명령을 실행합니다.{script}",
+        "**로그인 시 실행**을 켜 두었다면, 시스템 설정 → 일반 → 로그인 항목 및 확장 프로그램에 Magic Notch가 남아 있는지 보고 지웁니다.",
+        "이렇게 지운 뒤 다시 설치하면 처음처럼 환영 화면부터 시작합니다.",
     ],
     h_dev="직접 빌드하기",
     dev="[DEVELOPMENT.md]({dev})를 보세요.",
@@ -189,7 +193,7 @@ T["ja"] = dict(
     cap_home="ホーム:再生中の曲、ステータス、最近のコピー",
     h_features="機能",
     features=[
-        ("再生中の曲", "ミュージックと Spotify のアートワーク、再生位置、再生コントロールを表示します。再生中は、閉じたノッチの両側にアートワークとイコライザが表示されます。"),
+        ("再生中の曲", "ミュージック、Spotify、ブラウザ（YouTube など）のように macOS の「再生中」に表示されるもののアートワーク、再生位置、再生コントロールを表示します。再生中は、閉じたノッチの両側にアートワークとイコライザが表示されます。"),
         ("クリップボード履歴", "コピーしたものをすべて検索できます。画像内の文字(OCR)も検索対象です。固定・お気に入り・タグを付けて、↩ または ⌘1〜⌘9 でペーストします。"),
         ("プライバシー重視", "履歴は Mac 上で暗号化して保存します。パスワード、非表示項目、API キー、秘密鍵は保存しません。"),
         ("ファイルトレイ", "ファイルをノッチにドロップして置いておき、あとで好きなアプリへドラッグできます。"),
@@ -225,7 +229,7 @@ T["ja"] = dict(
     th_perm="アクセス権", th_use="用途",
     perms=[
         ('アクセシビリティ', '最前面の App へのペースト、音量・明るさのノッチ表示、ウインドウ整列、キャプチャの自動スクロール・キー入力表示'),
-        ('オートメーション', 'Music・Spotify の再生情報とアートワークの取得、マジックのウインドウ配置'),
+        ('オートメーション', 'マジックのウインドウ配置。macOS の「再生中」を読み取れないときだけ Music・Spotify の再生情報を取得'),
         ('画面収録', 'キャプチャ'),
         ('マイク', '画面収録のマイク音声 (キャプチャ)、拍手検出 (マジック)'),
         ('カメラ', '画面収録の Web カメラ (キャプチャ)、手のジェスチャー (マジック)'),
@@ -239,13 +243,15 @@ T["ja"] = dict(
         "アカウント登録も利用状況の収集もありません。データはすべて Mac の中にとどまります。",
         "クリップボード履歴は `~/Library/Application Support/MagicNotch/` に AES-256-GCM で暗号化して保存し、鍵はキーチェーンに保管します。",
         "設定で特定のアプリを除外したり、メニューバーから履歴の記録を一時停止したりできます。",
-        'ネットワーク通信は、Spotify のアートワーク取得、1日1回 GitHub のアップデート一覧とプラグイン一覧の確認、自分で選んだプラグインのダウンロードだけです。アップデートの確認は設定 → 情報で、プラグインのアップデートは設定 → プラグインでオフにできます。',
+        'ネットワーク通信は、Spotify のアートワーク取得（macOS の「再生中」を読み取れないときだけ）、1日1回 GitHub のアップデート一覧とプラグイン一覧の確認、自分で選んだプラグインのダウンロードだけです。アップデートの確認は設定 → 情報で、プラグインのアップデートは設定 → プラグインでオフにできます。',
     ],
     h_uninstall="アンインストール",
     uninstall=[
         "メニューバーのアイコンから **Magic Notch を終了** を選びます。",
-        "アプリケーションから **Magic Notch** をゴミ箱に入れます。",
-        "データも削除するには、`~/Library/Application Support/MagicNotch` を削除し、ターミナルで `defaults delete app.magicnotch.MagicNotch` を実行して、キーチェーンアクセスで **Magic Notch クリップボード暗号化キー** の項目を削除します。",
+        "アプリケーションから **Magic Notch** をゴミ箱に入れます。これで削除されるのはアプリだけです。クリップボード履歴、プラグイン、設定は Mac に残るので、再インストールするとそのまま続きから使えます。",
+        "Magic Notch を完全に削除するには（クリップボード履歴、プラグイン、設定、キャッシュ、キーチェーンの暗号化キー、権限の記録）、ターミナルで下のコマンドを実行します。{script}",
+        "**ログイン時に開く** をオンにしていた場合は、システム設定 → 一般 → ログイン項目と機能拡張 に Magic Notch が残っていないか確認し、残っていれば削除します。",
+        "そのあと再インストールすると、初めてのときと同じくようこそ画面から始まります。",
     ],
     h_dev="ソースからビルド",
     dev="[DEVELOPMENT.md]({dev})(韓国語)を参照してください。",
@@ -265,7 +271,7 @@ T["zh-Hans"] = dict(
     cap_home="主页：正在播放、状态和最近复制",
     h_features="功能",
     features=[
-        ("正在播放", "为“音乐”和 Spotify 显示专辑封面、播放进度和播放控制。播放时，收起的刘海两侧会显示封面和动态均衡器。"),
+        ("正在播放", "为“音乐”、Spotify、浏览器（YouTube 等）等出现在 macOS“正在播放”中的内容显示专辑封面、播放进度和播放控制。播放时，收起的刘海两侧会显示封面和动态均衡器。"),
         ("剪贴板历史", "搜索你复制过的所有内容，包括图片中的文字（OCR）。可以置顶、收藏和添加标签，再用 ↩ 或 ⌘1–⌘9 粘贴。"),
         ("默认保护隐私", "历史记录在 Mac 上加密保存。密码、隐藏项目、API 密钥和私钥不会被保存。"),
         ("文件托盘", "把文件拖到刘海上暂存，需要时再拖到任意应用。"),
@@ -301,7 +307,7 @@ T["zh-Hans"] = dict(
     th_perm="权限", th_use="用途",
     perms=[
         ('辅助功能', '粘贴到最前面的 App、在刘海中显示音量和亮度、窗口排列、截图的自动滚动和按键显示'),
-        ('自动化', '读取 Music 和 Spotify 的当前曲目与封面、魔法的窗口排列'),
+        ('自动化', '魔法的窗口排列。仅在无法读取 macOS“正在播放”时读取 Music 和 Spotify 的播放信息'),
         ('屏幕录制', '截图'),
         ('麦克风', '屏幕录制中的麦克风（截图）、拍手检测（魔法）'),
         ('摄像头', '屏幕录制中的摄像头（截图）、手势（魔法）'),
@@ -315,13 +321,15 @@ T["zh-Hans"] = dict(
         "无需账户，不收集使用数据。所有数据都留在你的 Mac 上。",
         "剪贴板历史以 AES-256-GCM 加密保存在 `~/Library/Application Support/MagicNotch/`，密钥保存在钥匙串中。",
         "可以在设置中排除特定应用，也可以在菜单栏中暂停记录。",
-        '网络请求仅包括：下载 Spotify 专辑封面、每天一次在 GitHub 上检查更新列表和插件列表，以及下载你选择的插件。可在“设置”→“关于”中关闭更新检查，在“设置”→“插件”中关闭插件更新。',
+        '网络请求仅包括：下载 Spotify 专辑封面（仅在无法读取 macOS“正在播放”时）、每天一次在 GitHub 上检查更新列表和插件列表，以及下载你选择的插件。可在“设置”→“关于”中关闭更新检查，在“设置”→“插件”中关闭插件更新。',
     ],
     h_uninstall="卸载",
     uninstall=[
         "在菜单栏图标中选择 **退出 Magic Notch**。",
-        "将“应用程序”中的 **Magic Notch** 移到废纸篓。",
-        "如需同时删除数据：删除 `~/Library/Application Support/MagicNotch`，在终端运行 `defaults delete app.magicnotch.MagicNotch`，并在“钥匙串访问”中删除 **Magic Notch 剪贴板加密密钥** 项目。",
+        "将“应用程序”中的 **Magic Notch** 移到废纸篓。这样只会删除应用本身，剪贴板历史、插件和设置仍留在 Mac 上，重新安装后会接着使用。",
+        "如需彻底删除 Magic Notch（剪贴板历史、插件、设置、缓存、钥匙串中的加密密钥和权限记录），请在终端运行下面的命令。{script}",
+        "如果你打开过 **登录时打开**，请到“系统设置”→“通用”→“登录项与扩展”中查看，若仍有 Magic Notch 就将其移除。",
+        "之后重新安装，会像第一次一样从欢迎页面开始。",
     ],
     h_dev="从源码构建",
     dev="请参阅 [DEVELOPMENT.md]({dev})（韩语）。",
@@ -341,7 +349,7 @@ T["zh-Hant"] = dict(
     cap_home="主畫面：正在播放、狀態和最近拷貝",
     h_features="功能",
     features=[
-        ("正在播放", "為「音樂」和 Spotify 顯示專輯封面、播放進度和播放控制。播放時，收合的瀏海兩側會顯示封面和動態等化器。"),
+        ("正在播放", "為「音樂」、Spotify、瀏覽器（YouTube 等）等出現在 macOS「正在播放」中的內容顯示專輯封面、播放進度和播放控制。播放時，收合的瀏海兩側會顯示封面和動態等化器。"),
         ("剪貼簿記錄", "搜尋你拷貝過的所有內容，包括圖片中的文字（OCR）。可以釘選、加入最愛和加上標籤，再用 ↩ 或 ⌘1–⌘9 貼上。"),
         ("預設保護隱私", "記錄在 Mac 上加密儲存。密碼、隱藏項目、API 金鑰和私密金鑰不會被儲存。"),
         ("檔案托盤", "把檔案拖到瀏海上暫放，需要時再拖到任何 App。"),
@@ -377,7 +385,7 @@ T["zh-Hant"] = dict(
     th_perm="權限", th_use="用途",
     perms=[
         ('輔助使用', '貼到最前面的 App、在瀏海中顯示音量和亮度、視窗排列、擷取的自動捲動和按鍵顯示'),
-        ('自動化', '讀取 Music 和 Spotify 的目前曲目與封面、魔法的視窗排列'),
+        ('自動化', '魔法的視窗排列。僅在無法讀取 macOS「正在播放」時讀取 Music 和 Spotify 的播放資訊'),
         ('螢幕錄影', '擷取'),
         ('麥克風', '螢幕錄影中的麥克風（擷取）、拍手偵測（魔法）'),
         ('相機', '螢幕錄影中的網路攝影機（擷取）、手勢（魔法）'),
@@ -391,13 +399,15 @@ T["zh-Hant"] = dict(
         "不需要帳號，也不收集使用資料。所有資料都留在你的 Mac 上。",
         "剪貼簿記錄以 AES-256-GCM 加密儲存在 `~/Library/Application Support/MagicNotch/`，金鑰存放在鑰匙圈中。",
         "可以在設定中排除特定 App，也可以在選單列中暫停記錄。",
-        '網路請求僅包括：下載 Spotify 專輯封面、每天一次在 GitHub 上檢查更新列表和外掛列表，以及下載你選擇的外掛。可在「設定」→「關於」中關閉更新檢查，在「設定」→「外掛」中關閉外掛更新。',
+        '網路請求僅包括：下載 Spotify 專輯封面（僅在無法讀取 macOS「正在播放」時）、每天一次在 GitHub 上檢查更新列表和外掛列表，以及下載你選擇的外掛。可在「設定」→「關於」中關閉更新檢查，在「設定」→「外掛」中關閉外掛更新。',
     ],
     h_uninstall="解除安裝",
     uninstall=[
         "在選單列圖像中選擇 **結束 Magic Notch**。",
-        "將「應用程式」中的 **Magic Notch** 移到垃圾桶。",
-        "若也要刪除資料：刪除 `~/Library/Application Support/MagicNotch`，在終端機執行 `defaults delete app.magicnotch.MagicNotch`，並在「鑰匙圈存取」中刪除 **Magic Notch 剪貼板加密金鑰** 項目。",
+        "將「應用程式」中的 **Magic Notch** 移到垃圾桶。這樣只會刪除 App 本身，剪貼板記錄、外掛和設定仍留在 Mac 上，重新安裝後會接著使用。",
+        "若要徹底刪除 Magic Notch（剪貼板記錄、外掛、設定、快取、鑰匙圈中的加密金鑰和權限記錄），請在終端機執行下面的指令。{script}",
+        "如果你打開過 **登入時打開**，請到「系統設定」→「一般」→「登入項目與延伸功能」中查看，若仍有 Magic Notch 就將其移除。",
+        "之後重新安裝，會像第一次一樣從歡迎畫面開始。",
     ],
     h_dev="從原始碼建置",
     dev="請參閱 [DEVELOPMENT.md]({dev})（韓文）。",
@@ -417,7 +427,7 @@ T["es"] = dict(
     cap_home="Inicio: lo que suena, el estado y lo último copiado",
     h_features="Funciones",
     features=[
-        ("Reproduciendo ahora", "Carátula, progreso y controles para Música y Spotify. Mientras suena una canción, el notch cerrado muestra la carátula y un ecualizador en vivo."),
+        ("Reproduciendo ahora", "Carátula, progreso y controles para todo lo que aparece en «Ahora suena» de macOS: Música, Spotify, navegadores (YouTube y más) y otras apps. Mientras algo suena, el notch cerrado muestra la carátula y un ecualizador en vivo."),
         ("Historial del portapapeles", "Busca todo lo que copias, incluso el texto dentro de imágenes (OCR). Fija, marca como favorito y etiqueta elementos, y pégalos con ↩ o ⌘1–⌘9."),
         ("Privado por defecto", "El historial se cifra en tu Mac. Las contraseñas, los elementos ocultos, las claves de API y las claves privadas nunca se guardan."),
         ("Bandeja de archivos", "Suelta archivos en el notch para tenerlos a mano y luego arrástralos a cualquier app."),
@@ -453,7 +463,7 @@ T["es"] = dict(
     th_perm="Permiso", th_use="Para qué se usa",
     perms=[
         ('Accesibilidad', 'Pegar en la app activa, mostrar volumen y brillo en el notch, Ajuste de ventanas, desplazamiento automático y teclas en Captura'),
-        ('Automatización', 'Leer la pista actual y la carátula de Música y Spotify, organización de ventanas en Magia'),
+        ('Automatización', 'Organización de ventanas en Magia. Música y Spotify solo si no se puede leer «Ahora suena» de macOS'),
         ('Grabación de pantalla', 'Captura'),
         ('Micrófono', 'Micrófono en grabaciones de pantalla (Captura), detección de palmadas (Magia)'),
         ('Cámara', 'Cámara web en grabaciones de pantalla (Captura), gesto de la mano (Magia)'),
@@ -467,13 +477,15 @@ T["es"] = dict(
         "Sin cuenta ni analíticas. Todo se queda en tu Mac.",
         "El historial del portapapeles se guarda cifrado con AES-256-GCM en `~/Library/Application Support/MagicNotch/`, y la clave se guarda en tu llavero.",
         "Puedes excluir apps en los ajustes y pausar el historial desde la barra de menús.",
-        'Peticiones de red: carátulas de Spotify, una comprobación diaria de la lista de actualizaciones y de plugins en GitHub, y los plugins que decidas descargar. Puedes desactivar la comprobación en Ajustes → Acerca de y las actualizaciones de plugins en Ajustes → Plugins.',
+        'Peticiones de red: carátulas de Spotify (solo si no se puede leer «Ahora suena» de macOS), una comprobación diaria de la lista de actualizaciones y de plugins en GitHub, y los plugins que decidas descargar. Puedes desactivar la comprobación en Ajustes → Acerca de y las actualizaciones de plugins en Ajustes → Plugins.',
     ],
     h_uninstall="Desinstalar",
     uninstall=[
         "Sal desde el icono de la barra de menús (**Salir de Magic Notch**).",
-        "Mueve **Magic Notch** de Aplicaciones a la Papelera.",
-        "Para borrar también tus datos, elimina `~/Library/Application Support/MagicNotch`, ejecuta `defaults delete app.magicnotch.MagicNotch` en Terminal y borra el elemento **Clave de cifrado del portapapeles de Magic Notch** en Acceso a Llaveros.",
+        "Mueve **Magic Notch** de Aplicaciones a la Papelera. Así solo se borra la app: el historial del portapapeles, los plugins y los ajustes se quedan en el Mac, y una reinstalación continúa donde lo dejaste.",
+        "Para eliminar Magic Notch por completo (historial del portapapeles, plugins, ajustes, cachés, la clave de cifrado del llavero y los registros de permisos), ejecuta los comandos de abajo en Terminal.{script}",
+        "Si activaste **Abrir al iniciar sesión** y Magic Notch sigue en Ajustes del Sistema → General → Ítems de inicio y extensiones, quítalo de ahí.",
+        "Después, una instalación nueva vuelve a empezar desde la pantalla de bienvenida.",
     ],
     h_dev="Compilar desde el código fuente",
     dev="Consulta [DEVELOPMENT.md]({dev}) (en coreano).",
@@ -493,7 +505,7 @@ T["fr"] = dict(
     cap_home="Accueil : lecture en cours, état et dernières copies",
     h_features="Fonctionnalités",
     features=[
-        ("Lecture en cours", "Pochette, progression et commandes pour Musique et Spotify. Pendant la lecture, l’encoche repliée affiche la pochette et un égaliseur animé."),
+        ("Lecture en cours", "Pochette, progression et commandes pour tout ce qui apparaît dans « À l’écoute » de macOS : Musique, Spotify, navigateurs (YouTube, etc.) et autres apps. Pendant la lecture, l’encoche repliée affiche la pochette et un égaliseur animé."),
         ("Historique du presse-papiers", "Retrouvez tout ce que vous copiez, y compris le texte dans les images (OCR). Épinglez, ajoutez aux favoris et étiquetez, puis collez avec ↩ ou ⌘1–⌘9."),
         ("Confidentielle par défaut", "L’historique est chiffré sur votre Mac. Les mots de passe, les éléments masqués, les clés d’API et les clés privées ne sont jamais enregistrés."),
         ("Plateau de fichiers", "Déposez des fichiers sur l’encoche pour les garder sous la main, puis faites-les glisser vers n’importe quelle app."),
@@ -529,7 +541,7 @@ T["fr"] = dict(
     th_perm="Autorisation", th_use="Utilisée pour",
     perms=[
         ('Accessibilité', 'Coller dans l’app au premier plan, volume et luminosité dans l’encoche, Ajustement des fenêtres, défilement automatique et frappes dans Capture'),
-        ('Automatisation', 'Lire le morceau en cours et la pochette dans Musique et Spotify, disposition des fenêtres dans Magie'),
+        ('Automatisation', 'Disposition des fenêtres dans Magie. Musique et Spotify seulement si « À l’écoute » de macOS est illisible'),
         ('Enregistrement de l’écran', 'Capture'),
         ('Micro', 'Micro dans les enregistrements de l’écran (Capture), détection du clap (Magie)'),
         ('Caméra', 'Webcam dans les enregistrements de l’écran (Capture), geste de la main (Magie)'),
@@ -543,13 +555,15 @@ T["fr"] = dict(
         "Pas de compte, pas de statistiques d’usage. Tout reste sur votre Mac.",
         "L’historique du presse-papiers est chiffré en AES-256-GCM dans `~/Library/Application Support/MagicNotch/`, et la clé est conservée dans votre trousseau.",
         "Vous pouvez exclure des apps dans les réglages et mettre l’historique en pause depuis la barre des menus.",
-        'Requêtes réseau : pochettes Spotify, une vérification quotidienne de la liste des mises à jour et de la liste des plug-ins sur GitHub, et les plug-ins que vous choisissez de télécharger. Désactivez la vérification dans Réglages → À propos et les mises à jour des plug-ins dans Réglages → Plug-ins.',
+        'Requêtes réseau : pochettes Spotify (seulement si « À l’écoute » de macOS est illisible), une vérification quotidienne de la liste des mises à jour et de la liste des plug-ins sur GitHub, et les plug-ins que vous choisissez de télécharger. Désactivez la vérification dans Réglages → À propos et les mises à jour des plug-ins dans Réglages → Plug-ins.',
     ],
     h_uninstall="Désinstallation",
     uninstall=[
         "Quittez depuis l’icône de la barre des menus (**Quitter Magic Notch**).",
-        "Placez **Magic Notch** d’Applications dans la Corbeille.",
-        "Pour supprimer aussi vos données, supprimez `~/Library/Application Support/MagicNotch`, exécutez `defaults delete app.magicnotch.MagicNotch` dans Terminal, puis supprimez l’élément **Clé de chiffrement du presse-papiers Magic Notch** dans Trousseaux d’accès.",
+        "Placez **Magic Notch** d’Applications dans la Corbeille. Seule l’app est supprimée : l’historique du presse-papiers, les plug-ins et les réglages restent sur le Mac, et une réinstallation reprend là où vous en étiez.",
+        "Pour supprimer complètement Magic Notch (historique du presse-papiers, plug-ins, réglages, caches, clé de chiffrement du trousseau et autorisations), exécutez les commandes ci-dessous dans Terminal.{script}",
+        "Si vous aviez activé **Ouvrir à la connexion** et que Magic Notch figure encore dans Réglages Système → Général → Ouverture et extensions, retirez-le.",
+        "Ensuite, une nouvelle installation repart de l’écran de bienvenue.",
     ],
     h_dev="Compiler depuis les sources",
     dev="Voir [DEVELOPMENT.md]({dev}) (en coréen).",
@@ -569,7 +583,7 @@ T["de"] = dict(
     cap_home="Start: aktuelle Wiedergabe, Status und zuletzt Kopiertes",
     h_features="Funktionen",
     features=[
-        ("Aktuelle Wiedergabe", "Cover, Fortschritt und Steuerung für Musik und Spotify. Während ein Song läuft, zeigt die eingeklappte Notch das Cover und einen Live-Equalizer."),
+        ("Aktuelle Wiedergabe", "Cover, Fortschritt und Steuerung für alles, was macOS unter „Aktuelle Wiedergabe“ führt: Musik, Spotify, Browser (YouTube usw.) und andere Apps. Während etwas läuft, zeigt die eingeklappte Notch das Cover und einen Live-Equalizer."),
         ("Zwischenablage-Verlauf", "Durchsuche alles, was du kopierst, auch Text in Bildern (OCR). Einträge anheften, favorisieren und taggen, dann mit ↩ oder ⌘1–⌘9 einsetzen."),
         ("Standardmäßig privat", "Der Verlauf wird auf deinem Mac verschlüsselt. Passwörter, verborgene Einträge, API-Schlüssel und private Schlüssel werden nie gespeichert."),
         ("Dateiablage", "Lege Dateien auf der Notch ab und ziehe sie später in jede beliebige App."),
@@ -605,7 +619,7 @@ T["de"] = dict(
     th_perm="Berechtigung", th_use="Wofür",
     perms=[
         ('Bedienungshilfen', 'Einsetzen in die aktive App, Lautstärke und Helligkeit in der Notch, Fensteranordnung, automatisches Scrollen und Tastenanzeige in Aufnahme'),
-        ('Automation', 'Aktuellen Titel und Cover aus Musik und Spotify lesen, Fensteranordnung in Magie'),
+        ('Automation', 'Fensteranordnung in Magie. Musik und Spotify nur, wenn „Aktuelle Wiedergabe“ von macOS nicht lesbar ist'),
         ('Bildschirmaufnahme', 'Aufnahme'),
         ('Mikrofon', 'Mikrofon in Bildschirmaufnahmen (Aufnahme), Klatscherkennung (Magie)'),
         ('Kamera', 'Webcam in Bildschirmaufnahmen (Aufnahme), Handgeste (Magie)'),
@@ -619,13 +633,15 @@ T["de"] = dict(
         "Kein Konto, keine Analysen. Alles bleibt auf deinem Mac.",
         "Der Zwischenablage-Verlauf wird mit AES-256-GCM verschlüsselt in `~/Library/Application Support/MagicNotch/` gespeichert, der Schlüssel liegt in deinem Schlüsselbund.",
         "Du kannst in den Einstellungen Apps ausschließen und den Verlauf über die Menüleiste pausieren.",
-        'Netzwerkanfragen: Spotify-Cover, eine tägliche Prüfung der Update-Liste und der Plug-in-Liste auf GitHub sowie Plug-ins, die du herunterlädst. Die Update-Prüfung lässt sich unter Einstellungen → Info, Plug-in-Updates unter Einstellungen → Plug-ins ausschalten.',
+        'Netzwerkanfragen: Spotify-Cover (nur, wenn „Aktuelle Wiedergabe“ von macOS nicht lesbar ist), eine tägliche Prüfung der Update-Liste und der Plug-in-Liste auf GitHub sowie Plug-ins, die du herunterlädst. Die Update-Prüfung lässt sich unter Einstellungen → Info, Plug-in-Updates unter Einstellungen → Plug-ins ausschalten.',
     ],
     h_uninstall="Deinstallieren",
     uninstall=[
         "Beende die App über das Menüleistensymbol (**Magic Notch beenden**).",
-        "Bewege **Magic Notch** aus dem Ordner Programme in den Papierkorb.",
-        "Um auch deine Daten zu löschen, entferne `~/Library/Application Support/MagicNotch`, führe `defaults delete app.magicnotch.MagicNotch` im Terminal aus und lösche den Eintrag **Magic Notch – Schlüssel zur Verschlüsselung der Zwischenablage** in der Schlüsselbundverwaltung.",
+        "Bewege **Magic Notch** aus dem Ordner Programme in den Papierkorb. Damit wird nur die App entfernt: Zwischenablage-Verlauf, Plug-ins und Einstellungen bleiben auf dem Mac, und eine Neuinstallation macht dort weiter.",
+        "Um Magic Notch vollständig zu entfernen (Zwischenablage-Verlauf, Plug-ins, Einstellungen, Caches, den Schlüssel im Schlüsselbund und die Berechtigungen), führe die Befehle unten im Terminal aus.{script}",
+        "Wenn du **Beim Anmelden öffnen** aktiviert hattest und Magic Notch noch unter Systemeinstellungen → Allgemein → Anmeldeobjekte & Erweiterungen steht, entferne es dort.",
+        "Danach beginnt eine neue Installation wieder mit dem Willkommensbildschirm.",
     ],
     h_dev="Aus dem Quellcode bauen",
     dev="Siehe [DEVELOPMENT.md]({dev}) (auf Koreanisch).",
@@ -645,7 +661,7 @@ T["pt-BR"] = dict(
     cap_home="Início: tocando agora, status e cópias recentes",
     h_features="Recursos",
     features=[
-        ("Tocando agora", "Capa, progresso e controles para o Música e o Spotify. Enquanto uma música toca, o notch recolhido mostra a capa e um equalizador animado."),
+        ("Tocando agora", "Capa, progresso e controles para tudo o que aparece em “Reproduzindo” no macOS: Música, Spotify, navegadores (YouTube e outros) e outros apps. Enquanto algo toca, o notch recolhido mostra a capa e um equalizador animado."),
         ("Histórico da área de transferência", "Pesquise tudo o que você copia, inclusive o texto dentro de imagens (OCR). Fixe, favorite e marque itens com tags, depois cole com ↩ ou ⌘1–⌘9."),
         ("Privado por padrão", "O histórico é criptografado no seu Mac. Senhas, itens ocultos, chaves de API e chaves privadas nunca são salvos."),
         ("Bandeja de arquivos", "Solte arquivos no notch para deixá-los à mão e depois arraste-os para qualquer app."),
@@ -681,7 +697,7 @@ T["pt-BR"] = dict(
     th_perm="Permissão", th_use="Para que serve",
     perms=[
         ('Acessibilidade', 'Colar no app em primeiro plano, volume e brilho no notch, Ajuste de janelas, rolagem automática e teclas na Captura'),
-        ('Automação', 'Ler a faixa atual e a capa do Música e do Spotify, organização de janelas na Mágica'),
+        ('Automação', 'Organização de janelas na Mágica. Música e Spotify só se não for possível ler o “Reproduzindo” do macOS'),
         ('Gravação de tela', 'Captura'),
         ('Microfone', 'Microfone nas gravações de tela (Captura), detecção de palmas (Mágica)'),
         ('Câmera', 'Webcam nas gravações de tela (Captura), gesto (Mágica)'),
@@ -695,13 +711,15 @@ T["pt-BR"] = dict(
         "Sem conta e sem coleta de dados de uso. Tudo fica no seu Mac.",
         "O histórico da área de transferência é salvo criptografado com AES-256-GCM em `~/Library/Application Support/MagicNotch/`, e a chave fica nas suas Chaves.",
         "Você pode excluir apps nos ajustes e pausar o histórico pela barra de menus.",
-        'Solicitações de rede: capas do Spotify, uma verificação diária da lista de atualizações e da lista de plugins no GitHub, e os plugins que você escolher baixar. Desative a verificação em Ajustes → Sobre e as atualizações de plugins em Ajustes → Plugins.',
+        'Solicitações de rede: capas do Spotify (só se não for possível ler o “Reproduzindo” do macOS), uma verificação diária da lista de atualizações e da lista de plugins no GitHub, e os plugins que você escolher baixar. Desative a verificação em Ajustes → Sobre e as atualizações de plugins em Ajustes → Plugins.',
     ],
     h_uninstall="Desinstalação",
     uninstall=[
         "Encerre pelo ícone da barra de menus (**Encerrar Magic Notch**).",
-        "Mova o **Magic Notch** de Aplicativos para o Lixo.",
-        "Para apagar também seus dados, remova `~/Library/Application Support/MagicNotch`, execute `defaults delete app.magicnotch.MagicNotch` no Terminal e apague o item **Chave de criptografia da área de transferência do Magic Notch** no Acesso às Chaves.",
+        "Mova o **Magic Notch** de Aplicativos para o Lixo. Isso remove só o app: o histórico da área de transferência, os plugins e os ajustes continuam no Mac, e uma reinstalação continua de onde você parou.",
+        "Para remover o Magic Notch por completo (histórico da área de transferência, plugins, ajustes, caches, a chave de criptografia nas Chaves e os registros de permissões), execute os comandos abaixo no Terminal.{script}",
+        "Se você ativou **Abrir ao iniciar sessão** e o Magic Notch ainda aparece em Ajustes do Sistema → Geral → Itens de Início e Extensões, remova-o de lá.",
+        "Depois disso, uma nova instalação começa de novo pela tela de boas-vindas.",
     ],
     h_dev="Compilar a partir do código-fonte",
     dev="Veja [DEVELOPMENT.md]({dev}) (em coreano).",
@@ -721,7 +739,7 @@ T["ru"] = dict(
     cap_home="Главная: что играет, состояние и последние копии",
     h_features="Возможности",
     features=[
-        ("Сейчас играет", "Обложка, прогресс и управление воспроизведением для «Музыки» и Spotify. Пока играет трек, на свёрнутом вырезе видны обложка и живой эквалайзер."),
+        ("Сейчас играет", "Обложка, прогресс и управление для всего, что macOS выводит в «Исполняется»: «Музыки», Spotify, браузеров (YouTube и других) и других приложений. Пока что-то играет, на свёрнутом вырезе видны обложка и живой эквалайзер."),
         ("История буфера обмена", "Поиск по всему скопированному, включая текст на изображениях (OCR). Закрепляйте, добавляйте в избранное и помечайте тегами, а затем вставляйте через ↩ или ⌘1–⌘9."),
         ("Приватно по умолчанию", "История шифруется на вашем Mac. Пароли, скрытые элементы, API-ключи и закрытые ключи не сохраняются."),
         ("Лоток для файлов", "Перетащите файлы на вырез, чтобы держать их под рукой, а потом перенесите в любое приложение."),
@@ -757,7 +775,7 @@ T["ru"] = dict(
     th_perm="Разрешение", th_use="Для чего",
     perms=[
         ('Универсальный доступ', 'Вставка в активное приложение, громкость и яркость в вырезе, упорядочивание окон, автопрокрутка и показ нажатий в «Снимках»'),
-        ('Автоматизация', 'Чтение текущего трека и обложки из Музыки и Spotify, расстановка окон в «Магии»'),
+        ('Автоматизация', 'Расстановка окон в «Магии». «Музыка» и Spotify — только если не удаётся прочитать «Исполняется» macOS'),
         ('Запись экрана', '«Снимки»'),
         ('Микрофон', 'Микрофон в записи экрана («Снимки»), распознавание хлопков («Магия»)'),
         ('Камера', 'Веб-камера в записи экрана («Снимки»), жест руки («Магия»)'),
@@ -771,13 +789,15 @@ T["ru"] = dict(
         "Без учётной записи и без сбора статистики. Всё остаётся на вашем Mac.",
         "История буфера обмена хранится в `~/Library/Application Support/MagicNotch/` в зашифрованном виде (AES-256-GCM), а ключ — в связке ключей.",
         "В настройках можно исключить приложения, а запись истории — приостановить из строки меню.",
-        'Сетевые запросы: обложки Spotify, ежедневная проверка списка обновлений и списка плагинов на GitHub и загрузка плагинов, которые вы выбрали. Проверку обновлений можно выключить в Настройках → О программе, обновления плагинов — в Настройках → Плагины.',
+        'Сетевые запросы: обложки Spotify (только если не удаётся прочитать «Исполняется» macOS), ежедневная проверка списка обновлений и списка плагинов на GitHub и загрузка плагинов, которые вы выбрали. Проверку обновлений можно выключить в Настройках → О программе, обновления плагинов — в Настройках → Плагины.',
     ],
     h_uninstall="Удаление",
     uninstall=[
         "Завершите приложение через значок в строке меню (**Завершить Magic Notch**).",
-        "Переместите **Magic Notch** из папки «Программы» в Корзину.",
-        "Чтобы удалить и данные, удалите `~/Library/Application Support/MagicNotch`, выполните `defaults delete app.magicnotch.MagicNotch` в Терминале и удалите элемент **Ключ шифрования буфера обмена Magic Notch** в «Связке ключей».",
+        "Переместите **Magic Notch** из папки «Программы» в Корзину. Так удаляется только само приложение: история буфера обмена, плагины и настройки остаются на Mac, и после переустановки всё продолжится как было.",
+        "Чтобы удалить Magic Notch полностью (историю буфера обмена, плагины, настройки, кэши, ключ шифрования в связке ключей и записи о разрешениях), выполните команды ниже в Терминале.{script}",
+        "Если вы включали **Открывать при входе** и Magic Notch всё ещё есть в Системных настройках → Основные → Объекты входа и расширения, удалите его там.",
+        "После этого новая установка снова начнётся с экрана приветствия.",
     ],
     h_dev="Сборка из исходного кода",
     dev="См. [DEVELOPMENT.md]({dev}) (на корейском).",
@@ -795,6 +815,14 @@ def shields_text(text):
     return quote(text.replace("-", "--").replace("_", "__"), safe="")
 
 
+# 다운로드 수 배지의 이름. 숫자는 모든 버전의 MagicNotch.dmg(README 다운로드 버튼이 받는 파일)를 받은 횟수의 합이다.
+# 앱 안의 자동 업데이트(MagicNotch-<버전>.dmg)와 업데이트·플러그인 목록 확인(appcast.xml, catalog.json)은 세지 않는다.
+DOWNLOADS_LABEL = {
+    "en": "downloads", "ko": "다운로드", "ja": "ダウンロード", "zh-Hans": "下载量", "zh-Hant": "下載次數",
+    "es": "descargas", "fr": "téléchargements", "de": "Downloads", "pt-BR": "downloads", "ru": "загрузки",
+}
+
+
 # 라이선스 항목 (제목, 문장)
 LICENSE_TEXT = {
     "en": ("License", "Magic Notch is open source under the [MIT License]({license})."),
@@ -808,6 +836,20 @@ LICENSE_TEXT = {
     "pt-BR": ("Licença", "O Magic Notch é de código aberto sob a [licença MIT]({license})."),
     "ru": ("Лицензия", "Magic Notch — проект с открытым исходным кодом под [лицензией MIT]({license})."),
 }
+
+
+# 완전 삭제 명령 (데이터·플러그인·설정·캐시·키체인 키·권한)
+UNINSTALL_SCRIPT = [
+    "```bash",
+    # zsh는 일치하는 파일이 없는 *를 오류로 멈추므로 이름을 하나씩 적는다
+    "rm -rf ~/Library/Application\\ Support/MagicNotch ~/Library/Caches/app.magicnotch.MagicNotch \\",
+    "       ~/Library/WebKit/app.magicnotch.MagicNotch ~/Library/HTTPStorages/app.magicnotch.MagicNotch \\",
+    "       ~/Library/HTTPStorages/app.magicnotch.MagicNotch.binarycookies",
+    "defaults delete app.magicnotch.MagicNotch",
+    "security delete-generic-password -s app.magicnotch.clipboard >/dev/null",
+    "tccutil reset All app.magicnotch.MagicNotch",
+    "```",
+]
 
 
 def build(code, path):
@@ -828,6 +870,8 @@ def build(code, path):
             links.append(f'<a href="{rel_path}">{name}</a>')
     langbar = " · ".join(links)
 
+    downloads_badge = ("https://img.shields.io/github/downloads/Yoy0z-maps/MagicNotch/MagicNotch.dmg"
+                       f"?label={quote(DOWNLOADS_LABEL[code], safe='')}&color=7C3AED&logo=github")
     badge = f"https://img.shields.io/badge/{shields_text(t['download'])}-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white"
 
     def figure(name, caption):
@@ -844,6 +888,10 @@ def build(code, path):
         "",
         '<p align="center">',
         f'  <a href="{DL}"><img src="{badge}" alt="{t["download"]} MagicNotch.dmg"></a>',
+        "</p>",
+        "",
+        '<p align="center">',
+        f'  <a href="{REL}"><img src="{downloads_badge}" alt="{DOWNLOADS_LABEL[code]}"></a>',
         "</p>",
         "",
         f'<p align="center"><sub>{t["req_line"]}</sub></p>',
@@ -879,7 +927,13 @@ def build(code, path):
     lines += [f"| {key} | {action} |" for key, action in zip(KEYS, t["keys"])]
     lines += ["", t["keys_note"]]
     lines += ["", f"## {t['h_privacy']}", ""] + [f"- {p}" for p in t["privacy"]]
-    lines += ["", f"## {t['h_uninstall']}", ""] + [f"{i}. {u}" for i, u in enumerate(t["uninstall"], 1)]
+    lines += ["", f"## {t['h_uninstall']}", ""]
+    for i, u in enumerate(t["uninstall"], 1):
+        if "{script}" in u:
+            # 목록 안의 코드 블록은 세 칸 들여 써야 같은 항목으로 보인다
+            lines += [f"{i}. {u.replace('{script}', '')}", ""] + ["   " + x for x in UNINSTALL_SCRIPT] + [""]
+        else:
+            lines.append(f"{i}. {u}")
     lines += ["", f"## {t['h_dev']}", "", t["dev"].format(**fmt), ""]
     h_license, license_text = LICENSE_TEXT[code]
     lines += [f"## {h_license}", "", license_text.format(**fmt), ""]

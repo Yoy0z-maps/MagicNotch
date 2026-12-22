@@ -7,7 +7,7 @@ Plug-ins erweitern Magic Notch um Funktionen. Installiere nur die, die du brauch
 | Plug-in | Was es macht |
 |---|---|
 | [Fensteranordnung](windowsnap.md) | Fenster per Ziehen oder Tastenkürzel auf Hälften, Viertel oder Drittel setzen. |
-| [Menüleiste aufräumen](menubartidy.md) | Selten genutzte Menüleistensymbole hinter einem Pfeil verstecken. |
+| [Menüleiste aufräumen](menubartidy.md) | Versteckt selten genutzte Menüleistensymbole hinter einem Pfeil. |
 | [Aufnahme](capture.md) | Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot. |
 | [Komprimieren](compress.md) | Zips, die unter Windows sauber aufgehen, und Windows-Zips ohne Zeichensalat. |
 | [Magie](magic.md) | Fenster per Klatschen, iPhone oder Handgeste anordnen und Töne für Ereignisse abspielen. |

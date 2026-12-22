@@ -2,17 +2,17 @@
 
 # Menüleiste aufräumen
 
-**Selten genutzte Menüleistensymbole hinter einem Pfeil verstecken.**
+**Versteckt selten genutzte Menüleistensymbole hinter einem Pfeil.**
 
 > Installieren über das Symbol in der Menüleiste → **Plug-in-Store …** → **Menüleiste aufräumen** → **Erweiterung installieren**.
 
 Ist deine Menüleiste überfüllt, verstecke selten genutzte Symbole hinter einem Pfeil.
 
-- Klick auf den Pfeil blendet die Symbole links vom Trenner aus, ein weiterer Klick zeigt sie
-- Symbol mit ⌘ links neben den Trenner ziehen, um es ausblendbar zu machen
+- Klick auf den Pfeil lässt die gewählten Symbole verschwinden, ein weiterer Klick holt sie zurück
+- Ziehe ein Symbol mit ⌘ links neben den Pfeil oder wähle Apps in der Liste „Auszublendende Apps“ in den Einstellungen (unter macOS 26 links neben den Trenner ziehen)
 - Wird nach der gewählten Zeit automatisch wieder ausgeblendet
 - Die Notch öffnet sich nicht, während du Symbole ziehst
-- Keine Berechtigungen nötig
+- Unter macOS 27 wird die Berechtigung „Bedienungshilfen“ genutzt, um die Position der Symbole zu lesen
 
 ## Bildschirmfotos
 
@@ -28,13 +28,13 @@ Ist deine Menüleiste überfüllt, verstecke selten genutzte Symbole hinter eine
 
 ## So geht’s
 
-1. Nach der Installation erscheinen links vom Zauberstab in der Menüleiste ein Pfeil und ein Trenner (|).
-2. Halte ⌘ gedrückt und ziehe die Symbole, die du verstecken willst, links neben den Trenner.
-3. Klicke auf den Pfeil, um sie zu verstecken, und noch einmal, um sie zu zeigen.
+1. Nach der Installation erscheint links neben dem Zauberstab in der Menüleiste ein Pfeil. Unter macOS 26 erscheint zusätzlich eine Trennlinie (|).
+2. Halte ⌘ gedrückt und ziehe die Symbole, die du ausblenden willst, links neben den Pfeil. Unter macOS 27 kannst du sie auch in der Liste **Auszublendende Apps** unter **Einstellungen → Menüleiste** einschalten. Unter macOS 26 ziehst du sie links neben die Trennlinie.
+3. Klicke auf den Pfeil, um sie auszublenden, und erneut, um sie einzublenden.
 
 ## Einstellungen
 
-Unter **Einstellungen → Menüleiste aufräumen**. Unten stehen die Standardwerte.
+Unter **Einstellungen → Menüleiste**. Unten stehen die Standardwerte.
 
 | Einstellung | Standard |
 |---|---|
@@ -42,13 +42,17 @@ Unter **Einstellungen → Menüleiste aufräumen**. Unten stehen die Standardwer
 
 ## Berechtigungen
 
-Keine.
+Unter macOS 27 wird **Bedienungshilfen** genutzt, um die Position der Symbole zu lesen und welche Apps Symbole in der Menüleiste haben. Unter macOS 26 nicht nötig.
 
 ## Gut zu wissen
 
-- Lass den Trenner links vom Pfeil. Versteckt werden nur Symbole links vom Trenner.
-- Nach dem Einblenden verschwinden die Symbole nach 10 Sekunden von selbst wieder. Ist der Zeiger auf der Menüleiste, wartet es etwas länger. Ändere die Zeit oder schalte es in den Einstellungen aus.
-- Während du Menüleistensymbole oder Fenster ziehst, öffnet sich die Notch nicht. Sie öffnet sich nur beim Ziehen von Dateien oder Text.
+- Unter macOS 27 verschwinden ausgeblendete Symbole ganz aus der Menüleiste. Eine App, die du währenddessen öffnest, bleibt sichtbar, sofern sie nicht unter „Auszublendende Apps“ steht.
+- Ist die Menüleiste voll, legt macOS überzählige Symbole in seine «-Taste. Landet auch der Pfeil dort, klicke auf « und dann auf den Pfeil oder nutze die Liste „Auszublendende Apps“ in den Einstellungen.
+- Unter macOS 27 muss Magic Notch im Ordner „Programme“ liegen, um Symbole auszublenden.
+- Eigene Elemente von macOS wie Uhr oder Kontrollzentrum werden nie ausgeblendet. Elemente, die macOS nur zeitweise zeigt, etwa die Spielmodus-Anzeige, können während des Ausblendens ebenfalls verschwinden.
+- Unter macOS 26 muss die Trennlinie links vom Pfeil stehen. Ausgeblendet werden nur Symbole links der Trennlinie.
+- Nach dem Einblenden verschwinden die Symbole nach 10 Sekunden von selbst wieder. Ist der Zeiger auf der Menüleiste, wartet es etwas länger. Zeit ändern oder ausschalten kannst du in den Einstellungen.
+- Die Notch öffnet sich nicht, während du Menüleistensymbole oder Fenster ziehst – nur beim Ziehen von Dateien oder Text.
 
 ---
 

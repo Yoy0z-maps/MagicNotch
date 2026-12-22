@@ -10,6 +10,10 @@
   <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg"><img src="https://img.shields.io/badge/%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white" alt="ダウンロード MagicNotch.dmg"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest"><img src="https://img.shields.io/github/downloads/Yoy0z-maps/MagicNotch/MagicNotch.dmg?label=%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89&color=7C3AED&logo=github" alt="ダウンロード"></a>
+</p>
+
 <p align="center"><sub>macOS 26 Tahoe 以降 · Apple シリコン · Apple の公証済み</sub></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <b>日本語</b> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
@@ -21,7 +25,7 @@
 
 ## 機能
 
-- **再生中の曲** — ミュージックと Spotify のアートワーク、再生位置、再生コントロールを表示します。再生中は、閉じたノッチの両側にアートワークとイコライザが表示されます。
+- **再生中の曲** — ミュージック、Spotify、ブラウザ（YouTube など）のように macOS の「再生中」に表示されるもののアートワーク、再生位置、再生コントロールを表示します。再生中は、閉じたノッチの両側にアートワークとイコライザが表示されます。
 - **クリップボード履歴** — コピーしたものをすべて検索できます。画像内の文字(OCR)も検索対象です。固定・お気に入り・タグを付けて、↩ または ⌘1〜⌘9 でペーストします。
 - **プライバシー重視** — 履歴は Mac 上で暗号化して保存します。パスワード、非表示項目、API キー、秘密鍵は保存しません。
 - **ファイルトレイ** — ファイルをノッチにドロップして置いておき、あとで好きなアプリへドラッグできます。
@@ -94,7 +98,7 @@ Magic Notch は1日に1回新しいバージョンを確認し、インストー
 | アクセス権 | 用途 |
 |---|---|
 | アクセシビリティ | 最前面の App へのペースト、音量・明るさのノッチ表示、ウインドウ整列、キャプチャの自動スクロール・キー入力表示 |
-| オートメーション | Music・Spotify の再生情報とアートワークの取得、マジックのウインドウ配置 |
+| オートメーション | マジックのウインドウ配置。macOS の「再生中」を読み取れないときだけ Music・Spotify の再生情報を取得 |
 | 画面収録 | キャプチャ |
 | マイク | 画面収録のマイク音声 (キャプチャ)、拍手検出 (マジック) |
 | カメラ | 画面収録の Web カメラ (キャプチャ)、手のジェスチャー (マジック) |
@@ -120,13 +124,25 @@ Magic Notch は1日に1回新しいバージョンを確認し、インストー
 - アカウント登録も利用状況の収集もありません。データはすべて Mac の中にとどまります。
 - クリップボード履歴は `~/Library/Application Support/MagicNotch/` に AES-256-GCM で暗号化して保存し、鍵はキーチェーンに保管します。
 - 設定で特定のアプリを除外したり、メニューバーから履歴の記録を一時停止したりできます。
-- ネットワーク通信は、Spotify のアートワーク取得、1日1回 GitHub のアップデート一覧とプラグイン一覧の確認、自分で選んだプラグインのダウンロードだけです。アップデートの確認は設定 → 情報で、プラグインのアップデートは設定 → プラグインでオフにできます。
+- ネットワーク通信は、Spotify のアートワーク取得（macOS の「再生中」を読み取れないときだけ）、1日1回 GitHub のアップデート一覧とプラグイン一覧の確認、自分で選んだプラグインのダウンロードだけです。アップデートの確認は設定 → 情報で、プラグインのアップデートは設定 → プラグインでオフにできます。
 
 ## アンインストール
 
 1. メニューバーのアイコンから **Magic Notch を終了** を選びます。
-2. アプリケーションから **Magic Notch** をゴミ箱に入れます。
-3. データも削除するには、`~/Library/Application Support/MagicNotch` を削除し、ターミナルで `defaults delete app.magicnotch.MagicNotch` を実行して、キーチェーンアクセスで **Magic Notch クリップボード暗号化キー** の項目を削除します。
+2. アプリケーションから **Magic Notch** をゴミ箱に入れます。これで削除されるのはアプリだけです。クリップボード履歴、プラグイン、設定は Mac に残るので、再インストールするとそのまま続きから使えます。
+3. Magic Notch を完全に削除するには（クリップボード履歴、プラグイン、設定、キャッシュ、キーチェーンの暗号化キー、権限の記録）、ターミナルで下のコマンドを実行します。
+
+   ```bash
+   rm -rf ~/Library/Application\ Support/MagicNotch ~/Library/Caches/app.magicnotch.MagicNotch \
+          ~/Library/WebKit/app.magicnotch.MagicNotch ~/Library/HTTPStorages/app.magicnotch.MagicNotch \
+          ~/Library/HTTPStorages/app.magicnotch.MagicNotch.binarycookies
+   defaults delete app.magicnotch.MagicNotch
+   security delete-generic-password -s app.magicnotch.clipboard >/dev/null
+   tccutil reset All app.magicnotch.MagicNotch
+   ```
+
+4. **ログイン時に開く** をオンにしていた場合は、システム設定 → 一般 → ログイン項目と機能拡張 に Magic Notch が残っていないか確認し、残っていれば削除します。
+5. そのあと再インストールすると、初めてのときと同じくようこそ画面から始まります。
 
 ## ソースからビルド
 

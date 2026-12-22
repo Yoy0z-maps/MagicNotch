@@ -7,7 +7,7 @@
 | 外掛 | 功能 |
 |---|---|
 | [視窗排列](windowsnap.md) | 拖移視窗或按快速鍵，把視窗排列為二分之一、四分之一或三分之一。 |
-| [選單列整理](menubartidy.md) | 把不常用的選單列圖像藏到箭頭後面。 |
+| [選單列整理](menubartidy.md) | 把不常用的選單列圖示藏到箭頭後面。 |
 | [擷取](capture.md) | 像 CleanShot 一樣截圖、標註並錄製螢幕。 |
 | [壓縮](compress.md) | 製作在 Windows 上不亂碼的 zip，也能正確解壓縮 Windows 製作的 zip。 |
 | [魔法](magic.md) | 用拍手、iPhone 或手勢排列視窗，並在發生事件時播放聲音。 |

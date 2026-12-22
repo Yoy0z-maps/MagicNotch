@@ -8,11 +8,11 @@
 
 If your menu bar is crowded, tuck the icons you rarely use behind an arrow.
 
-- Click the arrow to hide the icons left of the divider; click again to show them
-- ⌘-drag an icon to the left of the divider to make it hideable
+- Click the arrow to make the chosen icons disappear; click again to bring them back
+- ⌘-drag an icon to the left of the arrow, or pick apps in the Apps to Hide list in Settings (on macOS 26, drag to the left of the divider)
 - Hides again automatically after a time you choose
 - The notch won’t open while you’re dragging icons
-- No permissions needed
+- On macOS 27, Accessibility permission is used to read icon positions
 
 ## Screenshots
 
@@ -28,13 +28,13 @@ If your menu bar is crowded, tuck the icons you rarely use behind an arrow.
 
 ## How to use
 
-1. After you install it, an arrow and a divider (|) appear to the left of the magic wand in the menu bar.
-2. Hold ⌘ and drag the icons you want to hide to the left of the divider.
+1. After you install it, an arrow appears to the left of the magic wand in the menu bar. On macOS 26, a divider (|) appears too.
+2. Hold ⌘ and drag the icons you want to hide to the left of the arrow. On macOS 27 you can also turn them on in the **Apps to Hide** list in **Settings → Menu Bar**. On macOS 26, drag them to the left of the divider.
 3. Click the arrow to hide them. Click it again to show them.
 
 ## Settings
 
-Open **Settings → Menu Bar Tidy**. Defaults are shown below.
+Open **Settings → Menu Bar**. Defaults are shown below.
 
 | Setting | Default |
 |---|---|
@@ -42,11 +42,15 @@ Open **Settings → Menu Bar Tidy**. Defaults are shown below.
 
 ## Permissions
 
-None.
+On macOS 27, **Accessibility** is used to read icon positions and which apps have menu bar icons. Not needed on macOS 26.
 
 ## Good to know
 
-- Keep the divider to the left of the arrow. Icons are hidden only when they sit left of the divider.
+- On macOS 27, hidden icons leave the menu bar completely. An app you open while icons are hidden stays visible unless it's in your Apps to Hide list.
+- When the menu bar is full, macOS puts the icons that don't fit inside its « button. If the arrow ends up in there too, click « and then the arrow, or use the Apps to Hide list in Settings.
+- On macOS 27, Magic Notch must be in the Applications folder to hide icons.
+- macOS's own items, such as the clock and Control Center, are never hidden. Items macOS shows for a while, such as the Game Mode indicator, may disappear too while icons are hidden.
+- On macOS 26, keep the divider to the left of the arrow. Icons are hidden only when they sit left of the divider.
 - After you show them, the icons hide again on their own after 10 seconds. If the pointer is on the menu bar, it waits a little longer. Change the time or turn it off in Settings.
 - The notch doesn't open while you drag menu bar icons or windows. It opens only when you drag files or text.
 

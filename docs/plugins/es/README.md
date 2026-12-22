@@ -7,7 +7,7 @@ Los plugins añaden funciones a Magic Notch. Instala solo los que quieras desde 
 | Plugin | Qué hace |
 |---|---|
 | [Ajuste de ventanas](windowsnap.md) | Coloca ventanas en mitades, cuartos o tercios arrastrándolas o con un atajo. |
-| [Ordenar barra de menús](menubartidy.md) | Esconde detrás de una flecha los iconos de la barra de menús que casi no usas. |
+| [Ordenar barra de menús](menubartidy.md) | Esconde tras una flecha los iconos de la barra de menús que casi no usas. |
 | [Captura](capture.md) | Capturas, anotaciones y grabación de pantalla al estilo de CleanShot. |
 | [Comprimir](compress.md) | Zip que se abren bien en Windows, y zip de Windows sin nombres ilegibles. |
 | [Magia](magic.md) | Coloca ventanas con una palmada, tu iPhone o un gesto, y reproduce sonidos para eventos. |

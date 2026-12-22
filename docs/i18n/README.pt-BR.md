@@ -10,6 +10,10 @@
   <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg"><img src="https://img.shields.io/badge/Baixar-MagicNotch.dmg-7C3AED?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar MagicNotch.dmg"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Yoy0z-maps/MagicNotch/releases/latest"><img src="https://img.shields.io/github/downloads/Yoy0z-maps/MagicNotch/MagicNotch.dmg?label=downloads&color=7C3AED&logo=github" alt="downloads"></a>
+</p>
+
 <p align="center"><sub>macOS 26 Tahoe ou posterior · Apple silicon · Notarizado pela Apple</sub></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="../../docs/i18n/README.ko.md">한국어</a> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="../../docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="../../docs/i18n/README.es.md">Español</a> · <a href="../../docs/i18n/README.fr.md">Français</a> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <b>Português (Brasil)</b> · <a href="../../docs/i18n/README.ru.md">Русский</a></p>
@@ -21,7 +25,7 @@
 
 ## Recursos
 
-- **Tocando agora** — Capa, progresso e controles para o Música e o Spotify. Enquanto uma música toca, o notch recolhido mostra a capa e um equalizador animado.
+- **Tocando agora** — Capa, progresso e controles para tudo o que aparece em “Reproduzindo” no macOS: Música, Spotify, navegadores (YouTube e outros) e outros apps. Enquanto algo toca, o notch recolhido mostra a capa e um equalizador animado.
 - **Histórico da área de transferência** — Pesquise tudo o que você copia, inclusive o texto dentro de imagens (OCR). Fixe, favorite e marque itens com tags, depois cole com ↩ ou ⌘1–⌘9.
 - **Privado por padrão** — O histórico é criptografado no seu Mac. Senhas, itens ocultos, chaves de API e chaves privadas nunca são salvos.
 - **Bandeja de arquivos** — Solte arquivos no notch para deixá-los à mão e depois arraste-os para qualquer app.
@@ -61,7 +65,7 @@ Abra **Loja de plugins…** no ícone da barra de menus para buscar plugins, ler
 | Plugin | O que faz |
 |---|---|
 | [**Ajuste de janelas**](../../docs/plugins/pt-BR/windowsnap.md) | Encaixe janelas em metades, quartos ou terços arrastando ou com um atalho. |
-| [**Organizar barra de menus**](../../docs/plugins/pt-BR/menubartidy.md) | Esconda atrás de uma seta os ícones da barra de menus que você quase não usa. |
+| [**Organizar barra de menus**](../../docs/plugins/pt-BR/menubartidy.md) | Esconda atrás de uma seta os ícones da barra de menus que você pouco usa. |
 | [**Captura**](../../docs/plugins/pt-BR/capture.md) | Capturas de tela, anotações e gravação de tela no estilo do CleanShot. |
 | [**Compactar**](../../docs/plugins/pt-BR/compress.md) | Zips que abrem direitinho no Windows, e zips do Windows sem nomes embaralhados. |
 | [**Mágica**](../../docs/plugins/pt-BR/magic.md) | Organize janelas com palmas, com o iPhone ou com um gesto, e toque sons para eventos. |
@@ -94,7 +98,7 @@ O macOS pede cada permissão na primeira vez que você usa um recurso que precis
 | Permissão | Para que serve |
 |---|---|
 | Acessibilidade | Colar no app em primeiro plano, volume e brilho no notch, Ajuste de janelas, rolagem automática e teclas na Captura |
-| Automação | Ler a faixa atual e a capa do Música e do Spotify, organização de janelas na Mágica |
+| Automação | Organização de janelas na Mágica. Música e Spotify só se não for possível ler o “Reproduzindo” do macOS |
 | Gravação de tela | Captura |
 | Microfone | Microfone nas gravações de tela (Captura), detecção de palmas (Mágica) |
 | Câmera | Webcam nas gravações de tela (Captura), gesto (Mágica) |
@@ -120,13 +124,25 @@ Os atalhos de cada plugin estão no guia dele (veja [Plugins](#plugins)).
 - Sem conta e sem coleta de dados de uso. Tudo fica no seu Mac.
 - O histórico da área de transferência é salvo criptografado com AES-256-GCM em `~/Library/Application Support/MagicNotch/`, e a chave fica nas suas Chaves.
 - Você pode excluir apps nos ajustes e pausar o histórico pela barra de menus.
-- Solicitações de rede: capas do Spotify, uma verificação diária da lista de atualizações e da lista de plugins no GitHub, e os plugins que você escolher baixar. Desative a verificação em Ajustes → Sobre e as atualizações de plugins em Ajustes → Plugins.
+- Solicitações de rede: capas do Spotify (só se não for possível ler o “Reproduzindo” do macOS), uma verificação diária da lista de atualizações e da lista de plugins no GitHub, e os plugins que você escolher baixar. Desative a verificação em Ajustes → Sobre e as atualizações de plugins em Ajustes → Plugins.
 
 ## Desinstalação
 
 1. Encerre pelo ícone da barra de menus (**Encerrar Magic Notch**).
-2. Mova o **Magic Notch** de Aplicativos para o Lixo.
-3. Para apagar também seus dados, remova `~/Library/Application Support/MagicNotch`, execute `defaults delete app.magicnotch.MagicNotch` no Terminal e apague o item **Chave de criptografia da área de transferência do Magic Notch** no Acesso às Chaves.
+2. Mova o **Magic Notch** de Aplicativos para o Lixo. Isso remove só o app: o histórico da área de transferência, os plugins e os ajustes continuam no Mac, e uma reinstalação continua de onde você parou.
+3. Para remover o Magic Notch por completo (histórico da área de transferência, plugins, ajustes, caches, a chave de criptografia nas Chaves e os registros de permissões), execute os comandos abaixo no Terminal.
+
+   ```bash
+   rm -rf ~/Library/Application\ Support/MagicNotch ~/Library/Caches/app.magicnotch.MagicNotch \
+          ~/Library/WebKit/app.magicnotch.MagicNotch ~/Library/HTTPStorages/app.magicnotch.MagicNotch \
+          ~/Library/HTTPStorages/app.magicnotch.MagicNotch.binarycookies
+   defaults delete app.magicnotch.MagicNotch
+   security delete-generic-password -s app.magicnotch.clipboard >/dev/null
+   tccutil reset All app.magicnotch.MagicNotch
+   ```
+
+4. Se você ativou **Abrir ao iniciar sessão** e o Magic Notch ainda aparece em Ajustes do Sistema → Geral → Itens de Início e Extensões, remova-o de lá.
+5. Depois disso, uma nova instalação começa de novo pela tela de boas-vindas.
 
 ## Compilar a partir do código-fonte
 
