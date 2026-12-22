@@ -2,6 +2,8 @@
 
 새 버전을 GitHub Releases에 올리는 순서입니다. 빌드·공증·업데이트 목록은 `dist.sh`가 한 번에 하고, 사람이 할 일은 버전 올리기, 확인, 올리기입니다. 0.3.0부터 앱이 릴리스를 보고 스스로 업데이트하므로, 올리는 순간 사용자에게 알림이 갑니다. 자동 업데이트 구조는 [AUTO_UPDATE.md](AUTO_UPDATE.md)를 보세요.
 
+플러그인은 앱과 따로 올립니다. 아래 ["플러그인 릴리스"](#플러그인-릴리스)를 보세요. 앱만 고쳤으면 플러그인은 건드리지 않아도 되고, 플러그인만 고쳤으면 앱을 올리지 않아도 됩니다.
+
 ## 한 번만 준비
 
 | 준비물 | 확인 방법 |
@@ -23,20 +25,23 @@ xcrun notarytool store-credentials "MagicNotch" --apple-id "<Apple ID 이메일>
 
 | 키 | 뜻 | 규칙 |
 |---|---|---|
-| `CFBundleShortVersionString` | 사용자에게 보이는 버전 | 버그 수정만이면 `0.3.1`, 기능 추가면 `0.4.0` |
+| `CFBundleShortVersionString` | 사용자에게 보이는 버전 | 버그 수정만이면 `1.0.1`, 기능 추가면 `1.1.0` |
 | `CFBundleVersion` | 빌드 번호 | 릴리스마다 1씩 올리는 정수. 자동 업데이트가 이 값으로 새 버전을 판단하므로 절대 줄이거나 재사용하면 안 됩니다 |
 
 ```bash
-/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 0.3.1" Resources/Info.plist
-/usr/libexec/PlistBuddy -c "Set :CFBundleVersion 4" Resources/Info.plist
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.1" Resources/Info.plist
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion 5" Resources/Info.plist
 ```
 
 ## 2. 올리기 전 확인
 
 ```bash
 swift test                     # 코어 로직 테스트
+swift test --package-path Plugins   # 플러그인 로직 테스트
 ./build.sh run                 # 개발 빌드로 직접 써 보기
 ```
+
+플러그인 API(`Kit/`)를 바꿨다면 [플러그인 릴리스](#플러그인-릴리스)의 "API를 바꿀 때"도 봅니다.
 
 화면 문구나 모습을 바꿨다면 아래도 합니다.
 
@@ -155,8 +160,55 @@ curl -sL https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/appca
 | 같은 버전의 파일을 다시 올려야 함 | `gh release upload v0.3.1 dist/MagicNotch.dmg dist/MagicNotch-0.3.1.dmg dist/SHA256SUMS.txt dist/appcast.xml --clobber`. DMG가 바뀌었으면 `dist.sh`가 서명도 새로 했으므로 appcast도 꼭 같이 올립니다 |
 | 문제 있는 버전을 내려야 함 | `gh release edit v0.3.0 --latest`로 이전 버전을 "최신"으로 되돌린 뒤, 문제 버전은 `gh release delete v0.3.1`로 지웁니다. 태그는 `git push origin :refs/tags/v0.3.1`로 지웁니다. 이미 업데이트한 사용자는 자동으로 되돌아가지 않으므로, 고친 버전을 더 높은 빌드 번호로 빨리 올리는 편이 낫습니다 |
 
+## 플러그인 릴리스
+
+플러그인 zip과 목록(`catalog.json`)은 앱 릴리스와 다른 **`plugins` 태그**의 릴리스에 모아 둡니다. 앱은 `releases/download/plugins/catalog.json`을 읽습니다. 이 릴리스는 늘 **시험판(prerelease)이고 "최신"이 아니어야** 합니다. "최신"이 되면 README 다운로드 링크와 앱 자동 업데이트(`releases/latest/download/…`)가 이 릴리스를 가리켜 깨집니다.
+
+**1. 버전 올리기:** 바꾼 플러그인의 `Plugins/Bundles/<이름>/Info.plist`에서 `CFBundleShortVersionString`과 `CFBundleVersion`을 올립니다. 앱은 `CFBundleVersion`(정수)이 더 큰 것을 업데이트로 봅니다. 새 앱 기능이 필요하면 `MNPluginMinimumAppVersion`도 올립니다. 그보다 낮은 앱에서는 목록에 보이지 않습니다. 스토어 소개를 바꿨다면 `Plugins/Bundles/<이름>/Store/store.json`을, 화면이 바뀌었다면 `./scripts/store-art.sh`로 스크린샷도 다시 만듭니다.
+
+**2. 빌드·공증·목록:**
+
+```bash
+./plugins.sh release              # 모두
+./plugins.sh release Capture      # 일부만 (목록에는 dist/plugins/entries/의 나머지 항목이 그대로 남습니다)
+```
+
+- Developer ID로 서명하고 플러그인마다 공증합니다(몇 분씩).
+- `dist/plugins/<id>-<버전>.zip`을 만들고 Sparkle 키로 서명해 `dist/plugins/catalog.json`에 넣습니다.
+- 스토어 소개(`Store/store.json`)를 목록 항목에 합치고, 스크린샷을 `dist/plugins/<id>-<파일 이름>.jpg`로 복사합니다. 목록에는 `plugins` 릴리스 주소로 들어갑니다.
+
+**3. 올리기:**
+
+```bash
+# 처음 한 번
+gh release create plugins --prerelease --latest=false --title "Magic Notch Plugins" \
+    --notes "Plugins for Magic Notch. Install them from the Plugin Store in the app." \
+    dist/plugins/*.zip dist/plugins/*.jpg dist/plugins/catalog.json
+# 그다음부터
+gh release upload plugins dist/plugins/*.zip dist/plugins/*.jpg dist/plugins/catalog.json --clobber
+```
+
+zip 이름에 버전이 들어 있으므로 예전 zip은 그대로 남고, 새로 올린 `catalog.json`만 새 zip을 가리킵니다. 스크린샷(`*.jpg`)은 이름에 버전이 없어서 새 그림으로 바뀝니다. **스크린샷을 빠뜨리면 스토어에 그림이 비어 보입니다.**
+
+**4. 확인:**
+
+```bash
+gh release view plugins --json isPrerelease,isLatest     # true, false 여야 함
+curl -sL https://github.com/Yoy0z-maps/MagicNotch/releases/download/plugins/catalog.json | head -20
+curl -sIL https://github.com/Yoy0z-maps/MagicNotch/releases/download/plugins/compress-1-window.jpg | grep -i "^http/"   # 200
+"build/Magic Notch.app/Contents/MacOS/MagicNotch" --plugin-install-check https://github.com/Yoy0z-maps/MagicNotch/releases/download/plugins/catalog.json   # 디버그 빌드
+```
+
+설치된 앱은 하루 한 번 목록을 확인해 새 빌드를 받아 두고, 다음 실행 때 적용합니다. 설정 → 플러그인의 "목록 새로 고침"으로 바로 확인할 수도 있습니다.
+
+**앱과 함께 올릴 때** (예: 1.0.0): 플러그인을 먼저 올린 뒤 앱을 올립니다. 1.0에서는 0.x의 매직 기능을 쓰던 사용자에게 매직 플러그인을 자동으로 설치하는데, 그때 목록이 있어야 합니다(없으면 다음 실행 때 다시 시도합니다).
+
+**API를 바꿀 때:** `Kit/`의 공개 API는 library evolution으로 빌드되므로, 기존 선언을 지우거나 바꾸지 않고 **추가만** 하면 예전 플러그인이 새 앱에서 그대로 돕니다. 호환되지 않게 바꿔야 하면 `MagicNotchKit.apiVersion`을 올리고, 플러그인 `Info.plist`의 `MNPluginAPIVersion`도 맞춰 다시 올립니다. 앱은 API 버전이 다른 플러그인을 목록에서 숨기고 불러오지 않습니다.
+
 ## 하지 말 것
 
 - `.env`, 인증서, 앱 암호, 공증 자격 증명, Sparkle 개인 키를 커밋하지 않습니다. 모두 키체인에만 둡니다.
 - 이미 올린 버전의 `CFBundleVersion`을 재사용하지 않습니다.
 - 시험용 빌드를 "최신" 릴리스로 올리지 않습니다. 올리는 순간 모든 사용자에게 업데이트 알림이 갑니다. 시험은 프리릴리스(`--prerelease`)나 로컬 서버로 합니다.
+- `plugins` 릴리스를 "최신"으로 바꾸지 않습니다.
+- 디버그로 빌드한 플러그인(`PLUGIN_CONFIG=debug`)을 올리지 않습니다. `./plugins.sh release`는 항상 릴리스로 빌드합니다.

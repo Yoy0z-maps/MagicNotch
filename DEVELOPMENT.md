@@ -2,7 +2,7 @@
 
 빌드, 구조, 배포 방법을 정리한 개발용 문서입니다. 설치와 사용법은 [README](README.md)를 보세요.
 
-- 릴리스 순서: [docs/RELEASING.md](docs/RELEASING.md)
+- 릴리스 순서: [docs/RELEASING.md](docs/RELEASING.md) (플러그인 릴리스 포함)
 - 자동 업데이트(Sparkle): [docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md)
 - 라이선스: [MIT](LICENSE)
 
@@ -13,6 +13,8 @@
 ./build.sh run      # 빌드 후 (재)실행
 ./build.sh debug    # 디버그 빌드
 swift test          # 코어 로직 테스트
+./plugins.sh        # 플러그인 빌드 → build/plugins/*.mnplugin
+swift test --package-path Plugins   # 플러그인 로직 테스트 (창 배치 계산, 스크롤 캡처 이어 붙이기 등)
 ```
 
 Xcode에서 작업하려면 `Package.swift`를 엽니다.
@@ -56,13 +58,34 @@ Xcode에서 작업하려면 `Package.swift`를 엽니다.
 
 `README.md`(영어)와 `docs/i18n/README.<언어>.md`는 `docs/i18n/generate.py`가 만듭니다. 내용을 바꿀 때는 md 파일이 아니라 이 스크립트의 문장을 고친 뒤 `python3 docs/i18n/generate.py`를 실행합니다.
 
+플러그인 문구는 각 플러그인의 `Plugins/Bundles/<이름>/Localizable.xcstrings`(화면)와 `InfoPlist.xcstrings`(이름·설명)에 있습니다. 코드에서는 `String(localized:)` 대신 `L("…")`을 씁니다. 플러그인 번들에서 문구를 찾기 때문입니다.
+
 ### UI 스냅샷 (디버그 빌드 전용)
 
 ```bash
 swift build && .build/debug/MagicNotch --snapshot /tmp/magicnotch-shots
 ```
 
-노치의 각 상태(접힘, 피크, 홈, 클립보드, 검색, 태그 편집, 트레이, 아일랜드)를 샘플 데이터로 그려 PNG로 저장합니다. 화면 녹화 권한이 필요 없고, 실제 키체인과 데이터 폴더는 건드리지 않습니다. 유리 효과는 이 방식으로는 그려지지 않습니다.
+노치의 각 상태(접힘, 피크, 홈, 클립보드, 검색, 태그 편집, 트레이, 아일랜드)와 온보딩, 설정 화면을 샘플 데이터로 그려 PNG로 저장합니다. 화면 녹화 권한이 필요 없고, 실제 키체인과 데이터 폴더는 건드리지 않습니다. 유리 효과는 이 방식으로는 그려지지 않습니다.
+
+플러그인 점검 (디버그 빌드 앱):
+
+```bash
+"build/Magic Notch.app/Contents/MacOS/MagicNotch" --plugin-check build/plugins /tmp/plugin-shots
+"build/Magic Notch.app/Contents/MacOS/MagicNotch" --plugin-install-check "file://$PWD/build/plugins/catalog.json"
+```
+
+- `--plugin-check`: 앱과 같은 방식(호환성, 코드 서명, 불러오기, 초기화)으로 각 플러그인을 불러 보고, 설정 화면을 PNG로 그립니다. 플러그인을 켜지는(`start`) 않습니다. 디버그로 빌드한 캡처 플러그인(`PLUGIN_CONFIG=debug ./plugins.sh Capture`)은 편집기, 결과물, 빠른 미리보기 예시 그림도 그립니다.
+- `--plugin-install-check`: 임시 폴더와 임시 설정으로 앱의 설치 과정(목록 → 내려받기 → 크기·SHA-256·Ed25519 확인 → 압축 풀기 → 서명 확인 → 불러오기)을 해 보고, 위조한 항목을 거부하는지도 확인합니다. 카탈로그는 `./plugins.sh dev-catalog`로 만듭니다. 플러그인마다 스토어 소개·그림이 들어 있는지, 압축 플러그인의 파일 동작(파일 트레이 메뉴, 다음으로 열기)도 확인합니다.
+- `--store-check <catalog.json 주소> <폴더>`: 임시 폴더에서 압축 플러그인을 설치한 상태로 플러그인 스토어 창을 PNG로 그립니다(목록, 검색, 설치됨, 소개 전체). 화면 밖에 띄운 창이라 사이드바 선택 표시와 어두운 모드 창 배경은 그려지지 않으므로 밝은 모드로만 그립니다.
+
+### 플러그인 스토어 그림
+
+```bash
+./scripts/store-art.sh            # Plugins/Bundles/<이름>/Store/*.jpg 를 다시 그린다
+```
+
+디버그 빌드 앱의 `--store-art`로 플러그인마다 스토어 스크린샷(1600×1000)을 예시 데이터로 그립니다. 사용자 이름이 들어가는 화면(캡처 저장 폴더, 매직의 iPhone·앱 배치)은 그리지 않습니다.
 
 ## 앱 아이콘
 
@@ -132,21 +155,102 @@ xcrun notarytool store-credentials "MagicNotch" \
 | 홈 구성 | 자동(Small은 음악만) / 전체 / 음악만. 음악만 보기는 앨범 아트와 재생 버튼을 크게, 재생 중이 아니면 시계와 Music·Spotify 열기 |
 | 미디어 | Music·Spotify 곡 정보, 앨범 아트, 진행 막대, 이전/재생/다음. 재생 중이면 접힌 노치 양옆에 앨범 아트와 이퀄라이저 |
 | HUD | 볼륨·밝기 키를 가로채 노치에 막대로 표시(시스템 HUD 대신). 출력 장치·AirPods 배터리, Wi‑Fi·VPN 변경 표시 |
-| 매직 | MacMagic 기능 전부: 이벤트 사운드, 박수·iPhone 근접·손 제스처로 앱 창 배치(`⌃⌥⌘M` 박수 감지 켜기/끄기). **기본은 꺼짐**이고 설정 → 사운드 / 앱 배치에서 켭니다. 꺼져 있으면 마이크·블루투스·카메라를 건드리지 않습니다. MacMagic은 이제 따로 쓰지 않고 이 앱으로 합쳤습니다. |
+| 매직 | MacMagic 기능 전부: 이벤트 사운드, 박수·iPhone 근접·손 제스처로 앱 창 배치(`⌃⌥⌘M` 박수 감지 켜기/끄기). 1.0부터는 **매직 플러그인**입니다(아래 "플러그인"). |
+
+## 1.0
+
+| 영역 | 내용 |
+|---|---|
+| 온보딩 | 처음 실행하면 직접 써 보며 배우는 안내 창을 띄웁니다: 노치 열기 → `⇧⌘V` 클립보드 → 파일 트레이 → 손쉬운 사용 권한 → 플러그인 설치 → 끝. 각 단계는 실제로 해 보면 넘어가고, 단계마다 건너뛰거나 안내 전체를 건너뛸 수 있습니다. 설정 → 정보 → "환영 화면 다시 보기"로 다시 볼 수 있습니다. |
+| 플러그인 | 창 정렬, 메뉴 막대 정리, 캡처, 압축, 매직. 앱 업데이트 없이 설치·업데이트합니다. |
+| 플러그인 스토어 | 메뉴 막대 → "플러그인 스토어…". 검색, 전체·설치됨·업데이트 필터, 플러그인마다 소개(마크다운)·스크린샷·정보, "확장 프로그램 설치"·켜기·설정 열기·제거 (`PluginStoreView`). |
+| 파일 열기 | 앱이 압축 파일 형식(zip, 7z, rar 등)을 `LSHandlerRank` Alternate로 등록합니다. Finder의 "다음으로 열기"로 들어온 파일은 그 형식을 여는 플러그인(`PluginFileOpening`)에 넘기고, 설치된 플러그인이 없으면 그 형식을 여는 플러그인의 스토어 페이지를 엽니다. |
+| 메뉴 막대 아이콘 끌기 | 끌기 중에는 끌기 전용 붙여넣기 보드(`NSPasteboard(name: .drag)`)가 바뀌었을 때만, 즉 파일·글자 같은 내용을 끌 때만 노치를 펼칩니다. ⌘를 누른 채 메뉴 막대 아이콘이나 창을 끌 때는 펼쳐지지 않습니다 (`DragContent`). |
+| Spotify 앨범 아트 | `artwork url`이 http이거나 비어 있으면 https로 바꾸거나 Spotify oEmbed로 다시 찾습니다(최대 3번). |
 
 ### 권한
 
+권한은 앱이 요청하지만(번들 ID 하나), 실제로 쓰는 것은 대부분 플러그인입니다. 그래서 `Info.plist`의 마이크·카메라 안내문과 엔타이틀먼트는 앱에 있습니다.
+
 | 권한 | 쓰는 곳 | 없으면 |
 |---|---|---|
-| 손쉬운 사용 | 바로 붙여넣기, 볼륨·밝기 키 가로채기, 창 배치 | 클립보드에만 올림 / 시스템 HUD와 같이 뜸 / 배치 안 됨 |
-| 자동화(Music·Spotify·System Events) | 앨범 아트·재생 제어, 창 배치 | 곡 이름만 표시 |
-| 마이크 | 박수 감지(앱 배치를 켰을 때만) | 박수 감지 안 됨 |
-| 카메라 | 손 제스처(앱 배치를 켜고 제스처도 켰을 때만) | 제스처 안 됨 |
-| 블루투스 | iPhone 근접 감지(앱 배치를 켜고 근접 감지도 켰을 때만) | 근접 감지 안 됨 |
+| 손쉬운 사용 | 바로 붙여넣기, 볼륨·밝기 키 가로채기, 창 정렬(플러그인), 캡처의 자동 스크롤·키 입력 표시, 매직의 창 배치 | 클립보드에만 올림 / 시스템 HUD와 같이 뜸 / 정렬 안 됨 |
+| 자동화(Music·Spotify·System Events) | 앨범 아트·재생 제어, 매직의 창 배치 | 곡 이름만 표시 |
+| 화면 기록 | 캡처 | 캡처 안 됨 (설정에 권한 요청 버튼) |
+| 마이크 | 화면 녹화의 마이크(캡처, 켰을 때만), 박수 감지(매직) | 마이크 소리 없이 녹화 / 박수 감지 안 됨 |
+| 카메라 | 화면 녹화의 웹캠(캡처, 켰을 때만), 손 제스처(매직) | 웹캠 없이 녹화 / 제스처 안 됨 |
+| 블루투스 | iPhone 근접 감지(매직) | 근접 감지 안 됨 |
+
+## 플러그인
+
+앱 업데이트 없이 기능을 더하는 구조입니다. 새 플러그인이나 플러그인 업데이트는 GitHub 릴리스에 올리기만 하면 설치된 앱이 목록에서 찾아 설치합니다.
+
+| 위치 | 내용 |
+|---|---|
+| `Kit/` | `MagicNotchKit` 동적 라이브러리 (library evolution). `MagicNotchPlugin` 프로토콜, `PluginHost`(노치 피크, 파일 트레이, 설정 열기, 이벤트 등), `PluginSettingsPane`, 전역 단축키 `HotKey`. 앱 번들의 `Contents/Frameworks/libMagicNotchKit.dylib`로 들어갑니다. |
+| `Plugins/` | 플러그인 SwiftPM 패키지. `WindowSnap`, `MenuBarTidy`, `Capture`, `Compress`, `Magic`과 테스트용 코어(`WindowSnapCore`, `CaptureCore`, `ArchiveCore`) |
+| `Plugins/Bundles/<이름>/` | 각 플러그인의 `Info.plist`, 문구 카탈로그, 스토어 소개(`Store/store.json`)와 스크린샷(`Store/*.jpg`) |
+| `plugins.sh` | 플러그인 빌드·번들·서명·카탈로그 |
+| `Sources/MagicNotch/Plugins/` | `PluginManager`(불러오기, 설치, 업데이트, 안전 모드), 설정 → 플러그인 화면 |
+| `Sources/MagicNotchCore/PluginCatalog.swift` | 카탈로그 형식, 버전 비교, 내려받은 파일 확인 |
+
+**번들 (`<id>.mnplugin`)**
+
+- `Contents/MacOS/<이름>`: 플러그인 동적 라이브러리. `@rpath/libMagicNotchKit.dylib`에 링크되고, 불러올 때 앱에 들어 있는 Kit를 씁니다.
+- `Contents/Info.plist`: `MNPluginID`, `MNPluginAPIVersion`(지금 1), `MNPluginMinimumAppVersion`, `NSPrincipalClass`, 아이콘(`MNPluginSymbol`), 설명, 필요한 권한, 온보딩에서 "해 보기"로 기다릴 이벤트.
+- `Contents/Resources/<언어>.lproj`: 문구.
+- 앱은 Hardened Runtime의 라이브러리 확인을 켜 두었으므로 **같은 팀 ID로 서명한 플러그인만** 불러옵니다. 설치할 때도 코드 서명과 팀 ID를 따로 확인합니다.
+
+**설치·업데이트 흐름**
+
+1. 앱 `Info.plist`의 `MNPluginCatalogURL`(= `releases/download/plugins/catalog.json`)에서 목록을 받습니다. 개발 중에는 `defaults write app.magicnotch.MagicNotch pluginCatalogURL file:///…/catalog.json`으로 바꿀 수 있습니다.
+2. zip을 내려받아 크기, SHA-256, **Ed25519 서명**(앱 업데이트와 같은 Sparkle 키, `SUPublicEDKey`)을 확인합니다.
+3. 압축을 풀고 번들 형식, API 버전, 최소 앱 버전, 코드 서명을 확인한 뒤 `~/Library/Application Support/MagicNotch/Plugins/`로 옮깁니다.
+4. 처음 설치한 플러그인은 바로 켭니다. 이미 불러온 플러그인의 업데이트는 파일만 바꿔 두고 다음 실행 때 적용합니다(동적 라이브러리는 내릴 수 없음).
+5. 하루 한 번 목록을 확인하고, "플러그인 업데이트를 자동으로 내려받기"가 켜져 있으면 새 빌드를 받아 둡니다.
+
+**스토어 소개 (`Plugins/Bundles/<이름>/Store/store.json`)**
+
+`plugins.sh`가 카탈로그 항목에 합칩니다. 그림은 `<id>-<파일 이름>`으로 `dist/plugins`(또는 `build/plugins`)에 복사되고, 릴리스 모드에서는 `plugins` 릴리스 주소, 개발 모드에서는 `file://` 주소가 됩니다. 모든 필드는 선택이라 예전 앱(0.x~)이나 소개가 없는 플러그인도 그대로 동작합니다.
+
+| 필드 | 내용 |
+|---|---|
+| `description` | 언어별 마크다운 소개 (`{"ko": "…", "en": "…"}`). 제목(`#`), 글머리표(`-`), 굵게·링크를 그립니다. |
+| `screenshots` | `[{"file": "1-window.jpg", "caption": {"ko": "…"}}]` |
+| `author`, `homepage`, `categories` | 카테고리 ID: productivity, files, capture, windows, menubar, fun |
+| `keywords` | 검색어 (여러 언어, 다른 앱 이름 등). 검색은 이름·요약·소개·키워드에서 대소문자·악센트·전각을 무시하고 모든 단어가 맞는 항목을 찾습니다. |
+| `fileExtensions` | 이 플러그인이 여는 확장자. Finder에서 연 파일에 맞는 플러그인을 스토어에서 찾을 때 씁니다. |
+
+**파일을 다루는 플러그인** (`MagicNotchKit`, API 버전 1에 추가)
+
+- `PluginFileOpening`: `openableFileExtensions`, `openFiles(_:)` — Finder의 "다음으로 열기"로 들어온 파일을 받습니다. 새 형식을 받으려면 앱 `Info.plist`의 `CFBundleDocumentTypes`에도 UTI가 있어야 합니다.
+- `PluginFileActions`: `fileActions(for:)` — 파일 트레이에서 오른쪽 클릭했을 때 메뉴에 넣을 동작.
+
+**압축 플러그인 (`Compress`, `ArchiveCore`)**
+
+- 압축: zip을 직접 씁니다(`ZipWriter`). 이름은 NFC로 합친 UTF-8(플래그 11)이고, Windows에서 쓸 수 없는 글자(`\/:*?"<>|`, 끝의 점·공백, 예약 이름)는 바꾸며, `.DS_Store`·`__MACOSX`·`._*`·`Icon\r`은 넣지 않습니다. 이미 압축된 형식(jpg, mp4, zip 등)은 저장만 합니다. 4GB가 넘는 파일과 6만 5천 개가 넘는 항목은 ZIP64로 씁니다. 설정에서 예전 Windows용 인코딩(CP949, Shift_JIS, GBK, Big5, CP437)을 고르면 그 인코딩으로 이름을 쓰고, 유니코드 경로(0x7075)도 함께 넣습니다.
+- 압축 풀기: `/usr/bin/bsdtar`. zip은 중앙 디렉터리를 먼저 읽어(`ZipDirectory`) UTF-8 플래그와 유니코드 경로가 없으면 이름 바이트로 인코딩을 고르고(`ZipNameEncoding.detect`, Mac 언어 설정을 참고), `--options hdrcharset=<인코딩>`으로 풉니다. 암호가 걸린 zip은 암호를 묻습니다. 최상위 항목이 하나면 그대로, 여럿이면 압축 파일 이름의 폴더에 풉니다. 단일 gz·bz2는 `gunzip`·`bunzip2`, xz는 Compression 프레임워크로 풉니다.
+- 깨진 이름 고치기: 압축 해제 유틸리티(ditto)는 UTF-8이 아닌 이름을 Mac Roman으로 읽어 "∫∏∞Ìº≠"처럼 만듭니다. 이름을 Mac Roman(그다음 CP437)으로 되돌린 바이트가 한국어·일본어·중국어·UTF-8로 자연스러우면 그 이름으로 바꿉니다. 자모가 풀린(NFD) 이름은 합칩니다.
+
+**안전장치**
+
+- 불러오는 중 앱이 죽으면(표식 `pluginLoadingMarker`가 남아 있으면) 다음 실행 때 그 플러그인을 끄고 노치에 알립니다.
+- ⌥를 누른 채 실행하면 안전 모드: 플러그인을 하나도 불러오지 않습니다.
+- 0.x에서 앱에 있던 매직(사운드·앱 배치)을 켜 두었던 사용자에게는 1.0 첫 실행 때 매직 플러그인을 한 번 자동으로 설치합니다(`pluginMigration.magic`). 설정 키는 그대로라 예전 설정이 이어집니다.
+
+**새 플러그인 만들기**
+
+1. `Plugins/Package.swift`에 `.library(type: .dynamic)` 제품과 타깃을 추가합니다 (`MagicNotchKit`에 의존).
+2. `@objc(<클래스>) final class …: NSObject, MagicNotchPlugin`을 만들고, `Plugins/Bundles/<이름>/Info.plist`에 `NSPrincipalClass`로 적습니다.
+3. `plugins.sh`의 플러그인 목록과 카탈로그 순서에 추가합니다.
+4. `Plugins/Bundles/<이름>/Store/store.json`에 스토어 소개를 쓰고, `scripts/store-art.sh`(또는 직접 만든 그림)로 `Store/*.jpg`를 넣습니다.
+5. `./plugins.sh && …/MagicNotch --plugin-check build/plugins`로 확인합니다.
 
 ## 구조
 
 ```
+Kit/                         MagicNotchKit (앱·플러그인 공용 동적 라이브러리)
+Plugins/                     플러그인 패키지 (WindowSnap, MenuBarTidy, Capture, Compress, Magic)
 Sources/
   MagicNotchCore/            UI와 무관한 로직 (테스트 대상)
     ClipboardItem.swift       항목·페이로드 모델
@@ -154,15 +258,17 @@ Sources/
     ClipboardRepository.swift 암호화 파일 저장소
     ClipboardHistory.swift    중복 합치기, 개수 제한, 검색
     CaptureFilter.swift       건너뛰기 규칙, 비밀 문자열 탐지
+    PluginCatalog.swift       플러그인 목록 형식, 내려받은 파일 확인
   MagicNotch/
-    App/        진입점, AppDelegate(메뉴 막대·단축키), 스냅샷 도구
+    App/        진입점, AppDelegate(메뉴 막대·단축키), 스냅샷·플러그인 점검 도구
+    Onboarding/ 처음 실행 안내
+    Plugins/    PluginManager, 플러그인 스토어, 플러그인 설정 화면
     Notch/      NotchPanel, 디스플레이별 컨트롤러, 상태 모델, SwiftUI 화면
     Clipboard/  감시 서비스, NSPasteboard 읽기/쓰기, OCR, 클립보드 탭
     FileTray/   트레이 저장소와 화면
-    System/     전역 단축키(Carbon), ⌘V 합성, 배터리, 로그인 항목, CoreAudio 볼륨, 밝기, 미디어 키 탭, 네트워크·VPN
+    System/     ⌘V 합성, 배터리, 로그인 항목, CoreAudio 볼륨, 밝기, 미디어 키 탭, 네트워크·VPN (전역 단축키는 Kit)
     Media/      Music·Spotify 재생 정보와 미디어 카드·라이브 액티비티
     HUD/        볼륨·밝기 HUD
-    Magic/      MacMagic에서 옮긴 사운드·앱 배치·근접 감지·손 제스처
     Settings/   설정 값과 설정 창
 ```
 
@@ -210,7 +316,7 @@ Sources/
 |---|---|---|
 | 손쉬운 사용 | 고른 항목을 앞 앱에 바로 붙여넣기(⌘V 합성) | 클립보드에 올리기만 하고 ⌘V는 직접 눌러야 함 |
 
-전역 단축키(Carbon)와 마우스 감지는 권한 없이 동작합니다.
+전역 단축키(Carbon)와 마우스 감지는 권한 없이 동작합니다. 플러그인이 쓰는 권한은 위 "권한" 표에 있습니다.
 
 ## 알려진 한계
 

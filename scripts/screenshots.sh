@@ -15,10 +15,14 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 BUNDLE_DIR="$WORK" ./build.sh debug >/dev/null
 APP="$WORK/Magic Notch.app/Contents/MacOS/MagicNotch"
+# 캡처 편집기 그림: 디버그 빌드 캡처 플러그인의 예시 그림 기능을 쓴다 (예시 이미지, 실제 화면은 찍지 않음)
+PLUGIN_CONFIG=debug PLUGIN_OUT="$WORK/plugins" ./plugins.sh Capture >/dev/null
 
 for LANG_CODE in "${LANGS[@]}"; do
     OUT="docs/screenshots/$LANG_CODE"
     rm -rf "$OUT"
     "$APP" -AppleLanguages "($LANG_CODE)" --screenshots "$OUT"
+    "$APP" -AppleLanguages "($LANG_CODE)" --plugin-check "$WORK/plugins" "$WORK/capture-$LANG_CODE" >/dev/null
+    sips -s format jpeg -s formatOptions 82 "$WORK/capture-$LANG_CODE/capture-editor.png" --out "$OUT/capture.jpg" >/dev/null
     echo "✅ $OUT ($(ls "$OUT" | wc -l | tr -d ' ')장)"
 done

@@ -28,7 +28,7 @@
 - **Indicadores do sistema** — Volume e brilho aparecem no notch em vez do indicador grande do sistema. Bateria dos AirPods, mudanças de saída de áudio, Wi‑Fi e VPN aparecem rapidamente ao lado.
 - **Do seu jeito** — Preto, igual ao notch físico, ou Liquid Glass. Tamanho Small, Medium ou Max, com um início só de música no tamanho Small.
 - **Funciona sem notch** — Telas externas ganham uma pílula no estilo Dynamic Island que você pode mover e redimensionar.
-- **Mágica (opcional)** — Sons para eventos como conectar o carregador, organização automática das janelas dos apps quando você bate palmas duas vezes, aproxima o iPhone ou faz um gesto com as mãos, e uma opção para silenciar o som de carregamento. Desativada por padrão.
+- **Plugins** — Adicione só o que precisa: organização de janelas, barra de menus arrumada, captura e gravação de tela, compactação compatível com Windows e Magia. Explore-os na loja de plugins, com descrição e capturas, e instale sem atualizar o app.
 
 ## Capturas de tela
 
@@ -54,6 +54,25 @@ As capturas usam dados de exemplo.
   <sub>Dynamic Island em uma tela sem notch, com a bandeja de arquivos</sub>
 </p>
 
+## Plugins
+
+Abra **Loja de plugins…** no ícone da barra de menus para buscar plugins, ler a descrição e ver capturas, e clique em **Instalar extensão**. Também é possível instalar em **Ajustes → Plugins** ou durante a configuração. Eles vêm das versões deste projeto, são assinados pelo desenvolvedor do Magic Notch e se atualizam sozinhos, sem atualizar o app.
+
+| Plugin | O que faz | Atalhos |
+|---|---|---|
+| **Ajuste de janelas** | Arraste uma janela para uma borda ou canto da tela, ou use um atalho, para ajustá-la em metades, quartos ou terços, maximizar, centralizar ou levá-la para outra tela. | `⌃⌥` + setas, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→` |
+| **Organizar barra de menus** | Esconde ícones da barra de menus atrás de uma seta. Arraste ícones com ⌘ para a esquerda do divisor e clique na seta para escondê-los ou mostrá-los. O notch não abre enquanto você arrasta ícones. | — |
+| **Captura** | Capturas de área, janela, tela inteira e com rolagem; fixe uma captura sobre outras janelas; setas, números, texto, destaque, desfoque e tarja; margem, sombra e fundo; gravação de tela com áudio do sistema, microfone, webcam, cliques e teclas; MP4 ou GIF com corte; texto (OCR) e conta-gotas. As capturas são salvas automaticamente na pasta que você escolher. | `⌥⇧3` tela inteira · `⌥⇧4` área · `⌥⇧5` janela · `⌥⇧6` rolagem · `⌥⇧7` gravar · `⌥⇧8` texto · `⌥⇧9` cor |
+| **Compactar** | Cria zips que abrem certinho no Windows (nomes UTF-8, sem .DS_Store nem __MACOSX), extrai zips do Windows com nomes em coreano, japonês ou chinês sem caracteres quebrados e conserta nomes que o Utilitário de Compactação já estragou. Também extrai 7z, rar, tar, gz, bz2, xz, iso, cab, lzh e zips com senha. Solte arquivos na janela, clique com o botão direito na bandeja ou use “Abrir com” no Finder. | — |
+| **Mágica** | Sons para eventos como conectar o carregador, organização automática das janelas com duas palmas, ao aproximar o iPhone ou com um gesto, e uma opção para silenciar o som de carregamento. | `⌃⌥⌘M` ativar/desativar palmas |
+
+<p align="center">
+  <img src="../../docs/screenshots/pt-BR/capture.jpg" alt="Editor de capturas: setas, números, texto, destaque, desfoque e tarja"><br>
+  <sub>Editor de capturas: setas, números, texto, destaque, desfoque e tarja</sub>
+</p>
+
+Atualizando da 0.x? Se você usava os recursos de Mágica embutidos, o plugin Mágica é instalado automaticamente. Se um plugin causar problemas, mantenha ⌥ pressionada ao abrir o Magic Notch para iniciar sem plugins.
+
 ## Instalação
 
 1. Baixe **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** da [versão mais recente](https://github.com/Yoy0z-maps/MagicNotch/releases/latest).
@@ -65,7 +84,7 @@ As capturas usam dados de exemplo.
 
 ### Atualização
 
-O Magic Notch procura uma nova versão uma vez por dia e pergunta antes de instalar. Você também pode escolher **Buscar Atualizações…** no ícone da barra de menus. As atualizações automáticas começam na 0.3.0: se você usa a 0.1.0 ou a 0.2.0, baixe uma vez o novo DMG em [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest), encerre o Magic Notch e substitua o app em Aplicativos. Seus ajustes e seu histórico são mantidos.
+O Magic Notch procura uma nova versão uma vez por dia e pergunta antes de instalar. Você também pode escolher **Buscar Atualizações…** no ícone da barra de menus. As atualizações automáticas começam na 0.3.0: se você usa a 0.1.0 ou a 0.2.0, baixe uma vez o novo DMG em [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest), encerre o Magic Notch e substitua o app em Aplicativos. Seus ajustes e seu histórico são mantidos. Os plugins se atualizam separadamente, em segundo plano.
 
 ## Requisitos
 
@@ -75,15 +94,16 @@ O Magic Notch procura uma nova versão uma vez por dia e pergunta antes de insta
 
 ## Permissões
 
-O macOS pede cada permissão na primeira vez que você usa um recurso que precisa dela.
+O macOS pede cada permissão na primeira vez que você usa um recurso que precisa dela. Só os plugins instalados pedem Gravação de tela, Microfone, Câmera ou Bluetooth.
 
 | Permissão | Para que serve |
 |---|---|
-| Acessibilidade | Colar no app em primeiro plano, mostrar volume e brilho no notch, organizar janelas |
-| Automação | Ler a faixa atual e a capa do Música e do Spotify, organizar janelas |
-| Microfone | Detecção de palmas (Mágica, desativada por padrão) |
-| Bluetooth | Proximidade do iPhone (Mágica, desativada por padrão) |
-| Câmera | Gesto com as mãos (Mágica, desativada por padrão) |
+| Acessibilidade | Colar no app em primeiro plano, volume e brilho no notch, Ajuste de janelas, rolagem automática e teclas na Captura |
+| Automação | Ler a faixa atual e a capa do Música e do Spotify, organização de janelas na Mágica |
+| Gravação de tela | Captura |
+| Microfone | Microfone nas gravações de tela (Captura), detecção de palmas (Mágica) |
+| Câmera | Webcam nas gravações de tela (Captura), gesto (Mágica) |
+| Bluetooth | Proximidade do iPhone (Mágica) |
 
 Sem Acessibilidade, escolher um item da área de transferência apenas o copia; aí é só colar.
 
@@ -95,16 +115,17 @@ Sem Acessibilidade, escolher um item da área de transferência apenas o copia; 
 | `↑` `↓` | Navegar pelos itens |
 | `↩` | Colar |
 | `⇧↩` | Colar sem formatação |
-| `⌘1` – `⌘9` | Colar rapidamente um dos nove primeiros itens |
+| `⌘1` – `⌘9` | Colar um dos nove primeiros itens |
 | `esc` | Fechar |
-| `⌃⌥⌘M` | Ativar ou desativar a detecção de palmas (com a organização de apps ativada) |
+
+Os atalhos dos plugins estão em [Plugins](#plugins).
 
 ## Privacidade
 
 - Sem conta e sem coleta de dados de uso. Tudo fica no seu Mac.
 - O histórico da área de transferência é salvo criptografado com AES-256-GCM em `~/Library/Application Support/MagicNotch/`, e a chave fica nas suas Chaves.
 - Você pode excluir apps nos ajustes e pausar o histórico pela barra de menus.
-- Solicitações de rede: as capas do Spotify e uma verificação diária que lê a lista de atualizações no GitHub. Você pode desativá-la em Ajustes → Sobre.
+- Solicitações de rede: capas do Spotify, uma verificação diária da lista de atualizações e da lista de plugins no GitHub, e os plugins que você escolher baixar. Desative a verificação em Ajustes → Sobre e as atualizações de plugins em Ajustes → Plugins.
 
 ## Desinstalação
 

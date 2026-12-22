@@ -28,7 +28,7 @@
 - **System-Anzeigen** — Lautstärke und Helligkeit erscheinen in der Notch statt der großen Systemeinblendung. AirPods-Akku, Wechsel des Audioausgangs, WLAN und VPN werden kurz daneben angezeigt.
 - **Dein Look** — Schwarz wie die echte Notch oder Liquid Glass. Größe Small, Medium oder Max, mit einer reinen Musikansicht bei Small.
 - **Auch ohne Notch** — Externe Displays bekommen eine Pille im Dynamic-Island-Stil, die du verschieben und skalieren kannst.
-- **Magie (optional)** — Töne für Ereignisse wie das Anschließen des Ladegeräts, automatische Anordnung deiner App-Fenster, wenn du zweimal klatschst, dein iPhone näherst oder eine Handgeste machst, und eine Option, den Ladeton stummzuschalten. Standardmäßig aus.
+- **Plug-ins** — Installiere nur, was du brauchst: Fenster anordnen, aufgeräumte Menüleiste, Bildschirmfotos und -aufnahmen, Windows-kompatibles Komprimieren und Magie. Stöbere im Plug-in-Store mit Beschreibungen und Bildschirmfotos und installiere ohne App-Update.
 
 ## Bildschirmfotos
 
@@ -54,6 +54,25 @@ Die Bildschirmfotos zeigen Beispieldaten.
   <sub>Dynamic Island auf einem Display ohne Notch, mit der Dateiablage</sub>
 </p>
 
+## Plug-ins
+
+Öffne **Plug-in-Store …** über das Menüleistensymbol, um Plug-ins zu suchen, Beschreibungen und Bildschirmfotos anzusehen, und klicke auf **Erweiterung installieren**. Du kannst sie auch unter **Einstellungen → Plug-ins** oder bei der Einrichtung installieren. Sie stammen aus den Releases dieses Projekts, sind vom Entwickler von Magic Notch signiert und aktualisieren sich ohne App-Update selbst.
+
+| Plug-in | Funktion | Kurzbefehle |
+|---|---|---|
+| **Fensteranordnung** | Ziehe ein Fenster an einen Bildschirmrand oder in eine Ecke oder nutze einen Kurzbefehl, um es auf Hälften, Viertel oder Drittel zu setzen, zu maximieren, zu zentrieren oder auf einen anderen Bildschirm zu schieben. | `⌃⌥` + Pfeile, `U` `I` `J` `K`, `D` `F` `G`, `E` `R` `T`, `↩`, `C`, `⌫` · `⌃⌥⌘` `←` `→` |
+| **Menüleiste aufräumen** | Versteckt Menüleistensymbole hinter einem Pfeil. Ziehe Symbole mit ⌘ links neben den Trennstrich und klicke auf den Pfeil, um sie aus- oder einzublenden. Die Notch öffnet sich nicht, während du Symbole ziehst. | — |
+| **Aufnahme** | Bereichs-, Fenster-, Vollbild- und Scroll-Aufnahmen; Aufnahmen über anderen Fenstern anheften; Pfeile, Nummern, Text, Markierung, Weichzeichnen und Schwärzen; Rand, Schatten und Hintergrund; Bildschirmaufnahme mit Systemton, Mikrofon, Webcam, Klicks und Tastatureingaben; MP4 oder GIF mit Zuschnitt; Text (OCR) und Farbpipette. Aufnahmen werden automatisch in einem Ordner deiner Wahl gesichert. | `⌥⇧3` Vollbild · `⌥⇧4` Bereich · `⌥⇧5` Fenster · `⌥⇧6` Scrollen · `⌥⇧7` Aufnehmen · `⌥⇧8` Text · `⌥⇧9` Farbe |
+| **Komprimieren** | Erstellt zips, die unter Windows sauber aufgehen (UTF-8-Namen, ohne .DS_Store und __MACOSX), entpackt Windows-zips mit koreanischen, japanischen oder chinesischen Namen ohne Zeichensalat und repariert Namen, die das Archivierungsprogramm schon zerstört hat. Entpackt auch 7z, rar, tar, gz, bz2, xz, iso, cab, lzh und passwortgeschützte zips. Dateien ins Fenster ziehen, in der Dateiablage rechtsklicken oder im Finder „Öffnen mit“ nutzen. | — |
+| **Magie** | Töne für Ereignisse wie das Anschließen des Ladegeräts, automatische Fensteranordnung per Doppelklatschen, wenn dein iPhone in die Nähe kommt oder per Handgeste, und ein Schalter, um den Ladeton stummzuschalten. | `⌃⌥⌘M` Klatscherkennung ein/aus |
+
+<p align="center">
+  <img src="../../docs/screenshots/de/capture.jpg" alt="Aufnahme-Editor: Pfeile, Nummern, Text, Markierung, Weichzeichnen und Schwärzen"><br>
+  <sub>Aufnahme-Editor: Pfeile, Nummern, Text, Markierung, Weichzeichnen und Schwärzen</sub>
+</p>
+
+Update von 0.x? Wenn du die eingebauten Magie-Funktionen genutzt hast, wird das Magie-Plug-in automatisch installiert. Macht ein Plug-in Probleme, halte beim Öffnen von Magic Notch ⌥ gedrückt, um ohne Plug-ins zu starten.
+
 ## Installation
 
 1. Lade **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** aus dem [neuesten Release](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) herunter.
@@ -65,7 +84,7 @@ Die Bildschirmfotos zeigen Beispieldaten.
 
 ### Aktualisieren
 
-Magic Notch sucht einmal täglich nach einer neuen Version und fragt vor der Installation nach. Du kannst auch über das Menüleistensymbol **Nach Updates suchen …** wählen. Automatische Updates gibt es ab 0.3.0: Wenn du 0.1.0 oder 0.2.0 verwendest, lade das neue DMG einmal unter [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) herunter, beende Magic Notch und ersetze die App im Ordner „Programme“. Einstellungen und Verlauf bleiben erhalten.
+Magic Notch sucht einmal täglich nach einer neuen Version und fragt vor der Installation nach. Du kannst auch über das Menüleistensymbol **Nach Updates suchen …** wählen. Automatische Updates gibt es ab 0.3.0: Wenn du 0.1.0 oder 0.2.0 verwendest, lade das neue DMG einmal unter [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) herunter, beende Magic Notch und ersetze die App im Ordner „Programme“. Einstellungen und Verlauf bleiben erhalten. Plug-ins werden separat im Hintergrund aktualisiert.
 
 ## Voraussetzungen
 
@@ -75,15 +94,16 @@ Magic Notch sucht einmal täglich nach einer neuen Version und fragt vor der Ins
 
 ## Berechtigungen
 
-macOS fragt nach jeder Berechtigung erst, wenn du eine Funktion zum ersten Mal nutzt, die sie braucht.
+macOS fragt nach jeder Berechtigung, sobald du eine Funktion zum ersten Mal nutzt, die sie braucht. Bildschirmaufnahme, Mikrofon, Kamera und Bluetooth fragen nur installierte Plug-ins an.
 
 | Berechtigung | Wofür |
 |---|---|
-| Bedienungshilfen | In die vordere App einsetzen, Lautstärke und Helligkeit in der Notch zeigen, Fenster anordnen |
-| Automation | Aktuellen Titel und Cover aus Musik und Spotify lesen, Fenster anordnen |
-| Mikrofon | Klatsch-Erkennung (Magie, standardmäßig aus) |
-| Bluetooth | iPhone-Nähe (Magie, standardmäßig aus) |
-| Kamera | Handgeste (Magie, standardmäßig aus) |
+| Bedienungshilfen | Einsetzen in die aktive App, Lautstärke und Helligkeit in der Notch, Fensteranordnung, automatisches Scrollen und Tastenanzeige in Aufnahme |
+| Automation | Aktuellen Titel und Cover aus Musik und Spotify lesen, Fensteranordnung in Magie |
+| Bildschirmaufnahme | Aufnahme |
+| Mikrofon | Mikrofon in Bildschirmaufnahmen (Aufnahme), Klatscherkennung (Magie) |
+| Kamera | Webcam in Bildschirmaufnahmen (Aufnahme), Handgeste (Magie) |
+| Bluetooth | iPhone-Nähe (Magie) |
 
 Ohne Bedienungshilfen wird ein gewählter Eintrag nur kopiert, und du setzt ihn selbst ein.
 
@@ -92,19 +112,20 @@ Ohne Bedienungshilfen wird ein gewählter Eintrag nur kopiert, und du setzt ihn 
 | Kurzbefehl | Aktion |
 |---|---|
 | `⇧⌘V` | Zwischenablage-Verlauf öffnen |
-| `↑` `↓` | Zwischen Einträgen wechseln |
+| `↑` `↓` | Durch Einträge bewegen |
 | `↩` | Einsetzen |
 | `⇧↩` | Ohne Formatierung einsetzen |
-| `⌘1` – `⌘9` | Einen der ersten neun Einträge schnell einsetzen |
+| `⌘1` – `⌘9` | Einen der ersten neun Einträge direkt einsetzen |
 | `esc` | Schließen |
-| `⌃⌥⌘M` | Klatsch-Erkennung ein- oder ausschalten (wenn die App-Anordnung aktiv ist) |
+
+Kurzbefehle der Plug-ins stehen unter [Plug-ins](#plug-ins).
 
 ## Datenschutz
 
 - Kein Konto, keine Analysen. Alles bleibt auf deinem Mac.
 - Der Zwischenablage-Verlauf wird mit AES-256-GCM verschlüsselt in `~/Library/Application Support/MagicNotch/` gespeichert, der Schlüssel liegt in deinem Schlüsselbund.
 - Du kannst in den Einstellungen Apps ausschließen und den Verlauf über die Menüleiste pausieren.
-- Netzwerkanfragen: Spotify-Cover und eine tägliche Update-Prüfung, die die Update-Liste von GitHub lädt. Du kannst sie unter Einstellungen → Über ausschalten.
+- Netzwerkanfragen: Spotify-Cover, eine tägliche Prüfung der Update-Liste und der Plug-in-Liste auf GitHub sowie Plug-ins, die du herunterlädst. Die Update-Prüfung lässt sich unter Einstellungen → Info, Plug-in-Updates unter Einstellungen → Plug-ins ausschalten.
 
 ## Deinstallieren
 
