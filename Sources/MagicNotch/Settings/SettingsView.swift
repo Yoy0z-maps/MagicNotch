@@ -330,7 +330,7 @@ private struct MediaHUDSettings: View {
             } header: {
                 Text("미디어")
             } footer: {
-                Text("지금은 Music과 Spotify를 지원합니다. macOS 15.4부터 다른 앱의 재생 정보를 읽는 방법이 막혀 브라우저 등은 아직 표시할 수 없습니다.")
+                Text("Music, Spotify, 브라우저(YouTube 등)처럼 macOS의 '지금 재생 중'에 나오는 앱을 모두 보여 줍니다.")
                     .font(.caption).foregroundStyle(.secondary)
             }
 

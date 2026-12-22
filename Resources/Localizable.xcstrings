@@ -1443,6 +1443,64 @@
         }
       }
     },
+    "Music, Spotify, 브라우저(YouTube 등)처럼 macOS의 '지금 재생 중'에 나오는 앱을 모두 보여 줍니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt alles, was macOS unter „Aktuelle Wiedergabe“ führt, etwa Musik, Spotify und Browser (YouTube usw.)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows anything in macOS Now Playing, such as Music, Spotify and browsers (YouTube and more)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra todo lo que aparece en «Ahora suena» de macOS, como Música, Spotify y los navegadores (YouTube y más)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche tout ce qui apparaît dans « À l’écoute » de macOS, comme Musique, Spotify et les navigateurs (YouTube, etc.)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミュージック、Spotify、ブラウザ（YouTube など）のように、macOS の「再生中」に表示されるものをすべて表示します。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra tudo o que aparece em “Reproduzindo” no macOS, como Música, Spotify e navegadores (YouTube e outros)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывает всё, что macOS выводит в «Исполняется»: «Музыку», Spotify и браузеры (YouTube и другие)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示 macOS“正在播放”中出现的所有内容，例如“音乐”、Spotify 和浏览器（YouTube 等）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示 macOS「正在播放」中出現的所有內容，例如「音樂」、Spotify 和瀏覽器（YouTube 等）。"
+          }
+        }
+      }
+    },
     "VPN 연결": {
       "localizations": {
         "de": {
@@ -13634,64 +13692,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "立即檢查"
-          }
-        }
-      }
-    },
-    "지금은 Music과 Spotify를 지원합니다. macOS 15.4부터 다른 앱의 재생 정보를 읽는 방법이 막혀 브라우저 등은 아직 표시할 수 없습니다.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Derzeit werden Musik und Spotify unterstützt. Seit macOS 15.4 lässt sich die Wiedergabe anderer Apps nicht mehr auslesen, daher können Browser und andere noch nicht angezeigt werden."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Music and Spotify are supported for now. Since macOS 15.4, apps can no longer read other apps’ playback info, so browsers and others can’t be shown yet."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Por ahora se admiten Música y Spotify. Desde macOS 15.4 ya no se puede leer la reproducción de otras apps, así que los navegadores y otras apps aún no se muestran."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Musique et Spotify sont pris en charge pour l’instant. Depuis macOS 15.4, il n’est plus possible de lire la lecture des autres apps ; les navigateurs et autres ne peuvent donc pas encore être affichés."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現在はミュージックとSpotifyに対応しています。macOS 15.4以降はほかのアプリの再生情報を読み取れなくなったため、ブラウザなどはまだ表示できません。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Por enquanto, Música e Spotify são compatíveis. Desde o macOS 15.4 não é mais possível ler a reprodução de outros apps, então navegadores e outros ainda não aparecem."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сейчас поддерживаются «Музыка» и Spotify. Начиная с macOS 15.4 читать данные воспроизведения других приложений нельзя, поэтому браузеры и другие пока не отображаются."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "目前支持“音乐”和 Spotify。自 macOS 15.4 起无法再读取其他应用的播放信息，因此暂时无法显示浏览器等。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "目前支援「音樂」和 Spotify。自 macOS 15.4 起無法再讀取其他 App 的播放資訊，因此暫時無法顯示瀏覽器等。"
           }
         }
       }

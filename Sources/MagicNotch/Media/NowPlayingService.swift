@@ -1,13 +1,14 @@
 import AppKit
 import Observation
 
-/// Music·Spotify 재생 정보와 제어.
+/// 재생 정보와 제어.
 ///
-/// - 곡 정보·재생 상태: 두 앱이 보내는 분산 알림을 듣는다 (권한 필요 없음).
-/// - 앨범 아트·재생 위치·제어: AppleScript (처음 한 번 "자동화" 권한을 묻는다).
+/// 기본: 시스템 '지금 재생 중'을 도우미(NowPlayingBridge)로 읽는다. Music·Spotify뿐 아니라
+/// 브라우저(YouTube 등)도 나오고, 앨범 아트·재생 위치·제어까지 권한 없이 된다.
 ///
-/// macOS 15.4부터 서드파티 앱은 MediaRemote(시스템 '지금 재생 중')를 읽을 수 없어
-/// 브라우저 등 다른 플레이어는 아직 지원하지 않는다.
+/// 도우미를 쓸 수 없으면(perl이 없는 macOS 등) 예전 방식으로 돌아간다:
+/// - 곡 정보·재생 상태: Music·Spotify가 보내는 분산 알림 (권한 필요 없음)
+/// - 앨범 아트·재생 위치·제어: AppleScript (처음 한 번 "자동화" 권한을 묻는다)
 @MainActor
 @Observable
 final class NowPlayingService {
@@ -56,7 +57,27 @@ final class NowPlayingService {
         var artist: String
         var album: String
         var duration: Double?
-        var player: Player
+        /// 재생 중인 앱 (Music, Spotify, 브라우저 등)
+        var sourceBundleID: String
+
+        init(id: String, title: String, artist: String, album: String, duration: Double?, sourceBundleID: String) {
+            self.id = id
+            self.title = title
+            self.artist = artist
+            self.album = album
+            self.duration = duration
+            self.sourceBundleID = sourceBundleID
+        }
+
+        init(id: String, title: String, artist: String, album: String, duration: Double?, player: Player) {
+            self.init(id: id, title: title, artist: artist, album: album, duration: duration, sourceBundleID: player.rawValue)
+        }
+
+        /// Music·Spotify면 그 앱 (예전 방식의 AppleScript 제어용)
+        var player: Player? { Player(rawValue: sourceBundleID) }
+
+        /// 화면에 보이는 앱 이름 (시스템 언어에 맞춘 이름)
+        @MainActor var sourceName: String { NowPlayingService.appName(for: sourceBundleID) }
     }
 
     private(set) var track: Track?
@@ -64,6 +85,8 @@ final class NowPlayingService {
     private(set) var artwork: NSImage?
     private(set) var position: Double = 0
     private(set) var positionUpdatedAt = Date()
+    /// 재생 속도 (YouTube 1.5배속 등). 재생 위치 계산에 쓴다
+    private(set) var playbackRate: Double = 1
     /// 자동화 권한이 거부되어 아트·제어를 못 쓰는 상태
     private(set) var needsAutomationPermission = false
 
@@ -72,8 +95,20 @@ final class NowPlayingService {
     /// 앨범 아트를 받지 못한 횟수 (곡마다). 몇 번까지만 다시 시도한다.
     @ObservationIgnored private var artworkFailures: [String: Int] = [:]
     @ObservationIgnored private var enabled = true
+    @ObservationIgnored private var started = false
+
+    /// 시스템 '지금 재생 중' 도우미를 쓰는 중인지. 아니면 Music·Spotify만 예전 방식으로 읽는다.
+    @ObservationIgnored private var usingBridge = false
+    @ObservationIgnored private var bridge: NowPlayingBridge?
+    /// 도우미가 예기치 않게 끝난 시각들. 짧은 시간에 여러 번 끝나면 예전 방식으로 돌아간다.
+    @ObservationIgnored private var bridgeExits: [Date] = []
 
     func start() {
+        started = true
+        if NowPlayingBridge.isSupported {
+            usingBridge = true
+            if enabled { startBridge() }
+        }
         let center = DistributedNotificationCenter.default()
         for player in Player.allCases {
             observers.append(center.addObserver(forName: player.notificationName, object: nil, queue: .main) { [weak self] note in
@@ -82,20 +117,44 @@ final class NowPlayingService {
             })
         }
         // 이미 재생 중인 앱이 있으면 한 번 읽어 둔다 (꺼져 있는 앱은 깨우지 않음)
+        refreshLegacyPlayers()
+    }
+
+    func setEnabled(_ value: Bool) {
+        let changed = enabled != value
+        enabled = value
+        if !value {
+            bridge?.stop()
+            clear()
+        } else if changed, started {
+            if usingBridge { startBridge() } else { refreshLegacyPlayers() }
+        }
+    }
+
+    private func refreshLegacyPlayers() {
+        guard !usingBridge else { return }
         for player in Player.allCases where player.isRunning {
             refresh(player)
         }
     }
 
-    func setEnabled(_ value: Bool) {
-        enabled = value
-        if !value { clear() }
+    /// 화면에 보이는 앱 이름. 시스템 언어에 맞춘 이름("ミュージック" 등)을 한 번 찾아 기억한다.
+    static func appName(for bundleID: String) -> String {
+        if let cached = appNames[bundleID] { return cached }
+        var name = Player(rawValue: bundleID)?.appName ?? bundleID
+        if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) {
+            name = FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: "")
+        }
+        appNames[bundleID] = name
+        return name
     }
+
+    private static var appNames: [String: String] = [:]
 
     /// 지금 재생 위치 (초)
     func currentPosition(at date: Date = Date()) -> Double {
         var value = position
-        if isPlaying { value += date.timeIntervalSince(positionUpdatedAt) }
+        if isPlaying { value += date.timeIntervalSince(positionUpdatedAt) * max(playbackRate, 0) }
         if let duration = track?.duration { value = min(value, duration) }
         return max(0, value)
     }
@@ -103,7 +162,7 @@ final class NowPlayingService {
     // MARK: 알림
 
     private func handleNotification(_ info: [AnyHashable: Any], from player: Player) {
-        guard enabled else { return }
+        guard enabled, !usingBridge else { return }
         let state = (info["Player State"] as? String ?? "").lowercased()
 
         if state == "stopped" {
@@ -131,6 +190,7 @@ final class NowPlayingService {
         let trackChanged = newTrack.id != track?.id
         track = newTrack
         isPlaying = state == "playing"
+        playbackRate = 1
         if let seconds = info["Playback Position"] as? Double {
             position = seconds
             positionUpdatedAt = Date()
@@ -148,6 +208,73 @@ final class NowPlayingService {
         artwork = nil
         artworkTrackID = nil
         position = 0
+        playbackRate = 1
+    }
+
+    // MARK: 시스템 '지금 재생 중' 도우미
+
+    private func startBridge() {
+        if bridge == nil {
+            bridge = NowPlayingBridge { [weak self] event in self?.handleBridge(event) }
+        }
+        bridge?.start()
+    }
+
+    private func handleBridge(_ event: NowPlayingBridge.Event) {
+        guard usingBridge else { return }
+        switch event {
+        case .ready:
+            needsAutomationPermission = false
+        case .empty:
+            if enabled { clear() }
+        case .update(let update):
+            if enabled { apply(update) }
+        case .unavailable:
+            fallBackToLegacy()
+        case .exited:
+            guard enabled, started else { return }
+            let now = Date()
+            bridgeExits = bridgeExits.filter { now.timeIntervalSince($0) < 60 } + [now]
+            if bridgeExits.count >= 3 {
+                fallBackToLegacy()
+            } else {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+                    guard let self, self.usingBridge, self.enabled else { return }
+                    self.startBridge()
+                }
+            }
+        }
+    }
+
+    /// 도우미를 쓸 수 없을 때: Music·Spotify만 예전 방식으로 읽는다
+    private func fallBackToLegacy() {
+        NSLog("Magic Notch: system now playing is unavailable; falling back to Music and Spotify only")
+        usingBridge = false
+        bridge?.stop()
+        bridge = nil
+        clear()
+        refreshLegacyPlayers()
+    }
+
+    private func apply(_ update: NowPlayingBridge.Update) {
+        let id = "\(update.bundleID)|\(update.title)|\(update.artist)|\(update.album)"
+        let trackChanged = id != track?.id
+        track = Track(id: id, title: update.title, artist: update.artist, album: update.album,
+                      duration: update.duration.flatMap { $0 > 0 ? $0 : nil }, sourceBundleID: update.bundleID)
+        isPlaying = update.isPlaying
+        playbackRate = update.rate > 0 ? update.rate : 1
+        position = update.elapsed ?? (trackChanged ? 0 : currentPosition())
+        positionUpdatedAt = update.elapsed == nil ? Date() : update.timestamp
+        if let image = update.artwork {
+            artwork = NSImage(cgImage: image, size: NSSize(width: image.width, height: image.height))
+            artworkTrackID = update.artworkID
+        } else if update.artworkID.isEmpty || update.artworkID != artworkTrackID {
+            // 새 곡인데 표지가 아직 없거나, 표지가 없는 곡
+            if trackChanged || update.artworkID.isEmpty {
+                artwork = nil
+                artworkTrackID = nil
+            }
+        }
     }
 
     // MARK: AppleScript 조회
@@ -160,6 +287,10 @@ final class NowPlayingService {
             switch result {
             case .failure(let error):
                 if error.isNotAuthorized { needsAutomationPermission = true }
+                // Spotify에 물어보지 못해도(자동화 권한 없음 등) 알림에 온 곡 ID로 표지를 받을 수 있다
+                if includeArtwork, player == .spotify, track?.player == .spotify {
+                    await loadArtwork(nil, from: player)
+                }
             case .success(let list):
                 needsAutomationPermission = false
                 apply(list, from: player)
@@ -187,14 +318,16 @@ final class NowPlayingService {
         positionUpdatedAt = Date()
     }
 
-    private func loadArtwork(_ list: NSAppleEventDescriptor, from player: Player) async {
+    /// list는 AppleScript로 읽은 곡 정보. 읽지 못했으면 nil (Spotify는 곡 ID만으로도 표지를 찾는다)
+    private func loadArtwork(_ list: NSAppleEventDescriptor?, from player: Player) async {
         guard let trackID = track?.id, artworkTrackID != trackID else { return }
         artworkTrackID = trackID
         var image: NSImage?
         switch player {
         case .spotify:
-            image = await Self.spotifyArtwork(urlString: list.item(7)?.stringValue, trackID: trackID)
+            image = await Self.spotifyArtwork(urlString: list?.item(7)?.stringValue, trackID: trackID)
         case .music:
+            guard list != nil else { return }
             if case .success(let descriptor) = await AppleScriptRunner.run(
                 #"tell application "Music" to return raw data of artwork 1 of current track"#) {
                 image = NSImage(data: descriptor.data)
@@ -240,17 +373,28 @@ final class NowPlayingService {
 
     // MARK: 제어
 
-    func togglePlayPause() { control("playpause", optimistic: { $0.isPlaying.toggle() }) }
-    func nextTrack() { control("next track") }
-    func previousTrack() { control("previous track") }
+    func togglePlayPause() {
+        control("playpause", bridgeCommand: "toggle", optimistic: { $0.isPlaying.toggle() })
+    }
+    func nextTrack() { control("next track", bridgeCommand: "next") }
+    func previousTrack() { control("previous track", bridgeCommand: "previous") }
 
     func seek(to seconds: Double) {
         position = seconds
         positionUpdatedAt = Date()
-        control("set player position to \(seconds)")
+        control("set player position to \(seconds)", bridgeCommand: "seek \(seconds)")
     }
 
-    private func control(_ command: String, optimistic: ((NowPlayingService) -> Void)? = nil) {
+    private func control(_ command: String, bridgeCommand: String, optimistic: ((NowPlayingService) -> Void)? = nil) {
+        if usingBridge, let bridge, bridge.isRunning {
+            if let optimistic {
+                position = currentPosition()
+                positionUpdatedAt = Date()
+                optimistic(self)
+            }
+            bridge.send(bridgeCommand)
+            return
+        }
         guard let player = track?.player ?? Player.allCases.first(where: \.isRunning) else { return }
         if let optimistic {
             position = currentPosition()

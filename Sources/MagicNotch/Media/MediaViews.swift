@@ -10,7 +10,7 @@ struct ArtworkView: View {
             .overlay {
                 if let artwork = media.artwork {
                     Image(nsImage: artwork).resizable().aspectRatio(contentMode: .fill)
-                } else if let player = media.track?.player, let icon = AppIconCache.icon(forBundleID: player.rawValue) {
+                } else if let bundleID = media.track?.sourceBundleID, let icon = AppIconCache.icon(forBundleID: bundleID) {
                     Image(nsImage: icon).resizable().aspectRatio(contentMode: .fit).padding(4)
                         .background(Color.white.opacity(0.08))
                 } else {
@@ -101,7 +101,7 @@ struct MediaCard: View {
                         HStack(spacing: 4) {
                             EqualizerBars(isPlaying: media.isPlaying, color: .white.opacity(0.5))
                                 .scaleEffect(0.7, anchor: .leading)
-                            Text(track.player.displayName)
+                            Text(track.sourceName)
                                 .font(.system(size: 9, weight: .medium))
                                 .foregroundStyle(.white.opacity(0.35))
                         }
@@ -208,7 +208,7 @@ struct LargeMediaPlayer: View {
                     HStack(spacing: 5) {
                         EqualizerBars(isPlaying: media.isPlaying, color: .white.opacity(0.5))
                             .scaleEffect(0.75, anchor: .leading)
-                        Text(track.player.displayName)
+                        Text(track.sourceName)
                             .font(.system(size: 10, weight: .medium))
                             .foregroundStyle(.white.opacity(0.35))
                     }
