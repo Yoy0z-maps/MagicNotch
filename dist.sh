@@ -1,0 +1,90 @@
+#!/bin/bash
+# 배포용 빌드: Developer ID 서명 → 앱 공증·스테이플 → DMG → DMG 서명·공증·스테이플
+#   ./dist.sh
+#
+# 필요한 것
+#   1. 키체인의 "Developer ID Application" 인증서 (SIGN_IDENTITY로 직접 지정 가능)
+#   2. 공증 자격 증명 (한 번만 등록):
+#        xcrun notarytool store-credentials "MagicNotch" \
+#            --apple-id "<Apple ID 이메일>" --team-id "<팀 ID>" --password "<앱 암호>"
+#      앱 암호는 account.apple.com → 로그인 및 보안 → 앱 암호에서 만든다.
+#      다른 이름으로 등록했다면 NOTARY_PROFILE 환경 변수로 지정.
+#
+# 결과: dist/MagicNotch-<버전>.dmg
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$SCRIPT_DIR"
+
+APP_NAME="Magic Notch"
+PROFILE="${NOTARY_PROFILE:-MagicNotch}"
+VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
+DIST_DIR="$SCRIPT_DIR/dist"
+DMG="$DIST_DIR/MagicNotch-$VERSION.dmg"
+# 개발용 build/와 따로 둔다 (서명이 달라 개발 빌드의 권한 허용이 풀리지 않게)
+APP="$DIST_DIR/app/$APP_NAME.app"
+
+if [ -z "${SIGN_IDENTITY:-}" ]; then
+    SIGN_IDENTITY="$(security find-identity -p codesigning -v 2>/dev/null | grep -m1 '"Developer ID Application' | awk '{print $2}' || true)"
+fi
+if [ -z "$SIGN_IDENTITY" ]; then
+    echo "❌ Developer ID Application 인증서가 없습니다. developer.apple.com에서 만들어 키체인에 설치하세요." >&2
+    exit 1
+fi
+
+NOTARIZE=1
+if ! xcrun notarytool history --keychain-profile "$PROFILE" >/dev/null 2>&1; then
+    NOTARIZE=0
+    echo "⚠️  공증 자격 증명 \"$PROFILE\"이 없습니다. 서명된 DMG까지만 만듭니다 (공증 안 됨)."
+    echo "    등록 방법은 이 스크립트 맨 위 주석을 보세요."
+fi
+
+notarize() {   # $1: 제출할 파일 (zip 또는 dmg)
+    echo "▶ 공증 제출: $(basename "$1") (몇 분 걸립니다)"
+    local out
+    out="$(xcrun notarytool submit "$1" --keychain-profile "$PROFILE" --wait 2>&1)" || true
+    echo "$out" | sed 's/^/    /'
+    if ! echo "$out" | grep -q "status: Accepted"; then
+        local id
+        id="$(echo "$out" | awk '/^  id:/{print $2; exit}')"
+        [ -n "$id" ] && xcrun notarytool log "$id" --keychain-profile "$PROFILE" || true
+        echo "❌ 공증 실패" >&2
+        exit 1
+    fi
+}
+
+echo "▶ 버전 $VERSION, 서명 $SIGN_IDENTITY"
+rm -rf "$DIST_DIR"
+SIGN_IDENTITY="$SIGN_IDENTITY" SIGN_TIMESTAMP=1 BUNDLE_DIR="$DIST_DIR/app" ./build.sh
+
+echo "▶ 서명 확인"
+codesign --verify --deep --strict --verbose=2 "$APP"
+codesign -dv "$APP" 2>&1 | grep -E "flags=.*runtime" >/dev/null || { echo "❌ Hardened Runtime이 꺼져 있습니다" >&2; exit 1; }
+
+if [ "$NOTARIZE" = 1 ]; then
+    ZIP="$DIST_DIR/app-for-notary.zip"
+    ditto -c -k --keepParent "$APP" "$ZIP"
+    notarize "$ZIP"
+    rm -f "$ZIP"
+    xcrun stapler staple "$APP"
+fi
+
+echo "▶ DMG 만들기"
+STAGE="$DIST_DIR/stage"
+mkdir -p "$STAGE"
+ditto "$APP" "$STAGE/$APP_NAME.app"
+ln -s /Applications "$STAGE/Applications"
+diskutil image create from --format UDZO --volumeName "$APP_NAME" "$STAGE" "$DMG" >/dev/null 2>&1
+rm -rf "$STAGE"
+codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG"
+
+if [ "$NOTARIZE" = 1 ]; then
+    notarize "$DMG"
+    xcrun stapler staple "$DMG"
+    echo "▶ Gatekeeper 확인"
+    spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
+    spctl --assess --type execute --verbose=2 "$APP"
+fi
+
+shasum -a 256 "$DMG" | tee "$DMG.sha256"
+echo "✅ $DMG"

@@ -23,6 +23,39 @@ swift build && .build/debug/MagicNotch --snapshot /tmp/magicnotch-shots
 
 노치의 각 상태(접힘, 피크, 홈, 클립보드, 검색, 태그 편집, 트레이, 아일랜드)를 샘플 데이터로 그려 PNG로 저장합니다. 화면 녹화 권한이 필요 없고, 실제 키체인과 데이터 폴더는 건드리지 않습니다. 유리 효과는 이 방식으로는 그려지지 않습니다.
 
+## 앱 아이콘
+
+`Design/AppIcon/AppIcon.png`(1024×1024)가 원본입니다. 바꾼 뒤 `./Design/AppIcon/make-icns.sh`를 실행하면 `Resources/AppIcon.icns`가 새로 만들어집니다.
+
+아이콘은 `Design/AppIcon/IconGenerator.swift`가 SwiftUI로 그립니다. `swiftc -O Design/AppIcon/IconGenerator.swift -o /tmp/icongen && /tmp/icongen Design/AppIcon/candidates`를 실행하면 후보와 비교 이미지를 다시 만듭니다. 후보 폴더는 커밋하지 않습니다.
+
+## 배포 (Developer ID + 공증)
+
+App Store 밖에서 배포합니다. 손쉬운 사용 권한, 이벤트 탭, 다른 앱 자동화를 쓰기 때문에 App Store 샌드박스로는 낼 수 없습니다.
+
+```bash
+./dist.sh           # → dist/MagicNotch-<버전>.dmg (+ .sha256)
+```
+
+1. 키체인의 `Developer ID Application` 인증서로 서명합니다. Hardened Runtime과 보안 타임스탬프를 붙입니다.
+2. 앱을 공증하고 스테이플합니다.
+3. DMG를 만듭니다. 안에는 앱과 응용 프로그램 폴더 바로가기가 들어 있습니다.
+4. DMG를 서명, 공증, 스테이플한 뒤 Gatekeeper로 확인합니다.
+
+배포 빌드는 `dist/app/`에 따로 만들어서 개발용 `build/` 앱(Apple Development 서명)의 권한 허용을 건드리지 않습니다.
+
+**공증 자격 증명 (한 번만):**
+
+```bash
+xcrun notarytool store-credentials "MagicNotch" \
+    --apple-id "<Apple ID 이메일>" --team-id "<팀 ID>" --password "<앱 암호>"
+```
+
+- 앱 암호는 account.apple.com → 로그인 및 보안 → 앱 암호에서 만듭니다.
+- 자격 증명이 없으면 `dist.sh`는 서명한 DMG까지만 만듭니다. 이 DMG는 다른 Mac에서 Gatekeeper에 막힙니다.
+
+**버전:** `Resources/Info.plist`의 `CFBundleShortVersionString`(표시 버전)과 `CFBundleVersion`(빌드 번호)을 올립니다.
+
 ## 지금 되는 것 (1단계)
 
 | 영역 | 내용 |

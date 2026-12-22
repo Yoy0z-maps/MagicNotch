@@ -55,6 +55,15 @@ ScreenCaptureKit으로 스크린샷과 녹화를 하고, 편집기, Vision OCR, 
 
 코딩 에이전트 상태·승인(훅 → 로컬 소켓), MCP 서버, iPhone 동기화(CloudKit), 클라우드 공유, 확장 기능(Droplet)
 
+## 배포
+
+- [x] 앱 아이콘 (`Design/AppIcon`, 노치 + 마법봉 + 무지개 빛)
+- [x] Developer ID 서명 + 공증 + DMG (`dist.sh`)
+- [ ] 공증 자격 증명 등록 후 첫 공증 DMG
+- [ ] GitHub Releases에 올리기
+- [ ] 자동 업데이트 (Sparkle 등)
+- [ ] Data Protection 키체인: 프로비저닝 프로파일(keychain-access-groups)을 붙여 이 기기 전용 키체인 쓰기
+
 ## 렌더링 개선 (진행하면서)
 
 - 지금은 SwiftUI 스프링 애니메이션으로 모양을 바꿉니다. 끊김이 보이면 모양 자르기를 `CAShapeLayer`로, 프레임 동기화를 `CADisplayLink`로 옮깁니다.
