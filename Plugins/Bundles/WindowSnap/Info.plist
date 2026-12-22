@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.windowsnap</string>
+	<key>CFBundleName</key>
+	<string>WindowSnap</string>
+	<key>CFBundleDisplayName</key>
+	<string>창 정렬</string>
+	<key>CFBundleExecutable</key>
+	<string>WindowSnap</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>WindowSnapPlugin</string>
+	<key>MNPluginID</key>
+	<string>windowsnap</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.0.0</string>
+	<key>MNPluginSymbol</key>
+	<string>rectangle.split.2x1</string>
+	<key>MNPluginSummary</key>
+	<string>단축키나 화면 가장자리로 끌어서 창을 절반·3분의 1·4분의 1·최대화로 맞춥니다.</string>
+	<key>MNPluginPermissions</key>
+	<array>
+		<string>accessibility</string>
+	</array>
+	<key>MNPluginTryIt</key>
+	<string>⌃⌥←를 눌러 이 창을 왼쪽 절반에 맞춰 보세요</string>
+	<key>MNPluginTryItEvent</key>
+	<string>windowsnap.arranged</string>
+</dict>
+</plist>
