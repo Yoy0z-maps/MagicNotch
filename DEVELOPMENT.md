@@ -2,6 +2,10 @@
 
 빌드, 구조, 배포 방법을 정리한 개발용 문서입니다. 설치와 사용법은 [README](README.md)를 보세요.
 
+- 릴리스 순서: [docs/RELEASING.md](docs/RELEASING.md)
+- 자동 업데이트 계획: [docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md)
+- 라이선스: [MIT](LICENSE)
+
 ## 빌드·실행
 
 ```bash
@@ -15,13 +19,38 @@ Xcode에서 작업하려면 `Package.swift`를 엽니다.
 
 `build.sh`는 키체인에 `Apple Development` 인증서가 있으면 그걸로 서명합니다. 서명이 고정되어 있으면 다시 빌드해도 손쉬운 사용 권한과 키체인 접근 허용이 유지됩니다. 인증서가 없으면 ad-hoc으로 서명합니다.
 
-### README 스크린샷 (디버그 빌드 전용)
+### 지역화 (10개 언어)
+
+앱 화면은 영어, 한국어, 일본어, 중국어(간체·번체), 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어로 나오고, Mac의 언어 설정을 따릅니다. 지원하지 않는 언어에서는 영어가 나옵니다(`CFBundleDevelopmentRegion = en`).
+
+| 파일 | 내용 |
+|---|---|
+| `Resources/Localizable.xcstrings` | 화면 문구. 키는 한국어 원문입니다 (원본 언어 `ko`) |
+| `Resources/InfoPlist.xcstrings` | 권한 요청 안내문 (마이크, 카메라 등) |
+
+- `build.sh`가 두 카탈로그를 `xcstringstool`로 컴파일해 번들의 `<언어>.lproj`에 넣습니다.
+- 코드에서 문구는 `Text("…")`, `Button("…")`처럼 SwiftUI에 바로 쓰거나, 문자열이 필요한 곳(메뉴, 알림, enum 제목)에서는 `String(localized: "…")`로 씁니다.
+- 한국어로는 같은 글자인데 다른 언어에서 뜻이 갈리는 경우(필터 "고정" = Pinned, 메뉴 "고정" = Pin)는 `String(localized: "menu.pin", defaultValue: "고정")`처럼 키를 따로 둡니다.
+- 설정에 저장되는 값(예: `PlacementRegion`의 raw value)은 번역하지 않고, 보이는 이름만 따로 지역화합니다.
+
+**문구를 바꾸거나 추가했을 때:**
 
 ```bash
-swift build && .build/debug/MagicNotch --screenshots docs/screenshots
+./scripts/update-strings.sh   # 코드에서 문구를 뽑아 카탈로그에 반영 (사라진 문구는 stale 표시)
 ```
 
-바탕화면과 메뉴 막대 위에 실제 노치 화면을 예시 데이터(가상의 곡, 예시 클립보드)로 그려 2배 해상도 JPEG로 저장합니다. README가 이 파일들을 씁니다. 실제 클립보드 기록은 쓰지 않습니다.
+그다음 Xcode에서 `Resources/Localizable.xcstrings`를 열어 번역을 채우거나 JSON을 직접 고칩니다. 번역이 빠진 키를 찾는 방법은 [RELEASING.md](docs/RELEASING.md)에 있습니다.
+
+**언어를 추가할 때:** 두 카탈로그에 그 언어 번역을 넣고, `Info.plist`의 `CFBundleLocalizations`, `scripts/screenshots.sh`의 언어 목록, `docs/i18n/generate.py`, 예시 데이터(`Snapshotter.swift`의 `SampleText`)에 추가합니다.
+
+### README 스크린샷 (10개 언어)
+
+```bash
+./scripts/screenshots.sh          # 전부 → docs/screenshots/<언어>/*.jpg
+./scripts/screenshots.sh ja en    # 일부만
+```
+
+디버그 빌드를 임시 앱 번들로 만들어 `-AppleLanguages`로 언어를 바꿔 가며 `--screenshots` 모드를 실행합니다. 바탕화면과 메뉴 막대 위에 실제 노치 화면을 예시 데이터(가상의 곡, 언어별 예시 클립보드)로 그려 2배 해상도 JPEG로 저장합니다. 실제 클립보드 기록은 쓰지 않습니다.
 
 ### README (10개 언어)
 
@@ -51,7 +80,7 @@ App Store 밖에서 배포합니다. 손쉬운 사용 권한, 이벤트 탭, 다
 
 1. 키체인의 `Developer ID Application` 인증서로 서명합니다. Hardened Runtime과 보안 타임스탬프를 붙입니다.
 2. 앱을 공증하고 스테이플합니다.
-3. DMG를 만듭니다. 안에는 앱과 응용 프로그램 폴더 바로가기가 들어 있습니다.
+3. DMG를 만듭니다. 안에는 앱과 응용 프로그램 폴더 바로가기가 들어 있고, 창에 배경 그림과 아이콘 위치를 정해 둡니다(아래 "DMG 창").
 4. DMG를 서명, 공증, 스테이플한 뒤 Gatekeeper로 확인합니다.
 
 배포 빌드는 `dist/app/`에 따로 만들어서 개발용 `build/` 앱(Apple Development 서명)의 권한 허용을 건드리지 않습니다.
@@ -66,7 +95,21 @@ xcrun notarytool store-credentials "MagicNotch" \
 - 앱 암호는 account.apple.com → 로그인 및 보안 → 앱 암호에서 만듭니다.
 - 자격 증명이 없으면 `dist.sh`는 서명한 DMG까지만 만듭니다. 이 DMG는 다른 Mac에서 Gatekeeper에 막힙니다.
 
-**버전:** `Resources/Info.plist`의 `CFBundleShortVersionString`(표시 버전)과 `CFBundleVersion`(빌드 번호)을 올립니다.
+**버전 올리기부터 GitHub 릴리스까지의 순서**는 [docs/RELEASING.md](docs/RELEASING.md)에 정리했습니다.
+
+### DMG 창
+
+| 파일 | 내용 |
+|---|---|
+| `Resources/dmg/settings.py` | 창 크기, 아이콘 크기·위치, 숨긴 도구 막대, `.app` 확장자 숨기기 |
+| `Resources/dmg/background.tiff` | 배경 (1x + 2x) |
+| `Resources/dmg/requirements.txt` | 버전을 고정한 `dmgbuild` |
+| `Design/DMG/BackgroundGenerator.swift` | 배경을 SwiftUI로 그리는 코드 |
+
+- `dist.sh`는 `dmgbuild`로 DMG를 만듭니다. `dmgbuild`는 Finder 창 설정(`.DS_Store`)을 직접 써서 Finder를 자동화하지 않습니다. 처음 실행할 때 `.build/dmgbuild-venv`에 설치합니다.
+- 배경을 바꾸려면 `BackgroundGenerator.swift`를 고친 뒤 `./Design/DMG/make-background.sh`를 실행합니다. `Design/DMG/preview-*.png`로 아이콘과 이름이 얹힌 모습을 미리 볼 수 있습니다.
+- 아이콘 위치를 바꾸면 `settings.py`의 `icon_locations`와 `BackgroundGenerator.swift`의 `Layout`을 함께 고칩니다.
+- Finder는 아이콘 이름을 밝은 모드에서 검정, 어두운 모드에서 흰색으로 씁니다. 배경의 이름 자리에 깐 반투명 띠는 두 색 모두 읽히도록 중간 밝기로 맞춘 것입니다.
 
 ## 지금 되는 것 (1단계)
 

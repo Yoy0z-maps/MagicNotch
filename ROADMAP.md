@@ -60,8 +60,13 @@ ScreenCaptureKit으로 스크린샷과 녹화를 하고, 편집기, Vision OCR, 
 - [x] 앱 아이콘 (`Design/AppIcon`, 노치 + 마법봉 + 무지개 빛)
 - [x] Developer ID 서명 + 공증 + DMG (`dist.sh`)
 - [x] 첫 공증 DMG (0.1.0, 앱·DMG 모두 공증·스테이플, Gatekeeper 통과)
-- [ ] GitHub Releases에 올리기
-- [ ] 자동 업데이트 (Sparkle 등)
+- [x] GitHub Releases에 올리기 (v0.1.0, 절차는 `docs/RELEASING.md`)
+- [x] 설치용 README 10개 언어 + 언어별 스크린샷
+- [x] 앱 화면 10개 언어 지역화 (`Resources/*.xcstrings`)
+- [x] 꾸민 DMG 창 (배경·아이콘 위치, `dmgbuild`)
+- [x] 메뉴 막대 아이콘: 앱 아이콘과 같은 마법봉
+- [x] MIT 라이선스
+- [ ] 자동 업데이트: Sparkle 2 권장 (계획은 `docs/AUTO_UPDATE.md`)
 - [ ] Data Protection 키체인: 프로비저닝 프로파일(keychain-access-groups)을 붙여 이 기기 전용 키체인 쓰기
 
 ## 렌더링 개선 (진행하면서)
