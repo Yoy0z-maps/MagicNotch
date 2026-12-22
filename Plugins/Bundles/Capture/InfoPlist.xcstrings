@@ -1,0 +1,201 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캡처"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャプチャ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "擷取"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captura"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufnahme"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captura"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Снимки"
+          }
+        }
+      }
+    },
+    "MNPluginSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영역·창·스크롤 캡처, 화면 위 고정, 화살표·번호·흐리게·배경 편집, 소리·웹캠을 넣은 화면 녹화와 GIF. 지정한 폴더에 자동 저장합니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area, window and scrolling capture, pinning on screen, arrows, counters, blur and backgrounds, plus screen recording with audio and webcam, and GIFs. Saves to the folder you choose."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲・ウインドウ・スクロールキャプチャ、画面上への固定、矢印・番号・ぼかし・背景の編集、音声と Web カメラ付きの画面収録と GIF。指定したフォルダに自動保存します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "区域、窗口和滚动截图，屏幕固定，箭头、编号、模糊和背景编辑，以及带声音和摄像头的屏幕录制与 GIF。自动存储到你指定的文件夹。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範圍、視窗和捲動擷取，螢幕釘選，箭頭、編號、模糊和背景編輯，以及含聲音和網路攝影機的螢幕錄影與 GIF。自動儲存到你指定的檔案夾。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captura de área, ventana y con desplazamiento, fijar en pantalla, flechas, números, desenfoque y fondos, además de grabación de pantalla con audio y cámara web, y GIF. Guarda en la carpeta que elijas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture de zone, de fenêtre et défilante, épinglage à l’écran, flèches, numéros, flou et arrière-plans, ainsi qu’enregistrement de l’écran avec audio et webcam, et GIF. Enregistre dans le dossier choisi."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereichs-, Fenster- und Scroll-Aufnahmen, Anheften auf dem Bildschirm, Pfeile, Nummern, Verpixeln und Hintergründe sowie Bildschirmaufnahmen mit Ton und Webcam und GIFs. Sichert im gewählten Ordner."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captura de área, janela e com rolagem, fixar na tela, setas, números, desfoque e fundos, além de gravação de tela com áudio e webcam, e GIF. Salva na pasta escolhida."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Снимки области, окна и с прокруткой, закрепление поверх окон, стрелки, номера, размытие и фон, а также запись экрана со звуком и веб-камерой и GIF. Сохраняет в выбранную папку."
+          }
+        }
+      }
+    },
+    "MNPluginTryIt": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌥⇧4를 눌러 화면 일부를 캡처해 보세요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press ⌥⇧4 and capture part of the screen"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌥⇧4 を押して画面の一部をキャプチャしてみましょう"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下 ⌥⇧4 截取屏幕的一部分试试"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下 ⌥⇧4 擷取螢幕的一部分試試"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa ⌥⇧4 y captura una parte de la pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez sur ⌥⇧4 et capturez une partie de l’écran"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drücke ⌥⇧4 und nimm einen Teil des Bildschirms auf"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione ⌥⇧4 e capture parte da tela"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите ⌥⇧4 и сделайте снимок части экрана"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
