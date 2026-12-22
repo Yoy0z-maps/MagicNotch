@@ -31,8 +31,16 @@ class WindowPlacer {
 
     // MARK: - Private
 
+    private static let queue = DispatchQueue(label: "app.magicnotch.plugin.magic.applescript", qos: .userInitiated)
+
     private func run(_ source: String) {
         // Magic Notch: 앱 실행·창 이동은 몇 초 걸릴 수 있어 전용 큐에서 순서대로 실행
-        AppleScriptRunner.fire(source, label: "WindowPlacer")
+        Self.queue.async {
+            var errorInfo: NSDictionary?
+            NSAppleScript(source: source)?.executeAndReturnError(&errorInfo)
+            if let errorInfo {
+                NSLog("Magic Notch: WindowPlacer 오류 — \(errorInfo)")
+            }
+        }
     }
 }

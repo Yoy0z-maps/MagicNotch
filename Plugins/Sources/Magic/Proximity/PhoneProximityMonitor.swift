@@ -111,7 +111,7 @@ extension PhoneProximityMonitor: CBCentralManagerDelegate {
         guard rssi != 127, rssi > -85 else { return }
 
         if collectsDevices {
-            let name = peripheral.name ?? String(localized: "알 수 없는 기기")
+            let name = peripheral.name ?? L("알 수 없는 기기")
             let device = DiscoveredDevice(id: peripheral.identifier, name: name, rssi: rssi)
             if let idx = discoveredDevices.firstIndex(where: { $0.id == peripheral.identifier }) {
                 discoveredDevices[idx] = device

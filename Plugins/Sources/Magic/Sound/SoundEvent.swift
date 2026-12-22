@@ -25,29 +25,29 @@ enum SoundEvent: String, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .chargerConnected:    return String(localized: "충전기 연결")
-        case .chargerDisconnected: return String(localized: "충전기 해제")
-        case .batteryLow20:        return String(localized: "배터리 20% 미만")
-        case .batteryLow10:        return String(localized: "배터리 10% 미만")
-        case .batteryFull:         return String(localized: "배터리 100% 완충")
-        case .deviceConnected:     return String(localized: "Thunderbolt 기기 연결")
-        case .deviceDisconnected:  return String(localized: "Thunderbolt 기기 해제")
-        case .screenWake:          return String(localized: "화면 켜짐")
-        case .screenSleep:         return String(localized: "화면 슬립")
-        case .systemSleep:         return String(localized: "시스템 슬립")
+        case .chargerConnected:    return L("충전기 연결")
+        case .chargerDisconnected: return L("충전기 해제")
+        case .batteryLow20:        return L("배터리 20% 미만")
+        case .batteryLow10:        return L("배터리 10% 미만")
+        case .batteryFull:         return L("배터리 100% 완충")
+        case .deviceConnected:     return L("Thunderbolt 기기 연결")
+        case .deviceDisconnected:  return L("Thunderbolt 기기 해제")
+        case .screenWake:          return L("화면 켜짐")
+        case .screenSleep:         return L("화면 슬립")
+        case .systemSleep:         return L("시스템 슬립")
         }
     }
 
     var groupName: String {
         switch self {
         case .chargerConnected, .chargerDisconnected:
-            return String(localized: "전원")
+            return L("전원")
         case .batteryLow20, .batteryLow10, .batteryFull:
-            return String(localized: "배터리")
+            return L("배터리")
         case .deviceConnected, .deviceDisconnected:
             return "Thunderbolt / USB"
         case .screenWake, .screenSleep, .systemSleep:
-            return String(localized: "디스플레이")
+            return L("디스플레이")
         }
     }
 

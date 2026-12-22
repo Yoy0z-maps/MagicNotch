@@ -29,7 +29,7 @@ struct DisplayListSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("감지된 디스플레이")
+            Text(L("감지된 디스플레이"))
                 .font(.headline)
                 .foregroundColor(.secondary)
 
@@ -41,7 +41,7 @@ struct DisplayListSection: View {
                             .frame(width: 20)
                         Text(displayLayout.screenName(screen, index: idx))
                         Spacer()
-                        Text("\(Int(screen.frame.width)) × \(Int(screen.frame.height))")
+                        Text(L("\(Int(screen.frame.width)) × \(Int(screen.frame.height))"))
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
@@ -64,13 +64,13 @@ struct PlacementListSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("앱 배치 설정")
+                Text(L("앱 배치 설정"))
                     .font(.headline)
                     .foregroundColor(.secondary)
                 Spacer()
                 Button {
                     profile.placements.append(AppPlacement(
-                        displayName: String(localized: "새 앱"),
+                        displayName: L("새 앱"),
                         bundleName: "",
                         processName: "",
                         screenIndex: 0,
@@ -86,11 +86,11 @@ struct PlacementListSection: View {
                 // Header row
                 HStack(spacing: 6) {
                     Spacer().frame(width: 30)
-                    Text("앱").frame(width: 180, alignment: .leading)
+                    Text(L("앱")).frame(width: 180, alignment: .leading)
                         .font(.caption).foregroundColor(.secondary)
-                    Text("디스플레이").frame(width: 140, alignment: .leading)
+                    Text(L("디스플레이")).frame(width: 140, alignment: .leading)
                         .font(.caption).foregroundColor(.secondary)
-                    Text("배치").frame(width: 100, alignment: .leading)
+                    Text(L("배치")).frame(width: 100, alignment: .leading)
                         .font(.caption).foregroundColor(.secondary)
                     Spacer()
                 }
@@ -128,7 +128,7 @@ struct PlacementRow: View {
     var body: some View {
         HStack(spacing: 6) {
             // 활성화 토글
-            Toggle("", isOn: $placement.isEnabled)
+            Toggle(L(""), isOn: $placement.isEnabled)
                 .labelsHidden()
                 .frame(width: 30)
 
@@ -137,7 +137,7 @@ struct PlacementRow: View {
                 .frame(width: 180)
 
             // 디스플레이 선택
-            Picker("", selection: $placement.screenIndex) {
+            Picker(L(""), selection: $placement.screenIndex) {
                 ForEach(Array(displayLayout.screens.enumerated()), id: \.offset) { idx, screen in
                     Text(displayLayout.screenName(screen, index: idx)).tag(idx)
                 }
@@ -146,7 +146,7 @@ struct PlacementRow: View {
             .pickerStyle(.menu)
 
             // 배치 영역 선택
-            Picker("", selection: $placement.region) {
+            Picker(L(""), selection: $placement.region) {
                 ForEach(PlacementRegion.allCases, id: \.self) { region in
                     Text(region.displayName).tag(region)
                 }
@@ -187,7 +187,7 @@ struct AppPickerButton: View {
                 }
 
                 // 앱 이름
-                Text(placement.displayName.isEmpty ? String(localized: "앱 선택…") : placement.displayName)
+                Text(placement.displayName.isEmpty ? L("앱 선택…") : placement.displayName)
                     .lineLimit(1)
                     .truncationMode(.tail)
                     .foregroundColor(placement.bundleName.isEmpty ? .secondary : .primary)
@@ -245,8 +245,8 @@ struct AppPickerButton: View {
     /// - `processName`  — System Events `tell process "..."` target (CFBundleExecutable)
     private func pickApp() {
         let panel = NSOpenPanel()
-        panel.title = String(localized: "앱 선택")
-        panel.message = String(localized: "배치할 앱을 선택하세요")
+        panel.title = L("앱 선택")
+        panel.message = L("배치할 앱을 선택하세요")
         panel.allowedContentTypes = [UTType.applicationBundle]
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
@@ -282,16 +282,16 @@ struct TriggerSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("트리거 설정")
+            Text(L("트리거 설정"))
                 .font(.headline)
                 .foregroundColor(.secondary)
 
             VStack(alignment: .leading, spacing: 12) {
-                Toggle("박수 2번으로 앱 배치 트리거", isOn: $profile.clapEnabled)
+                Toggle(L("박수 2번으로 앱 배치 트리거"), isOn: $profile.clapEnabled)
 
                 if profile.clapEnabled {
                     HStack {
-                        Text("감도").fixedSize()
+                        Text(L("감도")).fixedSize()
                         Slider(
                             value: Binding(
                                 get: { Double(1.0 - profile.clapThreshold) },
@@ -307,31 +307,31 @@ struct TriggerSection: View {
                 }
 
                 // Magic Notch: mac-magic gesture_watcher.py 이식
-                Toggle("카메라: 양손을 모았다가 벌리면 앱 배치", isOn: $profile.gestureEnabled)
+                Toggle(L("카메라: 양손을 모았다가 벌리면 앱 배치"), isOn: $profile.gestureEnabled)
                 if profile.gestureEnabled {
-                    Text("켜 두는 동안 카메라를 계속 씁니다(초록 표시등). 손 위치는 이 Mac 안에서만 분석합니다.")
+                    Text(L("켜 두는 동안 카메라를 계속 씁니다(초록 표시등). 손 위치는 이 Mac 안에서만 분석합니다."))
                         .font(.caption).foregroundColor(.secondary)
                 }
 
                 HStack {
-                    Text("트리거 사운드:")
+                    Text(L("트리거 사운드:"))
                     if let path = profile.triggerSoundPath {
                         Text(URL(fileURLWithPath: path).lastPathComponent)
                             .font(.caption).foregroundColor(.secondary)
-                        Button("제거") { profile.triggerSoundPath = nil }
+                        Button(L("제거")) { profile.triggerSoundPath = nil }
                             .buttonStyle(.plain).foregroundColor(.red).font(.caption)
                     } else {
-                        Text("없음").foregroundColor(.secondary).font(.caption)
+                        Text(L("없음")).foregroundColor(.secondary).font(.caption)
                     }
-                    Button("선택") { chooseSoundFile() }
+                    Button(L("선택")) { chooseSoundFile() }
                 }
 
                 Divider()
 
                 HStack {
-                    Button("지금 테스트") { onTest() }
+                    Button(L("지금 테스트")) { onTest() }
                         .buttonStyle(.borderedProminent)
-                    Text("현재 설정대로 앱을 즉시 배치합니다.")
+                    Text(L("현재 설정대로 앱을 즉시 배치합니다."))
                         .font(.caption).foregroundColor(.secondary)
                 }
             }
@@ -344,15 +344,15 @@ struct TriggerSection: View {
     private var sensitivityLabel: String {
         let s = 1.0 - Double(profile.clapThreshold)
         switch s {
-        case 0..<0.3: return String(localized: "낮음")
-        case 0.3..<0.6: return String(localized: "보통")
-        default: return String(localized: "높음")
+        case 0..<0.3: return L("낮음")
+        case 0.3..<0.6: return L("보통")
+        default: return L("높음")
         }
     }
 
     private func chooseSoundFile() {
         let panel = NSOpenPanel()
-        panel.title = String(localized: "트리거 사운드 선택")
+        panel.title = L("트리거 사운드 선택")
         panel.allowedContentTypes = [.audio, .aiff, .mp3, UTType("public.aifc-audio")].compactMap { $0 }
         panel.canChooseFiles = true
         panel.canChooseDirectories = false

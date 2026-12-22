@@ -1,4 +1,5 @@
 import AppKit
+import MagicNotchKit
 import Observation
 
 /// MacMagic(mac-magic)에서 가져온 기능 묶음. 기본은 모두 꺼져 있고 설정에서 켠다.
@@ -12,13 +13,12 @@ final class MagicServices {
     @ObservationIgnored let soundManager = SoundManager()
     @ObservationIgnored let displayLayout = DisplayLayoutManager()
     @ObservationIgnored let layoutTrigger: LayoutTriggerManager
-    @ObservationIgnored private let settings: AppSettings
+    @ObservationIgnored let settings: MagicSettings
     @ObservationIgnored private let powerMonitor = PowerMonitor()
     @ObservationIgnored private let deviceMonitor = DeviceMonitor()
     @ObservationIgnored private let displayMonitor = DisplayMonitor()
     @ObservationIgnored private var soundMonitorsStarted = false
     @ObservationIgnored private var displayMonitoringStarted = false
-    @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
     private(set) var soundsActive = false
     private(set) var layoutActive = false
@@ -26,27 +26,37 @@ final class MagicServices {
     /// 앱 배치가 켜지거나 꺼짐 (메뉴·단축키 갱신용)
     @ObservationIgnored var onLayoutActiveChange: ((Bool) -> Void)?
 
-    init(settings: AppSettings) {
+    init(settings: MagicSettings) {
         self.settings = settings
         layoutTrigger = LayoutTriggerManager(displayLayout: displayLayout)
     }
 
     func start() {
-        observers.append(NotificationCenter.default.addObserver(forName: .magicNotchMagicSettingsChanged, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.apply() }
-        })
+        settings.onChange = { [weak self] in self?.apply() }
         apply()
+    }
+
+    /// 플러그인 끄기: 앱 배치·소리를 모두 멈춘다. 전원·기기 알림 감시는 켜 둔 채 소리만 막는다
+    /// (이벤트 방식이라 비용이 거의 없고, 감시 객체가 멈추기를 지원하지 않는다).
+    func stop() {
+        settings.onChange = nil
+        soundsActive = false
+        if layoutActive {
+            layoutTrigger.stop()
+            layoutActive = false
+            onLayoutActiveChange?(false)
+        }
     }
 
     /// 설정에 맞춰 켜고 끈다
     private func apply() {
-        let sounds = settings.magicSoundsEnabled
+        let sounds = settings.soundsEnabled
         if sounds, !soundMonitorsStarted {
             startSoundMonitors()
         }
         soundsActive = sounds
 
-        let layout = settings.magicLayoutEnabled
+        let layout = settings.layoutEnabled
         if layout != layoutActive {
             if layout {
                 if !displayMonitoringStarted {

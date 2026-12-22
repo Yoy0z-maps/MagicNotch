@@ -1,0 +1,136 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매직"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マジック"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔法"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔法"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magie"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mágica"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Магия"
+          }
+        }
+      }
+    },
+    "MNPluginSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 번 박수, iPhone 가까이 가져가기, 손 제스처로 앱 창을 배치하고, 충전·잠금 해제 같은 일에 효과음을 냅니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrange app windows with a double clap, by bringing your iPhone close or with a hand gesture, and play sounds for events like charging and unlocking."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2回の拍手、iPhone を近づける、手のジェスチャーで App のウインドウを配置し、充電やロック解除などで効果音を鳴らします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过拍两下手、靠近 iPhone 或手势来排列 App 窗口，并在充电、解锁等事件时播放音效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過拍兩下手、靠近 iPhone 或手勢來排列 App 視窗，並在充電、解鎖等事件時播放音效。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organiza las ventanas de las apps con dos palmadas, acercando el iPhone o con un gesto de la mano, y reproduce sonidos en eventos como la carga o el desbloqueo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disposez les fenêtres des apps d’un double clap, en approchant votre iPhone ou d’un geste de la main, et jouez des sons pour la charge, le déverrouillage, etc."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordne App-Fenster per Doppelklatschen, iPhone-Nähe oder Handgeste an und spiele Töne bei Ereignissen wie Laden und Entsperren ab."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organize as janelas dos apps com duas palmas, aproximando o iPhone ou com um gesto, e toque sons em eventos como carregar e desbloquear."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Расставляйте окна приложений двойным хлопком, приближением iPhone или жестом руки и воспроизводите звуки при зарядке, разблокировке и т. п."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -42,10 +42,10 @@ class LayoutTriggerManager: ObservableObject {
 
         clapDetector.threshold = profile.clapThreshold
         clapDetector.onDoubleClap = { [weak self] in
-            self?.trigger(source: String(localized: "박수"))
+            self?.trigger(source: L("박수"))
         }
         gestureDetector.onGesture = { [weak self] in
-            self?.trigger(source: String(localized: "제스처"))
+            self?.trigger(source: L("제스처"))
         }
 
         proximityMonitor.setRegisteredDevice(
@@ -54,7 +54,7 @@ class LayoutTriggerManager: ObservableObject {
         )
         proximityMonitor.onDeviceArrived = { [weak self] in
             DisplayWaker.wake()
-            self?.trigger(source: String(localized: "근접"))
+            self?.trigger(source: L("근접"))
         }
     }
 

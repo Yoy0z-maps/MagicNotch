@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.magic</string>
+	<key>CFBundleName</key>
+	<string>Magic</string>
+	<key>CFBundleDisplayName</key>
+	<string>매직</string>
+	<key>CFBundleExecutable</key>
+	<string>Magic</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>MagicPlugin</string>
+	<key>MNPluginID</key>
+	<string>magic</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.0.0</string>
+	<key>MNPluginSymbol</key>
+	<string>wand.and.stars</string>
+	<key>MNPluginSummary</key>
+	<string>두 번 박수, iPhone 가까이 가져가기, 손 제스처로 앱 창을 배치하고, 충전·잠금 해제 같은 일에 효과음을 냅니다.</string>
+	<key>MNPluginPermissions</key>
+	<array>
+		<string>microphone</string>
+		<string>bluetooth</string>
+		<string>camera</string>
+		<string>automation</string>
+	</array>
+</dict>
+</plist>

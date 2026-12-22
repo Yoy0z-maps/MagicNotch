@@ -13,11 +13,11 @@ enum PlacementRegion: String, Codable, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .leftHalf: String(localized: "왼쪽 절반")
-        case .rightHalf: String(localized: "오른쪽 절반")
-        case .topHalf: String(localized: "위쪽 절반")
-        case .bottomHalf: String(localized: "아래쪽 절반")
-        case .fullScreen: String(localized: "전체화면")
+        case .leftHalf: L("왼쪽 절반")
+        case .rightHalf: L("오른쪽 절반")
+        case .topHalf: L("위쪽 절반")
+        case .bottomHalf: L("아래쪽 절반")
+        case .fullScreen: L("전체화면")
         }
     }
 }

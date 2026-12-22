@@ -26,13 +26,13 @@ struct ProximitySettingsView: View {
 
     private var enableSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("근접 감지")
+            Text(L("근접 감지"))
                 .font(.headline)
                 .foregroundColor(.secondary)
 
             VStack(alignment: .leading, spacing: 8) {
-                Toggle("등록된 기기가 근처에 오면 화면 깨우기 + 앱 배치", isOn: $profile.proximityEnabled)
-                Text("디스플레이 슬립 상태에서 블루투스로 기기를 감지합니다.")
+                Toggle(L("등록된 기기가 근처에 오면 화면 깨우기 + 앱 배치"), isOn: $profile.proximityEnabled)
+                Text(L("디스플레이 슬립 상태에서 블루투스로 기기를 감지합니다."))
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -46,7 +46,7 @@ struct ProximitySettingsView: View {
 
     private var registeredDeviceSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("등록된 기기")
+            Text(L("등록된 기기"))
                 .font(.headline)
                 .foregroundColor(.secondary)
 
@@ -64,11 +64,11 @@ struct ProximitySettingsView: View {
                     }
                     Spacer()
                     if monitor.isRegisteredDeviceNearby {
-                        Label("근처에 있음", systemImage: "dot.radiowaves.left.and.right")
+                        Label(L("근처에 있음"), systemImage: "dot.radiowaves.left.and.right")
                             .font(.caption)
                             .foregroundColor(.green)
                     }
-                    Button("등록 해제") {
+                    Button(L("등록 해제")) {
                         profile.registeredDeviceID = nil
                         profile.registeredDeviceName = nil
                     }
@@ -77,7 +77,7 @@ struct ProximitySettingsView: View {
                 } else {
                     Image(systemName: "iphone.slash")
                         .foregroundColor(.secondary)
-                    Text("등록된 기기 없음")
+                    Text(L("등록된 기기 없음"))
                         .foregroundColor(.secondary)
                 }
             }
@@ -92,11 +92,11 @@ struct ProximitySettingsView: View {
     private var discoverySection: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("주변 기기 스캔")
+                Text(L("주변 기기 스캔"))
                     .font(.headline)
                     .foregroundColor(.secondary)
                 Spacer()
-                Button(isDiscovering ? "스캔 중지" : "스캔 시작") {
+                Button(isDiscovering ? L("스캔 중지") : L("스캔 시작")) {
                     toggleDiscovery()
                 }
                 .buttonStyle(.bordered)
@@ -104,7 +104,7 @@ struct ProximitySettingsView: View {
 
             VStack(spacing: 0) {
                 if monitor.discoveredDevices.isEmpty {
-                    Text(isDiscovering ? "스캔 중…  블루투스가 켜진 기기를 가까이 두세요." : "스캔을 시작하면 주변 기기가 표시됩니다.")
+                    Text(isDiscovering ? L("스캔 중…  블루투스가 켜진 기기를 가까이 두세요.") : L("스캔을 시작하면 주변 기기가 표시됩니다."))
                         .font(.caption)
                         .foregroundColor(.secondary)
                         .frame(maxWidth: .infinity)
@@ -125,7 +125,7 @@ struct ProximitySettingsView: View {
             .background(Color(NSColor.controlBackgroundColor))
             .cornerRadius(8)
 
-            Text("스캔 결과에서 등록할 기기를 탭하세요. iPhone은 보통 \"iPhone\" 또는 기기 이름으로 표시됩니다.")
+            Text(L("스캔 결과에서 등록할 기기를 탭하세요. iPhone은 보통 \"iPhone\" 또는 기기 이름으로 표시됩니다."))
                 .font(.caption)
                 .foregroundColor(.secondary)
         }
@@ -177,7 +177,7 @@ private struct DeviceRow: View {
             if isRegistered {
                 Image(systemName: "checkmark.circle.fill").foregroundColor(.green)
             } else {
-                Button("등록") { onRegister() }
+                Button(L("등록")) { onRegister() }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
             }

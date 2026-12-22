@@ -55,6 +55,6 @@ class DisplayLayoutManager: ObservableObject {
 
     func screenName(_ screen: NSScreen, index: Int) -> String {
         let name = screen.localizedName
-        return index == 0 ? String(localized: "\(name) (주 디스플레이)") : name
+        return index == 0 ? L("\(name) (주 디스플레이)") : name
     }
 }

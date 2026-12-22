@@ -34,7 +34,7 @@ struct SoundSettingsView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .top, spacing: 6) {
-                    Toggle("macOS 기본 충전음 끄기 (이 앱 소리만 재생)", isOn: $systemChimeMuted)
+                    Toggle(L("macOS 기본 충전음 끄기 (이 앱 소리만 재생)"), isOn: $systemChimeMuted)
                         .onChange(of: systemChimeMuted) { _, newVal in
                             if newVal { NativeChimeManager.disable() } else { NativeChimeManager.enable() }
                         }
@@ -45,7 +45,7 @@ struct SoundSettingsView: View {
                 }
 
                 if systemChimeMuted {
-                    Text("⚠️  macOS 기본 충전음이 비활성화됩니다. 이 앱을 종료하면 직접 다시 켜야 합니다.")
+                    Text(L("⚠️  macOS 기본 충전음이 비활성화됩니다. 이 앱을 종료하면 직접 다시 켜야 합니다."))
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
@@ -93,12 +93,12 @@ struct SoundEventRow: View {
         let path = soundManager.effectivePath(for: event)
         let name = URL(fileURLWithPath: path).lastPathComponent
         let isDefault = soundManager.soundPaths[event.rawValue] == nil
-        return isDefault ? String(localized: "\(name) (기본)") : name
+        return isDefault ? L("\(name) (기본)") : name
     }
 
     var body: some View {
         HStack(spacing: 8) {
-            Toggle("", isOn: Binding(
+            Toggle(L(""), isOn: Binding(
                 get: { soundManager.isEnabled(event) },
                 set: { soundManager.setEnabled($0, for: event) }
             ))
@@ -116,10 +116,10 @@ struct SoundEventRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             HStack(spacing: 4) {
-                Button("선택") { chooseSoundFile(for: event) }
+                Button(L("선택")) { chooseSoundFile(for: event) }
                     .frame(width: 44)
 
-                Button("기본값") { soundManager.setSoundPath(nil, for: event) }
+                Button(L("기본값")) { soundManager.setSoundPath(nil, for: event) }
                     .frame(width: 52)
                     .disabled(soundManager.soundPaths[event.rawValue] == nil)
 
@@ -135,7 +135,7 @@ struct SoundEventRow: View {
 
     private func chooseSoundFile(for event: SoundEvent) {
         let panel = NSOpenPanel()
-        panel.title = String(localized: "사운드 파일 선택 — \(event.displayName)")
+        panel.title = L("사운드 파일 선택 — \(event.displayName)")
         panel.allowedContentTypes = [.audio, .aiff, .mp3, UTType("public.aifc-audio")].compactMap { $0 }
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
