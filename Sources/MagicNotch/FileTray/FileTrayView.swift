@@ -14,7 +14,7 @@ struct FileTrayView: View {
                 ScrollView {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 92, maximum: 110), spacing: 8)], spacing: 8) {
                         ForEach(tray.items) { item in
-                            TrayTile(item: item, tray: tray)
+                            TrayTile(item: item, tray: tray, plugins: model.services.plugins)
                         }
                     }
                 }
@@ -61,6 +61,7 @@ private struct DropHint: View {
 private struct TrayTile: View {
     let item: FileTrayStore.Item
     let tray: FileTrayStore
+    let plugins: PluginManager
     @State private var hovering = false
 
     var body: some View {
@@ -98,6 +99,17 @@ private struct TrayTile: View {
         .contextMenu {
             Button("열기") { tray.open(item) }
             Button("Finder에서 보기") { tray.reveal(item) }
+            let actions = plugins.fileActions(for: [item.url])
+            if !actions.isEmpty {
+                Divider()
+                ForEach(actions) { action in
+                    Button {
+                        action.perform([item.url])
+                    } label: {
+                        Label(action.title, systemImage: action.symbol)
+                    }
+                }
+            }
             Divider()
             Button("트레이에서 제거") { tray.remove(item.id) }
         }

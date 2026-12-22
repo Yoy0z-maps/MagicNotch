@@ -1,0 +1,201 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "압축"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compress"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圧縮"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "压缩"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "壓縮"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprimir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compression"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komprimieren"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compactar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Архиватор"
+          }
+        }
+      }
+    },
+    "MNPluginSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windows에서도 이름이 깨지지 않는 zip을 만들고, Windows에서 만든 압축 파일도 깨지지 않게 풉니다. 7z·rar·tar 등도 풀 수 있습니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make zips whose names stay readable on Windows, and extract Windows zips without garbled names. Also opens 7z, rar, tar and more."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windows でも名前が文字化けしない zip を作り、Windows で作られた zip も文字化けせずに展開します。7z・rar・tar なども展開できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建在 Windows 上名称也不会乱码的 zip，并正确解压 Windows 上创建的 zip。也能解压 7z、rar、tar 等。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "製作在 Windows 上名稱也不會亂碼的 zip，並正確解壓縮 Windows 上製作的 zip。也能解壓縮 7z、rar、tar 等。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea zip cuyos nombres se leen bien en Windows y extrae los de Windows sin caracteres raros. También abre 7z, rar, tar y más."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créez des zip dont les noms restent lisibles sous Windows, et extrayez ceux de Windows sans caractères illisibles. Ouvre aussi 7z, rar, tar, etc."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellt zips, deren Namen unter Windows lesbar bleiben, und entpackt Windows-zips ohne Zeichensalat. Öffnet auch 7z, rar, tar u. a."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crie zips com nomes legíveis no Windows e extraia os do Windows sem caracteres estranhos. Também abre 7z, rar, tar e mais."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создаёт zip с именами, которые читаются в Windows, и распаковывает архивы из Windows без «кракозябр». Также открывает 7z, rar, tar и др."
+          }
+        }
+      }
+    },
+    "MNPluginTryIt": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "압축 창에 파일을 끌어다 놓아 압축해 보세요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop a file on the Compress window to zip it"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圧縮ウインドウにファイルをドロップして圧縮してみましょう"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把文件拖到压缩窗口试着压缩一下"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把檔案拖到壓縮視窗試著壓縮看看"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suelta un archivo en la ventana de compresión para comprimirlo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déposez un fichier dans la fenêtre de compression pour le compresser"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zieh eine Datei ins Komprimierungsfenster, um sie zu zippen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solte um arquivo na janela de compactação para compactá-lo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перетащите файл в окно архиватора, чтобы сжать его"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

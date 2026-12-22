@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.compress</string>
+	<key>CFBundleName</key>
+	<string>Compress</string>
+	<key>CFBundleDisplayName</key>
+	<string>압축</string>
+	<key>CFBundleExecutable</key>
+	<string>Compress</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>CompressPlugin</string>
+	<key>MNPluginID</key>
+	<string>compress</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.0.0</string>
+	<key>MNPluginSymbol</key>
+	<string>archivebox</string>
+	<key>MNPluginSummary</key>
+	<string>Windows에서도 이름이 깨지지 않는 zip을 만들고, Windows에서 만든 압축 파일도 깨지지 않게 풉니다. 7z·rar·tar 등도 풀 수 있습니다.</string>
+	<key>MNPluginPermissions</key>
+	<array/>
+	<key>MNPluginTryIt</key>
+	<string>압축 창에 파일을 끌어다 놓아 압축해 보세요</string>
+	<key>MNPluginTryItEvent</key>
+	<string>compress.compressed</string>
+</dict>
+</plist>
