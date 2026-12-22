@@ -177,3 +177,26 @@ private func tempDirectory() -> URL {
         #expect(filter.decision(types: ["public.utf8-plain-text"], sourceBundleID: nil, text: text, byteSize: text.utf8.count) == .accept)
     }
 }
+
+@Suite struct OCRLanguageTests {
+    @Test func preferredLanguagesComeFirst() {
+        let list = OCRLanguages.ordered(preferred: ["ja-KR", "ko-KR", "en-US"])
+        #expect(Array(list.prefix(3)) == ["ja-JP", "ko-KR", "en-US"])
+        #expect(Set(list) == Set(OCRLanguages.all))
+        #expect(list.count == OCRLanguages.all.count)
+    }
+
+    @Test(arguments: [
+        ("zh-Hant-TW", "zh-Hant"), ("zh-TW", "zh-Hant"), ("zh-HK", "zh-Hant"),
+        ("zh-Hans-CN", "zh-Hans"), ("zh-CN", "zh-Hans"), ("zh", "zh-Hans"),
+        ("pt-PT", "pt-BR"), ("de-AT", "de-DE"), ("en-KR", "en-US"),
+    ])
+    func regionalVariantsMap(_ preferred: String, _ expected: String) {
+        #expect(OCRLanguages.ordered(preferred: [preferred]).first == expected)
+    }
+
+    @Test func unsupportedPreferredFallsBackAndAvailableFilters() {
+        #expect(OCRLanguages.ordered(preferred: ["it-IT"]) == OCRLanguages.all)
+        #expect(OCRLanguages.ordered(preferred: ["ru-RU"], available: ["en-US", "ru-RU"]) == ["ru-RU", "en-US"])
+    }
+}

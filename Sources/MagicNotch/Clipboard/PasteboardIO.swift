@@ -110,8 +110,17 @@ enum PasteboardIO {
     }
 }
 
-/// Vision으로 이미지 속 글자 읽기 (한국어·영어)
+/// Vision으로 이미지 속 글자 읽기. 앱 화면과 같은 10개 언어를 읽고, 글자에 맞춰 언어를 자동으로 고른다.
+/// 모두 이 Mac 안에서 처리하며 이미지는 밖으로 나가지 않는다.
 enum TextRecognizer {
+    /// Mac의 언어 설정을 앞에 둔 인식 언어 순서 (OCRLanguages)
+    private static let languages: [String] = {
+        let probe = VNRecognizeTextRequest()
+        probe.recognitionLevel = .accurate
+        let available = try? probe.supportedRecognitionLanguages()
+        return OCRLanguages.ordered(preferred: Locale.preferredLanguages, available: available)
+    }()
+
     static func recognize(_ imageData: Data) async -> String? {
         await Task.detached(priority: .utility) {
             guard let image = NSImage(data: imageData),
@@ -119,7 +128,8 @@ enum TextRecognizer {
             else { return nil }
             let request = VNRecognizeTextRequest()
             request.recognitionLevel = .accurate
-            request.recognitionLanguages = ["ko-KR", "en-US"]
+            request.recognitionLanguages = languages
+            request.automaticallyDetectsLanguage = true   // 일본어·중국어·러시아어처럼 다른 글자도 그 언어로 읽는다
             request.usesLanguageCorrection = true
             let handler = VNImageRequestHandler(cgImage: cgImage)
             do {
