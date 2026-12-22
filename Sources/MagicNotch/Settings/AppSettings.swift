@@ -8,8 +8,6 @@ extension Notification.Name {
     static let magicNotchLayoutSettingsChanged = Notification.Name("MagicNotch.layoutSettingsChanged")
     /// 미디어·HUD 동작 설정이 바뀜
     static let magicNotchHUDSettingsChanged = Notification.Name("MagicNotch.hudSettingsChanged")
-    /// 매직(MacMagic) 기능 켜기·끄기가 바뀜
-    static let magicNotchMagicSettingsChanged = Notification.Name("MagicNotch.magicSettingsChanged")
 }
 
 /// 홈 탭 구성
@@ -99,12 +97,6 @@ final class AppSettings {
     var replaceSystemHUD: Bool { didSet { save(replaceSystemHUD, "replaceSystemHUD", hud: true) } }
     var showConnectionPeeks: Bool { didSet { save(showConnectionPeeks, "showConnectionPeeks") } }
 
-    // MARK: 매직 (MacMagic에서 가져온 기능, 기본 꺼짐)
-    /// 충전기·배터리·기기·잠자기 이벤트 사운드
-    var magicSoundsEnabled: Bool { didSet { save(magicSoundsEnabled, "magicSoundsEnabled", magic: true) } }
-    /// 박수·iPhone 근접·손 제스처로 앱 창 배치
-    var magicLayoutEnabled: Bool { didSet { save(magicLayoutEnabled, "magicLayoutEnabled", magic: true) } }
-
     // MARK: 노치
     var hoverToExpand: Bool { didSet { save(hoverToExpand, "hoverToExpand") } }
     var hoverDelay: Double { didSet { save(hoverDelay, "hoverDelay") } }
@@ -130,8 +122,6 @@ final class AppSettings {
             "appearance": NotchAppearance.black.rawValue,
             "sizePreset": NotchSizePreset.max.rawValue,
             "homeLayout": HomeLayout.auto.rawValue,
-            "magicSoundsEnabled": false,
-            "magicLayoutEnabled": false,
             "mediaEnabled": true,
             "showLiveActivity": true,
             "hudEnabled": true,
@@ -156,8 +146,6 @@ final class AppSettings {
         appearance = NotchAppearance(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .black
         sizePreset = NotchSizePreset(rawValue: defaults.string(forKey: "sizePreset") ?? "") ?? .max
         homeLayout = HomeLayout(rawValue: defaults.string(forKey: "homeLayout") ?? "") ?? .auto
-        magicSoundsEnabled = defaults.bool(forKey: "magicSoundsEnabled")
-        magicLayoutEnabled = defaults.bool(forKey: "magicLayoutEnabled")
         mediaEnabled = defaults.bool(forKey: "mediaEnabled")
         showLiveActivity = defaults.bool(forKey: "showLiveActivity")
         hudEnabled = defaults.bool(forKey: "hudEnabled")
@@ -190,11 +178,8 @@ final class AppSettings {
         )
     }
 
-    private func save(_ value: Any, _ key: String, layout: Bool = false, hud: Bool = false, magic: Bool = false) {
+    private func save(_ value: Any, _ key: String, layout: Bool = false, hud: Bool = false) {
         defaults.set(value, forKey: key)
-        if magic {
-            NotificationCenter.default.post(name: .magicNotchMagicSettingsChanged, object: nil)
-        }
         if layout {
             NotificationCenter.default.post(name: .magicNotchLayoutSettingsChanged, object: nil)
         }

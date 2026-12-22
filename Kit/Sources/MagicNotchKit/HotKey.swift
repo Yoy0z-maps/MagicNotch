@@ -2,8 +2,9 @@ import AppKit
 import Carbon.HIToolbox
 
 /// Carbon `RegisterEventHotKey` 기반 전역 단축키. 손쉬운 사용 권한이 필요 없다.
+/// 앱과 플러그인이 같은 등록부를 쓰도록 플러그인 API에 둔다.
 @MainActor
-final class HotKey {
+public final class HotKey {
     private static var handlers: [UInt32: () -> Void] = [:]
     private static var eventHandlerInstalled = false
     private static var nextID: UInt32 = 1
@@ -15,7 +16,7 @@ final class HotKey {
     /// - Parameters:
     ///   - keyCode: `kVK_*` 가상 키 코드
     ///   - modifiers: `cmdKey | shiftKey` 같은 Carbon 수정키 조합
-    init?(keyCode: Int, modifiers: Int, handler: @escaping () -> Void) {
+    public init?(keyCode: Int, modifiers: Int, handler: @escaping () -> Void) {
         Self.installEventHandlerIfNeeded()
         id = Self.nextID
         Self.nextID += 1

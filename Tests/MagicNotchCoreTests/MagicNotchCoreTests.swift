@@ -200,3 +200,99 @@ private func tempDirectory() -> URL {
         #expect(OCRLanguages.ordered(preferred: ["ru-RU"], available: ["en-US", "ru-RU"]) == ["ru-RU", "en-US"])
     }
 }
+
+@Suite struct PluginCatalogTests {
+    private func entry(data: Data, key: Curve25519.Signing.PrivateKey) throws -> PluginCatalog.Entry {
+        PluginCatalog.Entry(
+            id: "capture", bundleIdentifier: "app.magicnotch.plugin.capture", version: "1.0.0", build: 1,
+            minimumAppVersion: "1.0.0", apiVersion: 1, symbol: "camera.viewfinder",
+            name: ["en": "Capture", "ko": "캡처", "zh-Hant": "擷取"], summary: ["en": "Screenshots"],
+            permissions: ["screenRecording"], url: URL(string: "https://example.com/Capture.zip")!,
+            length: data.count, sha256: SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined(),
+            edSignature: try key.signature(for: data).base64EncodedString()
+        )
+    }
+
+    @Test func verifiesSignedPackage() throws {
+        let key = Curve25519.Signing.PrivateKey()
+        let publicKey = key.publicKey.rawRepresentation.base64EncodedString()
+        let data = Data("plugin zip".utf8)
+        let good = try entry(data: data, key: key)
+        try PluginPackageVerifier.verify(data, entry: good, publicKeyBase64: publicKey)
+
+        var tampered = data
+        tampered[0] ^= 1
+        #expect(throws: PluginPackageVerifier.Failure.wrongHash) {
+            try PluginPackageVerifier.verify(tampered, entry: good, publicKeyBase64: publicKey)
+        }
+        #expect(throws: PluginPackageVerifier.Failure.wrongLength(expected: data.count, actual: 3)) {
+            try PluginPackageVerifier.verify(Data("abc".utf8), entry: good, publicKeyBase64: publicKey)
+        }
+        // 다른 키로 서명한 패키지는 해시가 맞아도 거부
+        let otherKey = Curve25519.Signing.PrivateKey()
+        let forged = try entry(data: data, key: otherKey)
+        #expect(throws: PluginPackageVerifier.Failure.badSignature) {
+            try PluginPackageVerifier.verify(data, entry: forged, publicKeyBase64: publicKey)
+        }
+    }
+
+    @Test func catalogRoundTripsAndPicksLanguage() throws {
+        let key = Curve25519.Signing.PrivateKey()
+        let catalog = PluginCatalog(plugins: [try entry(data: Data([1, 2, 3]), key: key)])
+        let decoded = try JSONDecoder().decode(PluginCatalog.self, from: JSONEncoder().encode(catalog))
+        #expect(decoded == catalog)
+        let item = decoded.plugins[0]
+        #expect(item.localizedName(preferred: ["ko-KR"]) == "캡처")
+        #expect(item.localizedName(preferred: ["zh-Hant-TW"]) == "擷取")
+        #expect(item.localizedName(preferred: ["fr-FR"]) == "Capture")
+        #expect(item.isCompatible(appVersion: "1.0.0", apiVersion: 1))
+        #expect(!item.isCompatible(appVersion: "0.9.9", apiVersion: 1))
+        #expect(!item.isCompatible(appVersion: "2.0", apiVersion: 2))
+    }
+
+    @Test func comparesVersions() {
+        #expect(AppVersion.isVersion("1.0.0", atLeast: "1.0"))
+        #expect(AppVersion.isVersion("1.10.0", atLeast: "1.9.3"))
+        #expect(!AppVersion.isVersion("1.2", atLeast: "1.2.1"))
+        #expect(AppVersion.isVersion("2.0.0-beta", atLeast: "2.0.0"))
+    }
+
+    @Test func storeFieldsAreOptional() throws {
+        // 1.0 이전 형식(스토어 정보 없음)도 읽는다
+        let old = """
+        {"formatVersion":1,"plugins":[{"id":"x","bundleIdentifier":"a.b","version":"1.0.0","build":1,
+        "minimumAppVersion":"1.0.0","apiVersion":1,"symbol":"star","name":{"en":"X"},"summary":{"en":"S"},
+        "permissions":[],"url":"https://example.com/x.zip","length":3,"sha256":"00","edSignature":"AA=="}]}
+        """
+        let decoded = try JSONDecoder().decode(PluginCatalog.self, from: Data(old.utf8))
+        #expect(decoded.plugins[0].description == nil)
+        #expect(decoded.plugins[0].screenshots == nil)
+
+        var entry = decoded.plugins[0]
+        entry.description = ["en": "Makes **Windows-friendly** zips", "ko": "Windows에서 열리는 zip"]
+        entry.keywords = ["keka", "unzip", "압축"]
+        entry.fileExtensions = ["zip", "7z"]
+        entry.screenshots = [.init(url: URL(string: "https://example.com/a.jpg")!, caption: ["en": "Drop", "ko": "끌어 놓기"])]
+        let again = try JSONDecoder().decode(PluginCatalog.self, from: JSONEncoder().encode(PluginCatalog(plugins: [entry])))
+        #expect(again.plugins[0] == entry)
+        #expect(entry.screenshots?[0].localizedCaption(preferred: ["ko-KR"]) == "끌어 놓기")
+        #expect(entry.localizedDescription(preferred: ["fr"]) == "Makes **Windows-friendly** zips")
+    }
+
+    @Test func storeSearch() throws {
+        var entry = try JSONDecoder().decode(PluginCatalog.self, from: Data("""
+        {"formatVersion":1,"plugins":[{"id":"compress","bundleIdentifier":"a.b","version":"1.0.0","build":1,
+        "minimumAppVersion":"1.0.0","apiVersion":1,"symbol":"star","name":{"en":"Compress","ko":"압축"},
+        "summary":{"en":"Zip files"},"permissions":[],"url":"https://example.com/x.zip","length":3,"sha256":"00","edSignature":"AA=="}]}
+        """.utf8)).plugins[0]
+        entry.keywords = ["Keka", "unzip"]
+        entry.fileExtensions = ["7z", "rar"]
+        #expect(entry.matches(""))
+        #expect(entry.matches("압축"))
+        #expect(entry.matches("KEKA"))
+        #expect(entry.matches("zip rar"))
+        #expect(!entry.matches("zip screenshot"))
+        // 자모가 나뉜 입력(NFD)도 찾는다
+        #expect(entry.matches("압축".decomposedStringWithCanonicalMapping))
+    }
+}

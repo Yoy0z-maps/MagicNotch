@@ -1,5 +1,6 @@
 import AppKit
 import MagicNotchCore
+import MagicNotchKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -8,10 +9,13 @@ import UniformTypeIdentifiers
 final class SettingsWindowController {
     static let shared = SettingsWindowController()
     private var window: NSWindow?
+    private let selection = SettingsSelection()
 
-    func show(services: AppServices) {
+    /// - Parameter paneID: 기본 화면은 `SettingsPane.rawValue`, 플러그인 화면은 그 플러그인이 정한 ID
+    func show(services: AppServices, paneID: String? = nil) {
+        if let paneID { selection.pane = paneID }
         if window == nil {
-            let hosting = NSHostingController(rootView: SettingsView(services: services))
+            let hosting = NSHostingController(rootView: SettingsView(services: services, selection: selection))
             // 창 크기는 창이 정하고 SwiftUI는 그 안에 맞춘다. 기본값(.standardBounds)이면 화면별 이상적인 높이를
             // 창 크기로 쓰려다가, 목록이 긴 화면(사운드·앱 배치)은 창보다 커져서 위아래가 잘렸다.
             hosting.sizingOptions = [.minSize]
@@ -29,8 +33,15 @@ final class SettingsWindowController {
     }
 }
 
+/// 설정 창에서 고른 화면 (창 밖에서도 바꿀 수 있게)
+@MainActor
+@Observable
+final class SettingsSelection {
+    var pane: String? = SettingsPane.general.rawValue
+}
+
 enum SettingsPane: String, CaseIterable, Identifiable {
-    case general, appearance, mediaHUD, clipboard, sound, layout, proximity, about
+    case general, appearance, mediaHUD, clipboard, plugins, about
     var id: String { rawValue }
 
     var title: String {
@@ -39,9 +50,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .appearance: String(localized: "모양")
         case .mediaHUD: String(localized: "미디어·HUD")
         case .clipboard: String(localized: "클립보드")
-        case .sound: String(localized: "사운드")
-        case .layout: String(localized: "앱 배치")
-        case .proximity: String(localized: "근접 감지")
+        case .plugins: String(localized: "플러그인")
         case .about: String(localized: "정보")
         }
     }
@@ -52,35 +61,32 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .appearance: "paintpalette"
         case .mediaHUD: "play.square.stack"
         case .clipboard: "doc.on.clipboard"
-        case .sound: "speaker.wave.2"
-        case .layout: "rectangle.3.group"
-        case .proximity: "iphone.radiowaves.left.and.right"
+        case .plugins: "puzzlepiece.extension"
         case .about: "info.circle"
         }
     }
-
-    /// MacMagic에서 가져온 항목
-    var isMagic: Bool { [.sound, .layout, .proximity].contains(self) }
 }
 
 struct SettingsView: View {
     let services: AppServices
-    @State private var pane: SettingsPane?
+    @Bindable var selection: SettingsSelection
 
-    init(services: AppServices, initialPane: SettingsPane = .general) {
+    init(services: AppServices, selection: SettingsSelection) {
         self.services = services
-        _pane = State(initialValue: initialPane)
+        self.selection = selection
     }
 
     var body: some View {
+        let pluginPanes = services.plugins.settingsPanes
         NavigationSplitView {
-            List(selection: $pane) {
+            List(selection: $selection.pane) {
                 Section {
-                    ForEach(SettingsPane.allCases.filter { !$0.isMagic && $0 != .about }) { row($0) }
+                    ForEach([SettingsPane.general, .appearance, .mediaHUD, .clipboard]) { row($0) }
                 }
-                if services.magic != nil {
-                    Section("매직") {
-                        ForEach(SettingsPane.allCases.filter(\.isMagic)) { row($0) }
+                Section("플러그인") {
+                    row(.plugins)
+                    ForEach(pluginPanes, id: \.pane.id) { item in
+                        Label(item.pane.title, systemImage: item.pane.symbol).tag(item.pane.id)
                     }
                 }
                 Section {
@@ -89,104 +95,44 @@ struct SettingsView: View {
             }
             .navigationSplitViewColumnWidth(190)
         } detail: {
-            detail
-                .navigationTitle(pane?.title ?? "")
+            detail(pluginPanes: pluginPanes)
         }
         .frame(minWidth: 760, maxWidth: .infinity, minHeight: 540, maxHeight: .infinity)
     }
 
     private func row(_ pane: SettingsPane) -> some View {
-        Label(pane.title, systemImage: pane.symbol).tag(pane)
+        Label(pane.title, systemImage: pane.symbol).tag(pane.rawValue)
     }
 
     @ViewBuilder
-    private var detail: some View {
-        switch pane ?? .general {
+    private func detail(pluginPanes: [(plugin: InstalledPlugin, pane: PluginSettingsPane)]) -> some View {
+        let id = selection.pane ?? SettingsPane.general.rawValue
+        if let builtIn = SettingsPane(rawValue: id) {
+            builtInDetail(builtIn)
+                .navigationTitle(builtIn.title)
+        } else if let item = pluginPanes.first(where: { $0.pane.id == id }) {
+            item.pane.content()
+                .id(item.pane.id)
+                .navigationTitle(item.pane.title)
+        } else {
+            // 끄거나 지운 플러그인의 화면을 보고 있었다
+            builtInDetail(.plugins)
+                .navigationTitle(SettingsPane.plugins.title)
+        }
+    }
+
+    @ViewBuilder
+    private func builtInDetail(_ pane: SettingsPane) -> some View {
+        switch pane {
         case .general: GeneralSettings(settings: services.settings)
         case .appearance: AppearanceSettings(settings: services.settings)
         case .mediaHUD: MediaHUDSettings(settings: services.settings, media: services.media)
         case .clipboard: ClipboardSettings(settings: services.settings, clipboard: services.clipboard)
-        case .sound:
-            if let magic = services.magic {
-                MagicPane(isOn: Bindable(services.settings).magicSoundsEnabled, magic: magic,
-                          title: "이벤트 사운드 사용",
-                          detail: "충전기 연결·해제, 배터리 20%·10%·완충, Thunderbolt·USB 연결, 화면·시스템 잠자기 때 소리를 냅니다.") {
-                    SoundSettingsView(soundManager: magic.soundManager)
-                }
-            }
-        case .layout:
-            if let magic = services.magic {
-                MagicPane(isOn: Bindable(services.settings).magicLayoutEnabled, magic: magic,
-                          title: "앱 창 배치 사용",
-                          detail: "박수 2번, iPhone 근접, 손 제스처로 정해 둔 앱들을 화면에 배치합니다. 켜면 메뉴 막대에 \"지금 앱 배치\"와 ⌃⌥⌘M(박수 감지 켜기/끄기)이 생깁니다.") {
-                    MagicLayoutPane(trigger: magic.layoutTrigger, displayLayout: magic.displayLayout)
-                }
-            }
-        case .proximity:
-            if let magic = services.magic {
-                MagicPane(isOn: Bindable(services.settings).magicLayoutEnabled, magic: magic,
-                          title: "앱 창 배치 사용",
-                          detail: "근접 감지는 앱 창 배치를 시작하는 방법 중 하나입니다. 앱 창 배치를 켜야 동작합니다.") {
-                    MagicProximityPane(trigger: magic.layoutTrigger)
-                }
-            }
-        case .about: AboutSettings(clipboard: services.clipboard, updates: services.updates)
+        case .plugins: PluginsSettingsView(plugins: services.plugins) { id in
+            PluginStoreWindowController.shared.show(services: services, pluginID: id)
         }
-    }
-}
-
-// MARK: - MacMagic 화면 연결
-
-/// 매직 설정 공통 틀: 위에 켜기 스위치, 꺼져 있으면 아래 설정은 흐리게
-private struct MagicPane<Content: View>: View {
-    @Binding var isOn: Bool
-    let magic: MagicServices
-    let title: LocalizedStringKey
-    let detail: LocalizedStringKey
-    @ViewBuilder var content: Content
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 8) {
-                Toggle(isOn: $isOn) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(title).font(.headline)
-                        Text(detail).font(.caption).foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .toggleStyle(.switch)
-            }
-            .padding(20)
-
-            Divider()
-
-            // MacMagic 화면은 스크롤 내용 높이를 최소 높이로 알려 와서, 그대로 두면 창보다 커지고
-            // 위의 켜기 스위치가 창 밖으로 밀려난다. 최소 높이를 0으로 두어 남은 공간에 맞춘다.
-            content
-                .disabled(!isOn)
-                .opacity(isOn ? 1 : 0.45)
-                .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
-                .clipped()
+        case .about: AboutSettings(services: services)
         }
-        .frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
-    }
-}
-
-private struct MagicLayoutPane: View {
-    @ObservedObject var trigger: LayoutTriggerManager
-    @ObservedObject var displayLayout: DisplayLayoutManager
-
-    var body: some View {
-        LayoutSettingsView(displayLayout: displayLayout, profile: $trigger.profile, onTriggerTest: { trigger.trigger() })
-    }
-}
-
-private struct MagicProximityPane: View {
-    @ObservedObject var trigger: LayoutTriggerManager
-
-    var body: some View {
-        ProximitySettingsView(profile: $trigger.profile, monitor: trigger.proximityMonitor)
     }
 }
 
@@ -562,14 +508,22 @@ private struct UpdateSection: View {
 }
 
 private struct AboutSettings: View {
-    let clipboard: ClipboardService
-    let updates: UpdateController?
+    let services: AppServices
+    private var clipboard: ClipboardService { services.clipboard }
+    private var updates: UpdateController? { services.updates }
 
     var body: some View {
         Form {
             Section("Magic Notch") {
                 LabeledContent("버전", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? String(localized: "개발 빌드"))
                 LabeledContent("클립보드 단축키", value: "⇧⌘V")
+                HStack {
+                    Text("처음 실행할 때 보인 안내")
+                    Spacer()
+                    Button("환영 화면 다시 보기") {
+                        OnboardingWindowController.shared.show(services: services)
+                    }
+                }
             }
             if let updates {
                 UpdateSection(updates: updates)

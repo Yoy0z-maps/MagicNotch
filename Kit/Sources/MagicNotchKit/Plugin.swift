@@ -1,0 +1,115 @@
+import AppKit
+import SwiftUI
+
+/// Magic Notch 플러그인 API
+///
+/// 플러그인은 `.mnplugin` 번들이다.
+/// - `Contents/MacOS/<실행 파일>`: 이 라이브러리에 링크한 동적 라이브러리
+/// - `Contents/Info.plist`: `NSPrincipalClass`(아래 `MagicNotchPlugin`을 따르는 NSObject 하위 클래스)와
+///   `MNPluginID`, `MNPluginAPIVersion`, `MNPluginSymbol`, `MNPluginSummary` 등
+/// - `Contents/Resources/<언어>.lproj/`: 플러그인 자체의 번역 (`Localizable.strings`, `InfoPlist.strings`)
+///
+/// 앱과 같은 개발자 인증서(Team ID)로 서명한 플러그인만 불러온다 (Hardened Runtime의 라이브러리 검증).
+public enum MagicNotchKit {
+    /// 플러그인 API 버전. 예전 플러그인이 동작하지 않게 바꿀 때만 올린다.
+    /// 플러그인 Info.plist의 `MNPluginAPIVersion`이 이 값과 같아야 불러온다.
+    public static let apiVersion = 1
+}
+
+/// 플러그인의 주 클래스가 따르는 프로토콜. 주 클래스는 `@objc(이름)`을 붙인 `NSObject` 하위 클래스여야 한다.
+@MainActor
+public protocol MagicNotchPlugin: AnyObject {
+    /// 불러온 뒤 한 번 만든다. 여기서는 아직 아무것도 켜지 않는다.
+    init(host: any PluginHost)
+    /// 켤 때 (앱 시작, 설정에서 켜기, 설치 직후). `stop()` 뒤에 다시 불릴 수 있다.
+    func start()
+    /// 끌 때 (설정에서 끄기, 제거). 단축키·모니터·창·메뉴 막대 항목을 모두 정리한다.
+    func stop()
+    /// 설정 창 사이드바에 들어갈 화면
+    var settingsPanes: [PluginSettingsPane] { get }
+    /// 메뉴 막대(마법봉) 메뉴에 넣을 항목. 켜져 있을 때만 불린다.
+    func menuItems() -> [NSMenuItem]
+}
+
+extension MagicNotchPlugin {
+    public var settingsPanes: [PluginSettingsPane] { [] }
+    public func menuItems() -> [NSMenuItem] { [] }
+}
+
+/// 플러그인이 설정 창에 더하는 화면 하나
+public struct PluginSettingsPane: Identifiable {
+    public let id: String
+    public let title: String
+    public let symbol: String
+    public let content: @MainActor () -> AnyView
+
+    public init(id: String, title: String, symbol: String, content: @escaping @MainActor () -> AnyView) {
+        self.id = id
+        self.title = title
+        self.symbol = symbol
+        self.content = content
+    }
+}
+
+/// 앱이 플러그인에 내주는 기능
+@MainActor
+public protocol PluginHost: AnyObject {
+    /// 앱 버전 (예: "1.0.0")
+    var appVersion: String { get }
+    /// 노치 옆에 짧은 알림을 띄운다
+    func showPeek(symbol: String, tint: Color, text: String)
+    /// 손쉬운 사용 권한이 있는지
+    var isAccessibilityTrusted: Bool { get }
+    /// 손쉬운 사용 권한을 요청한다 (시스템 안내 창은 한 번만, 그 뒤로는 노치 알림)
+    func requestAccessibility()
+    /// 파일 트레이에 파일을 담는다
+    func addToFileTray(_ urls: [URL])
+    /// `menuItems()`가 바뀌었을 때 부른다
+    func setNeedsMenuUpdate()
+    /// 설정 창을 연다. `paneID`가 있으면 그 화면으로
+    func openSettings(paneID: String?)
+}
+
+/// 플러그인이 앱에 알리는 일 (환영 화면의 "직접 해 보기" 확인 등)
+public enum PluginEvent {
+    public static let notification = Notification.Name("MagicNotch.pluginEvent")
+    public static let nameKey = "name"
+
+    /// 예: `PluginEvent.post("windowsnap.arranged")`
+    @MainActor
+    public static func post(_ name: String) {
+        NotificationCenter.default.post(name: notification, object: nil, userInfo: [nameKey: name])
+    }
+}
+
+// MARK: 파일
+
+/// 파일을 여는 플러그인 (Finder의 "다음으로 열기 → Magic Notch", Dock·앱 아이콘에 끌어 놓기).
+/// 앱의 Info.plist에 그 형식이 문서 유형으로 들어 있어야 Finder 메뉴에 보인다 (지금은 압축 파일).
+@MainActor
+public protocol PluginFileOpening: AnyObject {
+    /// 열 수 있는 확장자 (소문자, 점 없이. 예: "zip", "tar.gz"는 "gz")
+    var openableFileExtensions: Set<String> { get }
+    func openFiles(_ urls: [URL])
+}
+
+/// 파일 트레이 항목의 오른쪽 클릭 메뉴 등에 더하는 동작
+public struct PluginFileAction: Identifiable {
+    public let id: String
+    public let title: String
+    public let symbol: String
+    public let perform: @MainActor ([URL]) -> Void
+
+    public init(id: String, title: String, symbol: String, perform: @escaping @MainActor ([URL]) -> Void) {
+        self.id = id
+        self.title = title
+        self.symbol = symbol
+        self.perform = perform
+    }
+}
+
+@MainActor
+public protocol PluginFileActions: AnyObject {
+    /// 이 파일들에 쓸 수 있는 동작 (없으면 빈 배열)
+    func fileActions(for urls: [URL]) -> [PluginFileAction]
+}

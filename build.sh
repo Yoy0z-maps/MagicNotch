@@ -40,6 +40,9 @@ cp Resources/AppIcon.icns "$BUNDLE/Contents/Resources/AppIcon.icns"
 #   이 앱은 샌드박스를 쓰지 않으므로 샌드박스용 XPC 서비스는 뺀다 (Sparkle 문서 권장).
 mkdir -p "$BUNDLE/Contents/Frameworks"
 ditto "$BIN_DIR/Sparkle.framework" "$BUNDLE/Contents/Frameworks/Sparkle.framework"
+# 플러그인 API(Kit): 앱과 플러그인이 함께 쓰는 동적 라이브러리. 플러그인은 앱에 든 이 한 벌을 쓴다.
+KIT="$BUNDLE/Contents/Frameworks/libMagicNotchKit.dylib"
+cp "$BIN_DIR/libMagicNotchKit.dylib" "$KIT"
 SPARKLE="$BUNDLE/Contents/Frameworks/Sparkle.framework"
 rm -rf "$SPARKLE/Versions/B/XPCServices" "$SPARKLE/XPCServices"
 
@@ -56,13 +59,13 @@ if [ -n "$SIGN_IDENTITY" ]; then
     echo "▶ 서명: $SIGN_IDENTITY"
     if [ "${SIGN_TIMESTAMP:-0}" = 1 ]; then TIMESTAMP="--timestamp"; else TIMESTAMP="--timestamp=none"; fi
     # 안쪽부터 서명한다 (--deep 대신): Sparkle의 실행 파일들 → 프레임워크 → 앱
-    for NESTED in "$SPARKLE/Versions/B/Autoupdate" "$SPARKLE/Versions/B/Updater.app" "$SPARKLE"; do
+    for NESTED in "$SPARKLE/Versions/B/Autoupdate" "$SPARKLE/Versions/B/Updater.app" "$SPARKLE" "$KIT"; do
         codesign --force --options runtime "$TIMESTAMP" --sign "$SIGN_IDENTITY" "$NESTED"
     done
     codesign --force --options runtime "$TIMESTAMP" --entitlements "$SCRIPT_DIR/Resources/MagicNotch.entitlements" --sign "$SIGN_IDENTITY" "$BUNDLE"
 else
     echo "▶ 서명: ad-hoc (다시 빌드할 때마다 권한을 다시 허용해야 할 수 있음)"
-    for NESTED in "$SPARKLE/Versions/B/Autoupdate" "$SPARKLE/Versions/B/Updater.app" "$SPARKLE"; do
+    for NESTED in "$SPARKLE/Versions/B/Autoupdate" "$SPARKLE/Versions/B/Updater.app" "$SPARKLE" "$KIT"; do
         codesign --force --sign - "$NESTED"
     done
     codesign --force --entitlements "$SCRIPT_DIR/Resources/MagicNotch.entitlements" --sign - "$BUNDLE"
