@@ -10,7 +10,7 @@
 #      앱 암호는 account.apple.com → 로그인 및 보안 → 앱 암호에서 만든다.
 #      다른 이름으로 등록했다면 NOTARY_PROFILE 환경 변수로 지정.
 #
-# 결과: dist/MagicNotch-<버전>.dmg
+# 결과: dist/MagicNotch-<버전>.dmg, dist/MagicNotch.dmg(같은 파일, 고정 이름), dist/SHA256SUMS.txt
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -86,5 +86,7 @@ if [ "$NOTARIZE" = 1 ]; then
     spctl --assess --type execute --verbose=2 "$APP"
 fi
 
-(cd "$DIST_DIR" && shasum -a 256 "$(basename "$DMG")" | tee "$(basename "$DMG").sha256")
+# 릴리스에 함께 올릴 고정 이름 사본: README의 다운로드 링크(releases/latest/download/MagicNotch.dmg)가 항상 최신을 가리킨다
+cp "$DMG" "$DIST_DIR/MagicNotch.dmg"
+(cd "$DIST_DIR" && shasum -a 256 "$(basename "$DMG")" MagicNotch.dmg | tee SHA256SUMS.txt)
 echo "✅ $DMG"
