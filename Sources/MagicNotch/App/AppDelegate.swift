@@ -184,9 +184,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func setUpStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(systemSymbolName: "capsule.portrait.fill", accessibilityDescription: "Magic Notch")
-            ?? NSImage(systemSymbolName: "rectangle.topthird.inset.filled", accessibilityDescription: "Magic Notch")
-        item.button?.image?.isTemplate = true
+        item.button?.image = MenuBarIcon.image   // 앱 아이콘과 같은 마법봉 (템플릿 이미지)
 
         let menu = NSMenu()
         menu.addItem(withTitle: String(localized: "클립보드 열기"), action: #selector(openClipboard), keyEquivalent: "v")
