@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sparkle 자동 업데이트 목록. scripts/update-appcast.sh가 만든다. 앱은 GitHub 최신 릴리스에 올린 사본을 읽는다. -->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Magic Notch</title>
+    <link>https://github.com/Yoy0z-maps/MagicNotch</link>
+    <description>Magic Notch updates</description>
+    <language>en</language>
+    <item>
+      <title>0.3.0</title>
+      <pubDate>Tue, 22 Dec 2026 05:58:38 GMT</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/Yoy0z-maps/MagicNotch/releases</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<h3>Magic Notch 0.3.0</h3>
+<ul>
+  <li><b>Automatic updates.</b> Magic Notch checks for new versions once a day. Turn it off in Settings → About.</li>
+  <li><b>Lighter on CPU.</b> The notch now tracks the mouse only when the pointer is near it.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Yoy0z-maps/MagicNotch/releases/download/v0.3.0/MagicNotch-0.3.0.dmg" length="5571620" type="application/octet-stream"
+                 sparkle:edSignature="HNiJEDaRJ6e7uPkYmTL005bA4CMLpGrkNxTAFIoKcnZjl2OMSYF0PrJtywkvvbpu7mHgzRAXhFgqilmX5tD5CQ=="/>
+    </item>
+  </channel>
+</rss>
