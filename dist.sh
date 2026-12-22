@@ -70,12 +70,18 @@ if [ "$NOTARIZE" = 1 ]; then
 fi
 
 echo "▶ DMG 만들기"
-STAGE="$DIST_DIR/stage"
-mkdir -p "$STAGE"
-ditto "$APP" "$STAGE/$APP_NAME.app"
-ln -s /Applications "$STAGE/Applications"
-diskutil image create from --format UDZO --volumeName "$APP_NAME" "$STAGE" "$DMG" >/dev/null 2>&1
-rm -rf "$STAGE"
+# 꾸민 DMG 창(배경·아이콘 위치·숨은 확장자)은 dmgbuild가 .DS_Store를 직접 써서 만든다 (Finder 자동화 불필요).
+# 버전을 고정한 dmgbuild를 .build/dmgbuild-venv에 한 번 설치해 쓴다 (dist/는 매번 지우므로 밖에 둔다).
+VENV="$SCRIPT_DIR/.build/dmgbuild-venv"
+if ! "$VENV/bin/dmgbuild" --version >/dev/null 2>&1; then
+    echo "▶ dmgbuild 설치 (처음 한 번)"
+    python3 -m venv "$VENV"
+    "$VENV/bin/pip" install --quiet --disable-pip-version-check -r Resources/dmg/requirements.txt
+fi
+rm -f "$DMG"
+"$VENV/bin/dmgbuild" -s Resources/dmg/settings.py \
+    -D app="$APP" -D background="$SCRIPT_DIR/Resources/dmg/background.tiff" -D icon="$SCRIPT_DIR/Resources/AppIcon.icns" \
+    "$APP_NAME" "$DMG" >/dev/null
 codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG"
 
 if [ "$NOTARIZE" = 1 ]; then
