@@ -7,6 +7,23 @@
     <description>Magic Notch updates</description>
     <language>en</language>
     <item>
+      <title>1.0.0</title>
+      <pubDate>Tue, 22 Dec 2026 08:29:51 GMT</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/Yoy0z-maps/MagicNotch/releases</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<h3>Magic Notch 1.0</h3>
+<ul>
+  <li><b>Plugin Store.</b> Choose Plugin Store… from the menu bar icon to browse plugins with descriptions and screenshots, and install them without an app update.</li>
+  <li><b>New plugins:</b> Window Snap, Menu Bar Tidy, Capture (screenshots, editing, recording) and Compress (Windows-friendly zips, no more garbled names).</li>
+  <li><b>Magic is now a plugin.</b> If you used it, it installs itself and keeps your settings.</li>
+  <li><b>Hands-on welcome</b> on first launch, and a fix for Spotify album artwork.</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Yoy0z-maps/MagicNotch/releases/download/v1.0.0/MagicNotch-1.0.0.dmg" length="5801018" type="application/octet-stream"
+                 sparkle:edSignature="5P7qKOVmgR6N55z7MK49inZvDEoAAqgjnqipUfeOvFd4krq7gYtaUh3wo0p1ghUWCIlY6l4G5hRE/WwRTnPQAQ=="/>
+    </item>
+    <item>
       <title>0.3.0</title>
       <pubDate>Tue, 22 Dec 2026 05:58:38 GMT</pubDate>
       <sparkle:version>3</sparkle:version>

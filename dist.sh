@@ -56,7 +56,10 @@ notarize() {   # $1: 제출할 파일 (zip 또는 dmg)
 }
 
 echo "▶ 버전 $VERSION, 서명 $SIGN_IDENTITY"
-rm -rf "$DIST_DIR"
+# 앱 결과물만 지운다. dist/plugins/(플러그인 릴리스, 일부만 다시 올릴 때 목록 항목을 이어 씀)는 그대로 둔다.
+rm -rf "$DIST_DIR/app"
+rm -f "$DIST_DIR"/MagicNotch*.dmg "$DIST_DIR/SHA256SUMS.txt" "$DIST_DIR/appcast.xml" "$DIST_DIR/app-for-notary.zip"
+mkdir -p "$DIST_DIR"
 SIGN_IDENTITY="$SIGN_IDENTITY" SIGN_TIMESTAMP=1 BUNDLE_DIR="$DIST_DIR/app" ./build.sh
 
 echo "▶ 서명 확인"
@@ -73,7 +76,7 @@ fi
 
 echo "▶ DMG 만들기"
 # 꾸민 DMG 창(배경·아이콘 위치·숨은 확장자)은 dmgbuild가 .DS_Store를 직접 써서 만든다 (Finder 자동화 불필요).
-# 버전을 고정한 dmgbuild를 .build/dmgbuild-venv에 한 번 설치해 쓴다 (dist/는 매번 지우므로 밖에 둔다).
+# 버전을 고정한 dmgbuild를 .build/dmgbuild-venv에 한 번 설치해 쓴다 (dist/ 밖에 둔다).
 VENV="$SCRIPT_DIR/.build/dmgbuild-venv"
 if ! "$VENV/bin/dmgbuild" --version >/dev/null 2>&1; then
     echo "▶ dmgbuild 설치 (처음 한 번)"
