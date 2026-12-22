@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>MMNotch</string>
+    <string>Magic Notch</string>
     <key>CFBundleDisplayName</key>
-    <string>MMNotch</string>
+    <string>Magic Notch</string>
     <key>CFBundleIdentifier</key>
-    <string>app.mmnotch.MMNotch</string>
+    <string>app.magicnotch.MagicNotch</string>
     <key>CFBundleExecutable</key>
-    <string>MMNotch</string>
+    <string>MagicNotch</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -32,7 +32,7 @@
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>MMNotch</string>
+    <string>Magic Notch</string>
     <!-- 권한 안내 문구 -->
     <key>NSAppleEventsUsageDescription</key>
     <string>Music·Spotify의 앨범 아트와 재생 제어, 앱 창 배치에 사용합니다.</string>

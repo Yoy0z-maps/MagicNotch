@@ -1,6 +1,6 @@
 #!/bin/bash
-# MMNotch.app 만들기
-#   ./build.sh            릴리스 빌드 → build/MMNotch.app
+# Magic Notch.app 만들기
+#   ./build.sh            릴리스 빌드 → build/Magic Notch.app
 #   ./build.sh debug      디버그 빌드
 #   ./build.sh run        릴리스 빌드 후 실행 (실행 중이면 재시작)
 #
@@ -12,7 +12,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-APP_NAME="MMNotch"
+APP_NAME="Magic Notch"      # 화면에 보이는 앱 이름 (.app 번들 이름)
+EXECUTABLE="MagicNotch"     # SwiftPM 실행 파일·프로세스 이름
 CONFIG="release"
 RUN_AFTER=0
 case "${1:-}" in
@@ -29,7 +30,7 @@ BIN_DIR="$(swift build -c "$CONFIG" --show-bin-path)"
 echo "▶ 앱 번들 만들기"
 rm -rf "$BUNDLE"
 mkdir -p "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources"
-cp "$BIN_DIR/$APP_NAME" "$BUNDLE/Contents/MacOS/$APP_NAME"
+cp "$BIN_DIR/$EXECUTABLE" "$BUNDLE/Contents/MacOS/$EXECUTABLE"
 cp Resources/Info.plist "$BUNDLE/Contents/Info.plist"
 
 if [ -z "${SIGN_IDENTITY:-}" ]; then
@@ -37,15 +38,15 @@ if [ -z "${SIGN_IDENTITY:-}" ]; then
 fi
 if [ -n "$SIGN_IDENTITY" ]; then
     echo "▶ 서명: $SIGN_IDENTITY"
-    codesign --force --options runtime --timestamp=none --entitlements "$SCRIPT_DIR/Resources/MMNotch.entitlements" --sign "$SIGN_IDENTITY" "$BUNDLE"
+    codesign --force --options runtime --timestamp=none --entitlements "$SCRIPT_DIR/Resources/MagicNotch.entitlements" --sign "$SIGN_IDENTITY" "$BUNDLE"
 else
     echo "▶ 서명: ad-hoc (다시 빌드할 때마다 권한을 다시 허용해야 할 수 있음)"
-    codesign --force --entitlements "$SCRIPT_DIR/Resources/MMNotch.entitlements" --sign - "$BUNDLE"
+    codesign --force --entitlements "$SCRIPT_DIR/Resources/MagicNotch.entitlements" --sign - "$BUNDLE"
 fi
 
 echo "✅ $BUNDLE"
 
 if [ "$RUN_AFTER" = 1 ]; then
-    pkill -x "$APP_NAME" 2>/dev/null && sleep 0.5 || true
+    pkill -x "$EXECUTABLE" 2>/dev/null && sleep 0.5 || true
     open "$BUNDLE"
 fi

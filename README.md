@@ -1,11 +1,11 @@
-# MMNotch
+# Magic Notch
 
 맥북 노치를 작업 공간으로 쓰는 메뉴 막대 앱입니다. macOS 26 이상, Apple Silicon.
 
 ## 빌드·실행
 
 ```bash
-./build.sh          # 릴리스 빌드 → build/MMNotch.app
+./build.sh          # 릴리스 빌드 → "build/Magic Notch.app"
 ./build.sh run      # 빌드 후 (재)실행
 ./build.sh debug    # 디버그 빌드
 swift test          # 코어 로직 테스트
@@ -18,7 +18,7 @@ Xcode에서 작업하려면 `Package.swift`를 엽니다.
 ### UI 스냅샷 (디버그 빌드 전용)
 
 ```bash
-swift build && .build/debug/MMNotch --snapshot /tmp/mmnotch-shots
+swift build && .build/debug/MagicNotch --snapshot /tmp/magicnotch-shots
 ```
 
 노치의 각 상태(접힘, 피크, 홈, 클립보드, 검색, 태그 편집, 트레이, 아일랜드)를 샘플 데이터로 그려 PNG로 저장합니다. 화면 녹화 권한이 필요 없고, 실제 키체인과 데이터 폴더는 건드리지 않습니다. 유리 효과는 이 방식으로는 그려지지 않습니다.
@@ -59,13 +59,13 @@ swift build && .build/debug/MMNotch --snapshot /tmp/mmnotch-shots
 
 ```
 Sources/
-  MMNotchCore/            UI와 무관한 로직 (테스트 대상)
+  MagicNotchCore/            UI와 무관한 로직 (테스트 대상)
     ClipboardItem.swift       항목·페이로드 모델
     Encryption.swift          AES-256-GCM, 키체인 키 보관
     ClipboardRepository.swift 암호화 파일 저장소
     ClipboardHistory.swift    중복 합치기, 개수 제한, 검색
     CaptureFilter.swift       건너뛰기 규칙, 비밀 문자열 탐지
-  MMNotch/
+  MagicNotch/
     App/        진입점, AppDelegate(메뉴 막대·단축키), 스냅샷 도구
     Notch/      NotchPanel, 디스플레이별 컨트롤러, 상태 모델, SwiftUI 화면
     Clipboard/  감시 서비스, NSPasteboard 읽기/쓰기, OCR, 클립보드 탭
@@ -89,7 +89,7 @@ Sources/
 
 ### 클립보드 저장
 
-`~/Library/Application Support/MMNotch/` 아래에 저장합니다.
+`~/Library/Application Support/MagicNotch/` 아래에 저장합니다.
 
 | 파일 | 내용 | 암호화 |
 |---|---|---|
@@ -103,6 +103,15 @@ Sources/
 - 파일 형식은 `"MMN1"` 헤더 + AES-GCM(nonce + 암호문 + 태그)입니다. 연관 데이터에 파일 용도를 넣어 두었기 때문에 파일끼리 바꿔 끼우면 열리지 않습니다.
 - 256비트 키는 키체인에 보관합니다. 먼저 Data Protection 키체인(`AfterFirstUnlockThisDeviceOnly`)을 시도하고, 그 권한이 없는 개발 빌드는 로그인 키체인에 저장합니다.
 - 현재 키로 열 수 없는 기록(다른 Mac에서 옮겨 온 경우 등)은 지우지 않습니다. `locked-<시각>/` 폴더로 옮기고 새로 시작합니다.
+
+### 이름 변경 (MMNotch → Magic Notch)
+
+처음 실행할 때 예전 이름으로 저장된 것을 옮깁니다.
+
+- 설정: `app.mmnotch.MMNotch` → `app.magicnotch.MagicNotch` (없는 값만 복사)
+- 데이터 폴더: `Application Support/MMNotch` → `Application Support/MagicNotch`
+- 암호화 키: 키체인 `app.mmnotch.clipboard` → `app.magicnotch.clipboard`. 다른 번들 ID가 만든 항목이라 macOS가 한 번 접근 허용을 묻습니다. 거부하면 기록을 덮어쓰지 않고 다음 실행 때 다시 묻습니다.
+- 파일 형식 표식 `"MMN1"`은 이미 저장된 기록을 읽기 위해 그대로 둡니다.
 - 감지는 0.5초 주기로 `changeCount`를 확인합니다. 앱이 바뀌는 순간에는 한 번 더 확인해서 복사한 앱을 정확히 기록합니다.
 
 ## 권한

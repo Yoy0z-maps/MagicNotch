@@ -24,7 +24,7 @@
 
 ## 매직 (MacMagic 합침) ✅
 
-`~/Development/MacMagic`(mac-magic 스크립트의 Swift 판) 코드를 `Sources/MMNotch/Magic/`으로 옮겼습니다. 기존 MacMagic 설정(`com.macmagic.macos`)을 처음 실행할 때 가져옵니다. 기능은 기본으로 꺼져 있고 설정에서 켭니다. MacMagic은 더 이상 별도 앱으로 쓰지 않습니다.
+`~/Development/MacMagic`(mac-magic 스크립트의 Swift 판) 코드를 `Sources/MagicNotch/Magic/`으로 옮겼습니다. 기존 MacMagic 설정(`com.macmagic.macos`)을 처음 실행할 때 가져옵니다. 기능은 기본으로 꺼져 있고 설정에서 켭니다. MacMagic은 더 이상 별도 앱으로 쓰지 않습니다.
 
 옮기면서 고친 것: 마이크를 못 쓰는 상태에서 박수 감지를 껐다 켜면 오디오 탭이 두 번 걸려 앱이 죽던 문제, 앱을 켜자마자 블루투스 권한을 묻던 문제(근접 감지를 켤 때로 미룸), 블루투스 광고 패킷마다 타이머를 새로 만들고 기기 목록을 정렬하던 부담, 설정에서 박수 감지를 켜고 꺼도 바로 반영되지 않던 문제.
 
