@@ -30,6 +30,9 @@ final class FileTrayStore {
     }
 
     func add(_ urls: [URL]) {
+        if urls.contains(where: \.isFileURL) {
+            NotificationCenter.default.post(name: .magicNotchDidDropToTray, object: nil)
+        }
         let existing = Set(items.map(\.url.standardizedFileURL))
         let new = urls
             .filter(\.isFileURL)

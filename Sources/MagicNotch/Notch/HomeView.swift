@@ -103,7 +103,10 @@ private struct RecentClipboard: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.5))
                 Spacer()
-                Button("모두 보기") { model.tab = .clipboard }
+                Button("모두 보기") {
+                    model.tab = .clipboard
+                    NotchEvents.didShow(.clipboard)
+                }
                     .buttonStyle(.plain)
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Color.accentColor)

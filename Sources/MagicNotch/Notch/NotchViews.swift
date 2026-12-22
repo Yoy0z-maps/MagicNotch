@@ -235,6 +235,7 @@ struct NotchHeaderBar: View {
                 ForEach(NotchTab.allCases) { tab in
                     TabButton(tab: tab, isSelected: model.tab == tab) {
                         model.tab = tab
+                        NotchEvents.didShow(tab)
                     }
                 }
             }
