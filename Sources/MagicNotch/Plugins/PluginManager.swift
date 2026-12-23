@@ -450,10 +450,9 @@ final class PluginManager {
                 throw InstallError.download(http.statusCode)
             }
             let decoded = try JSONDecoder().decode(PluginCatalog.self, from: data)
-            catalog = decoded.plugins.filter {
-                $0.isCompatible(appVersion: host.appVersion, apiVersion: MagicNotchKit.apiVersion)
-                    && !Self.isRetired($0.id, appVersion: host.appVersion)
-            }
+            // 예전 앱용 옛 버전이 함께 있을 수 있어서, 플러그인마다 이 앱에 맞는 가장 새 버전만 고른다
+            catalog = decoded.compatibleEntries(appVersion: host.appVersion, apiVersion: MagicNotchKit.apiVersion)
+                .filter { !Self.isRetired($0.id, appVersion: host.appVersion) }
             catalogState = .loaded
             defaults.set(Date(), forKey: Self.lastCatalogCheckKey)
         } catch {

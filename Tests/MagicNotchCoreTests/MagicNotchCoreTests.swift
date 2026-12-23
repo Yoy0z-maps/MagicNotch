@@ -237,6 +237,32 @@ private func tempDirectory() -> URL {
         }
     }
 
+    @Test func picksNewestCompatibleVersion() throws {
+        let key = Curve25519.Signing.PrivateKey()
+        func make(_ id: String, _ version: String, _ build: Int, min: String, api: Int = 1) throws -> PluginCatalog.Entry {
+            var e = try entry(data: Data([1]), key: key)
+            e.id = id; e.version = version; e.build = build; e.minimumAppVersion = min; e.apiVersion = api
+            return e
+        }
+        let catalog = PluginCatalog(plugins: [
+            try make("capture", "1.0.1", 2, min: "1.0.0"),
+            try make("memo", "1.0.0", 1, min: "1.2.0"),
+            try make("capture", "1.1.0", 3, min: "1.3.0"),
+            try make("memo", "1.1.0", 2, min: "1.3.0"),
+            try make("keepawake", "1.0.0", 1, min: "1.3.0"),
+            try make("future", "2.0.0", 1, min: "1.3.0", api: 2),
+        ])
+        func pick(_ app: String) -> [String] {
+            catalog.compatibleEntries(appVersion: app, apiVersion: 1).map { "\($0.id) \($0.version)" }
+        }
+        #expect(pick("1.1.0") == ["capture 1.0.1"])
+        #expect(pick("1.2.0") == ["capture 1.0.1", "memo 1.0.0"])
+        #expect(pick("1.3.0") == ["capture 1.1.0", "memo 1.1.0", "keepawake 1.0.0"])
+        // 버전이 같으면 빌드가 높은 쪽
+        let rebuilt = PluginCatalog(plugins: [try make("memo", "1.1.0", 2, min: "1.3.0"), try make("memo", "1.1.0", 5, min: "1.3.0")])
+        #expect(rebuilt.compatibleEntries(appVersion: "1.3.0", apiVersion: 1).map(\.build) == [5])
+    }
+
     @Test func catalogRoundTripsAndPicksLanguage() throws {
         let key = Curve25519.Signing.PrivateKey()
         let catalog = PluginCatalog(plugins: [try entry(data: Data([1, 2, 3]), key: key)])

@@ -9,6 +9,10 @@ import SwiftUI
 /// 플러그인을 켜지는(start) 않는다: 단축키·마이크·블루투스를 건드리지 않는다.
 @MainActor
 enum PluginCheck {
+    /// 켜서 단축키를 확인해도 되는 플러그인 → 맡기는 단축키 수
+    private static let shortcutsWhenStarted = ["compress": 1, "convert": 1, "keyclean": 1, "stopwatch": 2,
+                                               "systemmonitor": 1, "battery": 1, "keepawake": 1]
+
     static func run(directory: URL, output: URL?) -> Int32 {
         let host = SnapshotPluginHost()
         let urls = ((try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? [])
@@ -37,6 +41,19 @@ enum PluginCheck {
                 print("  ✗ 주 클래스가 MagicNotchPlugin이 아님"); failures += 1; continue
             }
             let plugin = type.init(host: host)
+            // 켜도 실제 데이터·화면·시스템 설정을 건드리지 않는 플러그인만 잠깐 켜서, 단축키를 앱에 맡기는지 본다
+            // (캡처는 실제 앱과 같은 임시 폴더를 비우고, 메뉴 막대 정리는 메뉴 막대에 아이콘을 넣고, 메모는 실제 메모를 읽고, 작업 공간은 박수 감지로 마이크를 켜서 켜지 않는다)
+            if let expected = shortcutsWhenStarted[info.id] {
+                plugin.start()
+                let ids = host.shortcuts.keys.filter { $0.hasPrefix(info.id + ".") }.sorted()
+                plugin.stop()
+                let left = host.shortcuts.keys.filter { $0.hasPrefix(info.id + ".") }
+                if ids.count == expected && left.isEmpty {
+                    print("  ✓ 켜면 단축키 \(ids.count)개를 앱에 맡기고, 끄면 내림: \(ids.joined(separator: ", "))")
+                } else {
+                    print("  ✗ 단축키: 켰을 때 \(ids) (기대 \(expected)개), 끈 뒤 남음 \(left.sorted())"); failures += 1
+                }
+            }
             let panes = plugin.settingsPanes
             print("  ✓ 불러옴 · 설정 화면 \(panes.map { "\($0.id)(\($0.title))" }.joined(separator: ", "))")
             print("  메뉴 \(plugin.menuItems().map { item in item.title + (item.submenu.map { " [\($0.items.filter { !$0.isSeparatorItem }.count)]" } ?? "") })")
@@ -77,16 +94,20 @@ enum PluginCheck {
         await manager.refreshCatalog()
         print("목록: \(manager.catalogState) · \(manager.catalog.map { "\($0.id) \($0.version)" })")
         var failures = manager.catalog.isEmpty ? 1 : 0
-        // 앱 버전이 낮으면 그 버전에서 못 쓰는 플러그인(예: 1.2.0이 필요한 메모)은 목록에 보이지 않아야 한다
-        let newer = manager.catalog.filter { !AppVersion.isVersion("1.1.0", atLeast: $0.minimumAppVersion) }.map(\.id)
+        // 앱 버전이 낮으면 그 버전에서 못 쓰는 버전(예: 1.3.0이 필요한 캡처 1.1.0)은 목록에 보이지 않아야 한다.
+        // 목록에 예전 앱용 옛 버전이 함께 있으면 그 버전이 보인다.
+        let newer = manager.catalog.filter { !AppVersion.isVersion("1.1.0", atLeast: $0.minimumAppVersion) }
         if !newer.isEmpty {
             let oldFolder = folder.appending(path: "old-app")
             let old = PluginManager(host: SnapshotPluginHost(appVersion: "1.1.0"), directory: oldFolder, defaults: defaults)
             old.startsPlugins = false
             await old.refreshCatalog()
-            let hidden = newer.allSatisfy { id in !old.catalog.contains { $0.id == id } }
-            print(hidden ? "  ✓ 1.1.0 앱에는 보이지 않음: \(newer)" : "  ✗ 1.1.0 앱에 보임: \(old.catalog.map(\.id))")
-            if !hidden { failures += 1 }
+            let ok = old.catalog.allSatisfy { AppVersion.isVersion("1.1.0", atLeast: $0.minimumAppVersion) }
+                && Set(old.catalog.map(\.id)).count == old.catalog.count
+                && newer.allSatisfy { entry in !old.catalog.contains { $0.id == entry.id && $0.version == entry.version } }
+            print(ok ? "  ✓ 1.1.0 앱 목록: \(old.catalog.map { "\($0.id) \($0.version)" }) (새 버전 \(newer.count)개는 숨김)"
+                     : "  ✗ 1.1.0 앱 목록: \(old.catalog.map { "\($0.id) \($0.version) (앱 \($0.minimumAppVersion)+)" })")
+            if !ok { failures += 1 }
         }
         // 권한 안내는 사용자가 직접 설치할 때만 (아래 설치는 자동 설치처럼 조용히 해야 한다)
         var announced: [String] = []

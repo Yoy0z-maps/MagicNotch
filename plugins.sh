@@ -96,6 +96,7 @@ release|dev-catalog)
     PROFILE="${NOTARY_PROFILE:-MagicNotch}"
     ENTRIES="$OUT/entries"
     mkdir -p "$ENTRIES"
+    NEW_FILES=()
     for BUNDLE in "${BUILT[@]}"; do
         ID="$(basename "$BUNDLE" .mnplugin)"
         VERSION="$($PLIST -c 'Print :CFBundleShortVersionString' "$BUNDLE/Contents/Info.plist")"
@@ -170,21 +171,58 @@ json.dump({
 }, open(out, "w"), ensure_ascii=False, indent=2)
 PY
         echo "  $(basename "$ZIP") · $LENGTH bytes"
+        NEW_FILES+=("$ZIP")
+        for JPG in "$OUT/$ID"-*.jpg; do [ -f "$JPG" ] && NEW_FILES+=("$JPG"); done
     done
-    # 목록: 이번에 만든 것 + 예전에 만든 것(entries/에 남아 있는 것), 이름순
-    python3 -I - "$ENTRIES" "$OUT/catalog.json" <<'PY'
+    # 릴리스: 지금 올라가 있는 목록도 받아, 예전 앱이 아직 쓰는 옛 버전 항목을 함께 남긴다
+    LIVE="$OUT/live-catalog.json"
+    rm -f "$LIVE"
+    if [ "$MODE" = "release" ] && [ -z "${NO_LIVE_CATALOG:-}" ]; then
+        if curl -fsSL "$REPO_URL/releases/download/$PLUGIN_TAG/catalog.json" -o "$LIVE"; then
+            echo "  지금 올라가 있는 catalog.json을 받아 옛 버전 항목을 합칩니다"
+        else
+            echo "❌ 지금 올라가 있는 catalog.json을 받지 못했습니다 (처음 올리는 거라면 NO_LIVE_CATALOG=1)" >&2
+            exit 1
+        fi
+    fi
+    # 목록: 이번에 만든 것 + 예전에 만든 것(entries/에 남아 있는 것) + 예전 앱용 옛 버전, 이름순
+    python3 -I - "$ENTRIES" "$OUT/catalog.json" "$LIVE" <<'PY'
 import json, sys
 from pathlib import Path
 entries = [json.loads(p.read_text()) for p in sorted(Path(sys.argv[1]).glob("*.json"))]
+
+def ver(text):
+    return tuple(int("".join(c for c in part if c.isdigit()) or 0) for part in text.split("."))
+
+def key(e):
+    return (ver(e["version"]), e["build"])
+
+# 앱 1.0~1.2는 자기가 쓸 수 있는 항목만 고른다. 새 버전이 더 높은 앱 버전을 요구하면,
+# 예전 앱을 위해 옛 버전 항목을 남긴다 (zip은 릴리스에 그대로 있다).
+# 다른 항목이 버전도 같거나 높고 요구하는 앱 버전도 같거나 낮으면 그 항목은 필요 없다.
+live = Path(sys.argv[3])
+if live.exists() and live.stat().st_size:
+    kept = 0
+    for old in json.loads(live.read_text())["plugins"]:
+        same = [e for e in entries if e["id"] == old["id"]]
+        if any(key(e) == key(old) for e in same):
+            continue
+        if any(key(e) >= key(old) and ver(e["minimumAppVersion"]) <= ver(old["minimumAppVersion"])
+               and e["apiVersion"] == old["apiVersion"] for e in same):
+            continue
+        entries.append(old)
+        kept += 1
+        print(f"  예전 앱용으로 남김: {old['id']} {old['version']} (앱 {old['minimumAppVersion']}+)")
 # magic은 앱 1.0~1.2용 (1.3부터는 eventsounds·workspace·proximity로 나뉘었고 앱이 목록에서 숨긴다)
 order = ["windowsnap", "menubartidy", "capture", "compress", "memo", "keepawake", "stopwatch", "systemmonitor", "battery", "convert", "keyclean", "workspace", "proximity", "eventsounds", "magic"]
-entries.sort(key=lambda e: (order.index(e["id"]) if e["id"] in order else 99, e["id"]))
+entries.sort(key=lambda e: (order.index(e["id"]) if e["id"] in order else 99, e["id"], ver(e["version"])))
 Path(sys.argv[2]).write_text(json.dumps({"formatVersion": 1, "plugins": entries}, ensure_ascii=False, indent=2) + "\n")
 print(f"  catalog.json: {len(entries)}개")
 PY
     echo "✅ $OUT/catalog.json"
     if [ "$MODE" = "release" ]; then
-        echo "   올리기: gh release upload $PLUGIN_TAG $OUT/*.zip $OUT/*.jpg $OUT/catalog.json --clobber"
+        # 이번에 만든 파일만 올린다. 예전 zip을 다시 올리면 목록에 남긴 옛 항목의 해시와 달라질 수 있다.
+        echo "   올리기: gh release upload $PLUGIN_TAG ${NEW_FILES[*]} $OUT/catalog.json --clobber"
         echo "   (처음이면: gh release create $PLUGIN_TAG --prerelease --latest=false --title \"Magic Notch Plugins\" --notes …)"
     fi
     ;;

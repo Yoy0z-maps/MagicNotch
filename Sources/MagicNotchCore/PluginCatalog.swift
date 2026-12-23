@@ -11,6 +11,22 @@ public struct PluginCatalog: Codable, Equatable, Sendable {
         self.plugins = plugins
     }
 
+    /// 이 앱에서 쓸 수 있는 항목만, 플러그인마다 가장 새 버전 하나씩 (목록 순서 유지).
+    /// 목록에는 예전 앱을 위한 옛 버전이 새 버전과 함께 들어 있을 수 있다.
+    public func compatibleEntries(appVersion: String, apiVersion: Int) -> [Entry] {
+        var best: [String: Entry] = [:]
+        var order: [String] = []
+        for entry in plugins where entry.isCompatible(appVersion: appVersion, apiVersion: apiVersion) {
+            if let current = best[entry.id] {
+                if entry.isNewer(than: current) { best[entry.id] = entry }
+            } else {
+                best[entry.id] = entry
+                order.append(entry.id)
+            }
+        }
+        return order.compactMap { best[$0] }
+    }
+
     public struct Entry: Codable, Equatable, Identifiable, Sendable {
         /// 플러그인 ID (Info.plist의 MNPluginID)
         public var id: String
@@ -122,6 +138,14 @@ public struct PluginCatalog: Codable, Equatable, Sendable {
         /// 이 앱 버전·API에서 쓸 수 있는지
         public func isCompatible(appVersion: String, apiVersion: Int) -> Bool {
             self.apiVersion == apiVersion && AppVersion.isVersion(appVersion, atLeast: minimumAppVersion)
+        }
+
+        /// 버전(같으면 빌드)이 더 높은지
+        public func isNewer(than other: Entry) -> Bool {
+            if version != other.version {
+                return AppVersion.isVersion(version, atLeast: other.version)
+            }
+            return build > other.build
         }
 
         /// 선호 언어 순서대로 고른다. "zh-Hant-TW" → "zh-Hant" → "zh" 순으로 줄여 가며 찾고, 없으면 영어.
