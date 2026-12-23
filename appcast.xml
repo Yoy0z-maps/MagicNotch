@@ -7,6 +7,96 @@
     <description>Magic Notch updates</description>
     <language>en</language>
     <item>
+      <title>1.2.0</title>
+      <pubDate>Wed, 23 Dec 2026 00:35:36 GMT</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/Yoy0z-maps/MagicNotch/releases</sparkle:fullReleaseNotesLink>
+      <description xml:lang="en"><![CDATA[<h3>Magic Notch 1.2</h3>
+<ul>
+  <li><b>Memo plugin.</b> Jot down short notes right in the notch: click the memo button next to the pin, or press ⌃⌥N anywhere. Install it from the Plugin Store.</li>
+  <li><b>Permission help for plugins.</b> When a plugin you install needs Accessibility or Screen Recording, Magic Notch asks right away and opens the right page in System Settings.</li>
+  <li><b>Album artwork stays put.</b> Spotify and browser artwork no longer flashes and then turns back into the app logo when the track changes.</li>
+  <li><b>Small shows tab icons only,</b> which leaves more room in the notch.</li>
+  <li><b>Capture 1.0.1 (plugin):</b> the Highlighter follows your pointer instead of drawing a box. Update it from the Plugin Store.</li>
+</ul>]]></description>
+      <description xml:lang="de"><![CDATA[<h3>Magic Notch 1.2</h3>
+<ul>
+  <li><b>Notizen-Plug-in.</b> Schreib kurze Notizen direkt in der Notch: Klick auf die Notiz-Taste neben der Stecknadel oder drück überall ⌃⌥N. Installiere es im Plug-in-Store.</li>
+  <li><b>Hilfe bei Plug-in-Berechtigungen.</b> Braucht ein installiertes Plug-in Bedienungshilfen oder Bildschirmaufnahme, fragt Magic Notch sofort und öffnet die passende Seite in den Systemeinstellungen.</li>
+  <li><b>Albumcover bleiben stehen.</b> Beim Titelwechsel blitzt das Cover von Spotify oder aus dem Browser nicht mehr kurz auf, um dann wieder zum App-Logo zu werden.</li>
+  <li><b>In Small zeigen die Tabs nur ihr Symbol,</b> so bleibt mehr Platz in der Notch.</li>
+  <li><b>Aufnahme 1.0.1 (Plug-in):</b> Der Textmarker folgt deinem Zeiger, statt ein Rechteck zu zeichnen. Aktualisiere es im Plug-in-Store.</li>
+</ul>]]></description>
+      <description xml:lang="es"><![CDATA[<h3>Magic Notch 1.2</h3>
+<ul>
+  <li><b>Plugin Notas.</b> Apunta notas breves directamente en el notch: haz clic en el botón de notas junto al alfiler o pulsa ⌃⌥N desde cualquier lugar. Instálalo desde la Tienda de plugins.</li>
+  <li><b>Ayuda con los permisos de los plugins.</b> Si un plugin que instalas necesita Accesibilidad o Grabación de pantalla, Magic Notch lo pide al momento y abre la sección correcta de Ajustes del Sistema.</li>
+  <li><b>La carátula ya no desaparece.</b> Al cambiar de canción, la carátula de Spotify o del navegador ya no aparece un instante para volver luego al logo de la app.</li>
+  <li><b>En Small las pestañas solo muestran el icono,</b> lo que deja más espacio en el notch.</li>
+  <li><b>Captura 1.0.1 (plugin):</b> el Resaltador sigue el puntero en lugar de dibujar un rectángulo. Actualízalo desde la Tienda de plugins.</li>
+</ul>]]></description>
+      <description xml:lang="fr"><![CDATA[<h3>Magic Notch 1.2</h3>
+<ul>
+  <li><b>Plug-in Mémo.</b> Notez de courts mémos directement dans l’encoche : cliquez sur le bouton Mémo à côté de l’épingle, ou appuyez sur ⌃⌥N n’importe où. Installez-le depuis la Boutique de plug-ins.</li>
+  <li><b>Aide pour les autorisations des plug-ins.</b> Si un plug-in installé a besoin de l’Accessibilité ou de l’Enregistrement de l’écran, Magic Notch le demande aussitôt et ouvre la bonne page des Réglages Système.</li>
+  <li><b>La pochette reste affichée.</b> Quand le morceau change, la pochette de Spotify ou du navigateur ne s’affiche plus brièvement avant de redevenir le logo de l’app.</li>
+  <li><b>En Small, les onglets n’affichent que leur icône,</b> ce qui laisse plus de place dans l’encoche.</li>
+  <li><b>Capture 1.0.1 (plug-in) :</b> le Surligneur suit votre pointeur au lieu de tracer un rectangle. Mettez-le à jour depuis la Boutique de plug-ins.</li>
+</ul>]]></description>
+      <description xml:lang="ja"><![CDATA[<h3>Magic Notch 1.2</h3>
+<ul>
+  <li><b>メモプラグイン：</b> ノッチの中で短いメモをすぐに書けます。ピンの隣のメモボタンを押すか、どこからでも ⌃⌥N を押してください。プラグインストアからインストールできます。</li>
+  <li><b>プラグインの権限案内：</b> インストールしたプラグインにアクセシビリティや画面収録の権限が必要なときは、すぐに確認し、システム設定の該当ページを開きます。</li>
+  <li><b>アルバムアートが消えない：</b> 曲が変わったとき、Spotify やブラウザのアルバムアートが一瞬表示されてからアプリのロゴに戻ってしまう問題を修正しました。</li>
+  <li><b>Small ではタブをアイコンだけで</b> 表示し、ノッチを広く使えるようにしました。</li>
+  <li><b>キャプチャ 1.0.1（プラグイン）：</b> 蛍光ペンが四角形ではなく、ポインタの動きに沿って描けるようになりました。プラグインストアからアップデートしてください。</li>
+</ul>]]></description>
+      <description xml:lang="ko"><![CDATA[<h3>Magic Notch 1.2</h3>
+<ul>
+  <li><b>메모 플러그인:</b> 노치에서 바로 짧은 메모를 적습니다. 핀 옆의 메모 버튼을 누르거나 어디서든 ⌃⌥N을 누르세요. 플러그인 스토어에서 설치할 수 있습니다.</li>
+  <li><b>플러그인 권한 안내:</b> 설치한 플러그인에 손쉬운 사용이나 화면 기록 권한이 필요하면 바로 묻고, 시스템 설정의 해당 화면을 열어 줍니다.</li>
+  <li><b>앨범 아트 유지:</b> 곡이 바뀔 때 Spotify·브라우저의 앨범 아트가 잠깐 보였다가 앱 로고로 돌아가던 문제를 고쳤습니다.</li>
+  <li><b>Small 크기는 탭을 아이콘으로만</b> 보여 줘서 노치가 더 넓어졌습니다.</li>
+  <li><b>캡처 1.0.1 (플러그인):</b> 형광펜이 사각형 대신 마우스가 지나간 길을 따라 그려집니다. 플러그인 스토어에서 업데이트하세요.</li>
+</ul>]]></description>
+      <description xml:lang="pt-BR"><![CDATA[<h3>Magic Notch 1.2</h3>
+<ul>
+  <li><b>Plugin Notas.</b> Anote lembretes curtos direto no notch: clique no botão de notas ao lado do alfinete ou pressione ⌃⌥N em qualquer lugar. Instale pela Loja de plugins.</li>
+  <li><b>Ajuda com permissões dos plugins.</b> Se um plugin instalado precisar de Acessibilidade ou Gravação de tela, o Magic Notch pede na hora e abre a página certa dos Ajustes do Sistema.</li>
+  <li><b>A capa do álbum não some mais.</b> Ao trocar de música, a capa do Spotify ou do navegador não aparece mais por um instante para depois voltar ao logo do app.</li>
+  <li><b>No Small, as abas mostram só o ícone,</b> deixando mais espaço no notch.</li>
+  <li><b>Captura 1.0.1 (plugin):</b> o Marca-texto segue o ponteiro em vez de desenhar um retângulo. Atualize pela Loja de plugins.</li>
+</ul>]]></description>
+      <description xml:lang="ru"><![CDATA[<h3>Magic Notch 1.2</h3>
+<ul>
+  <li><b>Плагин «Заметки».</b> Записывайте короткие заметки прямо в «чёлке»: нажмите кнопку заметок рядом с булавкой или ⌃⌥N в любом месте. Установите его из Магазина плагинов.</li>
+  <li><b>Помощь с разрешениями плагинов.</b> Если установленному плагину нужен Универсальный доступ или Запись экрана, Magic Notch сразу спросит и откроет нужный раздел Системных настроек.</li>
+  <li><b>Обложка альбома больше не пропадает.</b> При смене трека обложка из Spotify или браузера больше не мелькает, чтобы снова смениться логотипом приложения.</li>
+  <li><b>В Small вкладки показывают только значок,</b> поэтому в «чёлке» больше места.</li>
+  <li><b>«Снимки» 1.0.1 (плагин):</b> Маркер рисует по следу указателя, а не прямоугольник. Обновите плагин в Магазине плагинов.</li>
+</ul>]]></description>
+      <description xml:lang="zh-Hans"><![CDATA[<h3>Magic Notch 1.2</h3>
+<ul>
+  <li><b>备忘录插件：</b> 直接在刘海里记下简短的备忘。点按图钉旁边的备忘录按钮，或在任何地方按 ⌃⌥N。可在插件商店中安装。</li>
+  <li><b>插件权限引导：</b> 安装的插件需要辅助功能或屏幕录制权限时，会立即询问，并打开系统设置中的相应页面。</li>
+  <li><b>专辑封面不再消失：</b> 修复了切歌时 Spotify 和浏览器的专辑封面闪现后又变回应用图标的问题。</li>
+  <li><b>Small 尺寸只显示标签图标，</b> 让刘海有更多空间。</li>
+  <li><b>截图 1.0.1（插件）：</b> 荧光笔现在会沿着指针的轨迹绘制，而不是画出矩形。请在插件商店中更新。</li>
+</ul>]]></description>
+      <description xml:lang="zh-Hant"><![CDATA[<h3>Magic Notch 1.2</h3>
+<ul>
+  <li><b>備忘錄外掛：</b> 直接在瀏海裡記下簡短的備忘。按一下圖釘旁的備忘錄按鈕，或在任何地方按 ⌃⌥N。可在外掛商店中安裝。</li>
+  <li><b>外掛權限引導：</b> 安裝的外掛需要輔助使用或螢幕錄影權限時，會立即詢問，並打開系統設定中的對應頁面。</li>
+  <li><b>專輯封面不再消失：</b> 修正了換歌時 Spotify 與瀏覽器的專輯封面閃現後又變回 App 圖示的問題。</li>
+  <li><b>Small 尺寸只顯示分頁圖示，</b> 讓瀏海有更多空間。</li>
+  <li><b>擷取 1.0.1（外掛）：</b> 螢光筆現在會沿著指標的軌跡繪製，而不是畫出矩形。請在外掛商店中更新。</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Yoy0z-maps/MagicNotch/releases/download/v1.2.0/MagicNotch-1.2.0.dmg" length="5876302" type="application/octet-stream"
+                 sparkle:edSignature="H1RoZF1YGVgXzIWPYalZSlQJnB0mp0iuWY/YvGnxF9SVl+i+tZdDl/Ui4WWBJTT0FodsQTzyrT7s5Ij8urY8CQ=="/>
+    </item>
+    <item>
       <title>1.1.0</title>
       <pubDate>Tue, 22 Dec 2026 13:22:40 GMT</pubDate>
       <sparkle:version>5</sparkle:version>
