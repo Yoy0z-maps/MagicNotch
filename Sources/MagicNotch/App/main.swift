@@ -34,6 +34,11 @@ MainActor.assumeIsolated {
         Task { exit(await PluginCheck.runStore(catalog: url, output: output)) }
         RunLoop.main.run()
     }
+    // MagicNotch --media-check : 지금 재생 중 표지 처리 확인 (도우미·재생 앱은 건드리지 않음)
+    if arguments.contains("--media-check") {
+        _ = NSApplication.shared
+        exit(NowPlayingService.runSelfCheck())
+    }
     // MagicNotch --plugin-install-check <catalog.json 주소> : 앱의 플러그인 설치 과정을 임시 폴더에서 해 본다
     if let index = arguments.firstIndex(of: "--plugin-install-check"), arguments.indices.contains(index + 1),
        let url = URL(string: arguments[index + 1]) {

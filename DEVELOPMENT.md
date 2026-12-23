@@ -96,6 +96,8 @@ swift build && .build/debug/MagicNotch --snapshot /tmp/magicnotch-shots
 
 노치의 각 상태(접힘, 피크, 홈, 클립보드, 검색, 태그 편집, 트레이, 아일랜드)와 온보딩, 설정 화면을 샘플 데이터로 그려 PNG로 저장합니다. 화면 녹화 권한이 필요 없고, 실제 키체인과 데이터 폴더는 건드리지 않습니다. 유리 효과는 이 방식으로는 그려지지 않습니다.
 
+지금 재생 중 표지 처리 점검: `.build/debug/MagicNotch --media-check`. 도우미가 보내는 정보 순서(표지 → 표지가 빠진 같은 곡 정보 → 다음 곡 등)를 흉내 내서, 표지가 앱 아이콘으로 돌아가지 않는지 확인합니다. 실제 도우미나 재생 중인 앱은 건드리지 않습니다.
+
 플러그인 점검 (디버그 빌드 앱):
 
 ```bash
@@ -200,7 +202,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 
 | 영역 | 내용 |
 |---|---|
-| 지금 재생 중 | macOS 15.4부터 일반 앱은 MediaRemote(시스템 '지금 재생 중')를 읽을 수 없습니다. Apple이 서명한 `/usr/bin/perl` 안에서는 아직 읽을 수 있어서, 앱이 perl로 `Contents/Frameworks/libMagicNotchMediaRemote.dylib`(소스 `Helpers/MediaRemote/MediaRemoteBridge.m`, `build.sh`가 clang으로 빌드·서명)를 불러 도우미 프로세스로 실행합니다. 도우미는 재생 정보가 바뀔 때마다 JSON 한 줄(표지는 바뀔 때만 base64)을 보내고, 표준 입력으로 `toggle`·`next`·`previous`·`seek <초>`를 받습니다. 앱이 끝나면 표준 입력이 닫혀 함께 끝납니다 (`NowPlayingBridge`). perl이 없거나 도우미가 1분 안에 세 번 끝나면 예전 방식(Music·Spotify 알림 + AppleScript)으로 돌아갑니다. 자동화 권한은 예전 방식에서만 씁니다. |
+| 지금 재생 중 | macOS 15.4부터 일반 앱은 MediaRemote(시스템 '지금 재생 중')를 읽을 수 없습니다. Apple이 서명한 `/usr/bin/perl` 안에서는 아직 읽을 수 있어서, 앱이 perl로 `Contents/Frameworks/libMagicNotchMediaRemote.dylib`(소스 `Helpers/MediaRemote/MediaRemoteBridge.m`, `build.sh`가 clang으로 빌드·서명)를 불러 도우미 프로세스로 실행합니다. 도우미는 재생 정보가 바뀔 때마다 JSON 한 줄(표지는 바뀔 때만 base64)을 보내고, 표준 입력으로 `toggle`·`next`·`previous`·`seek <초>`·`artwork`(표지 다시 보내기)를 받습니다. Spotify·브라우저는 같은 곡인데 표지 데이터만 빠진 정보를 자주 보내므로, 도우미와 앱 모두 이때는 지금 표지를 그대로 둡니다(곡이 바뀔 때만 지움). 앱이 끝나면 표준 입력이 닫혀 함께 끝납니다 (`NowPlayingBridge`). perl이 없거나 도우미가 1분 안에 세 번 끝나면 예전 방식(Music·Spotify 알림 + AppleScript)으로 돌아갑니다. 자동화 권한은 예전 방식에서만 씁니다. |
 | 메뉴 막대 정리 1.1 | macOS 27은 메뉴 막대 아이콘을 한 창에 그려서 구분선을 늘려 밀어내는 방법(Hidden Bar 방식)이 듣지 않습니다. 27에서는 `MenuBarClientCore`(비공개)의 허용 목록(`MBAssessmentModeAssertion`)으로 '숨길 앱'의 아이콘을 숨기고, 펼칠 때 허용 목록을 풉니다(Hidden Bar(MIT) 1.11 이후 방식을 참고). 숨길 앱은 설정 목록이나, 숨길 때 손쉬운 사용으로 읽은 아이콘 위치(화살표 왼쪽)로 정합니다. macOS의 « 버튼 왼쪽(넘친 아이콘)과 노치 밑은 위치를 믿을 수 없어 건너뜁니다. 응용 프로그램 폴더 밖에서 실행하면 macOS가 이 앱의 화살표까지 숨겨서 숨기지 않습니다. 26에서는 예전처럼 구분선을 씁니다. |
 
 ### 권한

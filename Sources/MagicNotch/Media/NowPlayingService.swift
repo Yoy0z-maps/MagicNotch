@@ -102,6 +102,8 @@ final class NowPlayingService {
     @ObservationIgnored private var bridge: NowPlayingBridge?
     /// 도우미가 예기치 않게 끝난 시각들. 짧은 시간에 여러 번 끝나면 예전 방식으로 돌아간다.
     @ObservationIgnored private var bridgeExits: [Date] = []
+    /// 도우미에 표지를 다시 보내 달라고 한 표지 (같은 표지는 한 번만 묻는다)
+    @ObservationIgnored private var requestedArtworkID: String?
 
     func start() {
         started = true
@@ -268,13 +270,23 @@ final class NowPlayingService {
         if let image = update.artwork {
             artwork = NSImage(cgImage: image, size: NSSize(width: image.width, height: image.height))
             artworkTrackID = update.artworkID
-        } else if update.artworkID.isEmpty || update.artworkID != artworkTrackID {
-            // 새 곡인데 표지가 아직 없거나, 표지가 없는 곡
-            if trackChanged || update.artworkID.isEmpty {
-                artwork = nil
-                artworkTrackID = nil
-            }
+        } else if trackChanged {
+            // 새 곡인데 표지가 아직 오지 않았다. 앱 아이콘을 보이다가 표지가 오면 바꾼다.
+            artwork = nil
+            artworkTrackID = nil
+            if !update.artworkID.isEmpty { requestArtwork(update.artworkID) }
+        } else if !update.artworkID.isEmpty, update.artworkID != artworkTrackID {
+            // 도우미는 보냈다고 여기는 표지를 앱이 갖고 있지 않다 (읽기 실패 등). 한 번 다시 받는다.
+            requestArtwork(update.artworkID)
         }
+        // 같은 곡인데 이번 정보에 표지가 빠진 경우(artworkID가 비어 있음)는 지금 표지를 그대로 둔다.
+        // Spotify는 곡이 바뀐 직후 표지 없이 정보를 한 번 더 보내는데, 이때 지우면 앱 로고로 돌아가 버린다.
+    }
+
+    private func requestArtwork(_ artworkID: String) {
+        guard requestedArtworkID != artworkID else { return }
+        requestedArtworkID = artworkID
+        bridge?.send("artwork")
     }
 
     // MARK: AppleScript 조회
@@ -448,3 +460,49 @@ final class NowPlayingService {
     }
     #endif
 }
+
+#if DEBUG
+extension NowPlayingService {
+    /// MagicNotch --media-check : 도우미가 보내는 정보 순서를 흉내 내서 표지 처리를 확인한다.
+    /// 실제 도우미나 재생 중인 앱은 건드리지 않는다.
+    static func runSelfCheck() -> Int32 {
+        let service = NowPlayingService()
+        var failures = 0
+        func image() -> CGImage? {
+            let context = CGContext(data: nil, width: 4, height: 4, bitsPerComponent: 8, bytesPerRow: 0,
+                                    space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+            return context?.makeImage()
+        }
+        func send(_ title: String, artworkID: String, withImage: Bool) {
+            service.apply(NowPlayingBridge.Update(
+                bundleID: "com.spotify.client", title: title, artist: "Artist", album: "Album",
+                duration: 200, elapsed: 1, rate: 1, timestamp: Date(), isPlaying: true,
+                artworkID: artworkID, artwork: withImage ? image() : nil))
+        }
+        func expect(_ condition: Bool, _ label: String) {
+            print(condition ? "✓" : "✗", label)
+            if !condition { failures += 1 }
+        }
+
+        send("A", artworkID: "A|1", withImage: true)
+        expect(service.artwork != nil, "곡 A: 표지가 보인다")
+        send("A", artworkID: "", withImage: false)
+        expect(service.artwork != nil, "곡 A: 표지가 빠진 정보가 와도 표지를 지우지 않는다")
+        send("A", artworkID: "A|1", withImage: false)
+        expect(service.artwork != nil && service.requestedArtworkID == nil, "곡 A: 같은 표지 ID면 그대로, 다시 받지 않는다")
+        send("B", artworkID: "", withImage: false)
+        expect(service.artwork == nil, "곡 B: 표지가 오기 전에는 앱 아이콘")
+        send("B", artworkID: "B|1", withImage: true)
+        expect(service.artwork != nil, "곡 B: 표지가 오면 바로 보인다")
+        send("B", artworkID: "", withImage: false)
+        expect(service.artwork != nil, "곡 B: 다시 표지가 빠진 정보가 와도 유지")
+        send("B", artworkID: "B|2", withImage: false)
+        expect(service.artwork != nil && service.requestedArtworkID == "B|2", "곡 B: 못 받은 표지는 도우미에 다시 요청")
+        send("C", artworkID: "C|1", withImage: false)
+        expect(service.artwork == nil && service.requestedArtworkID == "C|1", "곡 C: 새 곡 표지를 못 받았으면 다시 요청")
+        print(failures == 0 ? "모두 통과" : "실패 \(failures)개")
+        return failures == 0 ? 0 : 1
+    }
+}
+#endif

@@ -7,7 +7,7 @@
 // 출력: 재생 정보가 바뀔 때마다 표준 출력에 JSON 한 줄
 //   {"bundle", "parent", "title", "artist", "album", "duration", "elapsed", "rate", "timestamp",
 //    "playing", "artworkID", "artwork"(base64, 표지가 바뀔 때만)}  재생 중인 것이 없으면 {"empty": true}
-// 입력: 표준 입력으로 한 줄 명령  play | pause | toggle | next | previous | seek <초>
+// 입력: 표준 입력으로 한 줄 명령  play | pause | toggle | next | previous | seek <초> | refresh | artwork
 // 표준 입력이 닫히면(앱이 끝나면) 함께 끝난다.
 #import <Foundation/Foundation.h>
 #include <dlfcn.h>
@@ -29,7 +29,11 @@ static MRSendCommand sendCommand;
 static MRSetElapsed setElapsed;
 
 static NSString *lastArtworkKey;
+/// 마지막으로 표지를 보낸 곡
+static NSString *lastArtworkTrackKey;
 static NSString *lastLine;
+/// 표지를 기다리며 다시 읽은 횟수 (곡마다 센다)
+static NSString *retryTrackKey;
 static int artworkRetries;
 
 static void emit(NSDictionary *object) {
@@ -52,6 +56,7 @@ static void publish(NSDictionary *info, NSString *bundle, NSString *parent, BOOL
     NSString *title = value(info, @"Title");
     if (title.length == 0) {
         lastArtworkKey = nil;
+        lastArtworkTrackKey = nil;
         emit(@{@"empty": @YES});
         return;
     }
@@ -74,19 +79,27 @@ static void publish(NSDictionary *info, NSString *bundle, NSString *parent, BOOL
     // 표지는 크기가 커서 바뀔 때만 보낸다. 표지가 있다고 하는데 데이터가 아직 없으면 잠시 뒤 다시 읽는다.
     NSData *artwork = value(info, @"ArtworkData");
     NSString *trackKey = [NSString stringWithFormat:@"%@|%@|%@|%@", bundle, title, out[@"artist"], out[@"album"]];
+    if (![trackKey isEqualToString:retryTrackKey]) {
+        retryTrackKey = trackKey;
+        artworkRetries = 0;
+    }
     if (artwork.length > 0) {
         NSString *key = [NSString stringWithFormat:@"%@|%lu|%lu", trackKey, (unsigned long)artwork.length, (unsigned long)artwork.hash];
         out[@"artworkID"] = key;
         if (![key isEqualToString:lastArtworkKey]) {
             out[@"artwork"] = [artwork base64EncodedStringWithOptions:0];
             lastArtworkKey = key;
+            lastArtworkTrackKey = trackKey;
             lastLine = nil;
         }
-        artworkRetries = 0;
+    } else if ([trackKey isEqualToString:lastArtworkTrackKey] && lastArtworkKey) {
+        // 같은 곡인데 이번 정보에만 표지가 빠졌다 (Spotify는 재생 위치만 바뀔 때 이렇게 보낸다).
+        // 표지가 사라진 게 아니므로 이미 보낸 표지를 그대로 가리킨다.
+        out[@"artworkID"] = lastArtworkKey;
     } else {
         out[@"artworkID"] = @"";
         BOOL expected = value(info, @"ArtworkMIMEType") != nil || value(info, @"ArtworkIdentifier") != nil;
-        if (expected && artworkRetries < 3) {
+        if (expected && artworkRetries < 5) {
             artworkRetries += 1;
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.4 * artworkRetries * NSEC_PER_SEC)),
                            dispatch_get_main_queue(), ^{ refresh(); });
@@ -123,6 +136,7 @@ static void handleCommand(NSString *line) {
     else if ([name isEqualToString:@"previous"]) sendCommand(5, NULL);
     else if ([name isEqualToString:@"seek"] && parts.count > 1 && setElapsed) setElapsed(parts[1].doubleValue);
     else if ([name isEqualToString:@"refresh"]) { lastLine = nil; }
+    else if ([name isEqualToString:@"artwork"]) { lastLine = nil; lastArtworkKey = nil; }   // 표지를 다시 보낸다
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.25 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ refresh(); });
 }
 
