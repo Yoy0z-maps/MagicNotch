@@ -7,6 +7,136 @@
     <description>Magic Notch updates</description>
     <language>en</language>
     <item>
+      <title>1.3.0</title>
+      <pubDate>Wed, 23 Dec 2026 06:45:14 GMT</pubDate>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/Yoy0z-maps/MagicNotch/releases</sparkle:fullReleaseNotesLink>
+      <description xml:lang="en"><![CDATA[<h3>Magic Notch 1.3</h3>
+<ul>
+  <li><b>Six new plugins.</b> Keep Awake, Stopwatch (with Pomodoro and a timer), System Monitor, Battery, File Convert and Keyboard Clean. Install only the ones you want from the Plugin Store.</li>
+  <li><b>Dictation in Memo (Memo 1.1.0).</b> Click the microphone and speak to write a note. It runs on your Mac, and the audio is never saved.</li>
+  <li><b>Wand clicks.</b> Click the magic wand in the menu bar to open the notch; right-click it for Settings and the menu. The settings button inside the notch is gone.</li>
+  <li><b>Top bar buttons.</b> Choose which plugin buttons and favorite apps sit in the notch’s top bar, and their order, in <b>Settings → Appearance → Top Bar Buttons</b>.</li>
+  <li><b>Live status beside the collapsed notch.</b> Plugins can show what’s happening right now, like a timer’s time left, Keep Awake or the charge level.</li>
+  <li><b>Magic is now three plugins:</b> Workspace (open your apps with a clap or hand gesture), iPhone Proximity and Event Sounds. The features you used move over automatically with your settings. iPhone Proximity no longer runs again every time the app starts or the signal wavers.</li>
+  <li><b>macOS screenshots in clipboard history:</b> turn it on in <b>Settings → Clipboard</b> to add screenshots taken with ⌘⇧3 or ⌘⇧4.</li>
+  <li><b>Custom shortcuts:</b> In <b>Settings → Keyboard Shortcuts</b>, change the shortcuts of the app and every plugin in one place: clipboard history (⇧⌘V), Capture, Window Snap, Memo and more. You can also add shortcuts for opening the notch, the file tray and Settings, and for plugin actions like Keep Awake and Stopwatch. If one conflicts with a macOS shortcut, Magic Notch tells you which one and opens System Settings for you.</li>
+  <li><b>Fixes:</b> part of the open notch could stay behind as a rectangle after it closed, and <b>Allow</b> for Accessibility didn’t show where to allow it (it now opens Accessibility in System Settings).</li>
+</ul>]]></description>
+      <description xml:lang="de"><![CDATA[<h3>Magic Notch 1.3</h3>
+<ul>
+  <li><b>Sechs neue Plug-ins.</b> Wachhalten, Stoppuhr (mit Pomodoro und Timer), Systemmonitor, Batterie, Dateien umwandeln und Tastatur reinigen. Installiere im Plug-in-Store nur, was du brauchst.</li>
+  <li><b>Diktat in Notizen (Notizen 1.1.0).</b> Klicke auf das Mikrofon und sprich, um eine Notiz zu schreiben. Alles läuft auf deinem Mac, der Ton wird nie gespeichert.</li>
+  <li><b>Klicks auf den Zauberstab.</b> Ein Klick auf den Zauberstab in der Menüleiste öffnet die Notch, ein Rechtsklick die Einstellungen und das Menü. Die Einstellungstaste in der Notch entfällt.</li>
+  <li><b>Tasten der oberen Leiste.</b> Welche Plug-in-Tasten und Lieblings-Apps in der oberen Leiste der Notch stehen und in welcher Reihenfolge, legst du unter <b>Einstellungen → Erscheinungsbild → Tasten der oberen Leiste</b> fest.</li>
+  <li><b>Status neben der eingeklappten Notch.</b> Plug-ins können zeigen, was gerade passiert, etwa die Restzeit eines Timers, Wachhalten oder den Ladestand.</li>
+  <li><b>Magie ist jetzt drei Plug-ins:</b> Arbeitsbereich (Apps per Klatschen oder Handgeste öffnen), iPhone-Nähe und Ereignistöne. Die Funktionen, die du benutzt hast, werden mit deinen Einstellungen automatisch übernommen. iPhone-Nähe löst nicht mehr bei jedem App-Start oder schwankendem Signal erneut aus.</li>
+  <li><b>macOS-Bildschirmfotos im Zwischenablage-Verlauf:</b> unter <b>Einstellungen → Zwischenablage</b> einschalten, um mit ⌘⇧3 oder ⌘⇧4 aufgenommene Bildschirmfotos hinzuzufügen.</li>
+  <li><b>Eigene Kurzbefehle:</b> Unter <b>Einstellungen → Tastaturkurzbefehle</b> änderst du die Kurzbefehle der App und aller Plug-ins an einer Stelle: Zwischenablage-Verlauf (⇧⌘V), Aufnahme, Fensteranordnung, Notizen und mehr. Du kannst auch neue zum Öffnen der Notch, der Dateiablage und der Einstellungen sowie für Plug-in-Aktionen wie Wachhalten oder Stoppuhr festlegen. Kollidiert einer mit einem macOS-Kurzbefehl, zeigt Magic Notch an, mit welchem, und öffnet die Systemeinstellungen.</li>
+  <li><b>Fehlerbehebungen:</b> Ein Teil der geöffneten Notch konnte nach dem Schließen als Rechteck stehen bleiben, und <b>Erlauben</b> für Bedienungshilfen zeigte nicht, wo man es erlaubt (jetzt öffnet sich Bedienungshilfen in den Systemeinstellungen).</li>
+</ul>]]></description>
+      <description xml:lang="es"><![CDATA[<h3>Magic Notch 1.3</h3>
+<ul>
+  <li><b>Seis plugins nuevos.</b> Sin reposo, Cronómetro (con Pomodoro y temporizador), Monitor del sistema, Batería, Convertir archivos y Limpiar teclado. Instala solo los que quieras desde la tienda de plugins.</li>
+  <li><b>Dictado en Notas (Notas 1.1.0).</b> Pulsa el micrófono y habla para escribir una nota. Se procesa en tu Mac y el audio nunca se guarda.</li>
+  <li><b>Clics en la varita.</b> Haz clic en la varita mágica de la barra de menús para abrir el notch, o clic derecho para los ajustes y el menú. El botón de ajustes del notch ya no está.</li>
+  <li><b>Botones de la barra superior.</b> Elige qué botones de plugins y apps favoritas van en la barra superior del notch, y en qué orden, en <b>Ajustes → Apariencia → Botones de la barra superior</b>.</li>
+  <li><b>Estado junto al notch plegado.</b> Los plugins pueden mostrar lo que pasa ahora, como el tiempo restante de un temporizador, Sin reposo o el nivel de carga.</li>
+  <li><b>Magia ahora son tres plugins:</b> Espacio de trabajo (abre tus apps con una palmada o un gesto), Proximidad del iPhone y Sonidos de eventos. Las funciones que usabas pasan solas, con tus ajustes. Proximidad del iPhone ya no vuelve a ejecutarse cada vez que se abre la app o la señal fluctúa.</li>
+  <li><b>Capturas de macOS en el historial del portapapeles:</b> actívalo en <b>Ajustes → Portapapeles</b> para añadir las capturas hechas con ⌘⇧3 o ⌘⇧4.</li>
+  <li><b>Atajos personalizables:</b> En <b>Ajustes → Atajos de teclado</b> puedes cambiar en un solo lugar los atajos de la app y de todos los plugins: historial del portapapeles (⇧⌘V), Captura, Ajuste de ventanas, Notas y más. También puedes añadir atajos para abrir el notch, la bandeja de archivos y Ajustes, y para acciones de plugins como Sin reposo o Cronómetro. Si uno coincide con una función rápida de macOS, Magic Notch te dice cuál es y abre Ajustes del Sistema.</li>
+  <li><b>Correcciones:</b> parte del notch abierto podía quedarse como un rectángulo al cerrarlo, y <b>Permitir</b> en Accesibilidad no indicaba dónde hacerlo (ahora abre Accesibilidad en Ajustes del Sistema).</li>
+</ul>]]></description>
+      <description xml:lang="fr"><![CDATA[<h3>Magic Notch 1.3</h3>
+<ul>
+  <li><b>Six nouveaux plug-ins.</b> Anti-veille, Chronomètre (avec Pomodoro et minuteur), Moniteur système, Batterie, Convertir des fichiers et Nettoyage du clavier. Installez seulement ceux qui vous servent depuis la boutique de plug-ins.</li>
+  <li><b>Dictée dans Mémo (Mémo 1.1.0).</b> Cliquez sur le micro et parlez pour écrire un mémo. Tout se passe sur votre Mac et l’audio n’est jamais enregistré.</li>
+  <li><b>Clics sur la baguette.</b> Cliquez sur la baguette magique de la barre des menus pour ouvrir l’encoche ; cliquez droit pour les réglages et le menu. Le bouton de réglages dans l’encoche disparaît.</li>
+  <li><b>Boutons de la barre du haut.</b> Choisissez les boutons de plug-ins et les apps favorites de la barre du haut de l’encoche, et leur ordre, dans <b>Réglages → Apparence → Boutons de la barre du haut</b>.</li>
+  <li><b>État à côté de l’encoche repliée.</b> Les plug-ins peuvent afficher ce qui se passe, comme le temps restant d’un minuteur, Anti-veille ou le niveau de charge.</li>
+  <li><b>Magie devient trois plug-ins :</b> Espace de travail (ouvrez vos apps d’un clap ou d’un geste), Proximité de l’iPhone et Sons d’événements. Les fonctions utilisées sont reprises automatiquement avec vos réglages. Proximité de l’iPhone ne se relance plus à chaque ouverture de l’app ou variation du signal.</li>
+  <li><b>Captures macOS dans l’historique du presse-papiers :</b> activez-le dans <b>Réglages → Presse-papiers</b> pour ajouter les captures prises avec ⌘⇧3 ou ⌘⇧4.</li>
+  <li><b>Raccourcis personnalisables :</b> dans <b>Réglages → Raccourcis clavier</b>, modifiez au même endroit les raccourcis de l’app et de tous les plug-ins : historique du presse-papiers (⇧⌘V), Capture, Ajustement des fenêtres, Mémo et plus encore. Vous pouvez aussi en ajouter pour ouvrir l’encoche, le plateau de fichiers et les Réglages, et pour des actions de plug-ins comme Anti-veille ou Chronomètre. En cas de conflit avec un raccourci macOS, Magic Notch indique lequel et ouvre Réglages Système.</li>
+  <li><b>Corrections :</b> une partie de l’encoche ouverte pouvait rester en rectangle après la fermeture, et <b>Autoriser</b> pour l’accessibilité n’indiquait pas où le faire (Accessibilité s’ouvre désormais dans Réglages Système).</li>
+</ul>]]></description>
+      <description xml:lang="ja"><![CDATA[<h3>Magic Notch 1.3</h3>
+<ul>
+  <li><b>新しいプラグイン6つ：</b>スリープ防止、ストップウォッチ（ポモドーロ・タイマー）、システムモニタ、バッテリー、ファイル変換、キーボード掃除。プラグインストアから必要なものだけインストールできます。</li>
+  <li><b>メモの音声入力（メモ 1.1.0）：</b>マイクボタンを押して話すと文字になります。Mac の中だけで処理し、音声は保存しません。</li>
+  <li><b>魔法の杖のクリック：</b>メニューバーの杖をクリックするとノッチが開き、右クリックすると設定とメニューが表示されます。ノッチ内の設定ボタンはなくなりました。</li>
+  <li><b>上部バーのボタン：</b>ノッチの上部バーに置くプラグインのボタンやよく使う App とその順番を、<b>設定 → 外観 → 上部バーのボタン</b>で選べます。</li>
+  <li><b>閉じたノッチの横に表示：</b>タイマーの残り時間、スリープ防止、充電量など、プラグインがいまの状態を閉じたノッチの横に表示します。</li>
+  <li><b>マジックが 3 つのプラグインに：</b>ワークスペース（拍手や手のジェスチャでアプリを開く）、iPhone 近接検知、イベントサウンド。使っていた機能は設定ごと自動で移ります。iPhone 近接検知が起動のたび、信号が揺れるたびに動作し直す問題も直しました。</li>
+  <li><b>macOS のスクリーンショットもクリップボード履歴に：</b><b>設定 → クリップボード</b> でオンにすると、⌘⇧3・⌘⇧4 で撮ったスクリーンショットが履歴に入ります。</li>
+  <li><b>ショートカットの設定:</b> <b>設定 → キーボードショートカット</b>で、App とすべてのプラグインのショートカットを 1 か所で変更できます。クリップボード履歴（⇧⌘V）、キャプチャ、ウインドウ整列、メモなどのショートカットを変更し、ノッチ・ファイルトレイ・設定を開く操作や、スリープ防止・ストップウォッチなどのプラグインの操作にもショートカットを追加できます。macOS のショートカットと重なった場合は、どのショートカットかを表示し、システム設定をすぐに開きます。</li>
+  <li><b>修正：</b>ノッチを閉じたあと開いた画面の一部が四角く残る問題、アクセシビリティの <b>許可</b> を押してもどこで許可するか分からなかった問題（システム設定のアクセシビリティが開くようになりました）。</li>
+</ul>]]></description>
+      <description xml:lang="ko"><![CDATA[<h3>Magic Notch 1.3</h3>
+<ul>
+  <li><b>새 플러그인 6개:</b> 잠자기 방지, 스톱워치(포모도로·타이머), 시스템 모니터, 배터리, 파일 변환, 키보드 청소. 플러그인 스토어에서 필요한 것만 설치하세요.</li>
+  <li><b>메모 받아쓰기 (메모 1.1.0):</b> 마이크 버튼을 누르고 말하면 글로 적힙니다. Mac 안에서 처리하고 소리는 저장하지 않습니다.</li>
+  <li><b>마법봉 클릭:</b> 메뉴 막대의 마법봉을 누르면 노치가 열리고, 오른쪽 클릭하면 설정과 메뉴가 나옵니다. 노치 안의 설정 버튼은 없앴습니다.</li>
+  <li><b>위쪽 막대 버튼:</b> 노치 위쪽 막대에 둘 플러그인 버튼과 자주 쓰는 앱을 <b>설정 → 모양 → 위쪽 막대 버튼</b>에서 고르고 순서를 바꿉니다.</li>
+  <li><b>접힌 노치 옆 표시:</b> 타이머 남은 시간, 잠자기 방지, 충전량처럼 플러그인이 접힌 노치 옆에 지금 상태를 보여 줍니다.</li>
+  <li><b>매직이 세 플러그인으로:</b> 작업 공간(박수·손 제스처로 앱 열기), iPhone 근접 감지, 이벤트 사운드. 쓰던 기능은 설정 그대로 자동으로 옮겨집니다. iPhone 근접 감지가 앱을 켤 때마다, 신호가 흔들릴 때마다 다시 동작하던 문제도 고쳤습니다.</li>
+  <li><b>macOS 스크린샷도 클립보드 기록에:</b> <b>설정 → 클립보드</b>에서 켜면 ⌘⇧3·⌘⇧4로 찍은 스크린샷이 기록에 들어갑니다.</li>
+  <li><b>단축키 설정:</b> <b>설정 → 단축키</b>에서 앱과 모든 플러그인의 단축키를 한곳에서 바꿀 수 있습니다. 클립보드 기록(⇧⌘V), 캡처, 창 정렬, 메모 같은 단축키를 바꾸고, 노치·파일 트레이·설정 열기와 잠자기 방지·스톱워치 같은 플러그인 동작에도 새로 단축키를 정할 수 있습니다. macOS 단축키와 겹치면 어느 단축키인지 알려 주고 시스템 설정을 바로 엽니다.</li>
+  <li><b>고친 점:</b> 노치를 접은 뒤 펼친 화면 일부가 사각형으로 남던 문제, <b>권한 허용</b>을 눌러도 어디서 허용하는지 안 보이던 문제(이제 시스템 설정의 손쉬운 사용이 열립니다).</li>
+</ul>]]></description>
+      <description xml:lang="pt-BR"><![CDATA[<h3>Magic Notch 1.3</h3>
+<ul>
+  <li><b>Seis plugins novos.</b> Sem repouso, Cronômetro (com Pomodoro e timer), Monitor do sistema, Bateria, Converter arquivos e Limpar teclado. Instale só os que quiser pela loja de plugins.</li>
+  <li><b>Ditado nas Notas (Notas 1.1.0).</b> Clique no microfone e fale para escrever uma nota. Tudo acontece no seu Mac e o áudio nunca é salvo.</li>
+  <li><b>Cliques na varinha.</b> Clique na varinha mágica da barra de menus para abrir o notch, ou com o botão direito para os ajustes e o menu. O botão de ajustes dentro do notch saiu.</li>
+  <li><b>Botões da barra superior.</b> Escolha quais botões de plugins e apps favoritos ficam na barra superior do notch, e em que ordem, em <b>Ajustes → Aparência → Botões da barra superior</b>.</li>
+  <li><b>Status ao lado do notch recolhido.</b> Os plugins podem mostrar o que está acontecendo, como o tempo restante de um timer, o Sem repouso ou o nível de carga.</li>
+  <li><b>Mágica agora são três plugins:</b> Espaço de trabalho (abra seus apps com uma palma ou gesto), Proximidade do iPhone e Sons de eventos. Os recursos que você usava passam sozinhos, com seus ajustes. A Proximidade do iPhone não executa mais de novo a cada abertura do app ou oscilação do sinal.</li>
+  <li><b>Capturas do macOS no histórico da área de transferência:</b> ative em <b>Ajustes → Área de transferência</b> para adicionar capturas feitas com ⌘⇧3 ou ⌘⇧4.</li>
+  <li><b>Atalhos personalizáveis:</b> Em <b>Ajustes → Atalhos de teclado</b>, altere em um só lugar os atalhos do app e de todos os plugins: histórico da área de transferência (⇧⌘V), Captura, Ajuste de janelas, Notas e mais. Você também pode adicionar atalhos para abrir o notch, a bandeja de arquivos e os Ajustes, e para ações de plugins como Sem repouso e Cronômetro. Se algum conflitar com um atalho do macOS, o Magic Notch mostra qual é e abre os Ajustes do Sistema.</li>
+  <li><b>Correções:</b> parte do notch aberto podia ficar como um retângulo depois de fechar, e <b>Permitir</b> em Acessibilidade não mostrava onde permitir (agora abre Acessibilidade nos Ajustes do Sistema).</li>
+</ul>]]></description>
+      <description xml:lang="ru"><![CDATA[<h3>Magic Notch 1.3</h3>
+<ul>
+  <li><b>Шесть новых плагинов.</b> «Без сна», «Секундомер» (с помодоро и таймером), «Системный монитор», «Аккумулятор», «Конвертер файлов» и «Очистка клавиатуры». Устанавливайте из магазина плагинов только нужные.</li>
+  <li><b>Диктовка в «Заметках» («Заметки» 1.1.0).</b> Нажмите на микрофон и говорите — заметка запишется сама. Всё обрабатывается на Mac, звук не сохраняется.</li>
+  <li><b>Щелчки по палочке.</b> Щелчок по волшебной палочке в строке меню открывает вырез, правый щелчок — настройки и меню. Кнопки настроек внутри выреза больше нет.</li>
+  <li><b>Кнопки верхней панели.</b> Какие кнопки плагинов и любимые приложения стоят на верхней панели выреза и в каком порядке, выбирается в <b>Настройки → Оформление → Кнопки верхней панели</b>.</li>
+  <li><b>Состояние рядом со свёрнутым вырезом.</b> Плагины могут показывать, что происходит сейчас: оставшееся время таймера, режим «Без сна» или уровень заряда.</li>
+  <li><b>«Магия» стала тремя плагинами:</b> «Рабочее пространство» (открывайте приложения хлопком или жестом), «Близость iPhone» и «Звуки событий». Функции, которыми вы пользовались, переносятся автоматически вместе с настройками. «Близость iPhone» больше не срабатывает заново при каждом запуске приложения и колебаниях сигнала.</li>
+  <li><b>Снимки экрана macOS в истории буфера обмена:</b> включите в разделе <b>Настройки → Буфер обмена</b>, чтобы добавлять снимки, сделанные ⌘⇧3 или ⌘⇧4.</li>
+  <li><b>Свои сочетания клавиш:</b> в разделе <b>Настройки → Сочетания клавиш</b> можно в одном месте изменить сочетания приложения и всех плагинов: истории буфера обмена (⇧⌘V), «Снимков», «Упорядочивания окон», заметок и других. Можно также добавить сочетания для открытия выреза, лотка файлов и настроек и для действий плагинов вроде «Без сна» и «Секундомера». Если сочетание совпадает с сочетанием macOS, Magic Notch покажет, с каким именно, и сразу откроет Системные настройки.</li>
+  <li><b>Исправления:</b> часть открытого выреза могла оставаться прямоугольником после закрытия, а кнопка <b>Разрешить</b> для универсального доступа не показывала, где это сделать (теперь открывается «Универсальный доступ» в Системных настройках).</li>
+</ul>]]></description>
+      <description xml:lang="zh-Hans"><![CDATA[<h3>Magic Notch 1.3</h3>
+<ul>
+  <li><b>6 个新插件：</b>防睡眠、秒表（番茄钟和计时器）、系统监视器、电池、文件转换、键盘清洁。在插件商店中按需安装。</li>
+  <li><b>备忘录听写（备忘录 1.1.0）：</b>点按麦克风按钮说话即可写下备忘。在 Mac 上处理，声音不会保存。</li>
+  <li><b>魔杖点按：</b>点按菜单栏中的魔杖会打开刘海，右键点按则显示设置和菜单。刘海中的设置按钮已移除。</li>
+  <li><b>顶部栏按钮：</b>在<b>设置 → 外观 → 顶部栏按钮</b>中选择刘海顶部栏放哪些插件按钮和常用 App，并调整顺序。</li>
+  <li><b>收起的刘海旁显示状态：</b>插件可以在收起的刘海旁显示当前状态，例如计时器剩余时间、防睡眠或电量。</li>
+  <li><b>“魔法”分成三个插件：</b>工作区（拍手或手势打开 App）、iPhone 接近检测和事件提示音。你用过的功能会连同设置自动迁移。也修复了 iPhone 接近检测在每次启动或信号波动时重复触发的问题。</li>
+  <li><b>macOS 截屏也能加入剪贴板历史：</b>在 <b>设置 → 剪贴板</b> 中打开后，用 ⌘⇧3、⌘⇧4 拍的截屏会加入历史记录。</li>
+  <li><b>自定快捷键：</b>在<b>设置 → 键盘快捷键</b>中，可以在同一处更改 App 和所有插件的快捷键，包括剪贴板历史（⇧⌘V）、截图、窗口排列、备忘录等，还可以为打开刘海、文件托盘和设置，以及防睡眠、秒表等插件操作添加快捷键。如果与 macOS 快捷键冲突，会显示是哪一个，并直接打开系统设置。</li>
+  <li><b>修复：</b>刘海收起后展开画面的一部分残留成方块的问题；点按辅助功能的 <b>允许</b> 后看不到在哪里允许的问题（现在会打开“系统设置”中的辅助功能）。</li>
+</ul>]]></description>
+      <description xml:lang="zh-Hant"><![CDATA[<h3>Magic Notch 1.3</h3>
+<ul>
+  <li><b>6 個新外掛：</b>防睡眠、碼錶（番茄鐘和計時器）、系統監視器、電池、檔案轉換、鍵盤清潔。在外掛商店中按需安裝。</li>
+  <li><b>備忘錄聽寫（備忘錄 1.1.0）：</b>按一下麥克風按鈕說話即可寫下備忘。在 Mac 上處理，聲音不會儲存。</li>
+  <li><b>魔杖點按：</b>按一下選單列中的魔杖會打開瀏海，右鍵按一下則顯示設定和選單。瀏海中的設定按鈕已移除。</li>
+  <li><b>頂部列按鈕：</b>在<b>設定 → 外觀 → 頂部列按鈕</b>中選擇瀏海頂部列放哪些外掛按鈕和常用 App，並調整順序。</li>
+  <li><b>收起的瀏海旁顯示狀態：</b>外掛可以在收起的瀏海旁顯示目前狀態，例如計時器剩餘時間、防睡眠或電量。</li>
+  <li><b>「魔法」分成三個外掛：</b>工作區（拍手或手勢打開 App）、iPhone 接近偵測和事件提示音。你用過的功能會連同設定自動移轉。也修正了 iPhone 接近偵測在每次啟動或訊號波動時重複觸發的問題。</li>
+  <li><b>macOS 截圖也能加入剪貼簿記錄：</b>在 <b>設定 → 剪貼簿</b> 中開啟後，用 ⌘⇧3、⌘⇧4 拍的截圖會加入記錄。</li>
+  <li><b>自訂快速鍵：</b>在<b>設定 → 鍵盤快速鍵</b>中，可以在同一處更改 App 和所有外掛的快速鍵，包括剪貼簿記錄（⇧⌘V）、擷取、視窗排列、備忘錄等，還可以為打開瀏海、檔案托盤和設定，以及防睡眠、碼錶等外掛操作加入快速鍵。如果與 macOS 快速鍵衝突，會顯示是哪一個，並直接打開系統設定。</li>
+  <li><b>修正：</b>瀏海收起後展開畫面的一部分殘留成方塊的問題；按一下輔助使用的 <b>允許</b> 後看不到要在哪裡允許的問題（現在會打開「系統設定」中的輔助使用）。</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Yoy0z-maps/MagicNotch/releases/download/v1.3.0/MagicNotch-1.3.0.dmg" length="6101071" type="application/octet-stream"
+                 sparkle:edSignature="xpVAs9XKUG/+nDZhur4KSMFh51CbzAF7s7yzUXbHf6fXtzH0TRD99Hs7ohw9rVVufUqyD8XydQv2AZLnY8wYAA=="/>
+    </item>
+    <item>
       <title>1.2.0</title>
       <pubDate>Wed, 23 Dec 2026 00:35:36 GMT</pubDate>
       <sparkle:version>6</sparkle:version>
