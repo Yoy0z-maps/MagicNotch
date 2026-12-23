@@ -4,7 +4,7 @@
 
 **制作在 Windows 上不乱码的 zip，也能正确解压 Windows 制作的 zip。**
 
-> 从菜单栏图标 → **插件商店…** → **压缩** → **安装扩展** 进行安装。
+> 右键点按菜单栏图标 → **插件商店…** → **压缩** → **安装扩展** 进行安装。
 
 解决 Mac 上创建的 zip 在 Windows 上乱码，以及 Windows 上的 zip 在 Mac 上名称乱码的问题。
 
@@ -34,7 +34,7 @@
 
 ## 使用方法
 
-1. 点按菜单栏图标 → **压缩** → **打开压缩窗口**。
+1. 右键点按菜单栏图标 → **压缩** → **打开压缩窗口**。
 2. 把文件或文件夹放到 **压缩** 上会生成兼容 Windows 的 zip，放到 **解压** 上会解压。名称乱码的文件请放到 **修正乱码名称** 上。
 3. 也可以在文件托盘中右键点按文件，或在访达中右键点按压缩文件 → **打开方式** → **Magic Notch**。
 
@@ -69,6 +69,6 @@
 
 ---
 
-其他插件：[窗口排列](windowsnap.md) · [菜单栏整理](menubartidy.md) · [截图](capture.md) · [备忘录](memo.md) · [魔法](magic.md)
+其他插件：[窗口排列](windowsnap.md) · [菜单栏整理](menubartidy.md) · [截图](capture.md) · [备忘录](memo.md) · [防睡眠](keepawake.md) · [秒表](stopwatch.md) · [系统监视器](systemmonitor.md) · [电池](battery.md) · [文件转换](convert.md) · [键盘清洁](keyclean.md) · [工作区](workspace.md) · [iPhone 接近检测](proximity.md) · [事件提示音](eventsounds.md)
 
 [插件总览](README.md) · [Magic Notch README](../../../docs/i18n/README.zh-Hans.md)

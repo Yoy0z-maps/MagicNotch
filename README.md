@@ -26,13 +26,13 @@
 ## Features
 
 - **Now playing** — Album art, progress and playback controls for anything in macOS Now Playing: Music, Spotify, browsers (YouTube and more) and other apps. While something plays, the collapsed notch shows the artwork and a live equalizer.
-- **Clipboard history** — Search everything you copy, including text inside images (OCR). Pin, favorite and tag items, then paste with ↩ or ⌘1–⌘9.
+- **Clipboard history** — Search everything you copy, including text inside images (OCR). Pin, favorite and tag items, then paste with ↩ or ⌘1–⌘9. Screenshots you take with ⌘⇧3 or ⌘⇧4 can be added too.
 - **Private by default** — History is encrypted on your Mac. Passwords, concealed items, API keys and private keys are never saved.
 - **File tray** — Drop files on the notch to keep them close, then drag them into any app.
 - **System HUDs** — Volume and brightness appear in the notch instead of the large system overlay. AirPods battery, output device changes, Wi‑Fi and VPN show up briefly beside it.
-- **Your look** — Black to match the hardware notch, or Liquid Glass. Choose Small, Medium or Max, with a music-only home at the Small size.
+- **Your look** — Black to match the hardware notch, or Liquid Glass. Choose Small, Medium or Max, with a music-only home at the Small size. Pick which plugin buttons and apps sit in the notch’s top bar, and their order, in Settings.
 - **Works without a notch** — External displays get a Dynamic Island–style pill you can move and resize.
-- **Plugins** — Add only what you need: window snapping, a tidy menu bar, screen capture and recording, Windows-friendly compression and Magic. Browse them in the Plugin Store, with descriptions and screenshots, and install without updating the app.
+- **Plugins** — Add only what you need: window snapping, a tidy menu bar, screen capture and recording, Windows-friendly compression, memos with dictation, Keep Awake, a stopwatch and Pomodoro timer, a system monitor, battery details, file conversion, keyboard cleaning, a workspace that opens your apps with a clap, iPhone proximity and event sounds. Browse them in the Plugin Store, with descriptions and screenshots, and install without updating the app.
 
 ## Screenshots
 
@@ -60,7 +60,7 @@ Screenshots use sample data.
 
 ## Plugins
 
-Open **Plugin Store…** from the menu bar icon to search plugins, read about them and see screenshots, then click **Install Extension**. You can also install them in **Settings → Plugins** or during setup. They come from this project's releases, are signed by the Magic Notch developer, and update on their own without an app update.
+Open **Plugin Store…** by right-clicking the menu bar icon to search plugins, read about them and see screenshots, then click **Install Extension**. You can also install them in **Settings → Plugins** or during setup. They come from this project's releases, are signed by the Magic Notch developer, and update on their own without an app update.
 
 | Plugin | What it does |
 |---|---|
@@ -68,8 +68,16 @@ Open **Plugin Store…** from the menu bar icon to search plugins, read about th
 | [**Menu Bar Tidy**](docs/plugins/en/menubartidy.md) | Hide the menu bar icons you rarely use behind an arrow. |
 | [**Capture**](docs/plugins/en/capture.md) | Screenshots, markup and screen recording, in the style of CleanShot. |
 | [**Compress**](docs/plugins/en/compress.md) | Zips that open cleanly on Windows, and Windows zips without garbled names. |
-| [**Memo**](docs/plugins/en/memo.md) | Jot down quick notes from the memo button in the notch or with ⌃⌥N. |
-| [**Magic**](docs/plugins/en/magic.md) | Arrange windows with a clap, your iPhone or a hand gesture, and play sounds for events. |
+| [**Memo**](docs/plugins/en/memo.md) | Jot down or dictate quick notes from the notch’s memo button or ⌃⌥N. |
+| [**Keep Awake**](docs/plugins/en/keepawake.md) | Keeps your Mac awake until you turn it off, for a set time, or while chosen apps are running. |
+| [**Stopwatch**](docs/plugins/en/stopwatch.md) | A stopwatch, Pomodoro timer and countdown timer in the notch. |
+| [**System Monitor**](docs/plugins/en/systemmonitor.md) | See CPU, GPU, memory, network and disk usage, plus the apps using the most CPU, in the notch. |
+| [**Battery**](docs/plugins/en/battery.md) | See your battery in detail, and get a heads-up when it reaches the charge you want. |
+| [**File Convert**](docs/plugins/en/convert.md) | Turns Mac photos and videos like HEIC, WebP and MOV into JPG, PNG, MP4 or GIF that open anywhere. |
+| [**Keyboard Clean**](docs/plugins/en/keyclean.md) | Blocks every key press while you wipe your keyboard, so nothing happens whatever you press. |
+| [**Workspace**](docs/plugins/en/workspace.md) | Open a set of apps at once and put each on its screen and spot, with a double clap, a hand gesture or the menu. |
+| [**iPhone Proximity**](docs/plugins/en/proximity.md) | When your registered iPhone comes near, the sleeping screen wakes and your workspace opens. |
+| [**Event Sounds**](docs/plugins/en/eventsounds.md) | Plays the sound you pick for the charger, battery, Thunderbolt/USB devices, sleep and more. |
 
 Each guide explains how to use the plugin, with screenshots, shortcuts, settings and permissions. Installing, updates and troubleshooting: [All plugins](docs/plugins/en/README.md).
 
@@ -77,14 +85,14 @@ Each guide explains how to use the plugin, with screenshots, shortcuts, settings
 
 1. Download **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** from the [latest release](https://github.com/Yoy0z-maps/MagicNotch/releases/latest).
 2. Open the DMG and drag **Magic Notch** into **Applications**.
-3. Open Magic Notch from Applications. It lives in the menu bar (the magic wand icon), not the Dock.
+3. Open Magic Notch from Applications. It lives in the menu bar (the magic wand icon), not the Dock. Click the wand to open the notch; right-click it for Settings and the menu.
 4. Hover over the notch or click it to open. Press **⇧⌘V** anywhere for clipboard history.
 
 > Magic Notch is signed with a Developer ID and notarized by Apple, so macOS opens it without a security warning.
 
 ### Updating
 
-Magic Notch checks for a new version once a day and asks before installing it. You can also choose **Check for Updates…** from the menu bar icon. Automatic updates start with 0.3.0: if you use 0.1.0 or 0.2.0, download the new DMG from [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) once, quit Magic Notch and replace the app in Applications. Your settings and history are kept. Plugins update separately, in the background.
+Magic Notch checks for a new version once a day and asks before installing it. You can also choose **Check for Updates…** by right-clicking the menu bar icon. Automatic updates start with 0.3.0: if you use 0.1.0 or 0.2.0, download the new DMG from [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) once, quit Magic Notch and replace the app in Applications. Your settings and history are kept. Plugins update separately, in the background.
 
 ## Requirements
 
@@ -98,12 +106,13 @@ macOS asks for each permission the first time you use a feature that needs it. O
 
 | Permission | Used for |
 |---|---|
-| Accessibility | Pasting into the front app, showing volume and brightness in the notch, Window Snap, auto-scroll and keystroke display in Capture |
-| Automation | Window layouts in Magic. Music and Spotify only when macOS Now Playing can’t be read |
+| Accessibility | Pasting into the front app, showing volume and brightness in the notch, Window Snap, auto-scroll and keystroke display in Capture, Keyboard Clean, placing windows in Workspace |
+| Automation | Opening apps and placing windows in Workspace. Music and Spotify only when macOS Now Playing can’t be read |
 | Screen Recording | Capture |
-| Microphone | Microphone in screen recordings (Capture), clap detection (Magic) |
-| Camera | Webcam in screen recordings (Capture), hand gesture (Magic) |
-| Bluetooth | iPhone proximity (Magic) |
+| Microphone | Microphone in screen recordings (Capture), clap detection (Workspace), dictation (Memo) |
+| Speech Recognition | Dictation (Memo) |
+| Camera | Webcam in screen recordings (Capture), hand gesture (Workspace) |
+| Bluetooth | iPhone Proximity |
 
 Without Accessibility, choosing a clipboard item copies it so you can paste it yourself.
 
@@ -125,12 +134,14 @@ Plugin shortcuts are in each plugin's guide (see [Plugins](#plugins)).
 - No account and no analytics. Everything stays on your Mac.
 - Clipboard history is encrypted with AES-256-GCM in `~/Library/Application Support/MagicNotch/`, and the key is kept in your Keychain.
 - Notes from the Memo plugin are saved as plain text in `~/Library/Application Support/MagicNotch/Memo/`, a file only your user account can read. They aren’t encrypted, so don’t keep passwords there.
+- Memo dictation uses Apple’s speech recognition on this Mac; the audio is never saved or sent. The first time you dictate in a language, macOS downloads its speech model from Apple. The Battery and System Monitor plugins only read and show information; nothing is saved.
+- If you turn on macOS screenshots in Settings → Clipboard, Magic Notch watches your screenshot folder (usually the Desktop) and adds new screenshots to the encrypted history; macOS may ask for access to that folder. The iPhone Proximity plugin only listens to Bluetooth signal strength and saves no device info or location.
 - You can exclude apps in Settings and pause history from the menu bar.
 - Network requests: Spotify album artwork (only when macOS Now Playing can’t be read), a once-a-day check of the update list and the plugin list on GitHub, and plugins you choose to download. You can turn off update checks in Settings → About and plugin updates in Settings → Plugins.
 
 ## Uninstall
 
-1. Quit from the menu bar icon (**Quit Magic Notch**).
+1. Quit by right-clicking the menu bar icon (**Quit Magic Notch**).
 2. Move **Magic Notch** from Applications to the Trash. This removes only the app: your clipboard history, plugins and settings stay on your Mac, so a reinstall picks up where you left off.
 3. To remove Magic Notch completely (clipboard history, plugins, settings, caches, the encryption key in your keychain and permission records), run the commands below in Terminal.
 

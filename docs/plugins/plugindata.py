@@ -10,7 +10,11 @@ LANGS = [("en", "English"), ("ko", "한국어"), ("ja", "日本語"), ("zh-Hans"
 README_PATH = {code: ("README.md" if code == "en" else f"docs/i18n/README.{code}.md") for code, _ in LANGS}
 # 플러그인 ID → 번들 폴더 (스토어 목록과 같은 순서)
 PLUGINS = {"windowsnap": "WindowSnap", "menubartidy": "MenuBarTidy", "capture": "Capture", "compress": "Compress",
-           "memo": "Memo", "magic": "Magic"}
+           "memo": "Memo", "keepawake": "KeepAwake", "stopwatch": "Stopwatch", "systemmonitor": "SystemMonitor",
+           "battery": "Battery", "convert": "Convert", "keyclean": "KeyClean", "workspace": "Workspace",
+           "proximity": "Proximity", "eventsounds": "EventSounds"}
+# 1.3에서 나뉘어 스토어에서 빠진 플러그인 → 대신하는 플러그인 (예전 안내 문서 자리에 옮겨 간 곳을 알린다)
+RETIRED = {"magic": ("Magic", [("앱 배치", "workspace"), ("근접 감지", "proximity"), ("사운드", "eventsounds")])}
 
 
 @cache
@@ -18,12 +22,12 @@ def text(root, code):
     """docs/plugins/text/<언어>.py 의 ui, index, plugins"""
     data = runpy.run_path(str(Path(root) / "docs/plugins/text" / f"{code}.py"))
     assert set(data["plugins"]) == set(PLUGINS), (code, set(data["plugins"]) ^ set(PLUGINS))
-    return {"ui": data["UI"], "index": data["INDEX"], "plugins": data["plugins"]}
+    return {"ui": data["UI"], "index": data["INDEX"], "plugins": data["plugins"], "magic": data["MAGIC"]}
 
 
 class Bundle:
     def __init__(self, root, pid):
-        self.folder = PLUGINS[pid]
+        self.folder = PLUGINS[pid] if pid in PLUGINS else RETIRED[pid][0]
         base = Path(root) / "Plugins/Bundles" / self.folder
         self.info = plistlib.loads((base / "Info.plist").read_bytes())
         assert self.info["MNPluginID"] == pid

@@ -10,12 +10,20 @@ Os plugins adicionam recursos ao Magic Notch. Instale só os que quiser pela Loj
 | [Organizar barra de menus](menubartidy.md) | Esconda atrás de uma seta os ícones da barra de menus que você pouco usa. |
 | [Captura](capture.md) | Capturas de tela, anotações e gravação de tela no estilo do CleanShot. |
 | [Compactar](compress.md) | Zips que abrem direitinho no Windows, e zips do Windows sem nomes embaralhados. |
-| [Notas](memo.md) | Anote notas rápidas pelo botão de notas do notch ou com ⌃⌥N. |
-| [Mágica](magic.md) | Organize janelas com palmas, com o iPhone ou com um gesto, e toque sons para eventos. |
+| [Notas](memo.md) | Anote ou dite notas rápidas pelo botão de notas do notch ou com ⌃⌥N. |
+| [Sem repouso](keepawake.md) | Mantém o Mac acordado até você desligar, por um tempo definido ou enquanto apps escolhidos estiverem abertos. |
+| [Cronômetro](stopwatch.md) | Cronômetro, Pomodoro e timer no notch. |
+| [Monitor do sistema](systemmonitor.md) | Veja no notch o uso de CPU, GPU, memória, rede e disco, e os apps que mais usam CPU. |
+| [Bateria](battery.md) | Veja a bateria em detalhes e receba um aviso quando ela chegar à carga que você quer. |
+| [Converter arquivos](convert.md) | Converte fotos e vídeos do Mac como HEIC, WebP e MOV em JPG, PNG, MP4 ou GIF que abrem em qualquer lugar. |
+| [Limpar teclado](keyclean.md) | Bloqueia todas as teclas enquanto você limpa o teclado, para que nada aconteça, aperte o que apertar. |
+| [Espaço de trabalho](workspace.md) | Abra de uma vez um grupo de apps e coloque cada um na sua tela e lugar, com duas palmas, um gesto com a mão ou o menu. |
+| [Proximidade do iPhone](proximity.md) | Quando o iPhone registrado chega perto, a tela em repouso acorda e seu espaço de trabalho abre. |
+| [Sons de eventos](eventsounds.md) | Toca o som que você escolher para carregador, bateria, dispositivos Thunderbolt/USB, repouso e mais. |
 
 ## Instalar um plugin
 
-1. Clique na varinha mágica da barra de menus e escolha **Loja de plugins…**.
+1. Clique com o botão direito na varinha mágica da barra de menus e escolha **Loja de plugins…**. (Um clique normal abre o notch.)
 2. Escolha um plugin ou busque pelo nome ou pelo que você quer fazer (por exemplo, “zip” ou “captura”). Cada plugin tem uma descrição e capturas.
 3. Clique em **Instalar extensão**. O plugin é ativado na hora. Se ele precisar de Acessibilidade ou Gravação de tela, uma janela de permissões abre logo após a instalação: clique em **Permitir…** e o macOS pergunta ou abre a seção certa dos Ajustes do Sistema. As outras permissões, como microfone ou câmera, o macOS pede na primeira vez que você usar o recurso.
 
@@ -29,7 +37,7 @@ O Magic Notch procura atualizações de plugins uma vez por dia e as baixa em se
 
 - Mantenha ⌥ (Option) pressionada ao abrir o Magic Notch para iniciar sem plugins. Depois desative ou remova o plugin em Ajustes → Plugins.
 - Se o Magic Notch fechar ao carregar um plugin, esse plugin é desativado automaticamente na próxima abertura e o notch avisa qual foi.
-- Veio da 0.x? Se você usava os recursos de Mágica embutidos, o plugin Mágica é instalado automaticamente, com os seus ajustes.
+- Você usava o plugin Mágica? A partir da 1.3 ele foi dividido em [Espaço de trabalho](workspace.md), [Proximidade do iPhone](proximity.md) e [Sons de eventos](eventsounds.md); ao atualizar, os plugins dos recursos que você usava são instalados com seus ajustes.
 
 ---
 

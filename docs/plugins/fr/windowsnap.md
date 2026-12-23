@@ -4,7 +4,7 @@
 
 **Placez les fenêtres en moitiés, quarts ou tiers en les glissant ou avec un raccourci.**
 
-> Installez-le depuis l’icône de la barre des menus → **Boutique de plug-ins…** → **Ajustement des fenêtres** → **Installer l’extension**.
+> Installez-le d’un clic droit sur l’icône de la barre des menus → **Boutique de plug-ins…** → **Ajustement des fenêtres** → **Installer l’extension**.
 
 Placez les fenêtres en les faisant glisser vers un bord de l’écran ou avec un raccourci.
 
@@ -35,7 +35,7 @@ Placez les fenêtres en les faisant glisser vers un bord de l’écran ou avec u
 
 1. Quand on vous le demande, autorisez **Accessibilité** pour Magic Notch (ou cliquez sur **Demander l’autorisation** dans Réglages → Ajustement des fenêtres). C’est nécessaire pour déplacer les fenêtres des autres apps.
 2. Faites glisser une fenêtre par sa barre de titre vers un bord ou un coin de l’écran. Un aperçu montre où elle ira ; relâchez pour la placer.
-3. Ou appuyez sur `⌃⌥` avec une flèche ou une lettre (voir le tableau). Les mêmes dispositions se trouvent dans l’icône de la barre des menus → Ancrage des fenêtres.
+3. Ou appuyez sur `⌃⌥` avec une flèche ou une lettre (voir le tableau). Les mêmes dispositions se trouvent dans le menu du clic droit sur l’icône de la barre des menus → Ancrage des fenêtres.
 
 ## Raccourcis
 
@@ -85,6 +85,6 @@ Ouvrez **Réglages → Ajustement des fenêtres**. Les valeurs par défaut sont 
 
 ---
 
-Autres plug-ins: [Barre des menus épurée](menubartidy.md) · [Capture](capture.md) · [Compression](compress.md) · [Mémo](memo.md) · [Magie](magic.md)
+Autres plug-ins: [Barre des menus épurée](menubartidy.md) · [Capture](capture.md) · [Compression](compress.md) · [Mémo](memo.md) · [Anti-veille](keepawake.md) · [Chronomètre](stopwatch.md) · [Moniteur système](systemmonitor.md) · [Batterie](battery.md) · [Convertir des fichiers](convert.md) · [Nettoyage du clavier](keyclean.md) · [Espace de travail](workspace.md) · [Proximité de l’iPhone](proximity.md) · [Sons d’événements](eventsounds.md)
 
 [Tous les plug-ins](README.md) · [README de Magic Notch](../../../docs/i18n/README.fr.md)

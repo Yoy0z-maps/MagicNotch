@@ -4,7 +4,7 @@
 
 **Cachez derrière une flèche les icônes de la barre des menus que vous utilisez peu.**
 
-> Installez-le depuis l’icône de la barre des menus → **Boutique de plug-ins…** → **Barre des menus épurée** → **Installer l’extension**.
+> Installez-le d’un clic droit sur l’icône de la barre des menus → **Boutique de plug-ins…** → **Barre des menus épurée** → **Installer l’extension**.
 
 Si votre barre des menus déborde, cachez derrière une flèche les icônes peu utilisées.
 
@@ -56,6 +56,6 @@ Sous macOS 27, l’autorisation **Accessibilité** sert à lire la position des 
 
 ---
 
-Autres plug-ins: [Ajustement des fenêtres](windowsnap.md) · [Capture](capture.md) · [Compression](compress.md) · [Mémo](memo.md) · [Magie](magic.md)
+Autres plug-ins: [Ajustement des fenêtres](windowsnap.md) · [Capture](capture.md) · [Compression](compress.md) · [Mémo](memo.md) · [Anti-veille](keepawake.md) · [Chronomètre](stopwatch.md) · [Moniteur système](systemmonitor.md) · [Batterie](battery.md) · [Convertir des fichiers](convert.md) · [Nettoyage du clavier](keyclean.md) · [Espace de travail](workspace.md) · [Proximité de l’iPhone](proximity.md) · [Sons d’événements](eventsounds.md)
 
 [Tous les plug-ins](README.md) · [README de Magic Notch](../../../docs/i18n/README.fr.md)

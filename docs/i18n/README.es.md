@@ -26,13 +26,13 @@
 ## Funciones
 
 - **Reproduciendo ahora** — Carátula, progreso y controles para todo lo que aparece en «Ahora suena» de macOS: Música, Spotify, navegadores (YouTube y más) y otras apps. Mientras algo suena, el notch cerrado muestra la carátula y un ecualizador en vivo.
-- **Historial del portapapeles** — Busca todo lo que copias, incluso el texto dentro de imágenes (OCR). Fija, marca como favorito y etiqueta elementos, y pégalos con ↩ o ⌘1–⌘9.
+- **Historial del portapapeles** — Busca todo lo que copias, incluso el texto dentro de imágenes (OCR). Fija, marca como favorito y etiqueta elementos, y pégalos con ↩ o ⌘1–⌘9. También puede añadir las capturas hechas con ⌘⇧3 o ⌘⇧4.
 - **Privado por defecto** — El historial se cifra en tu Mac. Las contraseñas, los elementos ocultos, las claves de API y las claves privadas nunca se guardan.
 - **Bandeja de archivos** — Suelta archivos en el notch para tenerlos a mano y luego arrástralos a cualquier app.
 - **Indicadores del sistema** — El volumen y el brillo aparecen en el notch en lugar del indicador grande del sistema. La batería de los AirPods, los cambios de salida de audio, la Wi‑Fi y la VPN se muestran un momento a su lado.
-- **A tu estilo** — Negro, igual que el notch físico, o Liquid Glass. Elige el tamaño Small, Medium o Max; en Small, el inicio muestra solo la música.
+- **A tu estilo** — Negro, igual que el notch físico, o Liquid Glass. Elige el tamaño Small, Medium o Max; en Small, el inicio muestra solo la música. Elige en Ajustes qué botones de plugins y apps van en la barra superior del notch, y en qué orden.
 - **Funciona sin notch** — En pantallas externas aparece una píldora estilo Dynamic Island que puedes mover y redimensionar.
-- **Plugins** — Añade solo lo que necesites: ajuste de ventanas, barra de menús ordenada, capturas y grabación de pantalla, compresión compatible con Windows y Magia. Explóralos en la tienda de plugins, con descripción y capturas, e instálalos sin actualizar la app.
+- **Plugins** — Añade solo lo que necesites: ajuste de ventanas, barra de menús ordenada, capturas y grabación de pantalla, compresión compatible con Windows, notas con dictado, mantener despierto, cronómetro y Pomodoro, monitor del sistema, batería, conversión de archivos, limpieza del teclado, un espacio de trabajo que abre tus apps con una palmada, proximidad del iPhone y sonidos de eventos. Explóralos en la tienda de plugins, con descripción y capturas, e instálalos sin actualizar la app.
 
 ## Capturas de pantalla
 
@@ -60,7 +60,7 @@ Las capturas usan datos de ejemplo.
 
 ## Plugins
 
-Abre **Tienda de plugins…** desde el icono de la barra de menús para buscar plugins, leer su descripción y ver capturas, y pulsa **Instalar extensión**. También puedes instalarlos en **Ajustes → Plugins** o durante la configuración inicial. Se descargan de las versiones de este proyecto, están firmados por el desarrollador de Magic Notch y se actualizan solos, sin actualizar la app.
+Abre **Tienda de plugins…** con clic derecho en el icono de la barra de menús para buscar plugins, leer su descripción y ver capturas, y pulsa **Instalar extensión**. También puedes instalarlos en **Ajustes → Plugins** o durante la configuración inicial. Se descargan de las versiones de este proyecto, están firmados por el desarrollador de Magic Notch y se actualizan solos, sin actualizar la app.
 
 | Plugin | Qué hace |
 |---|---|
@@ -68,8 +68,16 @@ Abre **Tienda de plugins…** desde el icono de la barra de menús para buscar p
 | [**Ordenar barra de menús**](../../docs/plugins/es/menubartidy.md) | Esconde tras una flecha los iconos de la barra de menús que casi no usas. |
 | [**Captura**](../../docs/plugins/es/capture.md) | Capturas, anotaciones y grabación de pantalla al estilo de CleanShot. |
 | [**Comprimir**](../../docs/plugins/es/compress.md) | Zip que se abren bien en Windows, y zip de Windows sin nombres ilegibles. |
-| [**Notas**](../../docs/plugins/es/memo.md) | Apunta notas rápidas con el botón de notas del notch o con ⌃⌥N. |
-| [**Magia**](../../docs/plugins/es/magic.md) | Coloca ventanas con una palmada, tu iPhone o un gesto, y reproduce sonidos para eventos. |
+| [**Notas**](../../docs/plugins/es/memo.md) | Apunta o dicta notas rápidas con el botón de notas del notch o con ⌃⌥N. |
+| [**Sin reposo**](../../docs/plugins/es/keepawake.md) | Mantiene el Mac despierto hasta que lo apagues, durante un tiempo fijo o mientras ciertas apps estén abiertas. |
+| [**Cronómetro**](../../docs/plugins/es/stopwatch.md) | Cronómetro, Pomodoro y temporizador en el notch. |
+| [**Monitor del sistema**](../../docs/plugins/es/systemmonitor.md) | Consulta en el notch el uso de CPU, GPU, memoria, red y disco, y las apps que más CPU usan. |
+| [**Batería**](../../docs/plugins/es/battery.md) | Consulta la batería en detalle y recibe un aviso cuando llegue a la carga que quieres. |
+| [**Convertir archivos**](../../docs/plugins/es/convert.md) | Convierte fotos y vídeos del Mac como HEIC, WebP y MOV a JPG, PNG, MP4 o GIF que se abren en cualquier parte. |
+| [**Limpiar teclado**](../../docs/plugins/es/keyclean.md) | Bloquea todas las teclas mientras limpias el teclado, para que no pase nada pulses lo que pulses. |
+| [**Espacio de trabajo**](../../docs/plugins/es/workspace.md) | Abre de una vez un grupo de apps y coloca cada una en su pantalla y lugar, con dos palmadas, un gesto con la mano o el menú. |
+| [**Proximidad del iPhone**](../../docs/plugins/es/proximity.md) | Cuando tu iPhone registrado se acerca, activa la pantalla en reposo y abre tu espacio de trabajo. |
+| [**Sonidos de eventos**](../../docs/plugins/es/eventsounds.md) | Reproduce el sonido que elijas con el cargador, la batería, dispositivos Thunderbolt/USB, el reposo y más. |
 
 Cada guía explica cómo usar el plugin, con capturas, atajos, ajustes y permisos. Instalación, actualizaciones y solución de problemas: [Todos los plugins](../../docs/plugins/es/README.md).
 
@@ -77,14 +85,14 @@ Cada guía explica cómo usar el plugin, con capturas, atajos, ajustes y permiso
 
 1. Descarga **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** de la [última versión](https://github.com/Yoy0z-maps/MagicNotch/releases/latest).
 2. Abre el DMG y arrastra **Magic Notch** a **Aplicaciones**.
-3. Abre Magic Notch desde Aplicaciones. Funciona en la barra de menús (el icono de la varita mágica), no en el Dock.
+3. Abre Magic Notch desde Aplicaciones. Funciona en la barra de menús (el icono de la varita mágica), no en el Dock. Haz clic en la varita para abrir el notch, o clic derecho para los ajustes y el menú.
 4. Pasa el puntero sobre el notch o haz clic para abrirlo. Pulsa **⇧⌘V** en cualquier lugar para ver el historial del portapapeles.
 
 > Magic Notch está firmada con un Developer ID y notarizada por Apple, así que macOS la abre sin avisos de seguridad.
 
 ### Actualizar
 
-Magic Notch busca una nueva versión una vez al día y te pregunta antes de instalarla. También puedes elegir **Buscar actualizaciones…** en el icono de la barra de menús. Las actualizaciones automáticas empiezan en la 0.3.0: si usas la 0.1.0 o la 0.2.0, descarga una vez el nuevo DMG desde [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest), sal de Magic Notch y reemplaza la app en Aplicaciones. Tus ajustes y tu historial se conservan. Los plugins se actualizan por separado, en segundo plano.
+Magic Notch busca una nueva versión una vez al día y te pregunta antes de instalarla. También puedes elegir **Buscar actualizaciones…** con clic derecho en el icono de la barra de menús. Las actualizaciones automáticas empiezan en la 0.3.0: si usas la 0.1.0 o la 0.2.0, descarga una vez el nuevo DMG desde [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest), sal de Magic Notch y reemplaza la app en Aplicaciones. Tus ajustes y tu historial se conservan. Los plugins se actualizan por separado, en segundo plano.
 
 ## Requisitos
 
@@ -98,12 +106,13 @@ macOS pide cada permiso la primera vez que usas una función que lo necesita. So
 
 | Permiso | Para qué se usa |
 |---|---|
-| Accesibilidad | Pegar en la app activa, mostrar volumen y brillo en el notch, Ajuste de ventanas, desplazamiento automático y teclas en Captura |
-| Automatización | Organización de ventanas en Magia. Música y Spotify solo si no se puede leer «Ahora suena» de macOS |
+| Accesibilidad | Pegar en la app activa, mostrar volumen y brillo en el notch, Ajuste de ventanas, desplazamiento automático y teclas en Captura, Limpiar teclado, colocar ventanas en Espacio de trabajo |
+| Automatización | Abrir apps y colocar ventanas en Espacio de trabajo. Música y Spotify solo si no se puede leer «Ahora suena» de macOS |
 | Grabación de pantalla | Captura |
-| Micrófono | Micrófono en grabaciones de pantalla (Captura), detección de palmadas (Magia) |
-| Cámara | Cámara web en grabaciones de pantalla (Captura), gesto de la mano (Magia) |
-| Bluetooth | Proximidad del iPhone (Magia) |
+| Micrófono | Micrófono en grabaciones de pantalla (Captura), detección de palmadas (Espacio de trabajo), dictado (Notas) |
+| Reconocimiento de voz | Dictado (Notas) |
+| Cámara | Cámara web en grabaciones de pantalla (Captura), gesto de la mano (Espacio de trabajo) |
+| Bluetooth | Proximidad del iPhone |
 
 Sin Accesibilidad, al elegir un elemento del portapapeles solo se copia, y lo pegas tú.
 
@@ -125,12 +134,14 @@ Los atajos de cada plugin están en su guía (ver [Plugins](#plugins)).
 - Sin cuenta ni analíticas. Todo se queda en tu Mac.
 - El historial del portapapeles se guarda cifrado con AES-256-GCM en `~/Library/Application Support/MagicNotch/`, y la clave se guarda en tu llavero.
 - Las notas del plugin Notas se guardan como texto en `~/Library/Application Support/MagicNotch/Memo/`, en un archivo que solo tu cuenta puede leer. No se cifran, así que no guardes contraseñas en ellas.
+- El dictado de Notas usa el reconocimiento de voz de Apple en este Mac; el audio nunca se guarda ni se envía. La primera vez que dictas en un idioma, macOS descarga su modelo de voz desde Apple. Los plugins Batería y Monitor del sistema solo leen y muestran información; no guardan nada.
+- Si activas las capturas de macOS en Ajustes → Portapapeles, Magic Notch vigila la carpeta de capturas (normalmente el escritorio) y añade las nuevas al historial cifrado; macOS puede pedir acceso a esa carpeta. El plugin Proximidad del iPhone solo escucha la intensidad de la señal Bluetooth y no guarda información del dispositivo ni ubicación.
 - Puedes excluir apps en los ajustes y pausar el historial desde la barra de menús.
 - Peticiones de red: carátulas de Spotify (solo si no se puede leer «Ahora suena» de macOS), una comprobación diaria de la lista de actualizaciones y de plugins en GitHub, y los plugins que decidas descargar. Puedes desactivar la comprobación en Ajustes → Acerca de y las actualizaciones de plugins en Ajustes → Plugins.
 
 ## Desinstalar
 
-1. Sal desde el icono de la barra de menús (**Salir de Magic Notch**).
+1. Sal con clic derecho en el icono de la barra de menús (**Salir de Magic Notch**).
 2. Mueve **Magic Notch** de Aplicaciones a la Papelera. Así solo se borra la app: el historial del portapapeles, los plugins y los ajustes se quedan en el Mac, y una reinstalación continúa donde lo dejaste.
 3. Para eliminar Magic Notch por completo (historial del portapapeles, plugins, ajustes, cachés, la clave de cifrado del llavero y los registros de permisos), ejecuta los comandos de abajo en Terminal.
 

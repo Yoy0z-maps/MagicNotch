@@ -10,12 +10,20 @@ Plug-ins erweitern Magic Notch um Funktionen. Installiere nur die, die du brauch
 | [Menüleiste aufräumen](menubartidy.md) | Versteckt selten genutzte Menüleistensymbole hinter einem Pfeil. |
 | [Aufnahme](capture.md) | Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot. |
 | [Komprimieren](compress.md) | Zips, die unter Windows sauber aufgehen, und Windows-Zips ohne Zeichensalat. |
-| [Notizen](memo.md) | Schnelle Notizen über die Notiztaste in der Notch oder mit ⌃⌥N. |
-| [Magie](magic.md) | Fenster per Klatschen, iPhone oder Handgeste anordnen und Töne für Ereignisse abspielen. |
+| [Notizen](memo.md) | Schnelle Notizen tippen oder diktieren – über die Notiztaste in der Notch oder mit ⌃⌥N. |
+| [Wachhalten](keepawake.md) | Hält deinen Mac wach – bis zum Ausschalten, für eine gewählte Zeit oder solange bestimmte Apps laufen. |
+| [Stoppuhr](stopwatch.md) | Stoppuhr, Pomodoro und Timer in der Notch. |
+| [Systemmonitor](systemmonitor.md) | Zeigt in der Notch die Auslastung von CPU, GPU, Speicher, Netzwerk und Festplatte sowie die Apps mit der höchsten CPU-Last. |
+| [Batterie](battery.md) | Zeigt den Akku im Detail und meldet sich, wenn er die gewünschte Ladung erreicht. |
+| [Dateien umwandeln](convert.md) | Wandelt Mac-Fotos und -Videos wie HEIC, WebP und MOV in JPG, PNG, MP4 oder GIF um, die sich überall öffnen lassen. |
+| [Tastatur reinigen](keyclean.md) | Blockiert alle Tasten, während du die Tastatur abwischst – egal, was du drückst, es passiert nichts. |
+| [Arbeitsbereich](workspace.md) | Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen, einer Handgeste oder dem Menü. |
+| [iPhone-Nähe](proximity.md) | Kommt dein registriertes iPhone in die Nähe, wacht der Bildschirm auf und dein Arbeitsbereich öffnet sich. |
+| [Ereignistöne](eventsounds.md) | Spielt den Ton deiner Wahl für Ladegerät, Akku, Thunderbolt-/USB-Geräte, Ruhezustand und mehr. |
 
 ## Ein Plug-in installieren
 
-1. Klicke in der Menüleiste auf den Zauberstab und wähle **Plug-in-Store …**.
+1. Klicke in der Menüleiste mit der rechten Maustaste auf den Zauberstab und wähle **Plug-in-Store …**. (Ein normaler Klick öffnet die Notch.)
 2. Wähle ein Plug-in oder suche nach Namen oder nach dem, was du tun möchtest (zum Beispiel „zip“ oder „Bildschirmfoto“). Jedes Plug-in hat eine Beschreibung und Bildschirmfotos.
 3. Klicke auf **Erweiterung installieren**. Das Plug-in ist sofort aktiv. Braucht es Bedienungshilfen oder Bildschirmaufnahme, öffnet sich direkt nach der Installation ein Fenster mit den Berechtigungen: Klicke auf **Erlauben …**, dann fragt macOS nach oder öffnet die passende Stelle in den Systemeinstellungen. Nach anderen Berechtigungen wie Mikrofon oder Kamera fragt macOS, wenn du die Funktion zum ersten Mal nutzt.
 
@@ -29,7 +37,7 @@ Magic Notch sucht einmal am Tag nach Plug-in-Updates und lädt sie im Hintergrun
 
 - Halte beim Öffnen von Magic Notch ⌥ (Wahltaste) gedrückt, um ohne Plug-ins zu starten. Schalte das Plug-in dann unter Einstellungen → Plug-ins aus oder entferne es.
 - Beendet sich Magic Notch beim Laden eines Plug-ins, wird dieses Plug-in beim nächsten Öffnen automatisch ausgeschaltet, und die Notch zeigt dir, welches es war.
-- Update von 0.x? Wenn du die eingebauten Magie-Funktionen genutzt hast, wird das Magie-Plug-in samt deinen Einstellungen automatisch installiert.
+- Hast du das Plug-in Magie benutzt? Ab 1.3 ist es in [Arbeitsbereich](workspace.md), [iPhone-Nähe](proximity.md) und [Ereignistöne](eventsounds.md) aufgeteilt; beim Update werden die Plug-ins der Funktionen, die du benutzt hast, mit deinen Einstellungen installiert.
 
 ---
 

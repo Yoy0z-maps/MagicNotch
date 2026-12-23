@@ -4,7 +4,7 @@
 
 **Esconda atrás de uma seta os ícones da barra de menus que você pouco usa.**
 
-> Instale pelo ícone da barra de menus → **Loja de plugins…** → **Organizar barra de menus** → **Instalar extensão**.
+> Instale clicando com o botão direito no ícone da barra de menus → **Loja de plugins…** → **Organizar barra de menus** → **Instalar extensão**.
 
 Se a barra de menus está cheia, esconda atrás de uma seta os ícones que você pouco usa.
 
@@ -56,6 +56,6 @@ No macOS 27, a permissão de **Acessibilidade** é usada para ler a posição do
 
 ---
 
-Outros plugins: [Ajuste de janelas](windowsnap.md) · [Captura](capture.md) · [Compactar](compress.md) · [Notas](memo.md) · [Mágica](magic.md)
+Outros plugins: [Ajuste de janelas](windowsnap.md) · [Captura](capture.md) · [Compactar](compress.md) · [Notas](memo.md) · [Sem repouso](keepawake.md) · [Cronômetro](stopwatch.md) · [Monitor do sistema](systemmonitor.md) · [Bateria](battery.md) · [Converter arquivos](convert.md) · [Limpar teclado](keyclean.md) · [Espaço de trabalho](workspace.md) · [Proximidade do iPhone](proximity.md) · [Sons de eventos](eventsounds.md)
 
 [Todos os plugins](README.md) · [README do Magic Notch](../../../docs/i18n/README.pt-BR.md)

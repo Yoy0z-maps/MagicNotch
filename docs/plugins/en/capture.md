@@ -4,7 +4,7 @@
 
 **Screenshots, markup and screen recording, in the style of CleanShot.**
 
-> Install from the menu bar icon → **Plugin Store…** → **Capture** → **Install Extension**.
+> Install by right-clicking the menu bar icon → **Plugin Store…** → **Capture** → **Install Extension**.
 
 Grab an area, a window or the whole screen, mark it up right away, or record a video.
 
@@ -90,6 +90,6 @@ Open **Settings → Capture**. Defaults are shown below.
 
 ---
 
-Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Compress](compress.md) · [Memo](memo.md) · [Magic](magic.md)
+Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Compress](compress.md) · [Memo](memo.md) · [Keep Awake](keepawake.md) · [Stopwatch](stopwatch.md) · [System Monitor](systemmonitor.md) · [Battery](battery.md) · [File Convert](convert.md) · [Keyboard Clean](keyclean.md) · [Workspace](workspace.md) · [iPhone Proximity](proximity.md) · [Event Sounds](eventsounds.md)
 
 [All plugins](README.md) · [Magic Notch README](../../../README.md)

@@ -4,7 +4,7 @@
 
 **Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot.**
 
-> Installieren über das Symbol in der Menüleiste → **Plug-in-Store …** → **Aufnahme** → **Erweiterung installieren**.
+> Installieren per Rechtsklick auf das Symbol in der Menüleiste → **Plug-in-Store …** → **Aufnahme** → **Erweiterung installieren**.
 
 Nimm einen Bereich, ein Fenster oder den ganzen Bildschirm auf, kommentiere sofort oder nimm ein Video auf.
 
@@ -90,6 +90,6 @@ Unter **Einstellungen → Aufnahme**. Unten stehen die Standardwerte.
 
 ---
 
-Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Menüleiste aufräumen](menubartidy.md) · [Komprimieren](compress.md) · [Notizen](memo.md) · [Magie](magic.md)
+Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Menüleiste aufräumen](menubartidy.md) · [Komprimieren](compress.md) · [Notizen](memo.md) · [Wachhalten](keepawake.md) · [Stoppuhr](stopwatch.md) · [Systemmonitor](systemmonitor.md) · [Batterie](battery.md) · [Dateien umwandeln](convert.md) · [Tastatur reinigen](keyclean.md) · [Arbeitsbereich](workspace.md) · [iPhone-Nähe](proximity.md) · [Ereignistöne](eventsounds.md)
 
 [Alle Plug-ins](README.md) · [Magic Notch README](../../../docs/i18n/README.de.md)

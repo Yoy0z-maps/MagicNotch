@@ -4,7 +4,7 @@
 
 **Encaixe janelas em metades, quartos ou terços arrastando ou com um atalho.**
 
-> Instale pelo ícone da barra de menus → **Loja de plugins…** → **Ajuste de janelas** → **Instalar extensão**.
+> Instale clicando com o botão direito no ícone da barra de menus → **Loja de plugins…** → **Ajuste de janelas** → **Instalar extensão**.
 
 Organize janelas arrastando-as até a borda da tela ou com um atalho.
 
@@ -35,7 +35,7 @@ Organize janelas arrastando-as até a borda da tela ou com um atalho.
 
 1. Quando for pedido, permita **Acessibilidade** para o Magic Notch (ou clique em **Solicitar permissão** em Ajustes → Ajuste de janelas). É necessário para mover janelas de outros apps.
 2. Arraste uma janela pela barra de título até uma borda ou um canto da tela. Uma prévia mostra onde ela vai ficar; solte para encaixar.
-3. Ou pressione `⌃⌥` com uma seta ou letra (veja a tabela). As mesmas posições ficam no ícone da barra de menus → Encaixe de janelas.
+3. Ou pressione `⌃⌥` com uma seta ou letra (veja a tabela). As mesmas posições ficam no menu do botão direito do ícone da barra de menus → Encaixe de janelas.
 
 ## Atalhos
 
@@ -85,6 +85,6 @@ Abra **Ajustes → Ajuste de janelas**. Os valores padrão estão abaixo.
 
 ---
 
-Outros plugins: [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Compactar](compress.md) · [Notas](memo.md) · [Mágica](magic.md)
+Outros plugins: [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Compactar](compress.md) · [Notas](memo.md) · [Sem repouso](keepawake.md) · [Cronômetro](stopwatch.md) · [Monitor do sistema](systemmonitor.md) · [Bateria](battery.md) · [Converter arquivos](convert.md) · [Limpar teclado](keyclean.md) · [Espaço de trabalho](workspace.md) · [Proximidade do iPhone](proximity.md) · [Sons de eventos](eventsounds.md)
 
 [Todos os plugins](README.md) · [README do Magic Notch](../../../docs/i18n/README.pt-BR.md)

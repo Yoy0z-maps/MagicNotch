@@ -4,7 +4,7 @@
 
 **CleanShot のようにスクリーンショットを撮って編集し、画面を収録します。**
 
-> メニューバーのアイコン → **プラグインストア…** → **キャプチャ** → **拡張機能をインストール** でインストールします。
+> メニューバーのアイコンを右クリック → **プラグインストア…** → **キャプチャ** → **拡張機能をインストール** でインストールします。
 
 範囲・ウインドウ・画面全体を撮って、すぐに注釈を付けたり録画したりできます。
 
@@ -90,6 +90,6 @@
 
 ---
 
-ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [メニューバー整理](menubartidy.md) · [圧縮](compress.md) · [メモ](memo.md) · [マジック](magic.md)
+ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [メニューバー整理](menubartidy.md) · [圧縮](compress.md) · [メモ](memo.md) · [スリープ防止](keepawake.md) · [ストップウォッチ](stopwatch.md) · [システムモニタ](systemmonitor.md) · [バッテリー](battery.md) · [ファイル変換](convert.md) · [キーボード掃除](keyclean.md) · [ワークスペース](workspace.md) · [iPhone 近接検知](proximity.md) · [イベントサウンド](eventsounds.md)
 
 [プラグインの案内トップ](README.md) · [Magic Notch README](../../../docs/i18n/README.ja.md)

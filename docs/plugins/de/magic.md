@@ -2,70 +2,16 @@
 
 # Magie
 
-**Fenster per Klatschen, iPhone oder Handgeste anordnen und Töne für Ereignisse abspielen.**
+**Seit Magic Notch 1.3 ist dieses Plug-in in drei Plug-ins aufgeteilt.**
 
-> Installieren über das Symbol in der Menüleiste → **Plug-in-Store …** → **Magie** → **Erweiterung installieren**.
-
-Steuere deinen Mac mit zweimal Klatschen, einem nahenden iPhone oder einer Handbewegung.
-
-- **App-Anordnung:** zweimal klatschen legt gewählte App-Fenster an gewählte Stellen
-- **Nähe:** kommt dein registriertes iPhone näher, wird der Bildschirm geweckt und Apps angeordnet
-- **Handgeste:** vor der Kamera winken zum Anordnen (kein Video wird gespeichert)
-- **Töne:** gewählte Töne beim Laden, bei niedrigem Akku, beim Verbinden von Geräten und beim Ruhezustand
-- Fragt Mikrofon, Bluetooth, Kamera oder Bedienungshilfen nur für eingeschaltete Funktionen ab
-
-## Bildschirmfotos
-
-<p align="center">
-  <img src="../../../Plugins/Bundles/Magic/Store/1-clap.jpg" alt="Zweimal klatschen oder iPhone nähern – Fenster ordnen sich"><br>
-  <sub>Zweimal klatschen oder iPhone nähern – Fenster ordnen sich</sub>
-</p>
-
-<p align="center">
-  <img src="../../../Plugins/Bundles/Magic/Store/2-sounds.jpg" alt="Töne für Laden, Akku und Geräte wählen"><br>
-  <sub>Töne für Laden, Akku und Geräte wählen</sub>
-</p>
-
-## So geht’s
-
-1. Öffne **Einstellungen → Magie**. Ereignistöne und Fensteranordnung bleiben aus, bis du sie einschaltest.
-2. Lege unter **Fensteranordnung** fest, welche App auf welchem Display wohin kommt, und probiere es mit **Jetzt testen** aus.
-3. Wähle den Auslöser: zweimal klatschen, dein registriertes iPhone kommt in die Nähe, oder die Hände vor der Kamera zusammenführen und wieder öffnen.
-4. Wähle unter **Töne** einen Ton für Ereignisse wie Ladegerät anschließen, niedrigen Akkustand, Thunderbolt-Gerät anschließen oder Ruhezustand des Bildschirms.
-
-## Tastenkürzel
-
-| Kürzel | Aktion |
+| Altes Magie | Ab 1.3 |
 |---|---|
-| `⌃⌥⌘M` | Klatscherkennung ein- oder ausschalten |
+| Fensteranordnung | [Arbeitsbereich](workspace.md) |
+| Näheerkennung | [iPhone-Nähe](proximity.md) |
+| Töne | [Ereignistöne](eventsounds.md) |
 
-## Einstellungen
-
-Unter **Einstellungen → Magie**. Unten stehen die Standardwerte.
-
-| Einstellung | Standard |
-|---|---|
-| Töne › Ereignistöne verwenden | Aus |
-| Töne › macOS-Ladeton stummschalten (nur Töne dieser App abspielen) | Aus |
-| Fensteranordnung › Fensteranordnung verwenden | Aus |
-| Fensteranordnung › Fenster durch zweimaliges Klatschen anordnen | Ein |
-| Fensteranordnung › Kamera: Hände zusammenführen und auseinanderziehen, um Fenster anzuordnen | Aus |
-| Näheerkennung › Bildschirm aufwecken und Fenster anordnen, wenn ein registriertes Gerät in der Nähe ist | Aus |
-
-## Berechtigungen
-
-Nur für eingeschaltete Funktionen: **Mikrofon** (Klatschen), **Bluetooth** (iPhone in der Nähe), **Kamera** (Handgeste), **Automation** und **Bedienungshilfen** (Fenster anderer Apps bewegen).
-
-## Gut zu wissen
-
-- Die Klatscherkennung misst nur die Lautstärke. Nichts wird aufgenommen oder gespeichert. Ändere die Empfindlichkeit, wenn Klatscher fehlen oder andere Geräusche auslösen.
-- Für die Näheerkennung klicke auf **Nach Geräten in der Nähe suchen** und wähle dein iPhone. Das funktioniert per Bluetooth auch bei schlafendem Display.
-- Solange die Handgeste eingeschaltet ist, bleibt die Kamera an (grüne Leuchte). Die Handposition wird nur auf diesem Mac ausgewertet.
-- „macOS-Ladeton stummschalten (nur Töne dieser App abspielen)“ ändert eine macOS-Einstellung. Schalte die Option vor dem Entfernen des Plug-ins wieder aus, damit der Ladeton zurückkommt.
-- Einstellungen aus Magic Notch 0.x und der App MacMagic werden übernommen.
+Beim Update auf 1.3 werden die Plug-ins der Funktionen, die du benutzt hast, mit deinen Einstellungen installiert, und das Plug-in Magie wird entfernt. War Magie ausgeschaltet, wird es nur entfernt – installiere, was du brauchst, aus dem Plug-in-Store. Magic Notch 1.0–1.2 kann das Plug-in Magie weiter verwenden.
 
 ---
-
-Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Menüleiste aufräumen](menubartidy.md) · [Aufnahme](capture.md) · [Komprimieren](compress.md) · [Notizen](memo.md)
 
 [Alle Plug-ins](README.md) · [Magic Notch README](../../../docs/i18n/README.de.md)

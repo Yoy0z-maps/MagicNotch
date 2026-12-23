@@ -4,7 +4,7 @@
 
 **Coloca ventanas en mitades, cuartos o tercios arrastrándolas o con un atajo.**
 
-> Instálalo desde el icono de la barra de menús → **Tienda de plugins…** → **Ajuste de ventanas** → **Instalar extensión**.
+> Instálalo con clic derecho en el icono de la barra de menús → **Tienda de plugins…** → **Ajuste de ventanas** → **Instalar extensión**.
 
 Coloca ventanas en su sitio arrastrándolas a un borde de la pantalla o con un atajo.
 
@@ -35,7 +35,7 @@ Coloca ventanas en su sitio arrastrándolas a un borde de la pantalla o con un a
 
 1. Cuando se te pida, permite **Accesibilidad** para Magic Notch (o haz clic en **Solicitar permiso** en Ajustes → Ajuste de ventanas). Hace falta para mover ventanas de otras apps.
 2. Arrastra una ventana por su barra de título hasta un borde o una esquina de la pantalla. Verás dónde quedará; suéltala para colocarla.
-3. O pulsa `⌃⌥` con una flecha o una letra (consulta la tabla). Las mismas posiciones están en el icono de la barra de menús → Ajuste de ventanas.
+3. O pulsa `⌃⌥` con una flecha o una letra (consulta la tabla). Las mismas posiciones están en el menú del clic derecho en el icono de la barra de menús → Ajuste de ventanas.
 
 ## Atajos
 
@@ -85,6 +85,6 @@ Las letras siguen la forma de la pantalla: `U` `I` arriba y `J` `K` abajo para l
 
 ---
 
-Otros plugins: [Ordenar barra de menús](menubartidy.md) · [Captura](capture.md) · [Comprimir](compress.md) · [Notas](memo.md) · [Magia](magic.md)
+Otros plugins: [Ordenar barra de menús](menubartidy.md) · [Captura](capture.md) · [Comprimir](compress.md) · [Notas](memo.md) · [Sin reposo](keepawake.md) · [Cronómetro](stopwatch.md) · [Monitor del sistema](systemmonitor.md) · [Batería](battery.md) · [Convertir archivos](convert.md) · [Limpiar teclado](keyclean.md) · [Espacio de trabajo](workspace.md) · [Proximidad del iPhone](proximity.md) · [Sonidos de eventos](eventsounds.md)
 
 [Todos los plugins](README.md) · [README de Magic Notch](../../../docs/i18n/README.es.md)

@@ -4,7 +4,7 @@
 
 **Fenster per Ziehen oder Tastenkürzel auf Hälften, Viertel oder Drittel setzen.**
 
-> Installieren über das Symbol in der Menüleiste → **Plug-in-Store …** → **Fensteranordnung** → **Erweiterung installieren**.
+> Installieren per Rechtsklick auf das Symbol in der Menüleiste → **Plug-in-Store …** → **Fensteranordnung** → **Erweiterung installieren**.
 
 Fenster per Ziehen an den Bildschirmrand oder per Kurzbefehl anordnen.
 
@@ -35,7 +35,7 @@ Fenster per Ziehen an den Bildschirmrand oder per Kurzbefehl anordnen.
 
 1. Erlaube Magic Notch auf Nachfrage **Bedienungshilfen** (oder klicke unter Einstellungen → Fensteranordnung auf **Berechtigung anfordern**). Das ist nötig, um Fenster anderer Apps zu bewegen.
 2. Ziehe ein Fenster an der Titelleiste an einen Rand oder in eine Ecke des Bildschirms. Eine Vorschau zeigt die Position; lass los, damit es einrastet.
-3. Oder drücke `⌃⌥` mit einer Pfeil- oder Buchstabentaste (siehe Tabelle). Dieselben Anordnungen findest du im Menüleistensymbol → Fenster einrasten.
+3. Oder drücke `⌃⌥` mit einer Pfeil- oder Buchstabentaste (siehe Tabelle). Dieselben Anordnungen findest du per Rechtsklick auf das Menüleistensymbol → Fenster einrasten.
 
 ## Tastenkürzel
 
@@ -85,6 +85,6 @@ Unter **Einstellungen → Fensteranordnung**. Unten stehen die Standardwerte.
 
 ---
 
-Weitere Plug-ins: [Menüleiste aufräumen](menubartidy.md) · [Aufnahme](capture.md) · [Komprimieren](compress.md) · [Notizen](memo.md) · [Magie](magic.md)
+Weitere Plug-ins: [Menüleiste aufräumen](menubartidy.md) · [Aufnahme](capture.md) · [Komprimieren](compress.md) · [Notizen](memo.md) · [Wachhalten](keepawake.md) · [Stoppuhr](stopwatch.md) · [Systemmonitor](systemmonitor.md) · [Batterie](battery.md) · [Dateien umwandeln](convert.md) · [Tastatur reinigen](keyclean.md) · [Arbeitsbereich](workspace.md) · [iPhone-Nähe](proximity.md) · [Ereignistöne](eventsounds.md)
 
 [Alle Plug-ins](README.md) · [Magic Notch README](../../../docs/i18n/README.de.md)

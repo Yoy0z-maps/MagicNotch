@@ -26,13 +26,13 @@
 ## Funktionen
 
 - **Aktuelle Wiedergabe** — Cover, Fortschritt und Steuerung für alles, was macOS unter „Aktuelle Wiedergabe“ führt: Musik, Spotify, Browser (YouTube usw.) und andere Apps. Während etwas läuft, zeigt die eingeklappte Notch das Cover und einen Live-Equalizer.
-- **Zwischenablage-Verlauf** — Durchsuche alles, was du kopierst, auch Text in Bildern (OCR). Einträge anheften, favorisieren und taggen, dann mit ↩ oder ⌘1–⌘9 einsetzen.
+- **Zwischenablage-Verlauf** — Durchsuche alles, was du kopierst, auch Text in Bildern (OCR). Einträge anheften, favorisieren und taggen, dann mit ↩ oder ⌘1–⌘9 einsetzen. Auch mit ⌘⇧3 oder ⌘⇧4 aufgenommene Bildschirmfotos lassen sich aufnehmen.
 - **Standardmäßig privat** — Der Verlauf wird auf deinem Mac verschlüsselt. Passwörter, verborgene Einträge, API-Schlüssel und private Schlüssel werden nie gespeichert.
 - **Dateiablage** — Lege Dateien auf der Notch ab und ziehe sie später in jede beliebige App.
 - **System-Anzeigen** — Lautstärke und Helligkeit erscheinen in der Notch statt der großen Systemeinblendung. AirPods-Akku, Wechsel des Audioausgangs, WLAN und VPN werden kurz daneben angezeigt.
-- **Dein Look** — Schwarz wie die echte Notch oder Liquid Glass. Größe Small, Medium oder Max, mit einer reinen Musikansicht bei Small.
+- **Dein Look** — Schwarz wie die echte Notch oder Liquid Glass. Größe Small, Medium oder Max, mit einer reinen Musikansicht bei Small. Welche Plug-in-Tasten und Apps in der oberen Leiste der Notch stehen und in welcher Reihenfolge, legst du in den Einstellungen fest.
 - **Auch ohne Notch** — Externe Displays bekommen eine Pille im Dynamic-Island-Stil, die du verschieben und skalieren kannst.
-- **Plug-ins** — Installiere nur, was du brauchst: Fenster anordnen, aufgeräumte Menüleiste, Bildschirmfotos und -aufnahmen, Windows-kompatibles Komprimieren und Magie. Stöbere im Plug-in-Store mit Beschreibungen und Bildschirmfotos und installiere ohne App-Update.
+- **Plug-ins** — Installiere nur, was du brauchst: Fenster anordnen, aufgeräumte Menüleiste, Bildschirmfotos und -aufnahmen, Windows-kompatibles Komprimieren, Notizen mit Diktat, Wachhalten, Stoppuhr und Pomodoro, Systemmonitor, Batterie, Dateien umwandeln, Tastatur reinigen, einen Arbeitsbereich, der deine Apps per Klatschen öffnet, iPhone-Nähe und Ereignistöne. Stöbere im Plug-in-Store mit Beschreibungen und Bildschirmfotos und installiere ohne App-Update.
 
 ## Bildschirmfotos
 
@@ -60,7 +60,7 @@ Die Bildschirmfotos zeigen Beispieldaten.
 
 ## Plug-ins
 
-Öffne **Plug-in-Store …** über das Menüleistensymbol, um Plug-ins zu suchen, Beschreibungen und Bildschirmfotos anzusehen, und klicke auf **Erweiterung installieren**. Du kannst sie auch unter **Einstellungen → Plug-ins** oder bei der Einrichtung installieren. Sie stammen aus den Releases dieses Projekts, sind vom Entwickler von Magic Notch signiert und aktualisieren sich ohne App-Update selbst.
+Öffne **Plug-in-Store …** per Rechtsklick auf das Menüleistensymbol, um Plug-ins zu suchen, Beschreibungen und Bildschirmfotos anzusehen, und klicke auf **Erweiterung installieren**. Du kannst sie auch unter **Einstellungen → Plug-ins** oder bei der Einrichtung installieren. Sie stammen aus den Releases dieses Projekts, sind vom Entwickler von Magic Notch signiert und aktualisieren sich ohne App-Update selbst.
 
 | Plug-in | Funktion |
 |---|---|
@@ -68,8 +68,16 @@ Die Bildschirmfotos zeigen Beispieldaten.
 | [**Menüleiste aufräumen**](../../docs/plugins/de/menubartidy.md) | Versteckt selten genutzte Menüleistensymbole hinter einem Pfeil. |
 | [**Aufnahme**](../../docs/plugins/de/capture.md) | Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot. |
 | [**Komprimieren**](../../docs/plugins/de/compress.md) | Zips, die unter Windows sauber aufgehen, und Windows-Zips ohne Zeichensalat. |
-| [**Notizen**](../../docs/plugins/de/memo.md) | Schnelle Notizen über die Notiztaste in der Notch oder mit ⌃⌥N. |
-| [**Magie**](../../docs/plugins/de/magic.md) | Fenster per Klatschen, iPhone oder Handgeste anordnen und Töne für Ereignisse abspielen. |
+| [**Notizen**](../../docs/plugins/de/memo.md) | Schnelle Notizen tippen oder diktieren – über die Notiztaste in der Notch oder mit ⌃⌥N. |
+| [**Wachhalten**](../../docs/plugins/de/keepawake.md) | Hält deinen Mac wach – bis zum Ausschalten, für eine gewählte Zeit oder solange bestimmte Apps laufen. |
+| [**Stoppuhr**](../../docs/plugins/de/stopwatch.md) | Stoppuhr, Pomodoro und Timer in der Notch. |
+| [**Systemmonitor**](../../docs/plugins/de/systemmonitor.md) | Zeigt in der Notch die Auslastung von CPU, GPU, Speicher, Netzwerk und Festplatte sowie die Apps mit der höchsten CPU-Last. |
+| [**Batterie**](../../docs/plugins/de/battery.md) | Zeigt den Akku im Detail und meldet sich, wenn er die gewünschte Ladung erreicht. |
+| [**Dateien umwandeln**](../../docs/plugins/de/convert.md) | Wandelt Mac-Fotos und -Videos wie HEIC, WebP und MOV in JPG, PNG, MP4 oder GIF um, die sich überall öffnen lassen. |
+| [**Tastatur reinigen**](../../docs/plugins/de/keyclean.md) | Blockiert alle Tasten, während du die Tastatur abwischst – egal, was du drückst, es passiert nichts. |
+| [**Arbeitsbereich**](../../docs/plugins/de/workspace.md) | Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen, einer Handgeste oder dem Menü. |
+| [**iPhone-Nähe**](../../docs/plugins/de/proximity.md) | Kommt dein registriertes iPhone in die Nähe, wacht der Bildschirm auf und dein Arbeitsbereich öffnet sich. |
+| [**Ereignistöne**](../../docs/plugins/de/eventsounds.md) | Spielt den Ton deiner Wahl für Ladegerät, Akku, Thunderbolt-/USB-Geräte, Ruhezustand und mehr. |
 
 Jede Anleitung erklärt die Bedienung mit Bildschirmfotos, Tastenkürzeln, Einstellungen und Berechtigungen. Installation, Updates und Fehlerbehebung: [Alle Plug-ins](../../docs/plugins/de/README.md).
 
@@ -77,14 +85,14 @@ Jede Anleitung erklärt die Bedienung mit Bildschirmfotos, Tastenkürzeln, Einst
 
 1. Lade **[MagicNotch.dmg](https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/MagicNotch.dmg)** aus dem [neuesten Release](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) herunter.
 2. Öffne die DMG und ziehe **Magic Notch** in den Ordner **Programme**.
-3. Öffne Magic Notch aus dem Ordner Programme. Die App läuft in der Menüleiste (Zauberstab-Symbol), nicht im Dock.
+3. Öffne Magic Notch aus dem Ordner Programme. Die App läuft in der Menüleiste (Zauberstab-Symbol), nicht im Dock. Ein Klick auf den Zauberstab öffnet die Notch, ein Rechtsklick die Einstellungen und das Menü.
 4. Bewege den Zeiger über die Notch oder klicke darauf, um sie zu öffnen. Drücke überall **⇧⌘V** für den Zwischenablage-Verlauf.
 
 > Magic Notch ist mit einer Developer ID signiert und von Apple notarisiert, daher öffnet macOS sie ohne Sicherheitswarnung.
 
 ### Aktualisieren
 
-Magic Notch sucht einmal täglich nach einer neuen Version und fragt vor der Installation nach. Du kannst auch über das Menüleistensymbol **Nach Updates suchen …** wählen. Automatische Updates gibt es ab 0.3.0: Wenn du 0.1.0 oder 0.2.0 verwendest, lade das neue DMG einmal unter [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) herunter, beende Magic Notch und ersetze die App im Ordner „Programme“. Einstellungen und Verlauf bleiben erhalten. Plug-ins werden separat im Hintergrund aktualisiert.
+Magic Notch sucht einmal täglich nach einer neuen Version und fragt vor der Installation nach. Du kannst auch per Rechtsklick auf das Menüleistensymbol **Nach Updates suchen …** wählen. Automatische Updates gibt es ab 0.3.0: Wenn du 0.1.0 oder 0.2.0 verwendest, lade das neue DMG einmal unter [Releases](https://github.com/Yoy0z-maps/MagicNotch/releases/latest) herunter, beende Magic Notch und ersetze die App im Ordner „Programme“. Einstellungen und Verlauf bleiben erhalten. Plug-ins werden separat im Hintergrund aktualisiert.
 
 ## Voraussetzungen
 
@@ -98,12 +106,13 @@ macOS fragt nach jeder Berechtigung, sobald du eine Funktion zum ersten Mal nutz
 
 | Berechtigung | Wofür |
 |---|---|
-| Bedienungshilfen | Einsetzen in die aktive App, Lautstärke und Helligkeit in der Notch, Fensteranordnung, automatisches Scrollen und Tastenanzeige in Aufnahme |
-| Automation | Fensteranordnung in Magie. Musik und Spotify nur, wenn „Aktuelle Wiedergabe“ von macOS nicht lesbar ist |
+| Bedienungshilfen | Einsetzen in die aktive App, Lautstärke und Helligkeit in der Notch, Fensteranordnung, automatisches Scrollen und Tastenanzeige in Aufnahme, Tastatur reinigen, Fenster platzieren in Arbeitsbereich |
+| Automation | Apps öffnen und Fenster platzieren in Arbeitsbereich. Musik und Spotify nur, wenn „Aktuelle Wiedergabe“ von macOS nicht lesbar ist |
 | Bildschirmaufnahme | Aufnahme |
-| Mikrofon | Mikrofon in Bildschirmaufnahmen (Aufnahme), Klatscherkennung (Magie) |
-| Kamera | Webcam in Bildschirmaufnahmen (Aufnahme), Handgeste (Magie) |
-| Bluetooth | iPhone-Nähe (Magie) |
+| Mikrofon | Mikrofon in Bildschirmaufnahmen (Aufnahme), Klatscherkennung (Arbeitsbereich), Diktat (Notizen) |
+| Spracherkennung | Diktat (Notizen) |
+| Kamera | Webcam in Bildschirmaufnahmen (Aufnahme), Handgeste (Arbeitsbereich) |
+| Bluetooth | iPhone-Nähe |
 
 Ohne Bedienungshilfen wird ein gewählter Eintrag nur kopiert, und du setzt ihn selbst ein.
 
@@ -125,12 +134,14 @@ Die Kurzbefehle der Plug-ins stehen in der jeweiligen Anleitung (siehe [Plug-ins
 - Kein Konto, keine Analysen. Alles bleibt auf deinem Mac.
 - Der Zwischenablage-Verlauf wird mit AES-256-GCM verschlüsselt in `~/Library/Application Support/MagicNotch/` gespeichert, der Schlüssel liegt in deinem Schlüsselbund.
 - Notizen des Notizen-Plug-ins werden als Text in `~/Library/Application Support/MagicNotch/Memo/` gespeichert, in einer Datei, die nur dein Benutzerkonto lesen kann. Sie sind nicht verschlüsselt – notiere dort keine Passwörter.
+- Das Diktat in Notizen nutzt die Spracherkennung von Apple auf diesem Mac; der Ton wird nie gespeichert oder gesendet. Beim ersten Diktat in einer Sprache lädt macOS das Sprachmodell von Apple. Die Plug-ins Batterie und Systemmonitor lesen und zeigen nur Informationen an und speichern nichts.
+- Wenn du unter Einstellungen → Zwischenablage macOS-Bildschirmfotos einschaltest, beobachtet Magic Notch den Ordner für Bildschirmfotos (meist den Schreibtisch) und fügt neue dem verschlüsselten Verlauf hinzu; macOS fragt eventuell nach Zugriff auf den Ordner. Das Plug-in iPhone-Nähe hört nur die Bluetooth-Signalstärke und speichert weder Geräteinfos noch Standorte.
 - Du kannst in den Einstellungen Apps ausschließen und den Verlauf über die Menüleiste pausieren.
 - Netzwerkanfragen: Spotify-Cover (nur, wenn „Aktuelle Wiedergabe“ von macOS nicht lesbar ist), eine tägliche Prüfung der Update-Liste und der Plug-in-Liste auf GitHub sowie Plug-ins, die du herunterlädst. Die Update-Prüfung lässt sich unter Einstellungen → Info, Plug-in-Updates unter Einstellungen → Plug-ins ausschalten.
 
 ## Deinstallieren
 
-1. Beende die App über das Menüleistensymbol (**Magic Notch beenden**).
+1. Beende die App per Rechtsklick auf das Menüleistensymbol (**Magic Notch beenden**).
 2. Bewege **Magic Notch** aus dem Ordner Programme in den Papierkorb. Damit wird nur die App entfernt: Zwischenablage-Verlauf, Plug-ins und Einstellungen bleiben auf dem Mac, und eine Neuinstallation macht dort weiter.
 3. Um Magic Notch vollständig zu entfernen (Zwischenablage-Verlauf, Plug-ins, Einstellungen, Caches, den Schlüssel im Schlüsselbund und die Berechtigungen), führe die Befehle unten im Terminal aus.
 

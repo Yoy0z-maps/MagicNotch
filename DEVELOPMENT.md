@@ -112,10 +112,11 @@ swift build && .build/debug/MagicNotch --snapshot /tmp/magicnotch-shots
 ### 플러그인 스토어 그림
 
 ```bash
-./scripts/store-art.sh            # Plugins/Bundles/<이름>/Store/*.jpg 를 다시 그린다
+./scripts/store-art.sh                # Plugins/Bundles/<이름>/Store/*.jpg 를 모두 다시 그린다
+./scripts/store-art.sh memo battery   # 고른 플러그인 ID만 다시 그린다
 ```
 
-디버그 빌드 앱의 `--store-art`로 플러그인마다 스토어 스크린샷(1600×1000)을 예시 데이터로 그립니다. 사용자 이름이 들어가는 화면(캡처 저장 폴더, 매직의 iPhone·앱 배치)은 그리지 않습니다.
+디버그 빌드 앱의 `--store-art`로 플러그인마다 스토어 스크린샷(1600×1000)을 예시 데이터로 그립니다. 사용자 이름이 들어가는 화면(캡처 저장 폴더, iPhone 이름, 앱 배치)은 그리지 않습니다. 플러그인에 `debugRenderSamples:`(DEBUG 전용)가 있으면 그림 전에 불러 예시 상태를 넣습니다. 작업 공간은 이 Mac에 저장된 앱 배치 대신 Safari·메모·캘린더를, iPhone 근접 감지는 예시 iPhone을 보입니다(블루투스는 켜지 않습니다).
 
 ## 앱 아이콘
 
@@ -185,7 +186,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 | 홈 구성 | 자동(Small은 음악만) / 전체 / 음악만. 음악만 보기는 앨범 아트와 재생 버튼을 크게, 재생 중이 아니면 시계와 Music·Spotify 열기 |
 | 미디어 | 곡 정보, 앨범 아트, 진행 막대, 이전/재생/다음. 재생 중이면 접힌 노치 양옆에 앨범 아트와 이퀄라이저. 1.1부터 브라우저(YouTube 등)를 포함해 macOS '지금 재생 중'에 나오는 앱을 모두 지원 (아래 "1.1") |
 | HUD | 볼륨·밝기 키를 가로채 노치에 막대로 표시(시스템 HUD 대신). 출력 장치·AirPods 배터리, Wi‑Fi·VPN 변경 표시 |
-| 매직 | MacMagic 기능 전부: 이벤트 사운드, 박수·iPhone 근접·손 제스처로 앱 창 배치(`⌃⌥⌘M` 박수 감지 켜기/끄기). 1.0부터는 **매직 플러그인**입니다(아래 "플러그인"). |
+| 매직 | MacMagic 기능 전부: 이벤트 사운드, 박수·iPhone 근접·손 제스처로 앱 창 배치(`⌃⌥⌘M` 박수 감지 켜기/끄기). 1.0부터는 **매직 플러그인**, 1.3부터는 **작업 공간·iPhone 근접 감지·이벤트 사운드** 플러그인입니다(아래 "1.3"). |
 
 ## 1.0
 
@@ -205,18 +206,35 @@ xcrun notarytool store-credentials "MagicNotch" \
 | 지금 재생 중 | macOS 15.4부터 일반 앱은 MediaRemote(시스템 '지금 재생 중')를 읽을 수 없습니다. Apple이 서명한 `/usr/bin/perl` 안에서는 아직 읽을 수 있어서, 앱이 perl로 `Contents/Frameworks/libMagicNotchMediaRemote.dylib`(소스 `Helpers/MediaRemote/MediaRemoteBridge.m`, `build.sh`가 clang으로 빌드·서명)를 불러 도우미 프로세스로 실행합니다. 도우미는 재생 정보가 바뀔 때마다 JSON 한 줄(표지는 바뀔 때만 base64)을 보내고, 표준 입력으로 `toggle`·`next`·`previous`·`seek <초>`·`artwork`(표지 다시 보내기)를 받습니다. Spotify·브라우저는 같은 곡인데 표지 데이터만 빠진 정보를 자주 보내므로, 도우미와 앱 모두 이때는 지금 표지를 그대로 둡니다(곡이 바뀔 때만 지움). 앱이 끝나면 표준 입력이 닫혀 함께 끝납니다 (`NowPlayingBridge`). perl이 없거나 도우미가 1분 안에 세 번 끝나면 예전 방식(Music·Spotify 알림 + AppleScript)으로 돌아갑니다. 자동화 권한은 예전 방식에서만 씁니다. |
 | 메뉴 막대 정리 1.1 | macOS 27은 메뉴 막대 아이콘을 한 창에 그려서 구분선을 늘려 밀어내는 방법(Hidden Bar 방식)이 듣지 않습니다. 27에서는 `MenuBarClientCore`(비공개)의 허용 목록(`MBAssessmentModeAssertion`)으로 '숨길 앱'의 아이콘을 숨기고, 펼칠 때 허용 목록을 풉니다(Hidden Bar(MIT) 1.11 이후 방식을 참고). 숨길 앱은 설정 목록이나, 숨길 때 손쉬운 사용으로 읽은 아이콘 위치(화살표 왼쪽)로 정합니다. macOS의 « 버튼 왼쪽(넘친 아이콘)과 노치 밑은 위치를 믿을 수 없어 건너뜁니다. 응용 프로그램 폴더 밖에서 실행하면 macOS가 이 앱의 화살표까지 숨겨서 숨기지 않습니다. 26에서는 예전처럼 구분선을 씁니다. |
 
+## 1.3
+
+| 영역 | 내용 |
+|---|---|
+| 마법봉 클릭 | 메뉴 막대의 마법봉을 누르면 마우스가 있는 화면의 노치를 펼치거나 접고(홈 탭), 오른쪽 클릭이나 ⌃-클릭하면 메뉴(설정…, 플러그인 스토어…, 업데이트 확인… 등)를 띄웁니다. 노치 위쪽 막대의 톱니 버튼은 없앴습니다. |
+| 위쪽 막대 버튼 | 핀 왼쪽에 플러그인 화면 버튼과 Mac 앱 바로 가기를 둡니다. 설정 → 모양 → "위쪽 막대 버튼"에서 넣고 빼고 순서를 바꿉니다. 키 목록은 `notchHeaderItems`(`plugin:<ID>`, `app:<번들 ID>`)에 저장합니다. 처음 보는 플러그인 화면은 막대 끝에 저절로 들어가고(`notchHeaderKnownPanels`로 한 번만), 사용자가 뺀 것은 다시 넣지 않습니다. 노치 폭에 다 들어가지 않으면 마지막 자리가 ⋯ 메뉴가 됩니다(`HeaderEntry.capacity`). 버튼을 오른쪽 클릭하면 "위쪽 막대에서 빼기". |
+| 접힌 노치 옆 표시 | 플러그인이 `setLiveActivity`로 접힌 노치 양옆에 아이콘과 짧은 글·흐르는 시간을 계속 띄웁니다. 재생 중인 음악보다 앞서고, 여러 개면 가장 나중 것이 보입니다. 누르면 `panelID`의 플러그인 화면이 열립니다. |
+| 새 플러그인 | 잠자기 방지, 스톱워치, 시스템 모니터, 배터리, 파일 변환, 키보드 청소 (아래 "플러그인"). 메모 1.1.0에 받아쓰기. 모두 앱 1.3.0 이상. 압축·창 정렬 1.0.1은 설정 안내 문구만 "마법봉 오른쪽 클릭"으로 바꿨습니다. |
+| 매직 나누기 | 매직 플러그인을 **작업 공간**(`workspace`: 앱 묶음 열기·배치, 박수·손 제스처), **iPhone 근접 감지**(`proximity`), **이벤트 사운드**(`eventsounds`)로 나눴습니다. "앱 배치"가 창 정렬과 헷갈려 이름을 "작업 공간"으로 바꿨습니다. 설정 키(`macmagic.layoutProfile`, 사운드 키)는 그대로 읽습니다. 앱 1.3은 처음 실행할 때 한 번(`pluginMigration.magicSplit`) 매직에서 켜 두었던 기능의 플러그인만 조용히 설치하고 매직을 지웁니다(`PluginManager.migrateBuiltInFeatures`). 하나라도 실패하면 새로 넣은 것을 지우고 매직을 다시 켠 뒤 다음 실행 때 다시 해 봅니다. 꺼 둔 매직은 지우기만 하고 노치로 알립니다. 1.3 스토어는 매직을 숨깁니다(`retiredPluginIDs`). 매직 플러그인은 1.0~1.2 앱을 위해 목록에 남겨 둡니다. |
+| iPhone 근접 감지 고친 점 | 판단은 `ProximityCore`의 `ProximityTracker`(테스트 11개)가 합니다. 감시를 시작할 때 이미 옆에 있던 iPhone은 도착으로 치지 않고(시작 후 15초 유예), 약해진 뒤 60초가 지나야 '떠남', 한 번 동작하면 10분 쉼, 가까움·멂 사이에 10 dBm 여유를 둡니다. 예전에는 앱을 켤 때마다, 설정을 바꿀 때마다, 신호가 -75 근처에서 흔들릴 때마다 화면 깨우기 + 앱 배치가 다시 돌았습니다. 화면이 잠겨 있으면 화면만 깨우고 잠금이 풀린 뒤(3분 안) 작업 공간을 엽니다(`com.apple.screenIsUnlocked`). 설정의 근접 스위치가 실제로는 앱 배치 스위치에 묶여 있던 것, 설정 화면을 닫아도 스캔이 계속되던 것, 블루투스가 꺼졌거나 권한이 없을 때 아무 안내가 없던 것, 주변 기기 목록이 이름 없는 기기로 넘치던 것(이름 있는 기기·Apple 기기, -85 dBm보다 센 것만)을 고쳤습니다. iPhone이 블루투스 주소를 바꾸면 이름(사용자가 붙인 이름일 때만)으로 다시 찾습니다. |
+| 이벤트 사운드 충전음 | macOS 기본 충전음 끄기는 플러그인이 켜져 있는 동안만 적용하고, 이번 실행에서 이 플러그인이 끈 것만 되돌립니다(켜진 적 없이 멈추거나 지울 때는 시스템 설정을 건드리지 않습니다). |
+| macOS 스크린샷 → 클립보드 기록 | 설정 → 클립보드 "macOS 스크린샷도 기록에 넣기"(`importScreenshots`, 기본 끔). `ScreenshotImporter`가 `com.apple.screencapture location`(없으면 데스크탑) 폴더를 `DispatchSource` vnode로 지켜보다가, 켠 뒤 새로 생긴 이미지 중 `com.apple.metadata:kMDItemIsScreenCapture` 속성이 있는 것만 PNG로 읽어 기록에 넣습니다(출처: 스크린샷 `com.apple.screenshot.launcher`). 기록 일시정지 중에는 넣지 않습니다. 폴더를 못 읽으면(파일 및 폴더 권한) 설정에 안내합니다. 캡처 플러그인의 "클립보드에 복사"는 원래 기록에 들어갑니다. 점검: 디버그 빌드 `--clipboard-check`(임시 폴더·임시 키). |
+| 노치가 사각형으로 남던 문제 | 펼친 화면을 SwiftUI 사라짐 효과(`transition`)로 빼면 가끔 효과가 멈춰, 접힌 노치 크기 안에 펼친 화면 가운데(클립보드 목록 등)가 사각형으로 남았습니다. 이제 펼친 화면은 `expandedContentMounted`로 붙여 두고 투명도·크기로만 숨기며, 접힌 뒤 0.8초에 애니메이션 없이 뗍니다(`NotchWindowController.unmountExpandedContentLater`). |
+| 손쉬운 사용 권한 요청 | macOS는 손쉬운 사용 안내 창을 앱마다 한 번만 띄웁니다. 그 뒤로는 `AXIsProcessTrustedWithOptions(prompt)`가 아무것도 하지 않아, "권한 허용"을 눌러도 어디서 허용하는지 보이지 않았습니다. 이제 요청 후 0.9초 안에 안내 창(`universalAccessAuthWarn`)이 보이지 않으면 시스템 설정의 손쉬운 사용을 엽니다(`PasteSimulator.requestTrustOrOpenSettings`). 메뉴 막대 정리 1.1.1은 같은 처리를 플러그인 안에 갖고 있어 앱 1.0~1.2에서도 동작합니다. |
+
 ### 권한
 
 권한은 앱이 요청하지만(번들 ID 하나), 실제로 쓰는 것은 대부분 플러그인입니다. 그래서 `Info.plist`의 마이크·카메라 안내문과 엔타이틀먼트는 앱에 있습니다.
 
 | 권한 | 쓰는 곳 | 없으면 |
 |---|---|---|
-| 손쉬운 사용 | 바로 붙여넣기, 볼륨·밝기 키 가로채기, 창 정렬(플러그인), 메뉴 막대 정리의 아이콘 위치 읽기(macOS 27), 캡처의 자동 스크롤·키 입력 표시, 매직의 창 배치 | 클립보드에만 올림 / 시스템 HUD와 같이 뜸 / 정렬 안 됨 |
-| 자동화(Music·Spotify·System Events) | 매직의 창 배치. 지금 재생 중 도우미를 쓸 수 없을 때만 Music·Spotify의 앨범 아트·재생 제어 | 창 배치 안 됨 / 곡 이름만 표시 |
+| 손쉬운 사용 | 바로 붙여넣기, 볼륨·밝기 키 가로채기, 창 정렬(플러그인), 메뉴 막대 정리의 아이콘 위치 읽기(macOS 27), 캡처의 자동 스크롤·키 입력 표시, 작업 공간의 창 배치, 키보드 청소의 키 입력 막기 | 클립보드에만 올림 / 시스템 HUD와 같이 뜸 / 정렬 안 됨 / 청소 시작 안 됨 |
+| 자동화(Music·Spotify·System Events) | 작업 공간의 앱 열기·창 배치. 지금 재생 중 도우미를 쓸 수 없을 때만 Music·Spotify의 앨범 아트·재생 제어 | 창 배치 안 됨 / 곡 이름만 표시 |
 | 화면 기록 | 캡처 | 캡처 안 됨 (설정에 권한 요청 버튼) |
-| 마이크 | 화면 녹화의 마이크(캡처, 켰을 때만), 박수 감지(매직) | 마이크 소리 없이 녹화 / 박수 감지 안 됨 |
-| 카메라 | 화면 녹화의 웹캠(캡처, 켰을 때만), 손 제스처(매직) | 웹캠 없이 녹화 / 제스처 안 됨 |
-| 블루투스 | iPhone 근접 감지(매직) | 근접 감지 안 됨 |
+| 마이크 | 화면 녹화의 마이크(캡처, 켰을 때만), 박수 감지(작업 공간), 받아쓰기(메모) | 마이크 소리 없이 녹화 / 박수 감지 안 됨 / 받아쓰기 안 됨 |
+| 음성 인식 | 받아쓰기(메모). `NSSpeechRecognitionUsageDescription` | 받아쓰기 안 됨 |
+| 카메라 | 화면 녹화의 웹캠(캡처, 켰을 때만), 손 제스처(작업 공간) | 웹캠 없이 녹화 / 제스처 안 됨 |
+| 블루투스 | iPhone 근접 감지(플러그인) | 근접 감지 안 됨 |
+| 파일 및 폴더(데스크탑 등) | macOS 스크린샷을 기록에 넣기(켰을 때만, 스크린샷 저장 폴더 읽기) | 설정에 안내, 스크린샷은 기록에 안 들어감 |
 
 ## 플러그인
 
@@ -225,7 +243,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 | 위치 | 내용 |
 |---|---|
 | `Kit/` | `MagicNotchKit` 동적 라이브러리 (library evolution). `MagicNotchPlugin` 프로토콜, `PluginHost`(노치 피크, 파일 트레이, 설정 열기, 노치 화면 열기, 이벤트 등), `PluginSettingsPane`, 노치 화면(`PluginNotchPanels`), 전역 단축키 `HotKey`. 앱 번들의 `Contents/Frameworks/libMagicNotchKit.dylib`로 들어갑니다. |
-| `Plugins/` | 플러그인 SwiftPM 패키지. `WindowSnap`, `MenuBarTidy`, `Capture`, `Compress`, `Magic`과 테스트용 코어(`WindowSnapCore`, `CaptureCore`, `ArchiveCore`) |
+| `Plugins/` | 플러그인 SwiftPM 패키지. `WindowSnap`, `MenuBarTidy`, `Capture`, `Compress`, `Memo`, `KeepAwake`, `Stopwatch`, `SystemMonitor`, `Battery`, `Convert`, `KeyClean`, `Magic`과 테스트용 코어(`WindowSnapCore`, `CaptureCore`, `ArchiveCore`, `MemoCore`, `KeepAwakeCore`, `StopwatchCore`, `SystemMonitorCore`, `BatteryCore`, `ConvertCore`), 읽기 전용 SMC 도우미(`SMCRead`, C) |
 | `Plugins/Bundles/<이름>/` | 각 플러그인의 `Info.plist`, 문구 카탈로그, 스토어 소개(`Store/store.json`)와 스크린샷(`Store/*.jpg`) |
 | `plugins.sh` | 플러그인 빌드·번들·서명·카탈로그 |
 | `Sources/MagicNotch/Plugins/` | `PluginManager`(불러오기, 설치, 업데이트, 안전 모드), 설정 → 플러그인 화면 |
@@ -254,7 +272,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 |---|---|
 | `description` | 언어별 마크다운 소개 (`{"ko": "…", "en": "…"}`). 제목(`#`), 글머리표(`-`), 굵게·링크를 그립니다. |
 | `screenshots` | `[{"file": "1-window.jpg", "caption": {"ko": "…"}}]` |
-| `author`, `homepage`, `categories` | 카테고리 ID: productivity, files, capture, windows, menubar, fun |
+| `author`, `homepage`, `categories` | 카테고리 ID: productivity, files, capture, windows, menubar, system, fun |
 | `keywords` | 검색어 (여러 언어, 다른 앱 이름 등). 검색은 이름·요약·소개·키워드에서 대소문자·악센트·전각을 무시하고 모든 단어가 맞는 항목을 찾습니다. |
 | `fileExtensions` | 이 플러그인이 여는 확장자. Finder에서 연 파일에 맞는 플러그인을 스토어에서 찾을 때 씁니다. |
 
@@ -271,11 +289,47 @@ xcrun notarytool store-credentials "MagicNotch" \
 - 플러그인 화면을 보여 주는 동안 노치는 클립보드 단축키(화살표, ⌘1~9 등)를 쓰지 않습니다. Esc는 노치를 접습니다.
 - 이 API를 쓰는 플러그인은 `MNPluginMinimumAppVersion`을 1.2.0 이상으로 둡니다. (예전 앱의 Kit에는 이 기호가 없습니다)
 
+**접힌 노치 옆 표시** (`MagicNotchKit`, 앱 1.3.0부터)
+
+- `PluginHost.setLiveActivity(_:id:)`: `PluginLiveActivity`(SF Symbol, 색, 짧은 글, `timerInterval`과 `countsDown`, 진행 고리 `progress`, 누르면 열 `panelID`)를 켜고, `nil`로 끕니다. `id`는 플러그인 ID이거나 "<플러그인 ID>."으로 시작해야 하고, 플러그인을 끄면 앱이 지웁니다.
+- `timerInterval`이 있으면 앱이 흐르는 시간을 직접 그리므로 매초 다시 보낼 필요가 없습니다.
+- 이 API를 쓰는 플러그인은 `MNPluginMinimumAppVersion`을 1.3.0 이상으로 둡니다.
+
 **메모 플러그인 (`Memo`, `MemoCore`)**
 
 - 노치 화면(`MemoPanelView`): 위 입력 칸(Return 저장), 아래 목록(마우스를 올리면 복사·고치기·지우기, 두 번 클릭해 고치기, 지운 뒤 5초 동안 되돌리기). 글을 쓰는 중(입력 칸이 비어 있지 않거나 고치는 중)이면 `keepsOpen`.
 - 저장(`MemoStore`): `~/Library/Application Support/MagicNotch/Memo/memos.json` (폴더 0700, 파일 0600, 원자적 쓰기). 읽지 못한 파일은 덮어쓰지 않고 `memos.json.broken-<시각>`으로 옮겨 둡니다. 파일은 `start()`에서 읽으므로 켜지 않는 점검·그림 그리기에서는 실제 메모를 읽지 않습니다. 스토어 그림은 `useSamples`(파일에 쓰지 않음)를 씁니다.
 - 단축키 ⌃⌥N(`memo.hotKeyEnabled`), 저장하면 노치 닫기(`memo.closeAfterSaving`), 텍스트 파일로 내보내기, 모두 지우기.
+- 받아쓰기(1.1.0, `MemoDictation`): Speech 프레임워크의 `SpeechAnalyzer` + `DictationTranscriber`(`.progressiveShortDictation`)로 이 Mac 안에서 글로 바꿉니다. 언어 모델이 없으면 `AssetInventory`로 내려받고 진행률을 보여 줍니다. 한 번에 2분까지. 마이크·음성 인식 권한은 처음 누를 때만 묻습니다. 언어는 `memo.dictationLocale`(비우면 Mac 언어 설정).
+
+**잠자기 방지 (`KeepAwake`, `KeepAwakeCore`)**
+
+- `IOPMAssertionCreateWithName`으로 `PreventUserIdleSystemSleep`(화면도 켜 두려면 `PreventUserIdleDisplaySleep`)을 잡고, 끄거나 시간이 지나면 놓습니다. 덮개를 닫거나 직접 잠자기를 고르면 막지 않습니다.
+- 앱 조건: `NSWorkspace` 실행·종료·활성화 알림으로 고른 앱이 실행 중(또는 맨 앞)인지 보고 켜고 끕니다. 배터리 하한과 "전원에 연결돼 있을 때만"은 `IOPSCopyPowerSourcesInfo`로 확인합니다.
+
+**스톱워치 (`Stopwatch`, `StopwatchCore`)**
+
+- 스톱워치(랩), 포모도로(집중·짧은 휴식·긴 휴식, 횟수, 자동 시작), 타이머. 시간 계산은 `StopwatchCore`의 순수 상태 기계라 테스트합니다. 흐르는 동안 접힌 노치 옆에 시간을 띄웁니다.
+
+**시스템 모니터 (`SystemMonitor`, `SystemMonitorCore`)**
+
+- CPU `host_processor_info`, 메모리·스왑 `host_statistics64`·`vm.swapusage`, 메모리 압박 `kern.memorystatus_vm_pressure_level`, GPU `IOAccelerator`의 `PerformanceStatistics`, 디스크 `IOBlockStorageDriver` 통계, 네트워크 `getifaddrs`, 앱 목록 `proc_listallpids` + `proc_pid_rusage`.
+- 노치 화면을 보고 있을 때만 잽니다. 접힌 노치 옆 표시를 켜면 2초마다 잽니다.
+
+**배터리 (`Battery`, `BatteryCore`, `SMCRead`)**
+
+- `IOPSCopyPowerSourcesInfo`와 `AppleSmartBattery` 속성(충전 횟수, 최대 용량, 전력), 온도는 SMC 키(`TB0T` 등)를 **읽기만** 합니다. 충전을 멈추거나 바꾸는 SMC 쓰기는 하지 않습니다(관리자 권한 도우미가 필요하고, 이 Mac 세대에는 해당 키도 없습니다).
+- macOS 26.4+ 충전 한도는 `pmset -g battlimit`으로 읽어 보여 주고, "충전 한도 바꾸기…"는 시스템 설정의 배터리 화면을 엽니다. 배터리 일련번호는 읽어도 쓰지 않습니다.
+
+**파일 변환 (`Convert`, `ConvertCore`)**
+
+- 사진: ImageIO(`CGImageSourceCreateThumbnailAtIndex`로 방향 적용·크기 줄이기 → `CGImageDestination`). EXIF는 남기고 GPS는 기본으로 뺍니다. JPG는 투명한 부분을 흰색으로 채웁니다.
+- 동영상: MP4는 `AVAssetExportSession`(H.264/AAC 프리셋, 해상도 선택), GIF는 `AVAssetImageGenerator`로 앞 30초에서 프레임을 뽑아 ImageIO로 씁니다.
+- 파일 트레이 오른쪽 클릭 메뉴(`PluginFileActions`)와 끌어 놓는 창. 새 파일 이름은 겹치면 숫자를 붙입니다(`ConvertCore`).
+
+**키보드 청소 (`KeyClean`)**
+
+- 손쉬운 사용 권한으로 `CGEvent.tapCreate`(keyDown·keyUp·flagsChanged·시스템 정의 키)를 걸어 모든 키 이벤트를 버립니다. 화면을 덮는 창의 "누르고 있으면 끝냅니다" 버튼(트랙패드)이나 자동 끝내기, 최대 15분으로 끝납니다. 앱이 멈추면 macOS가 탭을 꺼서 키보드가 돌아옵니다.
 
 **압축 플러그인 (`Compress`, `ArchiveCore`)**
 
@@ -287,7 +341,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 
 - 불러오는 중 앱이 죽으면(표식 `pluginLoadingMarker`가 남아 있으면) 다음 실행 때 그 플러그인을 끄고 노치에 알립니다.
 - ⌥를 누른 채 실행하면 안전 모드: 플러그인을 하나도 불러오지 않습니다.
-- 0.x에서 앱에 있던 매직(사운드·앱 배치)을 켜 두었던 사용자에게는 1.0 첫 실행 때 매직 플러그인을 한 번 자동으로 설치합니다(`pluginMigration.magic`). 설정 키는 그대로라 예전 설정이 이어집니다.
+- 예전 매직(0.x의 앱 기능, 1.0~1.2의 매직 플러그인)을 쓰던 사용자는 1.3 첫 실행 때 켜 두었던 기능의 플러그인(작업 공간·iPhone 근접 감지·이벤트 사운드)을 한 번 자동으로 설치하고 매직을 지웁니다(`pluginMigration.magicSplit`). 설정 키는 그대로라 예전 설정이 이어집니다. 1.0~1.2는 0.x 사용자에게 매직 플러그인을 설치했습니다(`pluginMigration.magic`).
 
 **새 플러그인 만들기**
 
@@ -302,7 +356,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 
 ```
 Kit/                         MagicNotchKit (앱·플러그인 공용 동적 라이브러리)
-Plugins/                     플러그인 패키지 (WindowSnap, MenuBarTidy, Capture, Compress, Magic)
+Plugins/                     플러그인 패키지 (WindowSnap, MenuBarTidy, Capture, Compress, Memo, KeepAwake, Stopwatch, SystemMonitor, Battery, Convert, KeyClean, Magic)
 Helpers/MediaRemote/         지금 재생 중 도우미 라이브러리 (Objective-C, build.sh가 빌드해 앱 번들에 넣음)
 Sources/
   MagicNotchCore/            UI와 무관한 로직 (테스트 대상)

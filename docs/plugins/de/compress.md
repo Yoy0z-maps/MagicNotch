@@ -4,7 +4,7 @@
 
 **Zips, die unter Windows sauber aufgehen, und Windows-Zips ohne Zeichensalat.**
 
-> Installieren über das Symbol in der Menüleiste → **Plug-in-Store …** → **Komprimieren** → **Erweiterung installieren**.
+> Installieren per Rechtsklick auf das Symbol in der Menüleiste → **Plug-in-Store …** → **Komprimieren** → **Erweiterung installieren**.
 
 Behebt zips vom Mac, die unter Windows kaputt aussehen, und zips aus Windows, deren Namen auf dem Mac zerbrechen.
 
@@ -34,7 +34,7 @@ Behebt zips vom Mac, die unter Windows kaputt aussehen, und zips aus Windows, de
 
 ## So geht’s
 
-1. Klicke auf das Menüleistensymbol → **Komprimieren** → **Komprimierungsfenster öffnen**.
+1. Klicke mit der rechten Maustaste auf das Menüleistensymbol → **Komprimieren** → **Komprimierungsfenster öffnen**.
 2. Lege Dateien oder Ordner auf **Komprimieren**, um ein Windows-taugliches Zip zu erstellen, oder auf **Entpacken**, um ein Archiv zu entpacken. Dateien mit kaputten Namen gehören auf **Zeichensalat korrigieren**.
 3. Du kannst auch eine Datei in der Dateiablage mit rechts anklicken oder ein Archiv im Finder mit rechts anklicken → **Öffnen mit** → **Magic Notch**.
 
@@ -69,6 +69,6 @@ Keine.
 
 ---
 
-Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Menüleiste aufräumen](menubartidy.md) · [Aufnahme](capture.md) · [Notizen](memo.md) · [Magie](magic.md)
+Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Menüleiste aufräumen](menubartidy.md) · [Aufnahme](capture.md) · [Notizen](memo.md) · [Wachhalten](keepawake.md) · [Stoppuhr](stopwatch.md) · [Systemmonitor](systemmonitor.md) · [Batterie](battery.md) · [Dateien umwandeln](convert.md) · [Tastatur reinigen](keyclean.md) · [Arbeitsbereich](workspace.md) · [iPhone-Nähe](proximity.md) · [Ereignistöne](eventsounds.md)
 
 [Alle Plug-ins](README.md) · [Magic Notch README](../../../docs/i18n/README.de.md)

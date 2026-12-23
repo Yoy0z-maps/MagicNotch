@@ -4,7 +4,7 @@
 
 **像 CleanShot 一樣截圖、標註並錄製螢幕。**
 
-> 從選單列圖像 → **外掛商店…** → **擷取** → **安裝延伸功能** 進行安裝。
+> 右鍵按一下選單列圖像 → **外掛商店…** → **擷取** → **安裝延伸功能** 進行安裝。
 
 擷取範圍、視窗或整個螢幕，立即標註，或者錄影。
 
@@ -90,6 +90,6 @@
 
 ---
 
-其他外掛：[視窗排列](windowsnap.md) · [選單列整理](menubartidy.md) · [壓縮](compress.md) · [備忘錄](memo.md) · [魔法](magic.md)
+其他外掛：[視窗排列](windowsnap.md) · [選單列整理](menubartidy.md) · [壓縮](compress.md) · [備忘錄](memo.md) · [防睡眠](keepawake.md) · [碼錶](stopwatch.md) · [系統監視器](systemmonitor.md) · [電池](battery.md) · [檔案轉換](convert.md) · [鍵盤清潔](keyclean.md) · [工作區](workspace.md) · [iPhone 接近偵測](proximity.md) · [事件提示音](eventsounds.md)
 
 [外掛總覽](README.md) · [Magic Notch README](../../../docs/i18n/README.zh-Hant.md)

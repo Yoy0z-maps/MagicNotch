@@ -4,7 +4,7 @@
 
 **Des zip qui s’ouvrent proprement sous Windows, et des zip Windows sans noms illisibles.**
 
-> Installez-le depuis l’icône de la barre des menus → **Boutique de plug-ins…** → **Compression** → **Installer l’extension**.
+> Installez-le d’un clic droit sur l’icône de la barre des menus → **Boutique de plug-ins…** → **Compression** → **Installer l’extension**.
 
 Corrige les zip créés sur Mac qui s’affichent mal sous Windows, et les zip de Windows dont les noms se cassent sur Mac.
 
@@ -34,7 +34,7 @@ Corrige les zip créés sur Mac qui s’affichent mal sous Windows, et les zip d
 
 ## Utilisation
 
-1. Cliquez sur l’icône de la barre des menus → **Compression** → **Ouvrir la fenêtre de compression**.
+1. Cliquez droit sur l’icône de la barre des menus → **Compression** → **Ouvrir la fenêtre de compression**.
 2. Déposez des fichiers ou dossiers sur **Compresser** pour créer un zip compatible Windows, ou sur **Extraire** pour décompresser. Déposez les fichiers aux noms cassés sur **Corriger les noms illisibles**.
 3. Vous pouvez aussi faire un clic droit sur un fichier du plateau de fichiers, ou faire un clic droit sur une archive dans le Finder → **Ouvrir avec** → **Magic Notch**.
 
@@ -69,6 +69,6 @@ Aucune.
 
 ---
 
-Autres plug-ins: [Ajustement des fenêtres](windowsnap.md) · [Barre des menus épurée](menubartidy.md) · [Capture](capture.md) · [Mémo](memo.md) · [Magie](magic.md)
+Autres plug-ins: [Ajustement des fenêtres](windowsnap.md) · [Barre des menus épurée](menubartidy.md) · [Capture](capture.md) · [Mémo](memo.md) · [Anti-veille](keepawake.md) · [Chronomètre](stopwatch.md) · [Moniteur système](systemmonitor.md) · [Batterie](battery.md) · [Convertir des fichiers](convert.md) · [Nettoyage du clavier](keyclean.md) · [Espace de travail](workspace.md) · [Proximité de l’iPhone](proximity.md) · [Sons d’événements](eventsounds.md)
 
 [Tous les plug-ins](README.md) · [README de Magic Notch](../../../docs/i18n/README.fr.md)

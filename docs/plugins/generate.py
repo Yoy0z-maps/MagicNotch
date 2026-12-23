@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parents[1]
 sys.path.insert(0, str(HERE))
-from plugindata import LANGS, PLUGINS, README_PATH, text, bundle  # noqa: E402
+from plugindata import LANGS, PLUGINS, README_PATH, RETIRED, text, bundle  # noqa: E402
 
 ON, OFF = True, False
 
@@ -29,9 +29,12 @@ KEYS = {
         ("⌥⇧3", "전체 화면 캡처"), ("⌥⇧4", "영역 캡처"), ("⌥⇧5", "창 캡처"), ("⌥⇧6", "스크롤 캡처"),
         ("⌥⇧7", "화면 녹화"), ("⌥⇧8", "글자 인식 (OCR)"), ("⌥⇧9", "색상 추출"),
     ],
-    "magic": [("⌃⌥⌘M", ("text", "clap_toggle"))],
+    "workspace": [("⌃⌥⌘M", ("text", "clap_toggle"))],
     "memo": [("⌃⌥N", "메모 열기")],
 }
+
+# 소수 1.5를 쓸 때 쉼표를 쓰는 언어
+DECIMAL_COMMA = {"es", "fr", "de", "pt-BR", "ru"}
 
 # 설정 (이름, 기본값). 이름은 카탈로그 키, (구역, 키) 또는 ("text", 이름). 기본값은 켬/끔, ("cat", 키), ("lit", 글자), ("text", 이름), ("fmt", 키, 값)
 SETTINGS = {
@@ -69,14 +72,74 @@ SETTINGS = {
         (("저장 위치", "만든 파일 두기"), ("cat", "원래 파일 옆")),
         (("저장 위치", "끝나면 Finder에서 보기"), ON),
     ],
-    "memo": [("⌃⌥N으로 메모 열기", ON), ("저장하면 노치 닫기", OFF)],
-    "magic": [
-        (("사운드", "이벤트 사운드 사용"), OFF),
-        (("사운드", "macOS 기본 충전음 끄기 (이 앱 소리만 재생)"), OFF),
-        (("앱 배치", "앱 창 배치 사용"), OFF),
-        (("앱 배치", "박수 2번으로 앱 배치 트리거"), ON),
-        (("앱 배치", "카메라: 양손을 모았다가 벌리면 앱 배치"), OFF),
-        (("근접 감지", "등록된 기기가 근처에 오면 화면 깨우기 + 앱 배치"), OFF),
+    "memo": [("⌃⌥N으로 메모 열기", ON), ("저장하면 노치 닫기", OFF), ("받아쓰기 버튼 보이기", ON),
+             ("받아쓰기 언어", ("cat", "Mac 언어 설정 따르기"))],
+    "keepawake": [
+        ("노치 버튼으로 켤 때", ("cat", "끌 때까지")),
+        ("화면은 꺼져도 됨", OFF),
+        ("앱 조건 사용", ON),
+        ("앱 조건은 전원에 연결돼 있을 때만", OFF),
+        ("배터리가 이만큼 남으면 끄기", ("lit", "10%")),
+        ("접힌 노치 옆에 표시", ("cat", "시간을 정했을 때만 (남은 시간)")),
+    ],
+    "stopwatch": [
+        ("집중", ("fmt", "%lld분", 25)),
+        ("짧은 휴식", ("fmt", "%lld분", 5)),
+        ("긴 휴식", ("fmt", "%lld분", 15)),
+        ("긴 휴식 전 집중 횟수", ("lit", "4")),
+        ("집중이 끝나면 휴식 바로 시작", ON),
+        ("휴식이 끝나면 집중 바로 시작", OFF),
+        ("끝나면 소리 내기", ON),
+        ("흐르는 동안 접힌 노치 옆에 시간 표시", ON),
+    ],
+    "systemmonitor": [
+        ("재는 간격", ("cat", "1초")),
+        ("CPU를 많이 쓰는 앱 보이기", ON),
+        ("접힌 노치 옆에 표시", ("cat", "표시 안 함")),
+    ],
+    "battery": [
+        ("충전 목표 알림", ("lit", "80%")),
+        ("배터리 부족 알림", ("lit", "20%")),
+        ("온도 알림", ("lit", "40 °C")),
+        ("알림 소리", ON),
+        ("접힌 노치 옆에 표시", ("cat", "충전 중일 때")),
+    ],
+    "convert": [
+        (("사진", "JPG 품질"), ("fmt", "보통 (%lld%%)", 85)),
+        (("사진", "크기"), ("cat", "원본 크기")),
+        (("사진", "위치 정보(GPS) 빼기"), ON),
+        (("동영상", "MP4 해상도"), ("cat", "원본")),
+        (("동영상", "GIF 초당 프레임"), ("lit", "12 fps")),
+        (("동영상", "GIF 가로 크기"), ("lit", "640 px")),
+        (("저장", "저장할 곳"), ("cat", "원본과 같은 폴더")),
+        (("저장", "끝나면 파일 트레이에 담기"), ON),
+        (("저장", "끝나면 Finder에서 보기"), OFF),
+    ],
+    "keyclean": [
+        ("자동으로 끝내기", ("cat", "직접 끝낼 때까지")),
+        ("끝내기 버튼을 누르고 있는 시간", ("fmt", "%@초", 1.5)),
+    ],
+    "workspace": [
+        (("트리거 설정", "박수 두 번으로 작업 공간 열기"), ON),
+        (("트리거 설정", "카메라: 양손을 모았다가 벌리면 작업 공간 열기"), OFF),
+    ],
+    "proximity": [
+        (("가까이 오면", "감지 거리"), ("cat", "같은 방")),
+        (("가까이 오면", "잠든 화면 깨우기"), ON),
+        (("가까이 오면", "작업 공간 열기"), ON),
+    ],
+    "eventsounds": [
+        (("전원", "충전기 연결"), ON),
+        (("전원", "충전기 해제"), ON),
+        (("배터리", "배터리 20% 미만"), ON),
+        (("배터리", "배터리 10% 미만"), ON),
+        (("배터리", "배터리 100% 완충"), ON),
+        ("Thunderbolt 기기 연결", ON),
+        ("Thunderbolt 기기 해제", ON),
+        (("디스플레이", "화면 켜짐"), ON),
+        (("디스플레이", "화면 슬립"), ON),
+        (("디스플레이", "시스템 슬립"), ON),
+        ("macOS 기본 충전음 끄기 (이 앱 소리만 재생)", OFF),
     ],
 }
 
@@ -128,12 +191,14 @@ def build_plugin(code, pid):
         if kind == "cat": return b.string(value[1], code)
         if kind == "lit": return value[1]
         if kind == "text": return t["ui"][value[1]]
-        if kind == "fmt": return b.string(value[1], code).replace("%lld", str(value[2]))
+        if kind == "fmt":
+            number = str(value[2]).replace(".", "," if code in DECIMAL_COMMA else ".")
+            return b.string(value[1], code).replace("%lld", number).replace("%@", number).replace("%%", "%")
         raise ValueError(value)
 
     ui = t["ui"]
     open_q, close_q = QUOTES.get(code, ("“", "”"))
-    chime = open_q + b.string("macOS 기본 충전음 끄기 (이 앱 소리만 재생)", code) + close_q if pid == "magic" else ""
+    chime = open_q + b.string("macOS 기본 충전음 끄기 (이 앱 소리만 재생)", code) + close_q if pid == "eventsounds" else ""
     p = {k: ([x.replace("{chime}", chime) for x in v] if isinstance(v, list) and k != "extra_shots" else
              v.replace("{chime}", chime) if isinstance(v, str) else v) for k, v in p.items()}
     lines = [langbar(code, f"{pid}.md"), "", f"# {name}", "", f"**{p['one']}**", "",
@@ -163,6 +228,19 @@ def build_plugin(code, pid):
     return "\n".join(lines)
 
 
+def build_retired(code, pid):
+    """나뉜 플러그인의 예전 안내 문서 자리: 어디로 옮겨 갔는지 알린다"""
+    t, b = text(ROOT, code), bundle(ROOT, pid)
+    ui, mg = t["ui"], t["magic"]
+    lines = [langbar(code, f"{pid}.md"), "", f"# {b.name(code)}", "", f"**{mg['note']}**", "",
+             f"| {mg['th_old']} | {mg['th_new']} |", "|---|---|"]
+    for old, new in RETIRED[pid][1]:
+        lines.append(f"| {b.string(old, code)} | [{bundle(ROOT, new).name(code)}]({new}.md) |")
+    lines += ["", mg["auto"], "", "---", "",
+              f"[{ui['all_plugins']}](README.md) · [{ui['back']}]({readme_link(code)})", ""]
+    return "\n".join(lines)
+
+
 def build_index(code):
     t = text(ROOT, code)
     ui, idx = t["ui"], t["index"]
@@ -184,4 +262,6 @@ if __name__ == "__main__":
         (folder / "README.md").write_text(build_index(code))
         for pid in PLUGINS:
             (folder / f"{pid}.md").write_text(build_plugin(code, pid))
+        for pid in RETIRED:
+            (folder / f"{pid}.md").write_text(build_retired(code, pid))
         print("wrote docs/plugins/" + code)

@@ -4,7 +4,7 @@
 
 **Snap windows to halves, quarters or thirds by dragging or with a shortcut.**
 
-> Install from the menu bar icon → **Plugin Store…** → **Window Snap** → **Install Extension**.
+> Install by right-clicking the menu bar icon → **Plugin Store…** → **Window Snap** → **Install Extension**.
 
 Snap windows into place by dragging them to a screen edge or pressing a shortcut.
 
@@ -35,7 +35,7 @@ Snap windows into place by dragging them to a screen edge or pressing a shortcut
 
 1. Allow **Accessibility** for Magic Notch when asked (or click **Request Permission** in Settings → Window Snap). Moving other apps' windows needs it.
 2. Drag a window by its title bar to an edge or corner of the screen. A preview shows where it will go. Release to snap it.
-3. Or press `⌃⌥` with an arrow or letter key (see the table below). The same layouts are in the menu bar icon → Window Snap.
+3. Or press `⌃⌥` with an arrow or letter key (see the table below). The same layouts are in the menu when you right-click the menu bar icon → Window Snap.
 
 ## Shortcuts
 
@@ -85,6 +85,6 @@ Open **Settings → Window Snap**. Defaults are shown below.
 
 ---
 
-Other plugins: [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Compress](compress.md) · [Memo](memo.md) · [Magic](magic.md)
+Other plugins: [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Compress](compress.md) · [Memo](memo.md) · [Keep Awake](keepawake.md) · [Stopwatch](stopwatch.md) · [System Monitor](systemmonitor.md) · [Battery](battery.md) · [File Convert](convert.md) · [Keyboard Clean](keyclean.md) · [Workspace](workspace.md) · [iPhone Proximity](proximity.md) · [Event Sounds](eventsounds.md)
 
 [All plugins](README.md) · [Magic Notch README](../../../README.md)

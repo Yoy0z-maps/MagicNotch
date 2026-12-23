@@ -4,7 +4,7 @@
 
 **Zip que se abren bien en Windows, y zip de Windows sin nombres ilegibles.**
 
-> Instálalo desde el icono de la barra de menús → **Tienda de plugins…** → **Comprimir** → **Instalar extensión**.
+> Instálalo con clic derecho en el icono de la barra de menús → **Tienda de plugins…** → **Comprimir** → **Instalar extensión**.
 
 Arregla los zip de tu Mac que se ven mal en Windows y los zip de Windows cuyos nombres se rompen en tu Mac.
 
@@ -34,7 +34,7 @@ Arregla los zip de tu Mac que se ven mal en Windows y los zip de Windows cuyos n
 
 ## Cómo se usa
 
-1. Haz clic en el icono de la barra de menús → **Comprimir** → **Abrir ventana de compresión**.
+1. Haz clic derecho en el icono de la barra de menús → **Comprimir** → **Abrir ventana de compresión**.
 2. Suelta archivos o carpetas en **Comprimir** para crear un zip compatible con Windows, o en **Extraer** para descomprimir. Suelta los archivos con nombres rotos en **Corregir nombres ilegibles**.
 3. También puedes hacer clic derecho en un archivo de la bandeja de archivos, o hacer clic derecho en un archivo comprimido en el Finder → **Abrir con** → **Magic Notch**.
 
@@ -69,6 +69,6 @@ Ninguno.
 
 ---
 
-Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Ordenar barra de menús](menubartidy.md) · [Captura](capture.md) · [Notas](memo.md) · [Magia](magic.md)
+Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Ordenar barra de menús](menubartidy.md) · [Captura](capture.md) · [Notas](memo.md) · [Sin reposo](keepawake.md) · [Cronómetro](stopwatch.md) · [Monitor del sistema](systemmonitor.md) · [Batería](battery.md) · [Convertir archivos](convert.md) · [Limpiar teclado](keyclean.md) · [Espacio de trabajo](workspace.md) · [Proximidad del iPhone](proximity.md) · [Sonidos de eventos](eventsounds.md)
 
 [Todos los plugins](README.md) · [README de Magic Notch](../../../docs/i18n/README.es.md)

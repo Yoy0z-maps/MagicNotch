@@ -4,7 +4,7 @@
 
 **Zips que abrem direitinho no Windows, e zips do Windows sem nomes embaralhados.**
 
-> Instale pelo ícone da barra de menus → **Loja de plugins…** → **Compactar** → **Instalar extensão**.
+> Instale clicando com o botão direito no ícone da barra de menus → **Loja de plugins…** → **Compactar** → **Instalar extensão**.
 
 Corrige zips do Mac que aparecem quebrados no Windows e zips do Windows cujos nomes se quebram no Mac.
 
@@ -34,7 +34,7 @@ Corrige zips do Mac que aparecem quebrados no Windows e zips do Windows cujos no
 
 ## Como usar
 
-1. Clique no ícone da barra de menus → **Compactar** → **Abrir janela de compactação**.
+1. Clique com o botão direito no ícone da barra de menus → **Compactar** → **Abrir janela de compactação**.
 2. Solte arquivos ou pastas em **Compactar** para criar um zip compatível com Windows, ou em **Extrair** para descompactar. Solte os arquivos com nomes quebrados em **Corrigir nomes ilegíveis**.
 3. Você também pode clicar com o botão direito num arquivo da bandeja de arquivos, ou clicar com o botão direito num arquivo compactado no Finder → **Abrir com** → **Magic Notch**.
 
@@ -69,6 +69,6 @@ Nenhuma.
 
 ---
 
-Outros plugins: [Ajuste de janelas](windowsnap.md) · [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Notas](memo.md) · [Mágica](magic.md)
+Outros plugins: [Ajuste de janelas](windowsnap.md) · [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Notas](memo.md) · [Sem repouso](keepawake.md) · [Cronômetro](stopwatch.md) · [Monitor do sistema](systemmonitor.md) · [Bateria](battery.md) · [Converter arquivos](convert.md) · [Limpar teclado](keyclean.md) · [Espaço de trabalho](workspace.md) · [Proximidade do iPhone](proximity.md) · [Sons de eventos](eventsounds.md)
 
 [Todos os plugins](README.md) · [README do Magic Notch](../../../docs/i18n/README.pt-BR.md)

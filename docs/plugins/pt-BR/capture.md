@@ -4,7 +4,7 @@
 
 **Capturas de tela, anotações e gravação de tela no estilo do CleanShot.**
 
-> Instale pelo ícone da barra de menus → **Loja de plugins…** → **Captura** → **Instalar extensão**.
+> Instale clicando com o botão direito no ícone da barra de menus → **Loja de plugins…** → **Captura** → **Instalar extensão**.
 
 Capture uma área, uma janela ou a tela inteira, faça anotações na hora ou grave um vídeo.
 
@@ -90,6 +90,6 @@ Abra **Ajustes → Captura**. Os valores padrão estão abaixo.
 
 ---
 
-Outros plugins: [Ajuste de janelas](windowsnap.md) · [Organizar barra de menus](menubartidy.md) · [Compactar](compress.md) · [Notas](memo.md) · [Mágica](magic.md)
+Outros plugins: [Ajuste de janelas](windowsnap.md) · [Organizar barra de menus](menubartidy.md) · [Compactar](compress.md) · [Notas](memo.md) · [Sem repouso](keepawake.md) · [Cronômetro](stopwatch.md) · [Monitor do sistema](systemmonitor.md) · [Bateria](battery.md) · [Converter arquivos](convert.md) · [Limpar teclado](keyclean.md) · [Espaço de trabalho](workspace.md) · [Proximidade do iPhone](proximity.md) · [Sons de eventos](eventsounds.md)
 
 [Todos os plugins](README.md) · [README do Magic Notch](../../../docs/i18n/README.pt-BR.md)

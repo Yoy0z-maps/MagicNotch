@@ -10,12 +10,20 @@ Les plug-ins ajoutent des fonctions à Magic Notch. Installez seulement ceux qui
 | [Barre des menus épurée](menubartidy.md) | Cachez derrière une flèche les icônes de la barre des menus que vous utilisez peu. |
 | [Capture](capture.md) | Captures d’écran, annotations et enregistrement de l’écran, façon CleanShot. |
 | [Compression](compress.md) | Des zip qui s’ouvrent proprement sous Windows, et des zip Windows sans noms illisibles. |
-| [Mémo](memo.md) | Notez de courts mémos avec le bouton Mémo de l’encoche ou avec ⌃⌥N. |
-| [Magie](magic.md) | Placez les fenêtres d’un claquement de mains, avec votre iPhone ou d’un geste, et jouez des sons lors d’événements. |
+| [Mémo](memo.md) | Notez ou dictez de courts mémos avec le bouton Mémo de l’encoche ou avec ⌃⌥N. |
+| [Anti-veille](keepawake.md) | Garde votre Mac éveillé jusqu’à ce que vous l’arrêtiez, pendant une durée choisie ou tant que certaines apps sont ouvertes. |
+| [Chronomètre](stopwatch.md) | Un chronomètre, un minuteur Pomodoro et un compte à rebours dans l’encoche. |
+| [Moniteur système](systemmonitor.md) | Voyez dans l’encoche l’utilisation du CPU, du GPU, de la mémoire, du réseau et du disque, et les apps les plus gourmandes. |
+| [Batterie](battery.md) | Consultez votre batterie en détail et soyez prévenu quand elle atteint la charge voulue. |
+| [Convertir des fichiers](convert.md) | Convertit les photos et vidéos du Mac comme HEIC, WebP et MOV en JPG, PNG, MP4 ou GIF lisibles partout. |
+| [Nettoyage du clavier](keyclean.md) | Bloque toutes les touches pendant que vous nettoyez le clavier, pour que rien ne se passe quoi que vous tapiez. |
+| [Espace de travail](workspace.md) | Ouvrez d’un coup un groupe d’apps et placez chacune sur son écran et à sa place, avec deux claps, un geste de la main ou le menu. |
+| [Proximité de l’iPhone](proximity.md) | Quand votre iPhone enregistré approche, l’écran en veille se réveille et votre espace de travail s’ouvre. |
+| [Sons d’événements](eventsounds.md) | Joue le son de votre choix pour le chargeur, la batterie, les appareils Thunderbolt/USB, la veille et plus. |
 
 ## Installer un plug-in
 
-1. Cliquez sur la baguette magique dans la barre des menus et choisissez **Boutique de plug-ins…**.
+1. Cliquez droit sur la baguette magique dans la barre des menus et choisissez **Boutique de plug-ins…**. (Un clic normal ouvre l’encoche.)
 2. Choisissez un plug-in, ou cherchez par nom ou par ce que vous voulez faire (par exemple « zip » ou « capture »). Chaque plug-in a une description et des captures.
 3. Cliquez sur **Installer l’extension**. Le plug-in s’active aussitôt. S’il a besoin de l’Accessibilité ou de l’Enregistrement de l’écran, une fenêtre d’autorisations s’ouvre juste après l’installation : cliquez sur **Autoriser…** et macOS vous le demande ou ouvre la section correspondante des Réglages Système. Les autres autorisations, comme le micro ou la caméra, sont demandées par macOS à la première utilisation de la fonction.
 
@@ -29,7 +37,7 @@ Magic Notch vérifie les mises à jour des plug-ins une fois par jour et les té
 
 - Maintenez ⌥ (Option) en ouvrant Magic Notch pour démarrer sans aucun plug-in. Désactivez ou retirez ensuite le plug-in dans Réglages → Plug-ins.
 - Si Magic Notch se ferme pendant le chargement d’un plug-in, ce plug-in est désactivé automatiquement à la prochaine ouverture et l’encoche vous indique lequel.
-- Vous venez de la 0.x ? Si vous utilisiez les fonctions Magie intégrées, le plug-in Magie est installé pour vous, avec vos réglages.
+- Vous utilisiez le plug-in Magie ? Depuis la 1.3, il est divisé en [Espace de travail](workspace.md), [Proximité de l’iPhone](proximity.md) et [Sons d’événements](eventsounds.md) ; à la mise à jour, les plug-ins des fonctions utilisées sont installés avec vos réglages.
 
 ---
 

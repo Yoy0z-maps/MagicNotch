@@ -4,7 +4,7 @@
 
 **Esconde tras una flecha los iconos de la barra de menús que casi no usas.**
 
-> Instálalo desde el icono de la barra de menús → **Tienda de plugins…** → **Ordenar barra de menús** → **Instalar extensión**.
+> Instálalo con clic derecho en el icono de la barra de menús → **Tienda de plugins…** → **Ordenar barra de menús** → **Instalar extensión**.
 
 Si tu barra de menús está llena, esconde tras una flecha los iconos que casi no usas.
 
@@ -56,6 +56,6 @@ En macOS 27 se usa **Accesibilidad** para leer la posición de los iconos y qué
 
 ---
 
-Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Captura](capture.md) · [Comprimir](compress.md) · [Notas](memo.md) · [Magia](magic.md)
+Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Captura](capture.md) · [Comprimir](compress.md) · [Notas](memo.md) · [Sin reposo](keepawake.md) · [Cronómetro](stopwatch.md) · [Monitor del sistema](systemmonitor.md) · [Batería](battery.md) · [Convertir archivos](convert.md) · [Limpiar teclado](keyclean.md) · [Espacio de trabajo](workspace.md) · [Proximidad del iPhone](proximity.md) · [Sonidos de eventos](eventsounds.md)
 
 [Todos los plugins](README.md) · [README de Magic Notch](../../../docs/i18n/README.es.md)

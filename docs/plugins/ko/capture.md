@@ -4,7 +4,7 @@
 
 **CleanShot처럼 스크린샷을 찍고, 꾸미고, 화면을 녹화합니다.**
 
-> 메뉴 막대 아이콘 → **플러그인 스토어…** → **캡처** → **확장 프로그램 설치**로 설치합니다.
+> 메뉴 막대 아이콘을 오른쪽 클릭 → **플러그인 스토어…** → **캡처** → **확장 프로그램 설치**로 설치합니다.
 
 영역·창·전체 화면을 찍고, 바로 꾸미고, 녹화까지 하는 캡처 도구입니다.
 
@@ -90,6 +90,6 @@
 
 ---
 
-다른 플러그인: [창 정렬](windowsnap.md) · [메뉴 막대 정리](menubartidy.md) · [압축](compress.md) · [메모](memo.md) · [매직](magic.md)
+다른 플러그인: [창 정렬](windowsnap.md) · [메뉴 막대 정리](menubartidy.md) · [압축](compress.md) · [메모](memo.md) · [잠자기 방지](keepawake.md) · [스톱워치](stopwatch.md) · [시스템 모니터](systemmonitor.md) · [배터리](battery.md) · [파일 변환](convert.md) · [키보드 청소](keyclean.md) · [작업 공간](workspace.md) · [iPhone 근접 감지](proximity.md) · [이벤트 사운드](eventsounds.md)
 
 [플러그인 전체 안내](README.md) · [Magic Notch README](../../../docs/i18n/README.ko.md)

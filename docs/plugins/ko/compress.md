@@ -4,7 +4,7 @@
 
 **Windows에서도 이름이 깨지지 않는 zip을 만들고, Windows에서 만든 zip도 깨지지 않게 풉니다.**
 
-> 메뉴 막대 아이콘 → **플러그인 스토어…** → **압축** → **확장 프로그램 설치**로 설치합니다.
+> 메뉴 막대 아이콘을 오른쪽 클릭 → **플러그인 스토어…** → **압축** → **확장 프로그램 설치**로 설치합니다.
 
 Mac에서 만든 zip이 Windows에서 깨지거나, Windows에서 받은 zip의 이름이 Mac에서 깨지는 문제를 해결합니다.
 
@@ -34,7 +34,7 @@ Mac에서 만든 zip이 Windows에서 깨지거나, Windows에서 받은 zip의 
 
 ## 사용법
 
-1. 메뉴 막대 아이콘 → **압축** → **압축 창 열기**를 누릅니다.
+1. 메뉴 막대 아이콘을 오른쪽 클릭 → **압축** → **압축 창 열기**를 누릅니다.
 2. 파일이나 폴더를 **압축하기**에 놓으면 Windows 호환 zip을, **압축 풀기**에 놓으면 압축을 풉니다. 이름이 깨진 파일은 **깨진 이름 고치기**에 놓으세요.
 3. 파일 트레이의 파일을 오른쪽 클릭하거나, Finder에서 압축 파일을 오른쪽 클릭 → **다음으로 열기** → **Magic Notch**를 골라도 됩니다.
 
@@ -69,6 +69,6 @@ Mac에서 만든 zip이 Windows에서 깨지거나, Windows에서 받은 zip의 
 
 ---
 
-다른 플러그인: [창 정렬](windowsnap.md) · [메뉴 막대 정리](menubartidy.md) · [캡처](capture.md) · [메모](memo.md) · [매직](magic.md)
+다른 플러그인: [창 정렬](windowsnap.md) · [메뉴 막대 정리](menubartidy.md) · [캡처](capture.md) · [메모](memo.md) · [잠자기 방지](keepawake.md) · [스톱워치](stopwatch.md) · [시스템 모니터](systemmonitor.md) · [배터리](battery.md) · [파일 변환](convert.md) · [키보드 청소](keyclean.md) · [작업 공간](workspace.md) · [iPhone 근접 감지](proximity.md) · [이벤트 사운드](eventsounds.md)
 
 [플러그인 전체 안내](README.md) · [Magic Notch README](../../../docs/i18n/README.ko.md)

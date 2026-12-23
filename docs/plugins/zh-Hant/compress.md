@@ -4,7 +4,7 @@
 
 **製作在 Windows 上不亂碼的 zip，也能正確解壓縮 Windows 製作的 zip。**
 
-> 從選單列圖像 → **外掛商店…** → **壓縮** → **安裝延伸功能** 進行安裝。
+> 右鍵按一下選單列圖像 → **外掛商店…** → **壓縮** → **安裝延伸功能** 進行安裝。
 
 解決 Mac 上製作的 zip 在 Windows 上亂碼，以及 Windows 上的 zip 在 Mac 上名稱亂碼的問題。
 
@@ -34,7 +34,7 @@
 
 ## 使用方式
 
-1. 按一下選單列圖像 → **壓縮** → **打開壓縮視窗**。
+1. 右鍵按一下選單列圖像 → **壓縮** → **打開壓縮視窗**。
 2. 把檔案或檔案夾放到 **壓縮** 上會產生與 Windows 相容的 zip，放到 **解壓縮** 上會解壓縮。名稱亂碼的檔案請放到 **修正亂碼名稱** 上。
 3. 也可以在檔案托盤中按右鍵點檔案，或在 Finder 中按右鍵點壓縮檔 → **打開檔案的應用程式** → **Magic Notch**。
 
@@ -69,6 +69,6 @@
 
 ---
 
-其他外掛：[視窗排列](windowsnap.md) · [選單列整理](menubartidy.md) · [擷取](capture.md) · [備忘錄](memo.md) · [魔法](magic.md)
+其他外掛：[視窗排列](windowsnap.md) · [選單列整理](menubartidy.md) · [擷取](capture.md) · [備忘錄](memo.md) · [防睡眠](keepawake.md) · [碼錶](stopwatch.md) · [系統監視器](systemmonitor.md) · [電池](battery.md) · [檔案轉換](convert.md) · [鍵盤清潔](keyclean.md) · [工作區](workspace.md) · [iPhone 接近偵測](proximity.md) · [事件提示音](eventsounds.md)
 
 [外掛總覽](README.md) · [Magic Notch README](../../../docs/i18n/README.zh-Hant.md)

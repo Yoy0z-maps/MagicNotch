@@ -4,7 +4,7 @@
 
 **Zips that open cleanly on Windows, and Windows zips without garbled names.**
 
-> Install from the menu bar icon → **Plugin Store…** → **Compress** → **Install Extension**.
+> Install by right-clicking the menu bar icon → **Plugin Store…** → **Compress** → **Install Extension**.
 
 Fixes zips from your Mac that look garbled on Windows, and zips from Windows whose names break on your Mac.
 
@@ -34,7 +34,7 @@ Fixes zips from your Mac that look garbled on Windows, and zips from Windows who
 
 ## How to use
 
-1. Click the menu bar icon → **Compress** → **Open Compress Window**.
+1. Right-click the menu bar icon → **Compress** → **Open Compress Window**.
 2. Drop files or folders on **Compress** to make a Windows-friendly zip, or on **Extract** to unpack an archive. Drop files with broken names on **Fix Garbled Names**.
 3. You can also right-click a file in the file tray, or right-click an archive in Finder → **Open With** → **Magic Notch**.
 
@@ -69,6 +69,6 @@ None.
 
 ---
 
-Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Memo](memo.md) · [Magic](magic.md)
+Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Memo](memo.md) · [Keep Awake](keepawake.md) · [Stopwatch](stopwatch.md) · [System Monitor](systemmonitor.md) · [Battery](battery.md) · [File Convert](convert.md) · [Keyboard Clean](keyclean.md) · [Workspace](workspace.md) · [iPhone Proximity](proximity.md) · [Event Sounds](eventsounds.md)
 
 [All plugins](README.md) · [Magic Notch README](../../../README.md)

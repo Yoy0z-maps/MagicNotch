@@ -4,7 +4,7 @@
 
 **あまり使わないメニューバーのアイコンを矢印の後ろに隠します。**
 
-> メニューバーのアイコン → **プラグインストア…** → **メニューバー整理** → **拡張機能をインストール** でインストールします。
+> メニューバーのアイコンを右クリック → **プラグインストア…** → **メニューバー整理** → **拡張機能をインストール** でインストールします。
 
 メニューバーがアイコンでいっぱいなら、あまり使わないものを矢印の後ろに隠しましょう。
 
@@ -56,6 +56,6 @@ macOS 27 では、アイコンの位置とメニューバーにアイコンが�
 
 ---
 
-ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [キャプチャ](capture.md) · [圧縮](compress.md) · [メモ](memo.md) · [マジック](magic.md)
+ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [キャプチャ](capture.md) · [圧縮](compress.md) · [メモ](memo.md) · [スリープ防止](keepawake.md) · [ストップウォッチ](stopwatch.md) · [システムモニタ](systemmonitor.md) · [バッテリー](battery.md) · [ファイル変換](convert.md) · [キーボード掃除](keyclean.md) · [ワークスペース](workspace.md) · [iPhone 近接検知](proximity.md) · [イベントサウンド](eventsounds.md)
 
 [プラグインの案内トップ](README.md) · [Magic Notch README](../../../docs/i18n/README.ja.md)
