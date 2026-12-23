@@ -10,6 +10,8 @@ final class KeyCleanPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
     let settings = KeyCleanSettings()
     let session: KeyCleanSession
     private weak var host: (any PluginHost)?
+    /// 앱에 맡긴 단축키 (설정 → 단축키에서 바꾼다. 처음에는 없음)
+    private lazy var shortcuts = PluginShortcuts(host: host)
 
     init(host: any PluginHost) {
         self.host = host
@@ -25,9 +27,12 @@ final class KeyCleanPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
         }
     }
 
-    func start() {}
+    func start() {
+        shortcuts.register(PluginShortcut(id: "keyclean.start", title: L("키보드 청소 시작"), defaultCombo: nil)) { [weak self] in self?.startFromSettings() }
+    }
 
     func stop() {
+        shortcuts.unregisterAll()
         session.stop()
     }
 
@@ -61,6 +66,7 @@ final class KeyCleanPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
         let item = NSMenuItem(title: L("키보드 청소 시작"), action: #selector(startFromMenu), keyEquivalent: "")
         item.target = self
         item.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil)
+        shortcuts.apply("keyclean.start", to: item)
         return [item]
     }
 

@@ -108,12 +108,17 @@ final class MenuBarHider: NSObject {
     }
 
     @objc private func toggleClicked() {
+        toggle()
+        PluginEvent.post("menubar.toggled")
+    }
+
+    /// 숨긴 아이콘을 보이거나 숨긴다 (화살표 클릭·단축키)
+    func toggle() {
         if isCollapsed {
             expand()
         } else {
             collapse(manual: true)
         }
-        PluginEvent.post("menubar.toggled")
     }
 
     /// 숨긴다

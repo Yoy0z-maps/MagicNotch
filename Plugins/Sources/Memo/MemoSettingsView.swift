@@ -6,23 +6,12 @@ import UniformTypeIdentifiers
 struct MemoSettingsView: View {
     @Bindable var settings: MemoSettings
     let store: MemoStore
-    let panelModel: MemoPanelModel
-    let openShortcuts: () -> Void
     @State private var confirmingClear = false
 
     var body: some View {
         Form {
             Section {
                 Toggle(L("단축키로 메모 열기"), isOn: $settings.hotKeyEnabled)
-                if settings.hotKeyEnabled {
-                    LabeledContent(L("단축키")) {
-                        HStack {
-                            Text(verbatim: panelModel.shortcutText ?? L("없음"))
-                                .foregroundStyle(panelModel.shortcutText == nil ? .secondary : .primary)
-                            Button(L("바꾸기…"), action: openShortcuts)
-                        }
-                    }
-                }
                 Toggle(L("저장하면 노치 닫기"), isOn: $settings.closeAfterSaving)
             }
 

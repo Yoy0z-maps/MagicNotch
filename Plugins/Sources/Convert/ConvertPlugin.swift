@@ -9,6 +9,8 @@ final class ConvertPlugin: NSObject, MagicNotchPlugin, PluginFileActions {
     let settings = ConvertSettings()
     let service: ConvertService
     private weak var host: (any PluginHost)?
+    /// 앱에 맡긴 단축키 (설정 → 단축키에서 바꾼다. 처음에는 없음)
+    private lazy var shortcuts = PluginShortcuts(host: host)
     private var window: ConvertWindowController?
 
     init(host: any PluginHost) {
@@ -20,9 +22,12 @@ final class ConvertPlugin: NSObject, MagicNotchPlugin, PluginFileActions {
         }
     }
 
-    func start() {}
+    func start() {
+        shortcuts.register(PluginShortcut(id: "convert.window", title: L("파일 변환 창 열기"), defaultCombo: nil)) { [weak self] in self?.showWindow() }
+    }
 
     func stop() {
+        shortcuts.unregisterAll()
         service.cancelAll()
         window?.close()
         window = nil
@@ -95,6 +100,7 @@ final class ConvertPlugin: NSObject, MagicNotchPlugin, PluginFileActions {
         let item = NSMenuItem(title: L("파일 변환…"), action: #selector(showWindow), keyEquivalent: "")
         item.target = self
         item.image = NSImage(systemSymbolName: "arrow.triangle.2.circlepath.doc.on.clipboard", accessibilityDescription: nil)
+        shortcuts.apply("convert.window", to: item)
         return [item]
     }
 }

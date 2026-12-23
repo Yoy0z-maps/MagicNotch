@@ -11,6 +11,8 @@ final class KeepAwakePlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
     let settings = KeepAwakeSettings()
     let model: KeepAwakeModel
     private weak var host: (any PluginHost)?
+    /// 앱에 맡긴 단축키 (설정 → 단축키에서 바꾼다. 처음에는 없음)
+    private lazy var shortcuts = PluginShortcuts(host: host)
 
     init(host: any PluginHost) {
         self.host = host
@@ -34,9 +36,11 @@ final class KeepAwakePlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
     func start() {
         model.start()
         updateLiveActivity()
+        shortcuts.register(PluginShortcut(id: "keepawake.toggle", title: L("잠자기 방지 켜기·끄기"), defaultCombo: nil)) { [weak self] in self?.model.toggle() }
     }
 
     func stop() {
+        shortcuts.unregisterAll()
         model.stop()
         host?.setLiveActivity(nil, id: Self.panelID)
     }

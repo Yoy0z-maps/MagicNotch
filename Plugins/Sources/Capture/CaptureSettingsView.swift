@@ -27,17 +27,17 @@ struct CaptureSettingsView: View {
                 }
             }
 
-            Section(L("단축키")) {
+            Section {
                 Toggle(L("키보드 단축키 사용"), isOn: $settings.shortcutsEnabled)
                 ForEach(CapturePlugin.Action.allCases, id: \.self) { action in
                     HStack(spacing: 10) {
                         Image(systemName: action.symbol).foregroundStyle(.secondary).frame(width: 18)
                         Text(action.title)
                         Spacer()
-                        if plugin.failedShortcuts.contains(action) {
-                            Text(L("등록 실패")).font(.caption).foregroundStyle(.orange)
-                        }
-                        Text(verbatim: action.shortcut)
+                        // 맡겨 둔 단축키는 지금 조합(끈 경우 "없음"), 아니면 처음 조합을 흐리게
+                        Text(verbatim: plugin.shortcuts.isRegistered(action.shortcutID)
+                             ? (plugin.shortcuts.display(action.shortcutID) ?? L("없음"))
+                             : action.defaultCombo.displayString)
                             .font(.callout.monospaced())
                             .foregroundStyle(settings.shortcutsEnabled ? .primary : .tertiary)
                         Button {
@@ -49,6 +49,8 @@ struct CaptureSettingsView: View {
                         .help(L("지금 해 보기"))
                     }
                 }
+            } header: {
+                Text(L("단축키"))
             }
 
             Section {

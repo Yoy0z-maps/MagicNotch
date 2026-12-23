@@ -81,9 +81,7 @@ final class MemoPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
     var settingsPanes: [PluginSettingsPane] {
         [PluginSettingsPane(id: "memo", title: L("메모"), symbol: "note.text") { [weak self] in
             guard let self else { return AnyView(EmptyView()) }
-            return AnyView(MemoSettingsView(settings: settings, store: store, panelModel: panelModel) { [weak self] in
-                self?.host?.openShortcutSettings()
-            })
+            return AnyView(MemoSettingsView(settings: settings, store: store))
         }]
     }
 

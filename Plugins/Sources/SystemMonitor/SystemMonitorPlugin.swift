@@ -11,6 +11,8 @@ final class SystemMonitorPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
     let settings = MonitorSettings()
     let model: MonitorModel
     private weak var host: (any PluginHost)?
+    /// 앱에 맡긴 단축키 (설정 → 단축키에서 바꾼다. 처음에는 없음)
+    private lazy var shortcuts = PluginShortcuts(host: host)
     private var running = false
 
     init(host: any PluginHost) {
@@ -28,10 +30,12 @@ final class SystemMonitorPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
     func start() {
         running = true
         applyLiveMode()
+        shortcuts.register(PluginShortcut(id: "systemmonitor.open", title: L("시스템 모니터 열기"), defaultCombo: nil)) { [weak self] in self?.openPanel() }
     }
 
     func stop() {
         running = false
+        shortcuts.unregisterAll()
         model.stop()
         host?.setLiveActivity(nil, id: Self.panelID)
     }
@@ -87,6 +91,7 @@ final class SystemMonitorPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
         let item = NSMenuItem(title: L("시스템 모니터 열기"), action: #selector(openPanel), keyEquivalent: "")
         item.target = self
         item.image = NSImage(systemSymbolName: "gauge.with.dots.needle.50percent", accessibilityDescription: nil)
+        shortcuts.apply("systemmonitor.open", to: item)
         return [item]
     }
 

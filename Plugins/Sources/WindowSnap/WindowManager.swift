@@ -160,23 +160,24 @@ final class WindowManager: NSObject {
 
     /// 실행 중인 다른 창 정렬 앱 이름
     private(set) var conflictingApp: String?
-    /// 등록하지 못한 단축키
-    private(set) var failedShortcuts: Set<WindowAction> = []
+    /// 앱에 맡긴 단축키 (설정 → 단축키에서 바꾼다)
+    @ObservationIgnored let shortcuts: PluginShortcuts
+    @ObservationIgnored private var shortcutsRegistered = false
 
     /// 손쉬운 사용 권한이 없어 다른 앱 창을 옮기지 못했을 때
     @ObservationIgnored var onNeedsPermission: (() -> Void)?
 
     @ObservationIgnored private let settings: WindowSnapSettings
     @ObservationIgnored private let snapper = WindowSnapper()
-    @ObservationIgnored private var hotKeys: [HotKey] = []
     /// 되돌릴 위치 (처음 정렬하기 전 위치)
     @ObservationIgnored private var restoreFrames: [AnyHashable: CGRect] = [:]
     /// 마지막으로 맞춰 둔 위치. 그 뒤 사용자가 창을 옮겼는지 알아보는 데 쓴다.
     @ObservationIgnored private var appliedFrames: [AnyHashable: CGRect] = [:]
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
-    init(settings: WindowSnapSettings) {
+    init(settings: WindowSnapSettings, shortcuts: PluginShortcuts) {
         self.settings = settings
+        self.shortcuts = shortcuts
         super.init()
         snapper.onSnap = { [weak self] window, app, action, original, screen in
             self?.snap(window: window, app: app, action: action, original: original, screen: screen)
@@ -198,8 +199,8 @@ final class WindowManager: NSObject {
     /// 단축키·끌기 감시·관찰을 모두 끈다 (플러그인 끄기)
     func stop() {
         settings.onChange = nil
-        hotKeys = []
-        failedShortcuts = []
+        shortcuts.unregisterAll()
+        shortcutsRegistered = false
         snapper.isEnabled = false
         let workspace = NSWorkspace.shared.notificationCenter
         for observer in observers { workspace.removeObserver(observer) }
@@ -208,25 +209,21 @@ final class WindowManager: NSObject {
 
     private func applySettings() {
         if settings.shortcutsEnabled {
-            if hotKeys.isEmpty { registerHotKeys() }
-        } else {
-            hotKeys = []
-            failedShortcuts = []
+            if !shortcutsRegistered { registerHotKeys() }
+        } else if shortcutsRegistered {
+            shortcuts.unregisterAll()
+            shortcutsRegistered = false
         }
         snapper.isEnabled = settings.dragSnapEnabled
     }
 
     private func registerHotKeys() {
-        var failed: Set<WindowAction> = []
-        hotKeys = WindowAction.allCases.compactMap { action in
-            let shortcut = action.shortcut
-            let hotKey = HotKey(keyCode: shortcut.keyCode, modifiers: shortcut.carbonModifiers) { [weak self] in
+        for action in WindowAction.allCases {
+            shortcuts.register(PluginShortcut(id: action.shortcutID, title: action.title, defaultCombo: action.defaultCombo)) { [weak self] in
                 self?.perform(action)
             }
-            if hotKey == nil { failed.insert(action) }
-            return hotKey
         }
-        failedShortcuts = failed
+        shortcutsRegistered = true
     }
 
     private func refreshConflicts() {
@@ -342,13 +339,10 @@ final class WindowManager: NSObject {
 
 extension WindowManager: NSMenuDelegate, NSMenuItemValidation {
     func menuNeedsUpdate(_ menu: NSMenu) {
-        // 단축키를 켰을 때만 메뉴에 단축키를 보인다
-        let showShortcuts = settings.shortcutsEnabled
+        // 지금 단축키를 보인다 (단축키를 끄면 없음)
         for item in menu.items {
             guard let raw = item.representedObject as? String, let action = WindowAction(rawValue: raw) else { continue }
-            let shortcut = action.shortcut
-            item.keyEquivalent = showShortcuts ? shortcut.keyEquivalent : ""
-            item.keyEquivalentModifierMask = showShortcuts ? shortcut.modifierFlags : []
+            shortcuts.apply(action.shortcutID, to: item)
         }
     }
 

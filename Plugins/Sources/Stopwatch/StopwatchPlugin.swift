@@ -11,6 +11,8 @@ final class StopwatchPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
     let settings = StopwatchSettings()
     let model: StopwatchModel
     private weak var host: (any PluginHost)?
+    /// 앱에 맡긴 단축키 (설정 → 단축키에서 바꾼다. 처음에는 없음)
+    private lazy var shortcuts = PluginShortcuts(host: host)
 
     init(host: any PluginHost) {
         self.host = host
@@ -32,9 +34,12 @@ final class StopwatchPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
 
     func start() {
         updateLiveActivity()
+        shortcuts.register(PluginShortcut(id: "stopwatch.open", title: L("스톱워치·타이머 열기"), defaultCombo: nil)) { [weak self] in self?.openPanel() }
+        shortcuts.register(PluginShortcut(id: "stopwatch.pomodoro", title: L("포모도로 시작·일시정지"), defaultCombo: nil)) { [weak self] in self?.togglePomodoro() }
     }
 
     func stop() {
+        shortcuts.unregisterAll()
         model.stopAll()
         host?.setLiveActivity(nil, id: Self.panelID)
     }
@@ -82,9 +87,11 @@ final class StopwatchPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
         let open = NSMenuItem(title: L("스톱워치·타이머 열기"), action: #selector(openPanel), keyEquivalent: "")
         open.target = self
         open.image = NSImage(systemSymbolName: "stopwatch", accessibilityDescription: nil)
+        shortcuts.apply("stopwatch.open", to: open)
         let pomodoro = NSMenuItem(title: model.pomodoro.countdown.isRunning ? L("포모도로 일시정지") : L("포모도로 시작"),
                                   action: #selector(togglePomodoro), keyEquivalent: "")
         pomodoro.target = self
+        shortcuts.apply("stopwatch.pomodoro", to: pomodoro)
         pomodoro.image = NSImage(systemSymbolName: model.pomodoro.countdown.isRunning ? "pause.fill" : "play.fill",
                                  accessibilityDescription: nil)
         return [open, pomodoro]

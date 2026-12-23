@@ -1,53 +1,36 @@
 import AppKit
 import Carbon.HIToolbox
+import MagicNotchKit
 import WindowSnapCore
 
-/// 창 정렬 기본 단축키 (⌃⌥, 화면 이동은 ⌃⌥⌘). 널리 쓰이는 창 정렬 앱들과 같은 배치다.
-struct WindowShortcut {
-    let keyCode: Int
-    let carbonModifiers: Int
-    /// 메뉴에 보일 키 (NSMenuItem.keyEquivalent)
-    let keyEquivalent: String
-    let modifierFlags: NSEvent.ModifierFlags
-    /// 설정 화면에 보일 글자
-    let display: String
-
-    private static let controlOption = controlKey | optionKey
-    private static let controlOptionCommand = controlKey | optionKey | cmdKey
-
-    private static func make(_ keyCode: Int, _ key: String, _ symbol: String, command: Bool = false) -> WindowShortcut {
-        WindowShortcut(
-            keyCode: keyCode,
-            carbonModifiers: command ? controlOptionCommand : controlOption,
-            keyEquivalent: key,
-            modifierFlags: command ? [.control, .option, .command] : [.control, .option],
-            display: (command ? "⌃⌥⌘" : "⌃⌥") + symbol
-        )
+/// 창 정렬 처음 단축키 (⌃⌥, 화면 이동은 ⌃⌥⌘). 널리 쓰이는 창 정렬 앱들과 같은 배치다.
+/// 사용자는 설정 → 단축키에서 바꾼다.
+enum WindowShortcut {
+    private static func make(_ keyCode: Int, command: Bool = false) -> KeyCombo {
+        KeyCombo(keyCode: keyCode, modifiers: command ? controlKey | optionKey | cmdKey : controlKey | optionKey)
     }
 
-    private static func arrow(_ scalar: Int) -> String { String(Character(UnicodeScalar(UInt16(scalar))!)) }
-
-    static func `default`(for action: WindowAction) -> WindowShortcut {
+    static func `default`(for action: WindowAction) -> KeyCombo {
         switch action {
-        case .leftHalf: make(kVK_LeftArrow, arrow(NSLeftArrowFunctionKey), "←")
-        case .rightHalf: make(kVK_RightArrow, arrow(NSRightArrowFunctionKey), "→")
-        case .topHalf: make(kVK_UpArrow, arrow(NSUpArrowFunctionKey), "↑")
-        case .bottomHalf: make(kVK_DownArrow, arrow(NSDownArrowFunctionKey), "↓")
-        case .topLeft: make(kVK_ANSI_U, "u", "U")
-        case .topRight: make(kVK_ANSI_I, "i", "I")
-        case .bottomLeft: make(kVK_ANSI_J, "j", "J")
-        case .bottomRight: make(kVK_ANSI_K, "k", "K")
-        case .leftThird: make(kVK_ANSI_D, "d", "D")
-        case .centerThird: make(kVK_ANSI_F, "f", "F")
-        case .rightThird: make(kVK_ANSI_G, "g", "G")
-        case .leftTwoThirds: make(kVK_ANSI_E, "e", "E")
-        case .centerTwoThirds: make(kVK_ANSI_R, "r", "R")
-        case .rightTwoThirds: make(kVK_ANSI_T, "t", "T")
-        case .nextDisplay: make(kVK_RightArrow, arrow(NSRightArrowFunctionKey), "→", command: true)
-        case .previousDisplay: make(kVK_LeftArrow, arrow(NSLeftArrowFunctionKey), "←", command: true)
-        case .maximize: make(kVK_Return, "\r", "↩")
-        case .center: make(kVK_ANSI_C, "c", "C")
-        case .restore: make(kVK_Delete, String(Character(UnicodeScalar(NSBackspaceCharacter)!)), "⌫")
+        case .leftHalf: make(kVK_LeftArrow)
+        case .rightHalf: make(kVK_RightArrow)
+        case .topHalf: make(kVK_UpArrow)
+        case .bottomHalf: make(kVK_DownArrow)
+        case .topLeft: make(kVK_ANSI_U)
+        case .topRight: make(kVK_ANSI_I)
+        case .bottomLeft: make(kVK_ANSI_J)
+        case .bottomRight: make(kVK_ANSI_K)
+        case .leftThird: make(kVK_ANSI_D)
+        case .centerThird: make(kVK_ANSI_F)
+        case .rightThird: make(kVK_ANSI_G)
+        case .leftTwoThirds: make(kVK_ANSI_E)
+        case .centerTwoThirds: make(kVK_ANSI_R)
+        case .rightTwoThirds: make(kVK_ANSI_T)
+        case .nextDisplay: make(kVK_RightArrow, command: true)
+        case .previousDisplay: make(kVK_LeftArrow, command: true)
+        case .maximize: make(kVK_Return)
+        case .center: make(kVK_ANSI_C)
+        case .restore: make(kVK_Delete)
         }
     }
 }
@@ -77,7 +60,9 @@ extension WindowAction {
         }
     }
 
-    var shortcut: WindowShortcut { WindowShortcut.default(for: self) }
+    var defaultCombo: KeyCombo { WindowShortcut.default(for: self) }
+    /// 설정 → 단축키에서 쓰는 ID
+    var shortcutID: String { "windowsnap.\(rawValue)" }
 
     /// 메뉴·설정에 쓰는 작은 그림. 화면 틀 안에 창이 차지할 칸을 칠한다 (템플릿 이미지).
     func icon(size: CGFloat = 16) -> NSImage {

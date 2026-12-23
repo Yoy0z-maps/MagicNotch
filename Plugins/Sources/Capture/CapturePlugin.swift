@@ -48,27 +48,18 @@ final class CapturePlugin: NSObject, MagicNotchPlugin {
             }
         }
 
-        var digit: String {
-            switch self {
-            case .fullScreen: "3"
-            case .area: "4"
-            case .window: "5"
-            case .scrolling: "6"
-            case .record: "7"
-            case .text: "8"
-            case .color: "9"
-            }
-        }
-
-        var shortcut: String { "⌥⇧" + digit }
+        /// 설정 → 단축키에서 쓰는 ID
+        var shortcutID: String { "capture.\(rawValue)" }
+        /// 처음 단축키: ⌥⇧ + 숫자
+        var defaultCombo: KeyCombo { KeyCombo(keyCode: keyCode, modifiers: optionKey | shiftKey) }
     }
 
     private let host: any PluginHost
     let settings = CaptureSettings()
     private let output: CaptureOutput
     private let recorder: Recorder
-    private var hotKeys: [HotKey] = []
-    private(set) var failedShortcuts: Set<Action> = []
+    /// 앱에 맡긴 단축키 (설정 → 단축키에서 바꾼다)
+    let shortcuts: PluginShortcuts
     private var overlay: SelectionOverlay?
     private var scrollSession: ScrollCaptureSession?
     private var busy = false
@@ -77,6 +68,7 @@ final class CapturePlugin: NSObject, MagicNotchPlugin {
         self.host = host
         output = CaptureOutput(settings: settings, host: host)
         recorder = Recorder(settings: settings)
+        shortcuts = PluginShortcuts(host: host)
         super.init()
         settings.onShortcutsChange = { [weak self] in self?.registerShortcuts() }
         recorder.onStateChange = { [weak self] in self?.host.setNeedsMenuUpdate() }
@@ -95,7 +87,7 @@ final class CapturePlugin: NSObject, MagicNotchPlugin {
     }
 
     func stop() {
-        hotKeys = []
+        shortcuts.unregisterAll()
         recorder.cancel()
         scrollSession?.cancel()
         scrollSession = nil
@@ -103,16 +95,17 @@ final class CapturePlugin: NSObject, MagicNotchPlugin {
     }
 
     private func registerShortcuts() {
-        hotKeys = []
-        failedShortcuts = []
-        guard settings.shortcutsEnabled else { return }
+        guard settings.shortcutsEnabled else {
+            shortcuts.unregisterAll()
+            host.setNeedsMenuUpdate()
+            return
+        }
         for action in Action.allCases {
-            if let key = HotKey(keyCode: action.keyCode, modifiers: optionKey | shiftKey, handler: { [weak self] in self?.perform(action) }) {
-                hotKeys.append(key)
-            } else {
-                failedShortcuts.insert(action)
+            shortcuts.register(PluginShortcut(id: action.shortcutID, title: action.title, defaultCombo: action.defaultCombo)) { [weak self] in
+                self?.perform(action)
             }
         }
+        host.setNeedsMenuUpdate()
     }
 
     // MARK: 메뉴·설정
@@ -131,9 +124,8 @@ final class CapturePlugin: NSObject, MagicNotchPlugin {
             var title = action.title
             if action == .record, recorder.isActive { title = L("녹화 마치기") }
             if action == .scrolling, scrollSession != nil { title = L("스크롤 캡처 마치기") }
-            let item = NSMenuItem(title: title, action: #selector(menuAction(_:)), keyEquivalent: action.digit)
-            item.keyEquivalentModifierMask = settings.shortcutsEnabled ? [.option, .shift] : []
-            if !settings.shortcutsEnabled { item.keyEquivalent = "" }
+            let item = NSMenuItem(title: title, action: #selector(menuAction(_:)), keyEquivalent: "")
+            shortcuts.apply(action.shortcutID, to: item)
             item.target = self
             item.representedObject = action.rawValue
             item.image = NSImage(systemSymbolName: action.symbol, accessibilityDescription: nil)

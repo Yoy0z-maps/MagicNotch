@@ -13,6 +13,8 @@ final class BatteryPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
     let settings = BatterySettings()
     let model: BatteryModel
     private weak var host: (any PluginHost)?
+    /// 앱에 맡긴 단축키 (설정 → 단축키에서 바꾼다. 처음에는 없음)
+    private lazy var shortcuts = PluginShortcuts(host: host)
     private var running = false
 
     init(host: any PluginHost) {
@@ -28,10 +30,12 @@ final class BatteryPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
         running = true
         model.start()
         updateLiveActivity()
+        shortcuts.register(PluginShortcut(id: "battery.open", title: L("배터리 상태 열기"), defaultCombo: nil)) { [weak self] in self?.openPanel() }
     }
 
     func stop() {
         running = false
+        shortcuts.unregisterAll()
         model.stop()
         host?.setLiveActivity(nil, id: Self.panelID)
     }
@@ -103,6 +107,7 @@ final class BatteryPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
         let item = NSMenuItem(title: L("배터리 상태 열기"), action: #selector(openPanel), keyEquivalent: "")
         item.target = self
         item.image = NSImage(systemSymbolName: "battery.75percent", accessibilityDescription: nil)
+        shortcuts.apply("battery.open", to: item)
         return [item]
     }
 

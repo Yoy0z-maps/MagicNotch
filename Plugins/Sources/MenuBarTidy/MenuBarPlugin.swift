@@ -55,6 +55,8 @@ final class MenuBarSettings {
 @objc(MenuBarTidyPlugin)
 final class MenuBarTidyPlugin: NSObject, MagicNotchPlugin {
     private let host: any PluginHost
+    /// 앱에 맡긴 단축키 (설정 → 단축키에서 바꾼다. 처음에는 없음)
+    private lazy var shortcuts = PluginShortcuts(host: host)
     private let settings = MenuBarSettings()
     private let hider: MenuBarHider
 
@@ -72,8 +74,17 @@ final class MenuBarTidyPlugin: NSObject, MagicNotchPlugin {
         hider.isAccessibilityTrusted = { [weak host] in host?.isAccessibilityTrusted ?? AXIsProcessTrusted() }
     }
 
-    func start() { hider.start() }
-    func stop() { hider.stop() }
+    func start() {
+        hider.start()
+        shortcuts.register(PluginShortcut(id: "menubartidy.toggle", title: L("숨긴 아이콘 보이기·숨기기"), defaultCombo: nil)) { [weak self] in
+            self?.hider.toggle()
+        }
+    }
+
+    func stop() {
+        shortcuts.unregisterAll()
+        hider.stop()
+    }
 
     var settingsPanes: [PluginSettingsPane] {
         [PluginSettingsPane(id: "menubartidy", title: L("메뉴 막대"), symbol: "menubar.rectangle") { [settings, hider, host] in

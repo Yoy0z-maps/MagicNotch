@@ -27,7 +27,7 @@ final class WindowSnapSettings {
     }
 }
 
-/// 창 정렬 플러그인 (Magnet 방식): ⌃⌥ 단축키, 메뉴, 화면 가장자리로 끌기
+/// 창 정렬 플러그인: ⌃⌥ 단축키(설정 → 단축키에서 바꾼다), 메뉴, 화면 가장자리로 끌기
 @objc(WindowSnapPlugin)
 final class WindowSnapPlugin: NSObject, MagicNotchPlugin {
     private let host: any PluginHost
@@ -36,7 +36,7 @@ final class WindowSnapPlugin: NSObject, MagicNotchPlugin {
 
     init(host: any PluginHost) {
         self.host = host
-        windows = WindowManager(settings: settings)
+        windows = WindowManager(settings: settings, shortcuts: PluginShortcuts(host: host))
         super.init()
         windows.onNeedsPermission = { [weak host] in host?.requestAccessibility() }
     }
@@ -116,12 +116,9 @@ struct WindowSettingsView: View {
                                 .foregroundStyle(.secondary)
                             Text(action.title)
                             Spacer()
-                            if windows.failedShortcuts.contains(action) {
-                                Text(L("등록 실패"))
-                                    .font(.caption)
-                                    .foregroundStyle(.orange)
-                            }
-                            Text(verbatim: action.shortcut.display)
+                            Text(verbatim: windows.shortcuts.isRegistered(action.shortcutID)
+                                 ? (windows.shortcuts.display(action.shortcutID) ?? L("없음"))
+                                 : action.defaultCombo.displayString)
                                 .font(.callout.monospaced())
                                 .foregroundStyle(settings.shortcutsEnabled ? .primary : .tertiary)
                         }

@@ -13,6 +13,8 @@ final class WorkspacePlugin: NSObject, MagicNotchPlugin {
     let trigger: LayoutTriggerManager
     /// 앱에 맡기는 단축키 (설정 → 단축키에서 바꾼다)
     static let clapShortcutID = "workspace.clap"
+    static let runShortcutID = "workspace.run"
+    private lazy var shortcuts = PluginShortcuts(host: host)
     private var eventObserver: NSObjectProtocol?
     private var running = false
 
@@ -31,8 +33,11 @@ final class WorkspacePlugin: NSObject, MagicNotchPlugin {
         running = true
         trigger.start()
         // 박수 감지 켜기·끄기. 처음에는 ⌃⌥⌘M (예전 MacMagic과 같은 단축키), 설정 → 단축키에서 바꾼다
-        host.registerShortcut(PluginShortcut(id: Self.clapShortcutID, title: L("박수 감지 켜기·끄기"),
-                                             defaultCombo: KeyCombo(keyCode: kVK_ANSI_M, modifiers: cmdKey | optionKey | controlKey))) { [weak self] in
+        shortcuts.register(PluginShortcut(id: Self.runShortcutID, title: L("지금 작업 공간 열기"), defaultCombo: nil)) { [weak self] in
+            self?.trigger.trigger()
+        }
+        shortcuts.register(PluginShortcut(id: Self.clapShortcutID, title: L("박수 감지 켜기·끄기"),
+                                          defaultCombo: KeyCombo(keyCode: kVK_ANSI_M, modifiers: cmdKey | optionKey | controlKey))) { [weak self] in
             self?.toggleClapListening()
         }
         // iPhone 근접 감지 플러그인이 "가까이 왔다"고 알리면 연다
@@ -49,7 +54,7 @@ final class WorkspacePlugin: NSObject, MagicNotchPlugin {
     func stop() {
         running = false
         trigger.stop()
-        host.unregisterShortcut(id: Self.clapShortcutID)
+        shortcuts.unregisterAll()
         if let eventObserver { NotificationCenter.default.removeObserver(eventObserver) }
         eventObserver = nil
     }
@@ -64,8 +69,9 @@ final class WorkspacePlugin: NSObject, MagicNotchPlugin {
         let run = NSMenuItem(title: L("지금 작업 공간 열기"), action: #selector(runNow), keyEquivalent: "")
         run.target = self
         run.image = NSImage(systemSymbolName: "rectangle.3.group", accessibilityDescription: nil)
-        let clap = NSMenuItem(title: L("박수 감지"), action: #selector(toggleClap), keyEquivalent: "m")
-        clap.keyEquivalentModifierMask = [.control, .option, .command]
+        shortcuts.apply(Self.runShortcutID, to: run)
+        let clap = NSMenuItem(title: L("박수 감지"), action: #selector(toggleClap), keyEquivalent: "")
+        shortcuts.apply(Self.clapShortcutID, to: clap)
         clap.target = self
         clap.state = trigger.isListening ? .on : .off
         clap.isEnabled = trigger.profile.clapEnabled
