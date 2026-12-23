@@ -9,6 +9,7 @@
 Anote uma ideia direto no notch, sem trocar de app nem abrir janelas.
 
 - **Botão de notas à esquerda do alfinete:** abra o notch e clique para ver suas notas. Pressione **⌃⌥N** para abri-las de qualquer lugar
+- **Área ampla de escrita:** Notas longas aparecem em várias linhas à esquerda e ⌥Return cria uma nova linha. Escolha no notch se ele fecha depois de salvar
 - **Return para salvar:** digite uma nota curta e pressione Return; ela vai para o topo. Enquanto você digita, o notch não fecha mesmo se o ponteiro sair
 - **Copiar, editar, apagar:** passe o ponteiro sobre uma nota para ver os botões. Clique duplo para editar; dá para desfazer uma exclusão por alguns segundos
 - **Ditado:** clique no microfone do campo de texto e fale; o texto é digitado para você. Funciona no seu Mac, e o modelo de voz de cada idioma é baixado uma vez
@@ -19,8 +20,8 @@ Anote uma ideia direto no notch, sem trocar de app nem abrir janelas.
 ## Capturas de tela
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Memo/Store/1-notch.jpg" alt="Digite ou dite notas no notch"><br>
-  <sub>Digite ou dite notas no notch</sub>
+  <img src="../../../Plugins/Bundles/Memo/Store/1-notch.jpg" alt="Área ampla de escrita ao lado das notas"><br>
+  <sub>Área ampla de escrita ao lado das notas</sub>
 </p>
 
 <p align="center">

@@ -9,6 +9,7 @@
 Jot down a thought right in the notch — no switching apps, no windows to open.
 
 - **Memo button left of the pin:** open the notch and click it to show your notes. Press **⌃⌥N** to open them from anywhere
+- **Roomy writing pad:** Long notes wrap across lines on the left, and ⌥Return starts a new line. Choose right in the notch whether it closes after saving
 - **Return to save:** type a short note and press Return; it goes to the top. While you type, the notch stays open even if the pointer leaves
 - **Copy, edit, delete:** hover over a note to see the buttons. Double-click to edit, and undo a delete for a few seconds
 - **Dictation:** click the microphone in the input field and speak — your words are typed for you. It runs on your Mac; the speech model for each language downloads once the first time
@@ -19,8 +20,8 @@ Jot down a thought right in the notch — no switching apps, no windows to open.
 ## Screenshots
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Memo/Store/1-notch.jpg" alt="Type or dictate notes right in the notch"><br>
-  <sub>Type or dictate notes right in the notch</sub>
+  <img src="../../../Plugins/Bundles/Memo/Store/1-notch.jpg" alt="A roomy writing pad next to your saved notes"><br>
+  <sub>A roomy writing pad next to your saved notes</sub>
 </p>
 
 <p align="center">

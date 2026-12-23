@@ -91,22 +91,15 @@ struct MemoPanelView: View {
     @FocusState private var editFocused: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            input
-            if model.store.memos.isEmpty {
-                empty
-            } else {
-                ScrollView {
-                    LazyVStack(spacing: 4) {
-                        ForEach(model.store.memos) { memo in
-                            MemoRow(memo: memo, model: model, editFocused: $editFocused)
-                        }
-                    }
-                }
-                .scrollIndicators(.never)
-            }
-            if model.store.lastDeleted != nil {
-                undoBar.transition(.opacity)
+        GeometryReader { geo in
+            // Small 노치에서는 안내 줄과 설정을 줄여 넘치지 않게 한다
+            let roomy = geo.size.height >= 196
+            HStack(alignment: .top, spacing: 10) {
+                writer(roomy: roomy)
+                    .frame(width: max(170, geo.size.width * (roomy ? 0.42 : 0.37)))
+                    .frame(maxHeight: .infinity)
+                memoList(roomy: roomy)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .animation(.easeOut(duration: 0.15), value: model.store.lastDeleted?.memo.id)
@@ -121,46 +114,122 @@ struct MemoPanelView: View {
         .onChange(of: model.editingID) { editFocused = model.editingID != nil }
     }
 
-    private var input: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            inputField
-            DictationStatusLine(dictation: model.dictation)
-        }
+    // MARK: 왼쪽: 새 메모
+
+    private var canSave: Bool {
+        !MemoStore.normalized(model.draft).isEmpty || !model.dictation.partial.isEmpty
     }
 
-    private var inputField: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "square.and.pencil")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.45))
-            TextField("", text: $model.draft,
-                      prompt: Text(verbatim: L("메모를 적고 Return을 누르세요")).foregroundStyle(.white.opacity(0.35)))
-                .textFieldStyle(.plain)
-                .font(.system(size: 13))
-                .foregroundStyle(.white)
-                .focused($inputFocused)
-                .onSubmit { model.save(context: context) }
-            if model.settings.dictationEnabled {
-                DictationButton(dictation: model.dictation) { model.toggleDictation() }
+    private func writer(roomy: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: "square.and.pencil")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.5))
+                Text(verbatim: L("새 메모"))
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.6))
+                Spacer(minLength: 4)
+                if model.settings.dictationEnabled {
+                    DictationButton(dictation: model.dictation) { model.toggleDictation() }
+                }
             }
-            if !MemoStore.normalized(model.draft).isEmpty || !model.dictation.partial.isEmpty {
+            // 긴 글은 여러 줄로 감싸 보인다. Return은 저장, ⌥Return은 줄 바꾸기
+            ZStack(alignment: .topLeading) {
+                // 글 아래 빈 곳을 눌러도 입력칸으로 간다 (글 위 클릭은 입력칸이 받는다)
+                Color.clear
+                    .contentShape(Rectangle())
+                    .onTapGesture { inputFocused = true }
+                TextField("", text: $model.draft,
+                          prompt: Text(verbatim: L("메모를 적고 Return을 누르세요")).foregroundStyle(.white.opacity(0.35)),
+                          axis: .vertical)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 13))
+                    .foregroundStyle(.white)
+                    .lineLimit(1...(roomy ? 9 : 4))
+                    .focused($inputFocused)
+                    .onSubmit { model.save(context: context) }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            DictationStatusLine(dictation: model.dictation)
+            HStack(spacing: 6) {
+                if roomy {
+                    Text(verbatim: L("⌥Return으로 줄 바꾸기"))
+                        .font(.system(size: 10))
+                        .foregroundStyle(.white.opacity(0.35))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                Spacer(minLength: 4)
                 Button { model.save(context: context) } label: {
-                    Image(systemName: "return")
-                        .font(.system(size: 11, weight: .bold))
-                        .foregroundStyle(.white.opacity(0.8))
-                        .frame(width: 22, height: 22)
-                        .background(Color.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    HStack(spacing: 4) {
+                        Image(systemName: "return")
+                            .font(.system(size: 10, weight: .bold))
+                        Text(verbatim: L("저장"))
+                            .font(.system(size: 11, weight: .semibold))
+                    }
+                    .foregroundStyle(.white.opacity(canSave ? 0.9 : 0.35))
+                    .padding(.horizontal, 9)
+                    .frame(height: 22)
+                    .background(Color.white.opacity(canSave ? 0.16 : 0.07),
+                                in: RoundedRectangle(cornerRadius: 6, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .disabled(!canSave)
                 .help(L("저장"))
             }
+            if roomy {
+                MiniToggle(title: L("저장하면 노치 닫기"), isOn: Bindable(model.settings).closeAfterSaving)
+            }
         }
-        .padding(.horizontal, 10)
-        .frame(height: 34)
-        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .padding(10)
+        .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
-    private var empty: some View {
+    // MARK: 오른쪽: 메모 목록
+
+    private func memoList(roomy: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: "note.text")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.5))
+                Text(verbatim: L("저장한 메모"))
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.6))
+                if !model.store.memos.isEmpty {
+                    Text(verbatim: L("\(model.store.memos.count)개"))
+                        .font(.system(size: 11))
+                        .foregroundStyle(.white.opacity(0.35))
+                }
+                Spacer(minLength: 4)
+                if let shortcut = model.shortcutText {
+                    Text(verbatim: shortcut)
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(.white.opacity(0.35))
+                        .help(L("이 키로 어디서든 메모를 엽니다"))
+                }
+            }
+            .padding(.horizontal, 2)
+            if model.store.memos.isEmpty {
+                empty(roomy: roomy)
+            } else {
+                ScrollView {
+                    LazyVStack(spacing: 4) {
+                        ForEach(model.store.memos) { memo in
+                            MemoRow(memo: memo, model: model, editFocused: $editFocused)
+                        }
+                    }
+                }
+                .scrollIndicators(.never)
+            }
+            if model.store.lastDeleted != nil {
+                undoBar.transition(.opacity)
+            }
+        }
+    }
+
+    private func empty(roomy: Bool) -> some View {
         VStack(spacing: 6) {
             Image(systemName: "note.text")
                 .font(.system(size: 22, weight: .light))
@@ -168,13 +237,16 @@ struct MemoPanelView: View {
             Text(verbatim: L("아직 메모가 없습니다"))
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.6))
-            Text(verbatim: model.shortcutText.map { L("Return으로 저장 · 두 번 클릭해 고치기 · \($0) 키로 바로 열기") }
-                ?? L("Return으로 저장 · 두 번 클릭해 고치기"))
-                .font(.system(size: 11))
-                .foregroundStyle(.white.opacity(0.35))
-                .multilineTextAlignment(.center)
+            if roomy {
+                Text(verbatim: model.shortcutText.map { L("Return으로 저장 · 두 번 클릭해 고치기 · \($0) 키로 바로 열기") }
+                    ?? L("Return으로 저장 · 두 번 클릭해 고치기"))
+                    .font(.system(size: 11))
+                    .foregroundStyle(.white.opacity(0.35))
+                    .multilineTextAlignment(.center)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.white.opacity(0.03), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private var undoBar: some View {
@@ -208,8 +280,9 @@ private struct MemoRow: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             if isEditing {
-                TextField("", text: $model.editText)
+                TextField("", text: $model.editText, axis: .vertical)
                     .textFieldStyle(.plain)
+                    .lineLimit(1...6)
                     .font(.system(size: 13))
                     .foregroundStyle(.white)
                     .focused(editFocused)
@@ -344,5 +417,26 @@ private struct DictationStatusLine: View {
         }
         .font(.system(size: 11))
         .padding(.horizontal, 10)
+    }
+}
+
+/// 노치 안의 작은 켜고 끄기 줄 (메뉴를 띄우지 않는다)
+private struct MiniToggle: View {
+    let title: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Text(verbatim: title)
+                .font(.system(size: 10.5))
+                .foregroundStyle(.white.opacity(0.55))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 4)
+            Toggle("", isOn: $isOn)
+                .toggleStyle(.switch)
+                .controlSize(.mini)
+                .labelsHidden()
+        }
     }
 }

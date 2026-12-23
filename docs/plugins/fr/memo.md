@@ -9,6 +9,7 @@
 Notez une idée directement dans l’encoche, sans changer d’app ni ouvrir de fenêtre.
 
 - **Bouton Mémo à gauche de l’épingle :** ouvrez l’encoche et cliquez dessus pour voir vos mémos. Appuyez sur **⌃⌥N** pour les ouvrir de n’importe où
+- **Grande zone d’écriture:** Les notes longues s’affichent sur plusieurs lignes à gauche et ⌥Retour va à la ligne. Choisissez dans l’encoche si elle se ferme après l’enregistrement
 - **Retour pour enregistrer :** saisissez un court mémo et appuyez sur Retour ; il s’ajoute en haut. Pendant la saisie, l’encoche reste ouverte même si le pointeur s’éloigne
 - **Copier, modifier, supprimer :** survolez un mémo pour voir les boutons. Double-cliquez pour modifier ; une suppression peut être annulée pendant quelques secondes
 - **Dictée :** cliquez sur le micro du champ de saisie et parlez, le texte s’écrit tout seul. Tout se fait sur votre Mac ; le modèle vocal de chaque langue se télécharge une fois
@@ -19,8 +20,8 @@ Notez une idée directement dans l’encoche, sans changer d’app ni ouvrir de 
 ## Captures d’écran
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Memo/Store/1-notch.jpg" alt="Tapez ou dictez vos notes dans l’encoche"><br>
-  <sub>Tapez ou dictez vos notes dans l’encoche</sub>
+  <img src="../../../Plugins/Bundles/Memo/Store/1-notch.jpg" alt="Une grande zone d’écriture à côté de vos notes"><br>
+  <sub>Une grande zone d’écriture à côté de vos notes</sub>
 </p>
 
 <p align="center">

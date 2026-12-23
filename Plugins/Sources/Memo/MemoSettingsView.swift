@@ -56,6 +56,7 @@ struct MemoSettingsView: View {
                 Label(L("노치를 펼치고 핀 왼쪽의 메모 버튼을 누르거나, 메모 단축키(처음에는 ⌃⌥N)를 누릅니다."), systemImage: "1.circle")
                 Label(L("글을 적거나 마이크 버튼을 누르고 말한 뒤, Return을 누르면 저장됩니다."), systemImage: "2.circle")
                 Label(L("메모에 마우스를 올리면 복사·고치기·지우기 버튼이 보입니다. 두 번 클릭해도 고칠 수 있습니다."), systemImage: "3.circle")
+                Label(L("⌥Return으로 줄을 바꿉니다. 저장한 뒤 노치를 닫을지는 노치 화면에서도 바로 바꿀 수 있습니다."), systemImage: "4.circle")
             }
         }
         .formStyle(.grouped)

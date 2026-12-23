@@ -9,6 +9,7 @@
 Halte einen Gedanken direkt in der Notch fest – ohne App-Wechsel und ohne Fenster.
 
 - **Notiztaste links neben der Stecknadel:** Notch öffnen und klicken, um deine Notizen zu sehen. Mit **⌃⌥N** öffnest du sie von überall
+- **Großes Schreibfeld:** Lange Notizen werden links mehrzeilig angezeigt, ⌥Return beginnt eine neue Zeile. Direkt in der Notch wählst du, ob sie sich nach dem Sichern schließt
 - **Return zum Sichern:** kurze Notiz eingeben und Return drücken – sie landet oben. Beim Tippen bleibt die Notch offen, auch wenn der Zeiger sie verlässt
 - **Kopieren, bearbeiten, löschen:** Zeiger über eine Notiz bewegen, um die Tasten zu sehen. Doppelklick zum Bearbeiten; Löschen lässt sich einige Sekunden widerrufen
 - **Diktieren:** Klicke auf das Mikrofon im Eingabefeld und sprich – der Text wird für dich geschrieben. Läuft auf deinem Mac; das Sprachmodell jeder Sprache wird einmalig geladen
@@ -19,8 +20,8 @@ Halte einen Gedanken direkt in der Notch fest – ohne App-Wechsel und ohne Fens
 ## Bildschirmfotos
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Memo/Store/1-notch.jpg" alt="Notizen direkt in der Notch tippen oder diktieren"><br>
-  <sub>Notizen direkt in der Notch tippen oder diktieren</sub>
+  <img src="../../../Plugins/Bundles/Memo/Store/1-notch.jpg" alt="Großes Schreibfeld neben deinen Notizen"><br>
+  <sub>Großes Schreibfeld neben deinen Notizen</sub>
 </p>
 
 <p align="center">

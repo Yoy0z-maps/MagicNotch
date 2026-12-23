@@ -10,7 +10,7 @@ extension MemoPlugin {
             ("Ideas: dark mode for the settings page, faster search", 180),
             ("Pick up oat milk and coffee beans", 1500),
         ])
-        panelModel.draft = "Send the slides to Mina"
+        panelModel.draft = "Send the slides to Mina and ask whether the demo moves to Thursday"
     }
 }
 #endif
