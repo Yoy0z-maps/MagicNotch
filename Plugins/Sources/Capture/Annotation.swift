@@ -66,13 +66,22 @@ struct Annotation: Identifiable, Equatable {
     var lineWidth: CGFloat
     var text = ""
     var number = 0
+    /// 형광펜: 마우스가 지나간 점들 (비어 있으면 start→end 직선)
+    var points: [CGPoint] = []
 
     var rect: CGRect { AnnotationGeometry.rect(from: start, to: end) }
+
+    /// 형광펜이 지나가는 점들
+    var strokePoints: [CGPoint] { points.isEmpty ? [start, end] : points }
+
+    /// 형광펜 굵기 (원본 픽셀). 글자 한 줄을 덮을 만큼 굵게.
+    var markerWidth: CGFloat { max(lineWidth * 4, 12) }
 
     func offset(by delta: CGSize) -> Annotation {
         var copy = self
         copy.start = CGPoint(x: start.x + delta.width, y: start.y + delta.height)
         copy.end = CGPoint(x: end.x + delta.width, y: end.y + delta.height)
+        copy.points = points.map { CGPoint(x: $0.x + delta.width, y: $0.y + delta.height) }
         return copy
     }
 
@@ -101,7 +110,9 @@ struct Annotation: Identifiable, Equatable {
             let outer = rect.insetBy(dx: -tolerance - lineWidth, dy: -tolerance - lineWidth)
             let inner = rect.insetBy(dx: tolerance + lineWidth, dy: tolerance + lineWidth)
             return outer.contains(point) && (inner.isEmpty || !inner.contains(point))
-        case .highlight, .pixelate, .redact:
+        case .highlight:
+            return AnnotationGeometry.distance(from: point, toPolyline: strokePoints) <= tolerance + markerWidth / 2
+        case .pixelate, .redact:
             return rect.insetBy(dx: -tolerance, dy: -tolerance).contains(point)
         case .text:
             return textBounds.insetBy(dx: -tolerance, dy: -tolerance).contains(point)
@@ -121,6 +132,7 @@ struct Annotation: Identifiable, Equatable {
         switch tool {
         case .text: textBounds
         case .counter: CGRect(x: start.x - counterRadius, y: start.y - counterRadius, width: counterRadius * 2, height: counterRadius * 2)
+        case .highlight: AnnotationGeometry.bounds(of: strokePoints).insetBy(dx: -markerWidth / 2, dy: -markerWidth / 2)
         default: rect.insetBy(dx: -lineWidth, dy: -lineWidth)
         }
     }
@@ -334,9 +346,12 @@ enum AnnotationRenderer {
                 context.strokeEllipse(in: a.rect)
             }
         case .highlight:
+            // 마우스가 지나간 길을 굵은 반투명 선 하나로 긋는다 (선이 겹쳐도 한 번만 칠해져 진해지지 않음)
             context.setBlendMode(.multiply)
-            context.setFillColor(a.color.withAlphaComponent(0.45).cgColor)
-            context.fill(a.rect)
+            context.setStrokeColor(a.color.withAlphaComponent(0.45).cgColor)
+            context.setLineWidth(a.markerWidth)
+            context.addPath(AnnotationGeometry.smoothPath(through: a.strokePoints))
+            context.strokePath()
         case .pixelate:
             if let pixelated = document.pixelated {
                 context.clip(to: a.rect)

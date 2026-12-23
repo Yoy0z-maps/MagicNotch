@@ -157,6 +157,7 @@ final class EditorCanvasView: NSView, NSTextFieldDelegate {
             document.selection = nil
             draft = Annotation(tool: document.tool, start: p, end: p, color: document.tool == .highlight ? highlightColor : document.color,
                                lineWidth: document.pixelWidth)
+            if document.tool == .highlight { draft?.points = [p] }
         }
         needsDisplay = true
     }
@@ -177,11 +178,23 @@ final class EditorCanvasView: NSView, NSTextFieldDelegate {
             return
         }
         guard var draft else { return }
+        if draft.tool == .highlight {
+            // 형광펜은 마우스를 따라 긋는다. Shift를 누르면 시작점에서 곧은 선 (45° 단위).
+            if event.modifierFlags.contains(.shift) {
+                draft.points = [draft.start, AnnotationGeometry.constrainedLineEnd(from: draft.start, to: p)]
+            } else if AnnotationGeometry.shouldAppend(p, after: draft.points.last, minimumStep: 1.5 * document.scale) {
+                draft.points.append(p)
+            }
+            draft.end = draft.points.last ?? p
+            self.draft = draft
+            needsDisplay = true
+            return
+        }
         var end = p
         if event.modifierFlags.contains(.shift) {
             switch draft.tool {
             case .arrow, .line: end = AnnotationGeometry.constrainedLineEnd(from: draft.start, to: p)
-            case .rectangle, .ellipse, .highlight, .pixelate, .redact: end = AnnotationGeometry.constrainedSquareEnd(from: draft.start, to: p)
+            case .rectangle, .ellipse, .pixelate, .redact: end = AnnotationGeometry.constrainedSquareEnd(from: draft.start, to: p)
             default: break
             }
         }
@@ -197,6 +210,7 @@ final class EditorCanvasView: NSView, NSTextFieldDelegate {
         let minimum = 3 * document.scale
         let big: Bool = switch draft.tool {
         case .arrow, .line: hypot(draft.end.x - draft.start.x, draft.end.y - draft.start.y) >= minimum
+        case .highlight: AnnotationGeometry.length(of: draft.strokePoints) >= minimum
         default: draft.rect.width >= minimum && draft.rect.height >= minimum
         }
         if big {

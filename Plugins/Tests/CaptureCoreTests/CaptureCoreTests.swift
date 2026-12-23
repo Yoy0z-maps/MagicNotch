@@ -164,3 +164,38 @@ private func viewport(of page: RGBAImage, offset: Int, height: Int, header: Int 
         #expect(AnnotationGeometry.fitScale(content: CGSize(width: 200, height: 100), in: CGSize(width: 1000, height: 1000)) == 1)
     }
 }
+
+@Suite struct FreehandGeometryTests {
+    @Test func skipsPointsThatAreTooClose() {
+        #expect(AnnotationGeometry.shouldAppend(CGPoint(x: 5, y: 5), after: nil, minimumStep: 3))
+        #expect(!AnnotationGeometry.shouldAppend(CGPoint(x: 1, y: 1), after: .zero, minimumStep: 3))
+        #expect(AnnotationGeometry.shouldAppend(CGPoint(x: 3, y: 0), after: .zero, minimumStep: 3))
+    }
+
+    @Test func boundsAndLength() {
+        let points = [CGPoint(x: 10, y: 20), CGPoint(x: 40, y: 60), CGPoint(x: 0, y: 30)]
+        #expect(AnnotationGeometry.bounds(of: points) == CGRect(x: 0, y: 20, width: 40, height: 40))
+        #expect(AnnotationGeometry.bounds(of: []).isNull)
+        #expect(abs(AnnotationGeometry.length(of: [.zero, CGPoint(x: 3, y: 4), CGPoint(x: 3, y: 10)]) - 11) < 0.0001)
+        #expect(AnnotationGeometry.length(of: [.zero]) == 0)
+    }
+
+    /// 꺾은선의 거리: 선을 따라 가까운 점은 맞고, 사각형 범위 안이어도 선에서 먼 점은 안 맞는다
+    @Test func distanceFollowsTheStroke() {
+        let v = [CGPoint(x: 0, y: 0), CGPoint(x: 50, y: 100), CGPoint(x: 100, y: 0)]
+        #expect(AnnotationGeometry.distance(from: CGPoint(x: 50, y: 98), toPolyline: v) < 3)
+        #expect(AnnotationGeometry.distance(from: CGPoint(x: 50, y: 10), toPolyline: v) > 30)
+        #expect(AnnotationGeometry.distance(from: CGPoint(x: 3, y: 4), toPolyline: [.zero]) == 5)
+        #expect(AnnotationGeometry.distance(from: .zero, toPolyline: []) == .infinity)
+    }
+
+    @Test func smoothPathStartsAndEndsAtTheStroke() {
+        let points = [CGPoint(x: 0, y: 0), CGPoint(x: 20, y: 30), CGPoint(x: 40, y: 0), CGPoint(x: 60, y: 30)]
+        let path = AnnotationGeometry.smoothPath(through: points)
+        #expect(path.currentPoint == CGPoint(x: 60, y: 30))
+        let box = path.boundingBoxOfPath
+        #expect(box.minX == 0 && box.maxX == 60)
+        #expect(!AnnotationGeometry.smoothPath(through: [CGPoint(x: 5, y: 5)]).isEmpty)
+        #expect(AnnotationGeometry.smoothPath(through: []).isEmpty)
+    }
+}

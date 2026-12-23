@@ -4,36 +4,30 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>ko</string>
-	<key>CFBundleIdentifier</key>
-	<string>app.magicnotch.plugin.capture</string>
-	<key>CFBundleName</key>
-	<string>Capture</string>
 	<key>CFBundleDisplayName</key>
 	<string>캡처</string>
 	<key>CFBundleExecutable</key>
 	<string>Capture</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.capture</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Capture</string>
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>1.0.1</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
-	<key>NSPrincipalClass</key>
-	<string>CapturePlugin</string>
-	<key>MNPluginID</key>
-	<string>capture</string>
 	<key>MNPluginAPIVersion</key>
 	<integer>1</integer>
+	<key>MNPluginID</key>
+	<string>capture</string>
 	<key>MNPluginMinimumAppVersion</key>
 	<string>1.0.0</string>
-	<key>MNPluginSymbol</key>
-	<string>camera.viewfinder</string>
-	<key>MNPluginSummary</key>
-	<string>영역·창·스크롤 캡처, 화면 위 고정, 화살표·번호·흐리게·배경 편집, 소리·웹캠을 넣은 화면 녹화와 GIF. 지정한 폴더에 자동 저장합니다.</string>
 	<key>MNPluginPermissions</key>
 	<array>
 		<string>screenRecording</string>
@@ -41,9 +35,15 @@
 		<string>camera</string>
 		<string>accessibility</string>
 	</array>
+	<key>MNPluginSummary</key>
+	<string>영역·창·스크롤 캡처, 화면 위 고정, 화살표·번호·흐리게·배경 편집, 소리·웹캠을 넣은 화면 녹화와 GIF. 지정한 폴더에 자동 저장합니다.</string>
+	<key>MNPluginSymbol</key>
+	<string>camera.viewfinder</string>
 	<key>MNPluginTryIt</key>
 	<string>⌥⇧4를 눌러 화면 일부를 캡처해 보세요</string>
 	<key>MNPluginTryItEvent</key>
 	<string>capture.captured</string>
+	<key>NSPrincipalClass</key>
+	<string>CapturePlugin</string>
 </dict>
 </plist>

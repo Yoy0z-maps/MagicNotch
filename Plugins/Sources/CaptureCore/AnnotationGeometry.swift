@@ -47,6 +47,54 @@ public enum AnnotationGeometry {
         return hypot(point.x - (a.x + t * dx), point.y - (a.y + t * dy))
     }
 
+    // MARK: 손으로 긋는 선 (형광펜)
+
+    /// 끌 때 새 점을 넣을지: 마지막 점에서 `minimumStep` 이상 떨어졌을 때만 (점이 너무 촘촘하면 선이 떨린다)
+    public static func shouldAppend(_ point: CGPoint, after last: CGPoint?, minimumStep: CGFloat) -> Bool {
+        guard let last else { return true }
+        return hypot(point.x - last.x, point.y - last.y) >= minimumStep
+    }
+
+    /// 점들을 감싸는 사각형
+    public static func bounds(of points: [CGPoint]) -> CGRect {
+        guard let first = points.first else { return .null }
+        var minX = first.x, minY = first.y, maxX = first.x, maxY = first.y
+        for p in points.dropFirst() {
+            minX = min(minX, p.x); minY = min(minY, p.y)
+            maxX = max(maxX, p.x); maxY = max(maxY, p.y)
+        }
+        return CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+    }
+
+    /// 꺾은선의 길이
+    public static func length(of points: [CGPoint]) -> CGFloat {
+        zip(points, points.dropFirst()).reduce(0) { $0 + hypot($1.1.x - $1.0.x, $1.1.y - $1.0.y) }
+    }
+
+    /// 점과 꺾은선 사이의 가장 가까운 거리 (점이 하나면 그 점까지)
+    public static func distance(from point: CGPoint, toPolyline points: [CGPoint]) -> CGFloat {
+        guard let first = points.first else { return .infinity }
+        guard points.count > 1 else { return hypot(point.x - first.x, point.y - first.y) }
+        return zip(points, points.dropFirst()).map { distance(from: point, toSegment: $0.0, $0.1) }.min() ?? .infinity
+    }
+
+    /// 점들을 잇는 매끄러운 경로. 이웃한 두 점의 가운데를 지나는 2차 곡선으로 이어 마우스 표본의 각을 없앤다.
+    public static func smoothPath(through points: [CGPoint]) -> CGPath {
+        let path = CGMutablePath()
+        guard let first = points.first else { return path }
+        path.move(to: first)
+        guard points.count > 2 else {
+            if points.count == 2 { path.addLine(to: points[1]) } else { path.addLine(to: first) }
+            return path
+        }
+        for i in 1..<points.count - 1 {
+            let mid = CGPoint(x: (points[i].x + points[i + 1].x) / 2, y: (points[i].y + points[i + 1].y) / 2)
+            path.addQuadCurve(to: mid, control: points[i])
+        }
+        path.addLine(to: points[points.count - 1])
+        return path
+    }
+
     /// 이미지 영역을 보기 크기에 맞추는 배율 (최대 1배)
     public static func fitScale(content: CGSize, in available: CGSize) -> CGFloat {
         guard content.width > 0, content.height > 0, available.width > 0, available.height > 0 else { return 1 }

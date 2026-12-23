@@ -19,7 +19,11 @@ extension CapturePlugin {
             Annotation(tool: .arrow, start: CGPoint(x: 900, y: 560), end: CGPoint(x: 560, y: 300), color: .systemRed, lineWidth: 8),
             Annotation(tool: .counter, start: CGPoint(x: 60, y: 150), end: .zero, color: .systemBlue, lineWidth: 8, number: 1),
             Annotation(tool: .counter, start: CGPoint(x: 640, y: 420), end: .zero, color: .systemBlue, lineWidth: 8, number: 2),
-            Annotation(tool: .highlight, start: CGPoint(x: 600, y: 160), end: CGPoint(x: 1100, y: 210), color: .systemYellow, lineWidth: 8),
+            {
+                var h = Annotation(tool: .highlight, start: CGPoint(x: 600, y: 185), end: CGPoint(x: 1100, y: 185), color: .systemYellow, lineWidth: 8)
+                h.points = stride(from: 600.0, through: 1100.0, by: 20.0).map { CGPoint(x: $0, y: 185 + sin($0 / 40) * 4) }
+                return h
+            }(),
             Annotation(tool: .pixelate, start: CGPoint(x: 600, y: 240), end: CGPoint(x: 1000, y: 290), color: .black, lineWidth: 8),
             Annotation(tool: .redact, start: CGPoint(x: 600, y: 320), end: CGPoint(x: 900, y: 360), color: .black, lineWidth: 8),
             Annotation(tool: .ellipse, start: CGPoint(x: 940, y: 600), end: CGPoint(x: 1160, y: 700), color: .systemGreen, lineWidth: 6),
@@ -50,8 +54,36 @@ extension CapturePlugin {
             CaptureItem(videoURL: file.deletingPathExtension().appendingPathExtension("mp4"), thumbnail: NSImage(cgImage: base, size: .zero), isSaved: true),
         ], hovering: 1, to: folder.appending(path: "capture-quick-access.png"))
 
+        // 5) 형광펜을 실제 마우스 이벤트로 그어 본다 (물결 모양으로 끌기 → 점을 따라 그어졌는지)
+        Self.debugFreehand(base: base, scale: scale, to: folder)
+
         // 4) 스크롤 캡처 조절판
         ScrollCaptureSession.debugRenderControls(to: folder.appending(path: "capture-scroll-controls.png"))
+    }
+
+    static func debugFreehand(base: CGImage, scale: CGFloat, to folder: URL) {
+        let document = AnnotationDocument(base: base, scale: scale)
+        document.tool = .highlight
+        let canvas = EditorCanvasView(document: document)
+        let window = NSWindow(contentRect: NSRect(x: -30000, y: -30000, width: 700, height: 500), styleMask: [.borderless], backing: .buffered, defer: false)
+        window.contentView = canvas
+        canvas.frame = window.contentView?.bounds ?? .zero
+        func event(_ type: NSEvent.EventType, _ x: CGFloat, _ y: CGFloat) -> NSEvent {
+            // 창 좌표는 왼쪽 아래 원점
+            NSEvent.mouseEvent(with: type, location: NSPoint(x: x, y: 500 - y), modifierFlags: [], timestamp: 0,
+                               windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
+        }
+        canvas.mouseDown(with: event(.leftMouseDown, 120, 250))
+        for i in 1...60 {
+            let x = 120 + CGFloat(i) * 7
+            canvas.mouseDragged(with: event(.leftMouseDragged, x, 250 + sin(CGFloat(i) / 5) * 60))
+        }
+        canvas.mouseUp(with: event(.leftMouseUp, 540, 250))
+        let a = document.annotations.first
+        let summary = "형광펜 주석 \(document.annotations.count)개 · 점 \(a?.points.count ?? 0)개 · 범위 \(a.map { NSStringFromRect($0.bounds) } ?? "-")\n"
+        try? summary.write(to: folder.appending(path: "capture-freehand.txt"), atomically: true, encoding: .utf8)
+        if let image = AnnotationRenderer.export(document) { write(image, scale: scale, to: folder.appending(path: "capture-freehand.png")) }
+        window.close()
     }
 
     static func snapshot(_ window: NSWindow, size: NSSize, to url: URL) {
