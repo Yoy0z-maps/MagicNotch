@@ -19,8 +19,8 @@ enum SystemShortcuts {
     private static let keyboardSettings = URL(filePath: "/System/Library/ExtensionKit/Extensions/KeyboardSettings.appex/Contents/Resources")
 
     /// 이 조합을 macOS가 쓰고 있으면 그 단축키
-    static func conflict(for combo: KeyCombo) -> SystemShortcut? {
-        guard activeCombos().contains(combo) else { return nil }
+    static func conflict(for combo: KeyCombo, active: Set<KeyCombo>? = nil) -> SystemShortcut? {
+        guard (active ?? activeCombos()).contains(combo) else { return nil }
         return name(for: combo) ?? SystemShortcut(name: String(localized: "macOS 시스템 단축키"), category: nil)
     }
 

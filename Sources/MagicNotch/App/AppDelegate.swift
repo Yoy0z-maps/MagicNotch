@@ -69,6 +69,11 @@ final class SnapshotPluginHost: PluginHost {
     /// 스토어 그림이 플러그인 표시를 그릴 수 있게 받아 둔다
     private(set) var liveActivities: [String: PluginLiveActivity] = [:]
     func setLiveActivity(_ activity: PluginLiveActivity?, id: String) { liveActivities[id] = activity }
+    /// 플러그인이 맡긴 단축키 (점검용. 단축키를 실제로 등록하지는 않는다)
+    private(set) var shortcuts: [String: PluginShortcut] = [:]
+    func registerShortcut(_ shortcut: PluginShortcut, action: @escaping @MainActor () -> Void) { shortcuts[shortcut.id] = shortcut }
+    func unregisterShortcut(id: String) { shortcuts[id] = nil }
+    func currentShortcut(id: String) -> KeyCombo? { shortcuts[id]?.defaultCombo }
 }
 
 @MainActor
@@ -426,7 +431,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                             text: paused ? String(localized: "클립보드 기록 일시정지") : String(localized: "클립보드 기록 다시 시작")))
         }
         app("settings", String(localized: "설정 열기"), nil) { [weak self] in self?.openSettingsWindow() }
-        center.onChange = { [weak self] in self?.updateMenuShortcuts() }
+        // 조합이 바뀌면 메뉴의 단축키 표시도 바꾼다 (플러그인 메뉴 포함)
+        center.onChange = { [weak self] in
+            self?.updateMenuShortcuts()
+            self?.rebuildPluginMenu()
+        }
         updateMenuShortcuts()
         // 플러그인이 단축키를 맡긴 뒤에 한 번 확인하고, 겹치는 게 새로 생겼으면 노치에 알린다
         DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.noticeShortcutConflicts() }
@@ -435,11 +444,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// 메뉴의 "클립보드 열기" 옆 단축키 표시를 지금 조합에 맞춘다
     private func updateMenuShortcuts() {
         guard let item = clipboardMenuItem else { return }
-        if let combo = services.shortcuts.combo(for: "app.clipboard"), KeyCombo.keyName(combo.keyCode).count == 1 {
-            item.keyEquivalent = KeyCombo.keyName(combo.keyCode).lowercased()
+        if let combo = services.shortcuts.combo(for: "app.clipboard"), let key = combo.menuKeyEquivalent {
+            item.keyEquivalent = key
             item.keyEquivalentModifierMask = combo.modifierFlags
         } else {
             item.keyEquivalent = ""
+            item.keyEquivalentModifierMask = []
         }
     }
 

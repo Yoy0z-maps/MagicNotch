@@ -114,6 +114,11 @@ struct SettingsView: View {
                 .navigationTitle(builtIn.title)
         } else if let item = pluginPanes.first(where: { $0.pane.id == id }) {
             item.pane.content()
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    PluginShortcutBar(center: services.shortcuts, pluginID: item.plugin.id) {
+                        selection.pane = SettingsPane.shortcuts.rawValue
+                    }
+                }
                 .id(item.pane.id)
                 .navigationTitle(item.pane.title)
         } else {

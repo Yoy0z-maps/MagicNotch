@@ -57,30 +57,54 @@ final class ShortcutCenter {
     /// 조합이 바뀌었을 때 (메뉴의 단축키 표시 등)
     @ObservationIgnored var onChange: (() -> Void)?
 
+    /// 사용자가 바꾼 조합 (화면이 바로 따라 바뀌도록 관찰한다)
+    private var saved: [String: [Int]]
+
     init(defaults: UserDefaults = .standard, registersHotKeys: Bool = true) {
         self.defaults = defaults
         self.registersHotKeys = registersHotKeys
+        saved = defaults.dictionary(forKey: Self.storageKey) as? [String: [Int]] ?? [:]
     }
 
     // MARK: 항목
 
     func define(_ item: Item) {
-        items.removeAll { $0.id == item.id }
-        items.append(item)
-        registerAll()
+        if let index = items.firstIndex(where: { $0.id == item.id }) {
+            items[index] = item   // 순서를 지킨다
+        } else {
+            items.append(item)
+        }
+        scheduleRegister()
     }
 
     func remove(id: String) {
         guard items.contains(where: { $0.id == id }) else { return }
         items.removeAll { $0.id == id }
-        registerAll()
+        scheduleRegister()
     }
 
     /// 플러그인을 끄거나 지웠을 때
     func removeAll(pluginID: String) {
         let before = items.count
         items.removeAll { $0.id == pluginID || $0.id.hasPrefix(pluginID + ".") }
-        if items.count != before { registerAll() }
+        if items.count != before { scheduleRegister() }
+    }
+
+    /// 플러그인이 단축키 여러 개를 잇달아 맡길 때 한 번만 다시 등록한다
+    @ObservationIgnored private var registerScheduled = false
+
+    private func scheduleRegister() {
+        guard !registerScheduled else { return }
+        registerScheduled = true
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.registerScheduled else { return }
+            self.registerAll()
+        }
+    }
+
+    /// 미뤄 둔 등록을 지금 한다 (점검용)
+    func flush() {
+        if registerScheduled { registerAll() }
     }
 
     func item(_ id: String) -> Item? { items.first { $0.id == id } }
@@ -88,8 +112,11 @@ final class ShortcutCenter {
     // MARK: 조합
 
     private var custom: [String: [Int]] {
-        get { defaults.dictionary(forKey: Self.storageKey) as? [String: [Int]] ?? [:] }
-        set { defaults.set(newValue, forKey: Self.storageKey) }
+        get { saved }
+        set {
+            saved = newValue
+            defaults.set(newValue, forKey: Self.storageKey)
+        }
     }
 
     /// 지금 쓰는 조합 (꺼져 있으면 nil)
@@ -173,6 +200,7 @@ final class ShortcutCenter {
     }
 
     private func registerAll() {
+        registerScheduled = false
         hotKeys = [:]
         guard !isRecording, registersHotKeys else {
             refreshProblems()
@@ -194,6 +222,7 @@ final class ShortcutCenter {
     func refreshProblems() {
         var found: [String: Problem] = [:]
         var owners: [KeyCombo: String] = [:]
+        let active = SystemShortcuts.activeCombos()
         for item in items {
             guard let combo = combo(for: item.id) else { continue }
             if let owner = owners[combo] {
@@ -201,7 +230,7 @@ final class ShortcutCenter {
                 continue
             }
             owners[combo] = item.title
-            if let system = SystemShortcuts.conflict(for: combo) {
+            if let system = SystemShortcuts.conflict(for: combo, active: active) {
                 found[item.id] = .system(system)
             } else if isRecording {
                 continue

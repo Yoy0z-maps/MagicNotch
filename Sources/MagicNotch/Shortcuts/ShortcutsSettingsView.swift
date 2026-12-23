@@ -35,9 +35,7 @@ struct ShortcutsSettings: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("단축키가 동작하지 않으면 다른 앱이 같은 조합을 쓰고 있을 수 있습니다. 그 앱의 설정에서 바꾸거나, 여기서 다른 조합을 고르세요.")
-                    if hasOwnShortcutPlugins {
-                        Text("캡처와 창 정렬의 단축키는 각 플러그인 설정에서 켜고 끕니다.")
-                    }
+                    Text("플러그인을 켜면 그 플러그인의 단축키가 여기에 나타납니다. 캡처와 창 정렬은 각 플러그인 설정에서 단축키를 끄면 여기서도 사라집니다.")
                 }
                 .font(.caption).foregroundStyle(.secondary)
             }
@@ -66,10 +64,6 @@ struct ShortcutsSettings: View {
 
     private func pluginName(_ id: String) -> String {
         plugins.installed.first { $0.id == id }?.info.name ?? id
-    }
-
-    private var hasOwnShortcutPlugins: Bool {
-        plugins.installed.contains { ["capture", "windowsnap"].contains($0.id) && $0.state == .running }
     }
 }
 
@@ -217,5 +211,46 @@ private struct ShortcutRecorder: View {
             recording = false
             center.endRecording()
         }
+    }
+}
+
+/// 플러그인 설정 화면 아래: 그 플러그인의 단축키와 바꾸는 곳 (단축키가 있는 플러그인만)
+struct PluginShortcutBar: View {
+    let center: ShortcutCenter
+    let pluginID: String
+    let open: () -> Void
+
+    var body: some View {
+        let items = center.items.filter { $0.group == .plugin(pluginID) }
+        if !items.isEmpty {
+            VStack(spacing: 0) {
+                Divider()
+                HStack(spacing: 8) {
+                    Image(systemName: "keyboard").foregroundStyle(.secondary)
+                    Text(summary(items))
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                    if items.contains(where: { center.problems[$0.id]?.isConflict == true }) {
+                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                            .help(String(localized: "겹치는 단축키가 있습니다"))
+                    }
+                    Spacer()
+                    Button(String(localized: "단축키 설정…"), action: open)
+                }
+                .font(.callout)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+            }
+            .background(.bar)
+        }
+    }
+
+    private func summary(_ items: [ShortcutCenter.Item]) -> String {
+        if items.count <= 2 {
+            return items.map { item in
+                "\(item.title) \(center.combo(for: item.id)?.displayString ?? String(localized: "없음"))"
+            }.joined(separator: " · ")
+        }
+        return String(localized: "단축키 \(items.count)개")
     }
 }

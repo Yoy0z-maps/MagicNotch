@@ -3289,6 +3289,64 @@
         }
       }
     },
+    "겹치는 단축키가 있습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some shortcuts conflict"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重複しているショートカットがあります"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有快捷键冲突"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有快速鍵衝突"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay atajos en conflicto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certains raccourcis sont en conflit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Kurzbefehle überschneiden sich"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Há atalhos em conflito"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Есть конфликтующие сочетания"
+          }
+        }
+      }
+    },
     "겹치는 단축키가 있습니다. 아래에서 다른 조합을 고르거나, macOS 쪽 단축키를 바꾸세요.": {
       "localizations": {
         "de": {
@@ -5432,6 +5490,122 @@
           "stringUnit": {
             "state": "translated",
             "value": "鍵盤快速鍵"
+          }
+        }
+      }
+    },
+    "단축키 %lld개": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld shortcuts"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカット %lld 個"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个快捷键"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個快速鍵"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld atajos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld raccourcis"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Kurzbefehle"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld atalhos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сочетаний: %lld"
+          }
+        }
+      }
+    },
+    "단축키 설정…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyboard Shortcuts…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーボードショートカット…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "键盘快捷键…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鍵盤快速鍵…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajos de teclado…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourcis clavier…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tastaturkurzbefehle …"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atalhos de teclado…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сочетания клавиш…"
           }
         }
       }
@@ -17144,64 +17318,6 @@
         }
       }
     },
-    "캡처와 창 정렬의 단축키는 각 플러그인 설정에서 켜고 끕니다.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Kurzbefehle für Aufnahme und Fensteranordnung schaltest du in den Einstellungen des jeweiligen Plug-ins ein und aus."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Capture and Window Snap shortcuts are turned on and off in each plugin’s settings."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los atajos de Captura y Ajuste de ventanas se activan y desactivan en los ajustes de cada plugin."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les raccourcis de Capture et d’Ajustement des fenêtres s’activent dans les réglages de chaque plug-in."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "キャプチャとウインドウ整列のショートカットは、各プラグインの設定でオン/オフします。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os atalhos de Captura e Ajuste de janelas são ativados e desativados nos ajustes de cada plugin."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сочетания для «Снимков» и «Упорядочивания окон» включаются в настройках каждого плагина."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "截图和窗口排列的快捷键在各自插件的设置中开关。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "擷取和視窗排列的快速鍵在各自外掛的設定中開關。"
-          }
-        }
-      }
-    },
     "켜기": {
       "localizations": {
         "de": {
@@ -19882,6 +19998,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "瀏覽外掛，查看介紹和截圖後再安裝。"
+          }
+        }
+      }
+    },
+    "플러그인을 켜면 그 플러그인의 단축키가 여기에 나타납니다. 캡처와 창 정렬은 각 플러그인 설정에서 단축키를 끄면 여기서도 사라집니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you turn on a plugin, its shortcuts appear here. If you turn off shortcuts in the Capture or Window Snap settings, they disappear here too."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグインをオンにすると、そのショートカットがここに表示されます。キャプチャとウインドウ整列は、各プラグインの設定でショートカットをオフにするとここからも消えます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启插件后，它的快捷键会显示在这里。在截图或窗口排列的设置中关闭快捷键后，这里也会消失。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟外掛後，它的快速鍵會顯示在這裡。在擷取或視窗排列的設定中關閉快速鍵後，這裡也會消失。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al activar un plugin, sus atajos aparecen aquí. Si desactivas los atajos en los ajustes de Captura o Ajuste de ventanas, también desaparecen de aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand vous activez un plug-in, ses raccourcis apparaissent ici. Si vous désactivez les raccourcis dans les réglages de Capture ou d’Ajustement des fenêtres, ils disparaissent aussi d’ici."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du ein Plug-in einschaltest, erscheinen seine Kurzbefehle hier. Schaltest du die Kurzbefehle in den Einstellungen von Aufnahme oder Fensteranordnung aus, verschwinden sie auch hier."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao ativar um plugin, os atalhos dele aparecem aqui. Se você desativar os atalhos nos ajustes de Captura ou Ajuste de janelas, eles também somem daqui."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы включаете плагин, его сочетания появляются здесь. Если выключить сочетания в настройках «Снимков» или «Упорядочивания окон», они пропадут и отсюда."
           }
         }
       }
