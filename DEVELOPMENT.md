@@ -117,6 +117,8 @@ swift build && .build/debug/MagicNotch --snapshot /tmp/magicnotch-shots
 ./scripts/store-art.sh memo battery   # 고른 플러그인 ID만 다시 그린다
 ```
 
+노치 화면을 Small·Medium·Max 세 크기로 모두 그려 보려면 `MN_PANEL_SIZES=1`을 붙여 `--store-art`를 실행합니다(스토어 그림은 그리지 않고 `<출력 폴더>/<플러그인 ID>/size-<크기>.png`만 만듭니다). 스톱워치는 `MN_DEBUG_MODE=stopwatch|pomodoro|timer`로 모드를 고릅니다. 플러그인 노치 화면은 펼친 노치의 내용 영역을 가득 채우도록 만들고(`frame(maxWidth: .infinity, maxHeight: .infinity)`), Small에서는 덜 중요한 줄을 빼서 넘치지 않게 합니다.
+
 디버그 빌드 앱의 `--store-art`로 플러그인마다 스토어 스크린샷(1600×1000)을 예시 데이터로 그립니다. 사용자 이름이 들어가는 화면(캡처 저장 폴더, iPhone 이름, 앱 배치)은 그리지 않습니다. 플러그인에 `debugRenderSamples:`(DEBUG 전용)가 있으면 그림 전에 불러 예시 상태를 넣습니다. 작업 공간은 이 Mac에 저장된 앱 배치 대신 Safari·메모·캘린더를, iPhone 근접 감지는 예시 iPhone을 보입니다(블루투스는 켜지 않습니다).
 
 ## 앱 아이콘

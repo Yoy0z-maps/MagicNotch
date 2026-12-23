@@ -140,6 +140,16 @@ enum StoreArt {
             guard let pane = pane(id, paneID) else { return }
             write(id, name, ArtCanvas(colors: [.indigo, .purple]) { SettingsWindow(title: title, content: pane, height: height) })
         }
+        // 개발용 크기 점검: MN_PANEL_SIZES=1이면 노치 화면이 있는 플러그인을 Small·Medium·Max로 그리고 끝낸다
+        // (스토어 그림은 그리지 않는다. 출력: <출력 폴더>/<플러그인 ID>/size-<크기>.png)
+        if ProcessInfo.processInfo.environment["MN_PANEL_SIZES"] != nil {
+            for id in panelOrder {
+                for preset in NotchSizePreset.allCases {
+                    notchArt(id, "size-\(preset.rawValue)", colors: [.gray, .indigo], preset: preset)
+                }
+            }
+            return 0
+        }
 
         // 메모
         notchArt("memo", "1-notch", colors: [.orange, .pink])
@@ -150,7 +160,7 @@ enum StoreArt {
                  collapsed: PluginLiveActivity(symbol: "cup.and.heat.waves.fill", tint: .orange,
                                                timerInterval: Date()...Date().addingTimeInterval(32 * 60 + 14), countsDown: true,
                                                progress: 0.54, panelID: "keepawake"))
-        settingsArt("keepawake", "keepawake", "3-settings", title: "Keep Awake", height: 900)
+        settingsArt("keepawake", "keepawake", "3-settings", title: "Keep Awake", height: 960)
         // 스톱워치
         notchArt("stopwatch", "1-notch", colors: [.red, .orange])
         notchArt("stopwatch", "2-live", colors: [.pink, .red],
