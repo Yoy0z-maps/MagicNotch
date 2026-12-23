@@ -127,7 +127,7 @@ Without Accessibility, choosing a clipboard item copies it so you can paste it y
 | `⌘1` – `⌘9` | Quick paste one of the first nine items |
 | `esc` | Close |
 
-Plugin shortcuts are in each plugin's guide (see [Plugins](#plugins)).
+You can change these and add shortcuts for opening the notch, the file tray, pausing clipboard history and Settings in **Settings → Keyboard Shortcuts**. If one conflicts with a macOS shortcut, Magic Notch shows which one and opens the macOS setting for you. Plugin shortcuts are in each plugin's guide (see [Plugins](#plugins)).
 
 ## Privacy
 

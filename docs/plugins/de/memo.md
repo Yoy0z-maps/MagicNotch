@@ -41,13 +41,15 @@ Halte einen Gedanken direkt in der Notch fest – ohne App-Wechsel und ohne Fens
 |---|---|
 | `⌃⌥N` | Notizen öffnen |
 
+Das sind die Standardkurzbefehle. Ändere oder deaktiviere sie unter **Einstellungen → Tastaturkurzbefehle** – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 ## Einstellungen
 
 Unter **Einstellungen → Notizen**. Unten stehen die Standardwerte.
 
 | Einstellung | Standard |
 |---|---|
-| Notizen mit ⌃⌥N öffnen | Ein |
+| Notizen per Kurzbefehl öffnen | Ein |
 | Notch nach dem Sichern schließen | Aus |
 | Diktat-Taste zeigen | Ein |
 | Diktatsprache | Mac-Spracheinstellung folgen |

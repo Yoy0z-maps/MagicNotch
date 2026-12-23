@@ -41,6 +41,8 @@
 |---|---|
 | `⌃⌥⌘M` | Klatscherkennung ein- oder ausschalten |
 
+Das sind die Standardkurzbefehle. Ändere oder deaktiviere sie unter **Einstellungen → Tastaturkurzbefehle** – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 Solange die Klatscherkennung aktiv ist, pausiert und startet `⌃⌥⌘M` sie wieder – praktisch in Meetings oder bei lauter Musik.
 
 ## Einstellungen

@@ -127,7 +127,7 @@ Ohne Bedienungshilfen wird ein gewählter Eintrag nur kopiert, und du setzt ihn 
 | `⌘1` – `⌘9` | Einen der ersten neun Einträge direkt einsetzen |
 | `esc` | Schließen |
 
-Die Kurzbefehle der Plug-ins stehen in der jeweiligen Anleitung (siehe [Plug-ins](#plug-ins)).
+Unter **Einstellungen → Tastaturkurzbefehle** kannst du diese ändern und Kurzbefehle zum Öffnen der Notch und der Dateiablage, zum Pausieren des Zwischenablage-Verlaufs und zum Öffnen der Einstellungen hinzufügen. Kollidiert einer mit einem macOS-Kurzbefehl, zeigt Magic Notch an, mit welchem, und öffnet die macOS-Einstellung. Die Kurzbefehle der Plug-ins stehen in der jeweiligen Anleitung (siehe [Plug-ins](#plug-ins)).
 
 ## Datenschutz
 

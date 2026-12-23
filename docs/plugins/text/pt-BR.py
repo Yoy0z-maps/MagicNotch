@@ -8,6 +8,7 @@ UI = dict(
     others="Outros plugins", all_plugins="Todos os plugins", back="README do Magic Notch",
     th_plugin="Plugin", th_what="O que faz",
     save_folder="Pasta de destino", desktop="Mesa", clap_toggle="Ativar ou desativar a detecção de palmas",
+    keys_change='Estes são os atalhos padrão. Altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.',
 )
 
 INDEX = dict(

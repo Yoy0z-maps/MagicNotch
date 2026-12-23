@@ -8,6 +8,7 @@ UI = dict(
     others="ほかのプラグイン", all_plugins="プラグインの案内トップ", back="Magic Notch README",
     th_plugin="プラグイン", th_what="できること",
     save_folder="保存先フォルダ", desktop="デスクトップ", clap_toggle="拍手検知のオン/オフ",
+    keys_change='上は初期設定のショートカットです。**設定 → キーボードショートカット**で変更やオフができ、macOS のショートカットと重なった場合はそこに表示されます。',
 )
 
 INDEX = dict(

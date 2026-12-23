@@ -33,6 +33,9 @@ KEYS = {
     "memo": [("⌃⌥N", "메모 열기")],
 }
 
+# 설정 → 단축키에서 바꾸는 플러그인 (앱에 단축키를 맡긴다)
+APP_MANAGED_KEYS = {"workspace", "memo"}
+
 # 소수 1.5를 쓸 때 쉼표를 쓰는 언어
 DECIMAL_COMMA = {"es", "fr", "de", "pt-BR", "ru"}
 
@@ -72,7 +75,7 @@ SETTINGS = {
         (("저장 위치", "만든 파일 두기"), ("cat", "원래 파일 옆")),
         (("저장 위치", "끝나면 Finder에서 보기"), ON),
     ],
-    "memo": [("⌃⌥N으로 메모 열기", ON), ("저장하면 노치 닫기", OFF), ("받아쓰기 버튼 보이기", ON),
+    "memo": [("단축키로 메모 열기", ON), ("저장하면 노치 닫기", OFF), ("받아쓰기 버튼 보이기", ON),
              ("받아쓰기 언어", ("cat", "Mac 언어 설정 따르기"))],
     "keepawake": [
         ("노치 버튼으로 켤 때", ("cat", "끌 때까지")),
@@ -214,6 +217,8 @@ def build_plugin(code, pid):
     if pid in KEYS:
         lines += [f"## {ui['h_keys']}", "", f"| {ui['th_key']} | {ui['th_action']} |", "|---|---|"]
         lines += [f"| `{k}` | {cat(a)} |" for k, a in KEYS[pid]] + [""]
+        # 앱이 관리하는 단축키 (설정 → 단축키에서 바꾼다)
+        if pid in APP_MANAGED_KEYS: lines += [ui["keys_change"], ""]
         if p.get("keys_note"): lines += [p["keys_note"], ""]
     # 설정 창 사이드바의 이름 (플러그인 이름과 다를 때)
     pane = b.string(PANE_TITLE[pid], code) if pid in PANE_TITLE else name

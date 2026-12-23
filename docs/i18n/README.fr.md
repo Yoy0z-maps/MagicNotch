@@ -127,7 +127,7 @@ Sans Accessibilité, choisir un élément du presse-papiers le copie seulement ;
 | `⌘1` – `⌘9` | Coller l’un des neuf premiers éléments |
 | `esc` | Fermer |
 
-Les raccourcis de chaque plug-in figurent dans son guide (voir [Plug-ins](#plug-ins)).
+Dans **Réglages → Raccourcis clavier**, vous pouvez les modifier et ajouter des raccourcis pour ouvrir l’encoche et le plateau de fichiers, suspendre l’historique du presse-papiers et ouvrir les Réglages. Si l’un d’eux entre en conflit avec un raccourci macOS, Magic Notch indique lequel et ouvre le réglage macOS. Les raccourcis de chaque plug-in figurent dans son guide (voir [Plug-ins](#plug-ins)).
 
 ## Confidentialité
 

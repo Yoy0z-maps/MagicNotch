@@ -8,6 +8,7 @@ UI = dict(
     others="Other plugins", all_plugins="All plugins", back="Magic Notch README",
     th_plugin="Plugin", th_what="What it does",
     save_folder="Save folder", desktop="Desktop", clap_toggle="Turn clap detection on or off",
+    keys_change='These are the default shortcuts. Change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.',
 )
 
 INDEX = dict(

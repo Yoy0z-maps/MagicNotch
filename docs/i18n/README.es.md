@@ -127,7 +127,7 @@ Sin Accesibilidad, al elegir un elemento del portapapeles solo se copia, y lo pe
 | `⌘1` – `⌘9` | Pegar uno de los nueve primeros elementos |
 | `esc` | Cerrar |
 
-Los atajos de cada plugin están en su guía (ver [Plugins](#plugins)).
+En **Ajustes → Atajos de teclado** puedes cambiarlos y añadir atajos para abrir el notch y la bandeja de archivos, pausar el historial del portapapeles y abrir Ajustes. Si uno coincide con una función rápida de macOS, Magic Notch te dice cuál es y abre el ajuste de macOS. Los atajos de cada plugin están en su guía (ver [Plugins](#plugins)).
 
 ## Privacidad
 

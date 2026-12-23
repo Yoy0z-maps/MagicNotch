@@ -8,6 +8,7 @@ UI = dict(
     others="다른 플러그인", all_plugins="플러그인 전체 안내", back="Magic Notch README",
     th_plugin="플러그인", th_what="하는 일",
     save_folder="저장 폴더", desktop="데스크탑", clap_toggle="박수 감지 켜기/끄기",
+    keys_change='위는 처음 단축키입니다. **설정 → 단축키**에서 바꾸거나 끌 수 있고, macOS 단축키와 겹치면 그곳에서 알려 줍니다.',
 )
 
 INDEX = dict(

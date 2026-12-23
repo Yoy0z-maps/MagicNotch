@@ -41,13 +41,15 @@ Apunta una idea directamente en el notch, sin cambiar de app ni abrir ventanas.
 |---|---|
 | `⌃⌥N` | Abrir notas |
 
+Estos son los atajos predeterminados. Cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+
 ## Ajustes
 
 Ábrelos en **Ajustes → Notas**. Abajo están los valores por omisión.
 
 | Ajuste | Por omisión |
 |---|---|
-| Abrir notas con ⌃⌥N | Activado |
+| Abrir notas con un atajo | Activado |
 | Cerrar el notch al guardar | Desactivado |
 | Mostrar botón de dictado | Activado |
 | Idioma del dictado | Seguir el idioma del Mac |

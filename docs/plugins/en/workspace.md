@@ -41,6 +41,8 @@ Open the apps you work with all at once and put each in its place.
 |---|---|
 | `⌃⌥⌘M` | Turn clap detection on or off |
 
+These are the default shortcuts. Change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 While clap detection is on, `⌃⌥⌘M` pauses and resumes it — handy during meetings or loud music.
 
 ## Settings

@@ -41,13 +41,15 @@ Notez une idée directement dans l’encoche, sans changer d’app ni ouvrir de 
 |---|---|
 | `⌃⌥N` | Ouvrir Mémo |
 
+Ce sont les raccourcis par défaut. Modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+
 ## Réglages
 
 Ouvrez **Réglages → Mémo**. Les valeurs par défaut sont indiquées ci-dessous.
 
 | Réglage | Par défaut |
 |---|---|
-| Ouvrir Mémo avec ⌃⌥N | Activé |
+| Ouvrir Mémo avec un raccourci | Activé |
 | Fermer l’encoche après l’enregistrement | Désactivé |
 | Afficher le bouton de dictée | Activé |
 | Langue de dictée | Suivre la langue du Mac |

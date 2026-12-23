@@ -127,7 +127,7 @@ Sem Acessibilidade, escolher um item da área de transferência apenas o copia; 
 | `⌘1` – `⌘9` | Colar um dos nove primeiros itens |
 | `esc` | Fechar |
 
-Os atalhos de cada plugin estão no guia dele (veja [Plugins](#plugins)).
+Em **Ajustes → Atalhos de teclado**, você pode alterá-los e adicionar atalhos para abrir o notch e a bandeja de arquivos, pausar o histórico da área de transferência e abrir os Ajustes. Se algum conflitar com um atalho do macOS, o Magic Notch mostra qual é e abre o ajuste do macOS. Os atalhos de cada plugin estão no guia dele (veja [Plugins](#plugins)).
 
 ## Privacidade
 

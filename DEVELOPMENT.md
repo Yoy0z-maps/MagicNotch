@@ -107,6 +107,7 @@ swift build && .build/debug/MagicNotch --snapshot /tmp/magicnotch-shots
 
 - `--plugin-check`: 앱과 같은 방식(호환성, 코드 서명, 불러오기, 초기화)으로 각 플러그인을 불러 보고, 설정 화면을 PNG로 그립니다. 플러그인을 켜지는(`start`) 않습니다. 디버그로 빌드한 캡처 플러그인(`PLUGIN_CONFIG=debug ./plugins.sh Capture`)은 편집기, 결과물, 빠른 미리보기 예시 그림도 그립니다.
 - `--plugin-install-check`: 임시 폴더와 임시 설정으로 앱의 설치 과정(목록 → 내려받기 → 크기·SHA-256·Ed25519 확인 → 압축 풀기 → 서명 확인 → 불러오기)을 해 보고, 위조한 항목을 거부하는지도 확인합니다. 카탈로그는 `./plugins.sh dev-catalog`로 만듭니다. 플러그인마다 스토어 소개·그림이 들어 있는지, 압축 플러그인의 파일 동작(파일 트레이 메뉴, 다음으로 열기)도 확인합니다.
+- `--shortcut-check`: 임시 설정으로 단축키 저장·끄기·처음대로·겹침 검사를 해 보고, macOS 단축키 표와 이름(앱 언어)을 읽는지 확인합니다. 등록해 보는 조합은 아무도 쓰지 않는 ⌃⌥⇧⌘F18·F19뿐입니다. `-AppleLanguages "(ko)"`처럼 언어를 줄 수 있습니다.
 - `--store-check <catalog.json 주소> <폴더>`: 임시 폴더에서 압축 플러그인을 설치한 상태로 플러그인 스토어 창을 PNG로 그립니다(목록, 검색, 설치됨, 소개 전체). 화면 밖에 띄운 창이라 사이드바 선택 표시와 어두운 모드 창 배경은 그려지지 않으므로 밝은 모드로만 그립니다.
 
 ### 플러그인 스토어 그림
@@ -220,6 +221,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 | macOS 스크린샷 → 클립보드 기록 | 설정 → 클립보드 "macOS 스크린샷도 기록에 넣기"(`importScreenshots`, 기본 끔). `ScreenshotImporter`가 `com.apple.screencapture location`(없으면 데스크탑) 폴더를 `DispatchSource` vnode로 지켜보다가, 켠 뒤 새로 생긴 이미지 중 `com.apple.metadata:kMDItemIsScreenCapture` 속성이 있는 것만 PNG로 읽어 기록에 넣습니다(출처: 스크린샷 `com.apple.screenshot.launcher`). 기록 일시정지 중에는 넣지 않습니다. 폴더를 못 읽으면(파일 및 폴더 권한) 설정에 안내합니다. 캡처 플러그인의 "클립보드에 복사"는 원래 기록에 들어갑니다. 점검: 디버그 빌드 `--clipboard-check`(임시 폴더·임시 키). |
 | 노치가 사각형으로 남던 문제 | 펼친 화면을 SwiftUI 사라짐 효과(`transition`)로 빼면 가끔 효과가 멈춰, 접힌 노치 크기 안에 펼친 화면 가운데(클립보드 목록 등)가 사각형으로 남았습니다. 이제 펼친 화면은 `expandedContentMounted`로 붙여 두고 투명도·크기로만 숨기며, 접힌 뒤 0.8초에 애니메이션 없이 뗍니다(`NotchWindowController.unmountExpandedContentLater`). |
 | 손쉬운 사용 권한 요청 | macOS는 손쉬운 사용 안내 창을 앱마다 한 번만 띄웁니다. 그 뒤로는 `AXIsProcessTrustedWithOptions(prompt)`가 아무것도 하지 않아, "권한 허용"을 눌러도 어디서 허용하는지 보이지 않았습니다. 이제 요청 후 0.9초 안에 안내 창(`universalAccessAuthWarn`)이 보이지 않으면 시스템 설정의 손쉬운 사용을 엽니다(`PasteSimulator.requestTrustOrOpenSettings`). 메뉴 막대 정리 1.1.1은 같은 처리를 플러그인 안에 갖고 있어 앱 1.0~1.2에서도 동작합니다. |
+| 단축키 설정 | 설정 → 단축키(`SettingsPane.shortcuts`). `ShortcutCenter`가 앱 단축키(`app.clipboard` ⇧⌘V, `app.notch`·`app.tray`·`app.pause`·`app.settings`는 처음엔 없음)와 플러그인이 맡긴 단축키를 등록합니다. 바꾼 조합은 `shortcuts`(ID → [키 코드, Carbon 수정키], 끈 것은 빈 배열)에 저장합니다. 고를 때 `ShortcutRules`(테스트 3개)로 수정키 없는 조합·⌘Q 같은 macOS 고정 단축키를 막고, 같은 앱 안에서 겹치면 거부합니다. 등록은 먼저 독점(`kEventHotKeyExclusive`)으로 해 보고, 다른 앱이 독점으로 쓰고 있으면(`eventHotKeyExistsErr`) 알립니다. 독점이 아닌 다른 앱의 단축키는 macOS가 알려 주지 않아 찾을 수 없습니다. macOS 단축키와 겹치는지는 `SystemShortcuts`가 `CopySymbolicHotKeys`(지금 켜진 조합)로 보고, 이름은 키보드 설정 확장의 `DefaultShortcutsTable.xml`·`.loctable`(앱 언어)에서 찾습니다. 겹치면 이름·분류와 시스템 설정 경로를 보여 주고 `x-apple.systempreferences:com.apple.Keyboard-Settings.extension?Shortcuts`를 엽니다. 이 화면을 보는 동안 2초마다 다시 확인하고, 실행 후 겹치는 게 새로 생기면 노치에 한 번 알립니다(`shortcutConflictNotice`). 새 조합을 받는 동안에는 등록을 내려서 지금 단축키도 기록할 수 있습니다. |
 
 ### 권한
 
@@ -242,7 +244,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 
 | 위치 | 내용 |
 |---|---|
-| `Kit/` | `MagicNotchKit` 동적 라이브러리 (library evolution). `MagicNotchPlugin` 프로토콜, `PluginHost`(노치 피크, 파일 트레이, 설정 열기, 노치 화면 열기, 이벤트 등), `PluginSettingsPane`, 노치 화면(`PluginNotchPanels`), 전역 단축키 `HotKey`. 앱 번들의 `Contents/Frameworks/libMagicNotchKit.dylib`로 들어갑니다. |
+| `Kit/` | `MagicNotchKit` 동적 라이브러리 (library evolution). `MagicNotchPlugin` 프로토콜, `PluginHost`(노치 피크, 파일 트레이, 설정 열기, 노치 화면 열기, 단축키 맡기기, 이벤트 등), `PluginSettingsPane`, 노치 화면(`PluginNotchPanels`), 전역 단축키 `HotKey`·`KeyCombo`. 앱 번들의 `Contents/Frameworks/libMagicNotchKit.dylib`로 들어갑니다. |
 | `Plugins/` | 플러그인 SwiftPM 패키지. `WindowSnap`, `MenuBarTidy`, `Capture`, `Compress`, `Memo`, `KeepAwake`, `Stopwatch`, `SystemMonitor`, `Battery`, `Convert`, `KeyClean`, `Magic`과 테스트용 코어(`WindowSnapCore`, `CaptureCore`, `ArchiveCore`, `MemoCore`, `KeepAwakeCore`, `StopwatchCore`, `SystemMonitorCore`, `BatteryCore`, `ConvertCore`), 읽기 전용 SMC 도우미(`SMCRead`, C) |
 | `Plugins/Bundles/<이름>/` | 각 플러그인의 `Info.plist`, 문구 카탈로그, 스토어 소개(`Store/store.json`)와 스크린샷(`Store/*.jpg`) |
 | `plugins.sh` | 플러그인 빌드·번들·서명·카탈로그 |
@@ -288,6 +290,13 @@ xcrun notarytool store-credentials "MagicNotch" \
 - `PluginHost.toggleNotchPanel(id:)`: 마우스가 있는 화면의 노치를 펼쳐 그 화면을 열고 키 입력을 받게 합니다(단축키용). 이미 열려 있으면 접습니다.
 - 플러그인 화면을 보여 주는 동안 노치는 클립보드 단축키(화살표, ⌘1~9 등)를 쓰지 않습니다. Esc는 노치를 접습니다.
 - 이 API를 쓰는 플러그인은 `MNPluginMinimumAppVersion`을 1.2.0 이상으로 둡니다. (예전 앱의 Kit에는 이 기호가 없습니다)
+
+**단축키를 앱에 맡기기** (`MagicNotchKit`, 앱 1.3.0부터)
+
+- `PluginHost.registerShortcut(_:action:)`: `PluginShortcut`(ID, 이름, 처음 조합 `KeyCombo`)를 앱에 맡깁니다. 사용자는 설정 → 단축키에서 플러그인 이름 아래에 보이는 이 단축키를 바꾸거나 끕니다. ID는 "<플러그인 ID>."으로 시작해야 플러그인을 끄거나 지울 때 함께 내려갑니다.
+- `unregisterShortcut(id:)`로 내리고, `currentShortcut(id:)`로 지금 조합(끄면 `nil`)을 읽어 화면에 보여 줍니다. 조합이 바뀌면 `ShortcutEvents.didChange` 알림이 옵니다. `openShortcutSettings()`는 설정 → 단축키를 엽니다.
+- 메모(`memo.open` ⌃⌥N)와 작업 공간(`workspace.clap` ⌃⌥⌘M)이 씁니다. 캡처·창 정렬은 단축키가 많아 지금처럼 `HotKey`로 직접 등록하고 각자 설정에서 켜고 끕니다.
+- 기본 구현이 있어서 예전 앱(1.2 이하)에서는 아무 일도 하지 않습니다. 이 API를 쓰는 플러그인은 `MNPluginMinimumAppVersion`을 1.3.0 이상으로 둡니다.
 
 **접힌 노치 옆 표시** (`MagicNotchKit`, 앱 1.3.0부터)
 

@@ -8,6 +8,7 @@ UI = dict(
     others="Weitere Plug-ins", all_plugins="Alle Plug-ins", back="Magic Notch README",
     th_plugin="Plug-in", th_what="Was es macht",
     save_folder="Speicherordner", desktop="Schreibtisch", clap_toggle="Klatscherkennung ein- oder ausschalten",
+    keys_change='Das sind die Standardkurzbefehle. Ändere oder deaktiviere sie unter **Einstellungen → Tastaturkurzbefehle** – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.',
 )
 
 INDEX = dict(

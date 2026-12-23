@@ -8,6 +8,7 @@ UI = dict(
     others="其他外掛", all_plugins="外掛總覽", back="Magic Notch README",
     th_plugin="外掛", th_what="功能",
     save_folder="儲存檔案夾", desktop="桌面", clap_toggle="開啟/關閉拍手偵測",
+    keys_change='以上是預設快速鍵。可在**設定 → 鍵盤快速鍵**中更改或關閉；如果與 macOS 快速鍵衝突，也會在那裡提示。',
 )
 
 INDEX = dict(

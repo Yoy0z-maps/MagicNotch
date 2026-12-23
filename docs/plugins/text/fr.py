@@ -8,6 +8,7 @@ UI = dict(
     others="Autres plug-ins", all_plugins="Tous les plug-ins", back="README de Magic Notch",
     th_plugin="Plug-in", th_what="Ce qu’il fait",
     save_folder="Dossier d’enregistrement", desktop="Bureau", clap_toggle="Activer ou désactiver la détection des claquements",
+    keys_change='Ce sont les raccourcis par défaut. Modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.',
 )
 
 INDEX = dict(

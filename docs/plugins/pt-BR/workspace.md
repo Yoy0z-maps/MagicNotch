@@ -41,6 +41,8 @@ Abra de uma vez os apps com que você trabalha e coloque cada um no lugar.
 |---|---|
 | `⌃⌥⌘M` | Ativar ou desativar a detecção de palmas |
 
+Estes são os atalhos padrão. Altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
+
 Com a detecção de palmas ativada, `⌃⌥⌘M` pausa e retoma a detecção — útil em reuniões ou com música alta.
 
 ## Ajustes

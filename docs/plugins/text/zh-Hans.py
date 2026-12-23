@@ -8,6 +8,7 @@ UI = dict(
     others="其他插件", all_plugins="插件总览", back="Magic Notch README",
     th_plugin="插件", th_what="功能",
     save_folder="保存文件夹", desktop="桌面", clap_toggle="开启/关闭拍手检测",
+    keys_change='以上是默认快捷键。可在**设置 → 键盘快捷键**中更改或关闭；如果与 macOS 快捷键冲突，也会在那里提示。',
 )
 
 INDEX = dict(

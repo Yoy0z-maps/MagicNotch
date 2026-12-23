@@ -107,7 +107,7 @@ T["en"] = dict(
     plugins_intro="Open **Plugin Store…** by right-clicking the menu bar icon to search plugins, read about them and see screenshots, then click **Install Extension**. You can also install them in **Settings → Plugins** or during setup. They come from this project's releases, are signed by the Magic Notch developer, and update on their own without an app update.",
     th_plugin='Plugin',
     th_what='What it does',
-    keys_note="Plugin shortcuts are in each plugin's guide (see [Plugins](#plugins)).",
+    keys_note="You can change these and add shortcuts for opening the notch, the file tray, pausing clipboard history and Settings in **Settings → Keyboard Shortcuts**. If one conflicts with a macOS shortcut, Magic Notch shows which one and opens the macOS setting for you. Plugin shortcuts are in each plugin's guide (see [Plugins](#plugins)).",
     plugins_more='Each guide explains how to use the plugin, with screenshots, shortcuts, settings and permissions. Installing, updates and troubleshooting: [All plugins]({plugins_index}).',
     update_plugins='Plugins update separately, in the background.',
 )
@@ -189,7 +189,7 @@ T["ko"] = dict(
     plugins_intro='메뉴 막대 아이콘을 오른쪽 클릭해 **플러그인 스토어…**에서 플러그인을 검색하고, 소개와 스크린샷을 본 뒤 **확장 프로그램 설치**를 누르세요. **설정 → 플러그인**이나 처음 실행할 때의 안내에서도 설치할 수 있습니다. 이 저장소의 릴리스에서 내려받고, Magic Notch 개발자가 서명한 것만 설치되며, 앱 업데이트 없이 따로 업데이트됩니다.',
     th_plugin='플러그인',
     th_what='하는 일',
-    keys_note='플러그인 단축키는 플러그인별 안내에 있습니다([플러그인](#플러그인) 참고).',
+    keys_note='**설정 → 단축키**에서 이 단축키를 바꾸고, 노치·파일 트레이 열기, 클립보드 기록 일시정지, 설정 열기 단축키도 정할 수 있습니다. macOS 단축키와 겹치면 어느 단축키인지 알려 주고 macOS 설정을 바로 열어 줍니다. 플러그인 단축키는 플러그인별 안내에 있습니다([플러그인](#플러그인) 참고).',
     plugins_more='안내마다 사용법을 스크린샷, 단축키, 설정, 권한과 함께 자세히 설명합니다. 설치·업데이트·문제 해결은 [플러그인 전체 안내]({plugins_index})를 보세요.',
     update_plugins='플러그인은 앱과 따로 백그라운드에서 업데이트됩니다.',
 )
@@ -271,7 +271,7 @@ T["ja"] = dict(
     plugins_intro='メニューバーアイコンを右クリックして **プラグインストア…** でプラグインを検索し、紹介とスクリーンショットを見てから **拡張機能をインストール** をクリックします。**設定 → プラグイン** や初回起動時のガイドからもインストールできます。このリポジトリのリリースから配布され、Magic Notch の開発元が署名したものだけがインストールされ、App とは別に自動でアップデートされます。',
     th_plugin='プラグイン',
     th_what='できること',
-    keys_note='プラグインのショートカットは各プラグインの案内にあります（[プラグイン](#プラグイン)を参照）。',
+    keys_note='**設定 → キーボードショートカット**で、これらを変更したり、ノッチやファイルトレイを開く、クリップボード履歴を一時停止する、設定を開くショートカットを追加したりできます。macOS のショートカットと重なった場合は、どのショートカットかを表示し、macOS の設定をすぐに開きます。プラグインのショートカットは各プラグインの案内にあります（[プラグイン](#プラグイン)を参照）。',
     plugins_more='各案内では、使い方をスクリーンショット・ショートカット・設定・権限とあわせて詳しく説明しています。インストール、アップデート、トラブルの対処は[プラグインの案内トップ]({plugins_index})をご覧ください。',
     update_plugins='プラグインは App とは別に、バックグラウンドでアップデートされます。',
 )
@@ -353,7 +353,7 @@ T["zh-Hans"] = dict(
     plugins_intro='右键点按菜单栏图标打开 **插件商店…**，搜索插件、查看介绍和截图，然后点按 **安装扩展**。也可以在 **设置 → 插件** 或首次启动的引导中安装。插件来自本项目的发布页面，只会安装由 Magic Notch 开发者签名的插件，并且无需更新 App 即可自动更新。',
     th_plugin='插件',
     th_what='功能',
-    keys_note='插件快捷键见各插件的说明（[插件](#插件)）。',
+    keys_note='在**设置 → 键盘快捷键**中，可以更改这些快捷键，也可以为打开刘海和文件托盘、暂停剪贴板历史、打开设置添加快捷键。如果与 macOS 快捷键冲突，Magic Notch 会显示是哪一个，并直接打开 macOS 设置。插件快捷键见各插件的说明（[插件](#插件)）。',
     plugins_more='每篇说明都详细介绍用法，并附有截图、快捷键、设置和权限。安装、更新和故障排除请见[插件总览]({plugins_index})。',
     update_plugins='插件会在后台单独更新。',
 )
@@ -435,7 +435,7 @@ T["zh-Hant"] = dict(
     plugins_intro='右鍵按一下選單列圖示打開 **外掛商店…**，搜尋外掛、查看介紹和截圖，然後點一下 **安裝延伸功能**。也可以在 **設定 → 外掛** 或首次啟動的引導中安裝。外掛來自本專案的發佈頁面，只會安裝由 Magic Notch 開發者簽署的外掛，並且無須更新 App 即可自動更新。',
     th_plugin='外掛',
     th_what='功能',
-    keys_note='外掛快速鍵請見各外掛的說明（[外掛](#外掛)）。',
+    keys_note='在**設定 → 鍵盤快速鍵**中，可以更改這些快速鍵，也可以為打開瀏海和檔案托盤、暫停剪貼簿記錄、打開設定加入快速鍵。如果與 macOS 快速鍵衝突，Magic Notch 會顯示是哪一個，並直接打開 macOS 設定。外掛快速鍵請見各外掛的說明（[外掛](#外掛)）。',
     plugins_more='每篇說明都詳細介紹用法，並附有截圖、快速鍵、設定和權限。安裝、更新和疑難排解請見[外掛總覽]({plugins_index})。',
     update_plugins='外掛會在背景單獨更新。',
 )
@@ -517,7 +517,7 @@ T["es"] = dict(
     plugins_intro='Abre **Tienda de plugins…** con clic derecho en el icono de la barra de menús para buscar plugins, leer su descripción y ver capturas, y pulsa **Instalar extensión**. También puedes instalarlos en **Ajustes → Plugins** o durante la configuración inicial. Se descargan de las versiones de este proyecto, están firmados por el desarrollador de Magic Notch y se actualizan solos, sin actualizar la app.',
     th_plugin='Plugin',
     th_what='Qué hace',
-    keys_note='Los atajos de cada plugin están en su guía (ver [Plugins](#plugins)).',
+    keys_note='En **Ajustes → Atajos de teclado** puedes cambiarlos y añadir atajos para abrir el notch y la bandeja de archivos, pausar el historial del portapapeles y abrir Ajustes. Si uno coincide con una función rápida de macOS, Magic Notch te dice cuál es y abre el ajuste de macOS. Los atajos de cada plugin están en su guía (ver [Plugins](#plugins)).',
     plugins_more='Cada guía explica cómo usar el plugin, con capturas, atajos, ajustes y permisos. Instalación, actualizaciones y solución de problemas: [Todos los plugins]({plugins_index}).',
     update_plugins='Los plugins se actualizan por separado, en segundo plano.',
 )
@@ -599,7 +599,7 @@ T["fr"] = dict(
     plugins_intro='Ouvrez **Boutique de plug-ins…** d’un clic droit sur l’icône de la barre des menus pour chercher des plug-ins, lire leur présentation et voir des captures, puis cliquez sur **Installer l’extension**. Vous pouvez aussi les installer dans **Réglages → Plug-ins** ou pendant la configuration. Ils proviennent des versions de ce projet, sont signés par le développeur de Magic Notch et se mettent à jour seuls, sans mise à jour de l’app.',
     th_plugin='Plug-in',
     th_what='Fonction',
-    keys_note='Les raccourcis de chaque plug-in figurent dans son guide (voir [Plug-ins](#plug-ins)).',
+    keys_note='Dans **Réglages → Raccourcis clavier**, vous pouvez les modifier et ajouter des raccourcis pour ouvrir l’encoche et le plateau de fichiers, suspendre l’historique du presse-papiers et ouvrir les Réglages. Si l’un d’eux entre en conflit avec un raccourci macOS, Magic Notch indique lequel et ouvre le réglage macOS. Les raccourcis de chaque plug-in figurent dans son guide (voir [Plug-ins](#plug-ins)).',
     plugins_more='Chaque guide explique comment utiliser le plug-in, avec captures, raccourcis, réglages et autorisations. Installation, mises à jour et dépannage : [Tous les plug-ins]({plugins_index}).',
     update_plugins='Les plug-ins se mettent à jour séparément, en arrière-plan.',
 )
@@ -681,7 +681,7 @@ T["de"] = dict(
     plugins_intro='Öffne **Plug-in-Store …** per Rechtsklick auf das Menüleistensymbol, um Plug-ins zu suchen, Beschreibungen und Bildschirmfotos anzusehen, und klicke auf **Erweiterung installieren**. Du kannst sie auch unter **Einstellungen → Plug-ins** oder bei der Einrichtung installieren. Sie stammen aus den Releases dieses Projekts, sind vom Entwickler von Magic Notch signiert und aktualisieren sich ohne App-Update selbst.',
     th_plugin='Plug-in',
     th_what='Funktion',
-    keys_note='Die Kurzbefehle der Plug-ins stehen in der jeweiligen Anleitung (siehe [Plug-ins](#plug-ins)).',
+    keys_note='Unter **Einstellungen → Tastaturkurzbefehle** kannst du diese ändern und Kurzbefehle zum Öffnen der Notch und der Dateiablage, zum Pausieren des Zwischenablage-Verlaufs und zum Öffnen der Einstellungen hinzufügen. Kollidiert einer mit einem macOS-Kurzbefehl, zeigt Magic Notch an, mit welchem, und öffnet die macOS-Einstellung. Die Kurzbefehle der Plug-ins stehen in der jeweiligen Anleitung (siehe [Plug-ins](#plug-ins)).',
     plugins_more='Jede Anleitung erklärt die Bedienung mit Bildschirmfotos, Tastenkürzeln, Einstellungen und Berechtigungen. Installation, Updates und Fehlerbehebung: [Alle Plug-ins]({plugins_index}).',
     update_plugins='Plug-ins werden separat im Hintergrund aktualisiert.',
 )
@@ -763,7 +763,7 @@ T["pt-BR"] = dict(
     plugins_intro='Abra **Loja de plugins…** clicando com o botão direito no ícone da barra de menus para buscar plugins, ler a descrição e ver capturas, e clique em **Instalar extensão**. Também é possível instalar em **Ajustes → Plugins** ou durante a configuração. Eles vêm das versões deste projeto, são assinados pelo desenvolvedor do Magic Notch e se atualizam sozinhos, sem atualizar o app.',
     th_plugin='Plugin',
     th_what='O que faz',
-    keys_note='Os atalhos de cada plugin estão no guia dele (veja [Plugins](#plugins)).',
+    keys_note='Em **Ajustes → Atalhos de teclado**, você pode alterá-los e adicionar atalhos para abrir o notch e a bandeja de arquivos, pausar o histórico da área de transferência e abrir os Ajustes. Se algum conflitar com um atalho do macOS, o Magic Notch mostra qual é e abre o ajuste do macOS. Os atalhos de cada plugin estão no guia dele (veja [Plugins](#plugins)).',
     plugins_more='Cada guia explica como usar o plugin, com capturas, atalhos, ajustes e permissões. Instalação, atualizações e solução de problemas: [Todos os plugins]({plugins_index}).',
     update_plugins='Os plugins se atualizam separadamente, em segundo plano.',
 )
@@ -845,7 +845,7 @@ T["ru"] = dict(
     plugins_intro='Откройте **Магазин плагинов…** правым щелчком по значку в строке меню, найдите плагин, прочитайте описание, посмотрите снимки экрана и нажмите **Установить расширение**. Установить их можно и в **Настройках → Плагины** или при первой настройке. Они берутся из релизов этого проекта, подписаны разработчиком Magic Notch и обновляются сами, без обновления приложения.',
     th_plugin='Плагин',
     th_what='Что делает',
-    keys_note='Сочетания клавиш плагинов — в руководстве к каждому плагину (см. [Плагины](#плагины)).',
+    keys_note='В разделе **Настройки → Сочетания клавиш** их можно изменить и добавить сочетания для открытия выреза и лотка файлов, паузы истории буфера обмена и открытия настроек. Если сочетание совпадает с сочетанием macOS, Magic Notch покажет, с каким именно, и сразу откроет настройку macOS. Сочетания клавиш плагинов — в руководстве к каждому плагину (см. [Плагины](#плагины)).',
     plugins_more='В каждом руководстве — как пользоваться плагином, снимки экрана, сочетания клавиш, настройки и разрешения. Установка, обновления и решение проблем: [Все плагины]({plugins_index}).',
     update_plugins='Плагины обновляются отдельно, в фоне.',
 )

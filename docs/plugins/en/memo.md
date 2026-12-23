@@ -41,13 +41,15 @@ Jot down a thought right in the notch — no switching apps, no windows to open.
 |---|---|
 | `⌃⌥N` | Open Memo |
 
+These are the default shortcuts. Change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 ## Settings
 
 Open **Settings → Memo**. Defaults are shown below.
 
 | Setting | Default |
 |---|---|
-| Open Memo with ⌃⌥N | On |
+| Open Memo with a Shortcut | On |
 | Close the notch after saving | Off |
 | Show dictation button | On |
 | Dictation language | Follow Mac language settings |
