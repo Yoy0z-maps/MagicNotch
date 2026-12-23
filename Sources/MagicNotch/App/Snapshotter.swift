@@ -160,6 +160,7 @@ enum Snapshotter {
                 config.width = Int(filter.contentRect.width * CGFloat(filter.pointPixelScale))
                 config.height = Int(filter.contentRect.height * CGFloat(filter.pointPixelScale))
                 config.ignoreShadowsSingleWindow = true
+                config.showsCursor = false  // 그릴 때의 실제 마우스 포인터가 찍히지 않게
                 let image = try? await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
                 await MainActor.run { captured = image }
             }

@@ -104,6 +104,7 @@ extension CapturePlugin {
                 config.width = Int(filter.contentRect.width * CGFloat(filter.pointPixelScale))
                 config.height = Int(filter.contentRect.height * CGFloat(filter.pointPixelScale))
                 config.ignoreShadowsSingleWindow = true
+                config.showsCursor = false  // 그릴 때의 실제 마우스 포인터가 찍히지 않게
                 captured = try? await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
             }
             done.signal()
