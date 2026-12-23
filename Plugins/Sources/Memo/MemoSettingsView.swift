@@ -6,19 +6,24 @@ import UniformTypeIdentifiers
 struct MemoSettingsView: View {
     @Bindable var settings: MemoSettings
     let store: MemoStore
-    let hotKeyFailed: Bool
+    let panelModel: MemoPanelModel
+    let openShortcuts: () -> Void
     @State private var confirmingClear = false
 
     var body: some View {
         Form {
             Section {
-                Toggle(L("⌃⌥N으로 메모 열기"), isOn: $settings.hotKeyEnabled)
-                Toggle(L("저장하면 노치 닫기"), isOn: $settings.closeAfterSaving)
-            } footer: {
-                if hotKeyFailed {
-                    Text(L("단축키를 등록하지 못했습니다. 다른 앱이 ⌃⌥N을 쓰고 있을 수 있습니다."))
-                        .font(.caption).foregroundStyle(.orange)
+                Toggle(L("단축키로 메모 열기"), isOn: $settings.hotKeyEnabled)
+                if settings.hotKeyEnabled {
+                    LabeledContent(L("단축키")) {
+                        HStack {
+                            Text(verbatim: panelModel.shortcutText ?? L("없음"))
+                                .foregroundStyle(panelModel.shortcutText == nil ? .secondary : .primary)
+                            Button(L("바꾸기…"), action: openShortcuts)
+                        }
+                    }
                 }
+                Toggle(L("저장하면 노치 닫기"), isOn: $settings.closeAfterSaving)
             }
 
             Section {
@@ -59,7 +64,7 @@ struct MemoSettingsView: View {
             }
 
             Section(L("사용법")) {
-                Label(L("노치를 펼치고 핀 왼쪽의 메모 버튼을 누르거나 ⌃⌥N을 누릅니다."), systemImage: "1.circle")
+                Label(L("노치를 펼치고 핀 왼쪽의 메모 버튼을 누르거나, 메모 단축키(처음에는 ⌃⌥N)를 누릅니다."), systemImage: "1.circle")
                 Label(L("글을 적거나 마이크 버튼을 누르고 말한 뒤, Return을 누르면 저장됩니다."), systemImage: "2.circle")
                 Label(L("메모에 마우스를 올리면 복사·고치기·지우기 버튼이 보입니다. 두 번 클릭해도 고칠 수 있습니다."), systemImage: "3.circle")
             }

@@ -11,7 +11,8 @@ final class WorkspacePlugin: NSObject, MagicNotchPlugin {
     private let host: any PluginHost
     private let displayLayout = DisplayLayoutManager()
     let trigger: LayoutTriggerManager
-    private var clapHotKey: HotKey?
+    /// 앱에 맡기는 단축키 (설정 → 단축키에서 바꾼다)
+    static let clapShortcutID = "workspace.clap"
     private var eventObserver: NSObjectProtocol?
     private var running = false
 
@@ -29,8 +30,9 @@ final class WorkspacePlugin: NSObject, MagicNotchPlugin {
         guard !running else { return }
         running = true
         trigger.start()
-        // ⌃⌥⌘M: 박수 감지 켜기·끄기 (예전 MacMagic과 같은 단축키)
-        clapHotKey = HotKey(keyCode: kVK_ANSI_M, modifiers: cmdKey | optionKey | controlKey) { [weak self] in
+        // 박수 감지 켜기·끄기. 처음에는 ⌃⌥⌘M (예전 MacMagic과 같은 단축키), 설정 → 단축키에서 바꾼다
+        host.registerShortcut(PluginShortcut(id: Self.clapShortcutID, title: L("박수 감지 켜기·끄기"),
+                                             defaultCombo: KeyCombo(keyCode: kVK_ANSI_M, modifiers: cmdKey | optionKey | controlKey))) { [weak self] in
             self?.toggleClapListening()
         }
         // iPhone 근접 감지 플러그인이 "가까이 왔다"고 알리면 연다
@@ -47,7 +49,7 @@ final class WorkspacePlugin: NSObject, MagicNotchPlugin {
     func stop() {
         running = false
         trigger.stop()
-        clapHotKey = nil
+        host.unregisterShortcut(id: Self.clapShortcutID)
         if let eventObserver { NotificationCenter.default.removeObserver(eventObserver) }
         eventObserver = nil
     }

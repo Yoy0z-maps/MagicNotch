@@ -117,118 +117,118 @@
         }
       }
     },
-    "Return으로 저장 · 두 번 클릭해 고치기 · ⌃⌥N으로 바로 열기": {
+    "Return으로 저장 · 두 번 클릭해 고치기": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Return to save · double-click to edit · ⌃⌥N to open"
+            "value": "Return to save · double-click to edit"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Return で保存 · ダブルクリックで編集 · ⌃⌥N ですぐに開く"
+            "value": "Return で保存 · ダブルクリックで編集"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "按 Return 存储 · 连按两次编辑 · ⌃⌥N 直接打开"
+            "value": "按 Return 存储 · 连按两次编辑"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "按 Return 儲存 · 按兩下編輯 · ⌃⌥N 直接打開"
+            "value": "按 Return 儲存 · 按兩下編輯"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retorno para guardar · doble clic para editar · ⌃⌥N para abrir"
+            "value": "Retorno para guardar · doble clic para editar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retour pour enregistrer · double-clic pour modifier · ⌃⌥N pour ouvrir"
+            "value": "Retour pour enregistrer · double-clic pour modifier"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Return zum Sichern · Doppelklick zum Bearbeiten · ⌃⌥N zum Öffnen"
+            "value": "Return zum Sichern · Doppelklick zum Bearbeiten"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Return para salvar · clique duplo para editar · ⌃⌥N para abrir"
+            "value": "Return para salvar · clique duplo para editar"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Return — сохранить · двойной щелчок — изменить · ⌃⌥N — открыть"
+            "value": "Return — сохранить · двойной щелчок — изменить"
           }
         }
       }
     },
-    "⌃⌥N으로 메모 열기": {
+    "Return으로 저장 · 두 번 클릭해 고치기 · %@ 키로 바로 열기": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Memo with ⌃⌥N"
+            "value": "Return to save · double-click to edit · %@ to open"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "⌃⌥N でメモを開く"
+            "value": "Return で保存 · ダブルクリックで編集 · %@ ですぐに開く"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用 ⌃⌥N 打开备忘录"
+            "value": "按 Return 存储 · 连按两次编辑 · %@ 直接打开"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "用 ⌃⌥N 打開備忘錄"
+            "value": "按 Return 儲存 · 按兩下編輯 · %@ 直接打開"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir notas con ⌃⌥N"
+            "value": "Retorno para guardar · doble clic para editar · %@ para abrir"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir Mémo avec ⌃⌥N"
+            "value": "Retour pour enregistrer · double-clic pour modifier · %@ pour ouvrir"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notizen mit ⌃⌥N öffnen"
+            "value": "Return zum Sichern · Doppelklick zum Bearbeiten · %@ zum Öffnen"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir notas com ⌃⌥N"
+            "value": "Return para salvar · clique duplo para editar · %@ para abrir"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открывать заметки сочетанием ⌃⌥N"
+            "value": "Return — сохранить · двойной щелчок — изменить · %@ — открыть"
           }
         }
       }
@@ -349,118 +349,176 @@
         }
       }
     },
-    "노치를 펼치고 핀 왼쪽의 메모 버튼을 누르거나 ⌃⌥N을 누릅니다.": {
+    "노치를 펼치고 핀 왼쪽의 메모 버튼을 누르거나, 메모 단축키(처음에는 ⌃⌥N)를 누릅니다.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open the notch and click the memo button left of the pin, or press ⌃⌥N."
+            "value": "Open the notch and click the memo button left of the pin, or press the memo shortcut (⌃⌥N by default)."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ノッチを開いてピンの左にあるメモボタンを押すか、⌃⌥N を押します。"
+            "value": "ノッチを開いてピンの左にあるメモボタンを押すか、メモのショートカット（初期設定は ⌃⌥N）を押します。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "展开刘海并点按图钉左边的备忘录按钮，或按 ⌃⌥N。"
+            "value": "展开刘海并点按图钉左边的备忘录按钮，或按备忘录快捷键（默认为 ⌃⌥N）。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "展開瀏海並按一下圖釘左邊的備忘錄按鈕，或按 ⌃⌥N。"
+            "value": "展開瀏海並按一下圖釘左邊的備忘錄按鈕，或按備忘錄快速鍵（預設為 ⌃⌥N）。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre el notch y haz clic en el botón de notas a la izquierda del pin, o pulsa ⌃⌥N."
+            "value": "Abre el notch y haz clic en el botón de notas a la izquierda del pin, o pulsa el atajo de notas (⌃⌥N de forma predeterminada)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez l’encoche et cliquez sur le bouton Mémo à gauche de l’épingle, ou appuyez sur ⌃⌥N."
+            "value": "Ouvrez l’encoche et cliquez sur le bouton Mémo à gauche de l’épingle, ou appuyez sur le raccourci Mémo (⌃⌥N par défaut)."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne die Notch und klicke links neben der Stecknadel auf die Notiztaste oder drücke ⌃⌥N."
+            "value": "Öffne die Notch und klicke links neben der Stecknadel auf die Notiztaste oder drücke den Notizen-Kurzbefehl (standardmäßig ⌃⌥N)."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra o notch e clique no botão de notas à esquerda do alfinete, ou pressione ⌃⌥N."
+            "value": "Abra o notch e clique no botão de notas à esquerda do alfinete, ou pressione o atalho de notas (⌃⌥N por padrão)."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте вырез и нажмите кнопку заметок слева от булавки или нажмите ⌃⌥N."
+            "value": "Откройте вырез и нажмите кнопку заметок слева от булавки или нажмите сочетание для заметок (по умолчанию ⌃⌥N)."
           }
         }
       }
     },
-    "단축키를 등록하지 못했습니다. 다른 앱이 ⌃⌥N을 쓰고 있을 수 있습니다.": {
+    "단축키": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn’t register the shortcut. Another app may be using ⌃⌥N."
+            "value": "Shortcut"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ショートカットを登録できませんでした。ほかのアプリが ⌃⌥N を使っている可能性があります。"
+            "value": "ショートカット"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法注册快捷键。其他 App 可能正在使用 ⌃⌥N。"
+            "value": "快捷键"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法註冊快速鍵。其他 App 可能正在使用 ⌃⌥N。"
+            "value": "快速鍵"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo registrar el atajo. Puede que otra app use ⌃⌥N."
+            "value": "Atajo"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible d’enregistrer le raccourci. Une autre app utilise peut-être ⌃⌥N."
+            "value": "Raccourci"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tastenkürzel konnte nicht registriert werden. Eine andere App verwendet möglicherweise ⌃⌥N."
+            "value": "Kurzbefehl"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não foi possível registrar o atalho. Outro app pode estar usando ⌃⌥N."
+            "value": "Atalho"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось назначить сочетание. Возможно, ⌃⌥N занято другой программой."
+            "value": "Сочетание клавиш"
+          }
+        }
+      }
+    },
+    "단축키로 메모 열기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Memo with a Shortcut"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカットでメモを開く"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用快捷键打开备忘录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用快速鍵打開備忘錄"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir notas con un atajo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Mémo avec un raccourci"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notizen per Kurzbefehl öffnen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir notas com um atalho"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открывать заметки сочетанием клавиш"
           }
         }
       }
@@ -1219,6 +1277,64 @@
         }
       }
     },
+    "바꾸기…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改⋯"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändern …"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alterar…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменить…"
+          }
+        }
+      }
+    },
     "받아쓰기": {
       "localizations": {
         "en": {
@@ -1795,6 +1911,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Заметок пока нет"
+          }
+        }
+      }
+    },
+    "없음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "なし"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguno"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keiner"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет"
           }
         }
       }

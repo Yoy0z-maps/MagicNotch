@@ -16,6 +16,8 @@ final class MemoPanelModel {
     /// 방금 복사한 메모 (잠깐 체크 표시)
     var copiedID: UUID?
     let dictation = MemoDictation()
+    /// 지금 메모 단축키 ("⌃⌥N"). 끄면 nil
+    var shortcutText: String?
 
     init(store: MemoStore, settings: MemoSettings) {
         self.store = store
@@ -166,7 +168,8 @@ struct MemoPanelView: View {
             Text(verbatim: L("아직 메모가 없습니다"))
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.6))
-            Text(verbatim: L("Return으로 저장 · 두 번 클릭해 고치기 · ⌃⌥N으로 바로 열기"))
+            Text(verbatim: model.shortcutText.map { L("Return으로 저장 · 두 번 클릭해 고치기 · \($0) 키로 바로 열기") }
+                ?? L("Return으로 저장 · 두 번 클릭해 고치기"))
                 .font(.system(size: 11))
                 .foregroundStyle(.white.opacity(0.35))
                 .multilineTextAlignment(.center)

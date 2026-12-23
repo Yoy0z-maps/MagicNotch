@@ -5,7 +5,7 @@ import Observation
 @MainActor
 @Observable
 final class MemoSettings {
-    /// ⌃⌥N으로 노치의 메모 화면 열기
+    /// 단축키(처음에는 ⌃⌥N, 설정 → 단축키에서 바꾼다)로 노치의 메모 화면 열기
     var hotKeyEnabled: Bool { didSet { defaults.set(hotKeyEnabled, forKey: "memo.hotKeyEnabled"); onChange?() } }
     /// 메모를 저장하면 노치를 닫는다
     var closeAfterSaving: Bool { didSet { defaults.set(closeAfterSaving, forKey: "memo.closeAfterSaving") } }
