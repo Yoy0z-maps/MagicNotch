@@ -56,6 +56,8 @@ macOS 권한(손쉬운 사용·화면 기록·자동화)은 서명 인증서에 
 
 디버그 빌드를 임시 앱 번들로 만들어 `-AppleLanguages`로 언어를 바꿔 가며 `--screenshots` 모드를 실행합니다. 바탕화면과 메뉴 막대 위에 실제 노치 화면을 예시 데이터(가상의 곡, 언어별 예시 클립보드)로 그려 2배 해상도 JPEG로 저장합니다. 실제 클립보드 기록은 쓰지 않습니다.
 
+**사용자 설정과 분리:** 두 스크립트(`screenshots.sh`, `store-art.sh`)는 임시 앱 번들을 `BUNDLE_ID_OVERRIDE=app.magicnotch.MagicNotch.devtools`로 만듭니다(`build.sh`가 번들 ID만 바꿔 서명). 그래서 플러그인이 읽는 `UserDefaults.standard`가 실제 설정(`app.magicnotch.MagicNotch`) 대신 빈 임시 설정이 되고, 끝나면 그 임시 설정을 지웁니다. 실제 번들 ID로 그리면 숨길 앱 목록 같은 개인 설정이 그림에 찍힙니다.
+
 ### README (10개 언어)
 
 `README.md`(영어)와 `docs/i18n/README.<언어>.md`는 `docs/i18n/generate.py`가 만듭니다. 내용을 바꿀 때는 md 파일이 아니라 이 스크립트의 문장을 고친 뒤 `python3 docs/i18n/generate.py`를 실행합니다.

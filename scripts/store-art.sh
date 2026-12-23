@@ -7,8 +7,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK"' EXIT
-BUNDLE_DIR="$WORK" ./build.sh debug >/dev/null
+# 다른 번들 ID로 만들어 실제 설정(app.magicnotch.MagicNotch)과 분리하고, 끝나면 임시 설정을 지운다
+DEV_ID="app.magicnotch.MagicNotch.devtools"
+trap 'rm -rf "$WORK"; defaults delete "$DEV_ID" >/dev/null 2>&1 || true; rm -f "$HOME/Library/Preferences/$DEV_ID.plist"' EXIT
+BUNDLE_ID_OVERRIDE="$DEV_ID" BUNDLE_DIR="$WORK" ./build.sh debug >/dev/null
 PLUGIN_CONFIG=debug PLUGIN_OUT="$WORK/plugins" ./plugins.sh >/dev/null
 APP="$WORK/Magic Notch.app/Contents/MacOS/MagicNotch"
 "$APP" -AppleLanguages "(en)" --store-art "$WORK/plugins" "$WORK/art"

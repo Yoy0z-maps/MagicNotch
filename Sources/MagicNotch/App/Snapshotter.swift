@@ -14,7 +14,10 @@ enum Snapshotter {
         try? FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
 
         let (services, sandbox) = makeServices()
-        defer { try? FileManager.default.removeItem(at: sandbox) }
+        defer {
+            try? FileManager.default.removeItem(at: sandbox)
+            UserDefaults(suiteName: "app.magicnotch.snapshot")?.removePersistentDomain(forName: "app.magicnotch.snapshot")
+        }
 
         let notchScreen = CGRect(x: 0, y: 0, width: 1512, height: 982)
         func notchGeometry(_ preset: NotchSizePreset) -> NotchGeometry {

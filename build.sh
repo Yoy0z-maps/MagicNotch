@@ -35,6 +35,10 @@ mkdir -p "$(dirname "$BUNDLE")"
 mkdir -p "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources"
 cp "$BIN_DIR/$EXECUTABLE" "$BUNDLE/Contents/MacOS/$EXECUTABLE"
 cp Resources/Info.plist "$BUNDLE/Contents/Info.plist"
+# 개발 도구(스크린샷·스토어 그림)는 다른 번들 ID로 만들어, 사용자의 실제 설정을 읽거나 쓰지 않게 한다
+if [ -n "${BUNDLE_ID_OVERRIDE:-}" ]; then
+    /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID_OVERRIDE" "$BUNDLE/Contents/Info.plist"
+fi
 cp Resources/AppIcon.icns "$BUNDLE/Contents/Resources/AppIcon.icns"
 
 # 자동 업데이트(Sparkle): SwiftPM이 bin 폴더에 풀어 둔 프레임워크를 번들에 넣는다.
