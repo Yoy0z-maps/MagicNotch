@@ -381,6 +381,16 @@ private struct ClipboardSettings: View {
                 Stepper("최대 \(settings.historyLimit)개 (고정·즐겨찾기 제외)", value: $settings.historyLimit, in: 50...5000, step: 50)
                 Stepper("항목 하나 최대 \(settings.maxItemMegabytes)MB", value: $settings.maxItemMegabytes, in: 1...200)
                 Toggle("이미지 속 글자 인식(OCR)해서 검색에 포함", isOn: $settings.ocrEnabled)
+                VStack(alignment: .leading, spacing: 4) {
+                    Toggle("macOS 스크린샷도 기록에 넣기", isOn: $settings.importScreenshots)
+                        .onChange(of: settings.importScreenshots) { clipboard.updateScreenshotImport() }
+                    Text("⌘⇧3·⌘⇧4로 찍어 파일로 저장한 스크린샷을 기록에 넣습니다. 처음 켤 때 macOS가 저장 폴더(보통 데스크탑)에 접근해도 되는지 물어볼 수 있습니다. 캡처 플러그인으로 찍은 것은 \"클립보드에 복사\"가 켜져 있으면 이미 기록에 들어갑니다.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    if let problem = clipboard.screenshotImportProblem {
+                        Label(problem, systemImage: "exclamationmark.triangle.fill")
+                            .font(.caption).foregroundStyle(.orange)
+                    }
+                }
             }
 
             Section {

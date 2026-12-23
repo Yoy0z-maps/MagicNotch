@@ -35,6 +35,9 @@ final class ClipboardService {
     /// 썸네일이 새로 준비되면 올라간다 (목록이 다시 그려지도록)
     private(set) var thumbnailRevision = 0
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
+    @ObservationIgnored private let screenshots = ScreenshotImporter()
+    /// 스크린샷 가져오기를 켰는데 저장 폴더를 읽지 못했을 때 설정 화면에 보일 글
+    private(set) var screenshotImportProblem: String?
     @ObservationIgnored private let keyProvider: EncryptionKeyProvider
     @ObservationIgnored private let directory: URL
 
@@ -71,7 +74,46 @@ final class ClipboardService {
             let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
             MainActor.assumeIsolated { self?.poll(sourceApp: app) }
         })
+
+        screenshots.onScreenshot = { [weak self] url in self?.importScreenshot(at: url) }
+        updateScreenshotImport()
     }
+
+    // MARK: macOS 스크린샷
+
+    /// 설정이 바뀌면 부른다: 켜져 있으면 스크린샷 저장 폴더를 지켜본다
+    func updateScreenshotImport() {
+        if settings.importScreenshots {
+            screenshots.start()
+        } else {
+            screenshots.stop()
+        }
+        screenshotImportProblem = settings.importScreenshots ? screenshots.problem : nil
+    }
+
+    /// 스크린샷 파일을 이미지 항목으로 넣는다. 다른 이미지 복사와 같은 길(필터·용량 제한·OCR·암호화 저장)을 지난다.
+    func importScreenshot(at url: URL) {
+        guard !isPaused else { return }
+        Task { [weak self] in
+            // 파일 읽기와 PNG 변환은 메인 스레드 밖에서
+            let png: Data? = await Task.detached(priority: .utility) {
+                guard let data = try? Data(contentsOf: url) else { return nil }
+                if url.pathExtension.lowercased() == "png" { return data }
+                return NSBitmapImageRep(data: data)?.representation(using: .png, properties: [:])
+            }.value
+            guard let self, let png else { return }
+            // 개인 클립보드(이름 없는 임시 판)에 올려 읽는다. 사용자의 클립보드는 건드리지 않는다.
+            let pasteboard = NSPasteboard.withUniqueName()
+            defer { pasteboard.releaseGlobally() }
+            pasteboard.clearContents()
+            pasteboard.setData(png, forType: .png)
+            pasteboard.setString(Self.screenshotSourceBundleID, forType: .init("org.nspasteboard.source"))
+            self.capture(from: pasteboard, sourceApp: nil)
+        }
+    }
+
+    /// 스크린샷 항목의 출처로 보일 앱 (macOS의 스크린샷 앱)
+    static let screenshotSourceBundleID = "com.apple.screenshot.launcher"
 
     /// 종료 직전: 대기 중인 저장을 끝까지 수행
     func flush() {

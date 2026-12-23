@@ -34,6 +34,12 @@ MainActor.assumeIsolated {
         Task { exit(await PluginCheck.runStore(catalog: url, output: output)) }
         RunLoop.main.run()
     }
+    // MagicNotch --clipboard-check : 스크린샷 가져오기·캡처 이미지 기록 확인 (임시 폴더·임시 기록만 쓴다)
+    if arguments.contains("--clipboard-check") {
+        _ = NSApplication.shared
+        Task { exit(await ClipboardService.runScreenshotCheck()) }
+        RunLoop.main.run()
+    }
     // MagicNotch --media-check : 지금 재생 중 표지 처리 확인 (도우미·재생 앱은 건드리지 않음)
     if arguments.contains("--media-check") {
         _ = NSApplication.shared
