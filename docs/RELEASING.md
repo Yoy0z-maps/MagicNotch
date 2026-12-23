@@ -68,12 +68,13 @@ EOF
 ## 3. 배포 빌드
 
 ```bash
-./dist.sh
-# Sparkle 업데이트 창에 짧은 릴리스 노트를 보이려면:
-RELEASE_NOTES_HTML=release-notes.html ./dist.sh
+# 업데이트 창에 보일 언어별 릴리스 노트를 먼저 씁니다 (docs/release-notes/<버전>/<언어>.html)
+RELEASE_NOTES_DIR=docs/release-notes/0.3.1 ./dist.sh
 ```
 
-공증을 두 번(앱, DMG) 기다리느라 몇 분 걸립니다. 처음 실행할 때는 DMG를 꾸미는 도구(`dmgbuild`)를 `.build/dmgbuild-venv`에 설치합니다. 릴리스 노트 HTML이 없으면 업데이트 창은 GitHub 릴리스 페이지를 보여 줍니다.
+공증을 두 번(앱, DMG) 기다리느라 몇 분 걸립니다. 처음 실행할 때는 DMG를 꾸미는 도구(`dmgbuild`)를 `.build/dmgbuild-venv`에 설치합니다.
+
+**업데이트 창의 릴리스 노트:** 사용자 언어로 보이도록 앱이 지원하는 10개 언어로 씁니다. 파일 이름, 고르는 방식, 빠진 언어 처리는 [AUTO_UPDATE.md의 "릴리스 노트"](AUTO_UPDATE.md#릴리스-노트)를 보세요. `en.html`이 없으면 `dist.sh`가 멈추고, 다른 언어가 빠지면 경고합니다. 노트 폴더를 주지 않으면 업데이트 창은 GitHub 릴리스 페이지를 보여 줍니다.
 
 **성공하면:**
 
@@ -94,7 +95,7 @@ RELEASE_NOTES_HTML=release-notes.html ./dist.sh
 ## 4. 커밋과 태그
 
 ```bash
-git add Resources/Info.plist appcast.xml        # 그 밖에 바뀐 파일도
+git add Resources/Info.plist appcast.xml docs/release-notes/0.3.1   # 그 밖에 바뀐 파일도
 git commit -m "release: 0.3.1"
 git tag v0.3.1
 git push origin main --tags
@@ -114,7 +115,7 @@ gh release create v0.3.1 \
     dist/MagicNotch.dmg dist/MagicNotch-0.3.1.dmg dist/SHA256SUMS.txt dist/appcast.xml
 ```
 
-릴리스 노트 틀:
+GitHub 릴리스 노트는 영어로 쓰고, 맨 아래에 한국어 요약을 붙입니다(업데이트 창의 언어별 노트와는 따로입니다). 틀:
 
 ````markdown
 ## What's new

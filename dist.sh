@@ -12,7 +12,8 @@
 #
 # 결과: dist/MagicNotch-<버전>.dmg, dist/MagicNotch.dmg(같은 파일, 고정 이름), dist/SHA256SUMS.txt,
 #       dist/appcast.xml(자동 업데이트 목록, 저장소의 appcast.xml도 함께 고친다)
-#   릴리스 노트를 Sparkle 창에 보이려면 RELEASE_NOTES_HTML=<html 파일>을 준다 (scripts/update-appcast.sh).
+#   업데이트 창의 릴리스 노트: RELEASE_NOTES_DIR=docs/release-notes/<버전> (언어별 <언어>.html, scripts/update-appcast.sh).
+#   한 언어만 넣으려면 RELEASE_NOTES_HTML=<html 파일>.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

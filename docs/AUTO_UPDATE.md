@@ -57,11 +57,20 @@ $SPARKLE_BIN/generate_keys -f <백업 파일>                      # 다른 Mac�
 
 그다음 `appcast.xml`을 커밋하고, GitHub 릴리스에 `dist/appcast.xml`을 **꼭 함께 올립니다**. 빠뜨리면 목록 주소가 404가 되어 업데이트 확인이 실패합니다. 사용자에게는 직접 확인할 때만 오류가 보입니다.
 
-Sparkle 창에 짧은 릴리스 노트를 보이려면 HTML 파일을 줍니다. 없으면 GitHub 릴리스 페이지를 보여 줍니다.
+### 릴리스 노트
+
+업데이트 창의 릴리스 노트는 **사용자 언어로** 보입니다. 버전마다 `docs/release-notes/<버전>/`에 언어별 HTML을 두고 폴더를 줍니다.
 
 ```bash
-RELEASE_NOTES_HTML=release-notes.html ./dist.sh
+RELEASE_NOTES_DIR=docs/release-notes/1.2.0 ./dist.sh
 ```
+
+- **파일 이름:** 앱이 지원하는 언어 코드 그대로입니다: `en.html`, `ko.html`, `ja.html`, `zh-Hans.html`, `zh-Hant.html`, `es.html`, `fr.html`, `de.html`, `pt-BR.html`, `ru.html`.
+- **내용:** `<h3>제목</h3>`과 `<ul><li>…</li></ul>` 정도의 짧은 HTML입니다. 용어(플러그인 이름, 메뉴 이름)는 앱 번역과 같게 씁니다.
+- **고르는 방식:** 언어마다 `<description xml:lang="..">`가 들어가고, Sparkle이 사용자의 언어 설정 순서대로 맞는 것을 고릅니다. `ko-KR`, `fr-CA`, `zh-HK`, `pt-PT`처럼 지역이 붙은 설정도 가까운 언어로 갑니다. 맞는 언어가 없으면(예: 이탈리아어) 영어가 보입니다. 앱의 기본 언어(`CFBundleDevelopmentRegion`)가 `en`이라서이니, 이 값은 바꾸지 마세요.
+- **빠진 언어:** `en.html`이 없으면 멈춥니다. 다른 언어가 빠지면 경고만 하고, 그 언어 사용자에게는 영어로 보입니다.
+- **예전 방식:** 한 언어만 넣으려면 `RELEASE_NOTES_HTML=<파일>`. 둘 다 없으면 GitHub 릴리스 페이지를 보여 줍니다.
+- 1.2.0 때 Sparkle 2.11의 목록 해석기로 언어 14가지를 넣어 시험했습니다.
 
 ## 시험하는 법
 
