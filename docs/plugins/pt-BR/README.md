@@ -8,7 +8,7 @@ Os plugins adicionam recursos ao Magic Notch. Instale só os que quiser pela Loj
 |---|---|
 | [Ajuste de janelas](windowsnap.md) | Encaixe janelas em metades, quartos ou terços arrastando ou com um atalho. |
 | [Organizar barra de menus](menubartidy.md) | Esconda atrás de uma seta os ícones da barra de menus que você pouco usa. |
-| [Captura](capture.md) | Capturas de tela, anotações e gravação de tela no estilo do CleanShot. |
+| [Captura](capture.md) | Faça capturas de tela, adicione anotações e grave a tela. |
 | [Compactar](compress.md) | Zips que abrem direitinho no Windows, e zips do Windows sem nomes embaralhados. |
 | [Notas](memo.md) | Anote ou dite notas rápidas pelo botão de notas do notch ou com ⌃⌥N. |
 | [Sem repouso](keepawake.md) | Mantém o Mac acordado até você desligar, por um tempo definido ou enquanto apps escolhidos estiverem abertos. |

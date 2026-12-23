@@ -34,6 +34,14 @@ Wandelt Fotos und Videos vom Mac in Formate um, die sich überall öffnen lassen
 2. Oder öffne per Rechtsklick auf den Zauberstab in der Menüleiste → **Dateien umwandeln …** das Fenster und zieh die Dateien hinein. Oben im Fenster wählst du, wozu Fotos und Videos werden.
 3. Das Original bleibt unverändert, und es entsteht eine neue Datei mit demselben Namen. Ist der Name vergeben, wird eine Zahl angehängt.
 
+## Tastenkürzel
+
+| Kürzel | Aktion |
+|---|---|
+| `—` | Fenster „Dateien umwandeln“ öffnen |
+
+`—` bedeutet, dass es anfangs keinen Kurzbefehl gibt. Lege sie unter **Einstellungen → Tastaturkurzbefehle** fest, ändere oder deaktiviere sie – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 ## Einstellungen
 
 Unter **Einstellungen → Dateien umwandeln**. Unten stehen die Standardwerte.

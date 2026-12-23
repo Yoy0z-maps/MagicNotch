@@ -34,6 +34,14 @@ Converta fotos e vídeos do Mac para formatos que abrem em qualquer lugar: ótim
 2. Ou clique com o botão direito na varinha mágica da barra de menus → **Converter arquivos…** para abrir a janela e solte os arquivos nela. Escolha no topo da janela em que as fotos e os vídeos serão convertidos.
 3. O original fica intacto e um novo arquivo com o mesmo nome é criado. Se o nome já existir, um número é adicionado.
 
+## Atalhos
+
+| Atalho | Ação |
+|---|---|
+| `—` | Abrir janela de conversão |
+
+`—` significa que não há atalho no início. Defina, altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
+
 ## Ajustes
 
 Abra **Ajustes → Converter arquivos**. Os valores padrão estão abaixo.

@@ -38,6 +38,15 @@ Stoppuhr, Pomodoro und Countdown-Timer in der Notch – kein zusätzliches Fenst
 2. Wähle Stoppuhr, Pomodoro oder Timer und klicke auf ▶. Die Zeit läuft weiter, wenn die Notch einklappt.
 3. Endet eine Pomodoro-Phase oder der Timer, meldet sich die Notch mit einem Ton. Klicke auf die Zeit neben der eingeklappten Notch, um dieses Fenster wieder zu öffnen.
 
+## Tastenkürzel
+
+| Kürzel | Aktion |
+|---|---|
+| `—` | Stoppuhr & Timer öffnen |
+| `—` | Pomodoro starten/pausieren |
+
+`—` bedeutet, dass es anfangs keinen Kurzbefehl gibt. Lege sie unter **Einstellungen → Tastaturkurzbefehle** fest, ändere oder deaktiviere sie – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 ## Einstellungen
 
 Unter **Einstellungen → Stoppuhr**. Unten stehen die Standardwerte.

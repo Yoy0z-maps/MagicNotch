@@ -32,6 +32,14 @@ Si votre barre des menus déborde, cachez derrière une flèche les icônes peu 
 2. Maintenez ⌘ et faites glisser les icônes à masquer à gauche de la flèche. Sous macOS 27, vous pouvez aussi les activer dans la liste **Apps à masquer** de **Réglages → Barre des menus**. Sous macOS 26, faites-les glisser à gauche du séparateur.
 3. Cliquez sur la flèche pour les masquer. Cliquez à nouveau pour les afficher.
 
+## Raccourcis
+
+| Raccourci | Action |
+|---|---|
+| `—` | Afficher/masquer les icônes masquées |
+
+`—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+
 ## Réglages
 
 Ouvrez **Réglages → Barre des menus**. Les valeurs par défaut sont indiquées ci-dessous.

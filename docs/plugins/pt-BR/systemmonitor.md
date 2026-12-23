@@ -34,6 +34,14 @@ Veja num relance, no notch, o quanto o Mac está ocupado.
 2. CPU, GPU, memória e rede aparecem com um gráfico do último minuto. Abaixo ficam o espaço livre em disco, a velocidade de leitura e gravação, o swap e a pressão de memória.
 3. À direita aparecem os cinco apps que mais usam CPU agora.
 
+## Atalhos
+
+| Atalho | Ação |
+|---|---|
+| `—` | Abrir monitor do sistema |
+
+`—` significa que não há atalho no início. Defina, altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
+
 ## Ajustes
 
 Abra **Ajustes → Monitor do sistema**. Os valores padrão estão abaixo.

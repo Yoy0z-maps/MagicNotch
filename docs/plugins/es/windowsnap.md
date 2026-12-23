@@ -61,6 +61,8 @@ Coloca ventanas en su sitio arrastrándolas a un borde de la pantalla o con un a
 | `⌃⌥⌘←` | Pantalla anterior |
 | `⌃⌥⌘→` | Pantalla siguiente |
 
+Estos son los atajos predeterminados. Cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+
 Las letras siguen la forma de la pantalla: `U` `I` arriba y `J` `K` abajo para los cuartos; `D` `F` `G` para los tercios de izquierda a derecha; `E` `R` `T` para los dos tercios.
 
 ## Ajustes
@@ -81,7 +83,7 @@ Las letras siguen la forma de la pantalla: `U` `I` arriba y `J` `K` abajo para l
 - Zonas de arrastre: el borde izquierdo o derecho da una mitad, el borde superior maximiza, una esquina da un cuarto y el borde inferior un tercio.
 - `⌃⌥⌫` devuelve la ventana al tamaño que tenía antes de colocarla.
 - Con varias pantallas, `⌃⌥⌘←` y `⌃⌥⌘→` llevan la ventana a la pantalla anterior o siguiente.
-- Si Ajustes indica que un atajo no se pudo registrar, otra app ya lo usa. Cámbialo en esa app o usa el arrastre.
+- Si un atajo no hace nada, puede que otra app use la misma combinación. Elige otra en **Ajustes → Atajos de teclado** o usa el arrastre.
 
 ---
 

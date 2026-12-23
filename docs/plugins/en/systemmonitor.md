@@ -34,6 +34,14 @@ See how busy your Mac is at a glance, right in the notch.
 2. CPU, GPU, memory and network are shown with a graph of the last minute. Below are free disk space, read/write speed, swap and memory pressure.
 3. On the right are the five apps using the most CPU right now.
 
+## Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `—` | Open System Monitor |
+
+`—` means there is no shortcut at first. Set, change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 ## Settings
 
 Open **Settings → System Monitor**. Defaults are shown below.

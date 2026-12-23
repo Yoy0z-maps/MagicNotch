@@ -34,6 +34,14 @@ See your battery in detail, and get a heads-up when it reaches the charge you wa
 2. When the battery reaches your charge target (80% by default), the notch lets you know with a sound — a good time to unplug.
 3. It also warns you when the battery drops below a level you set (20% by default) or gets hotter than a set temperature (40 °C by default).
 
+## Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `—` | Open Battery Status |
+
+`—` means there is no shortcut at first. Set, change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 ## Settings
 
 Open **Settings → Battery**. Defaults are shown below.

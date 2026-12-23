@@ -39,6 +39,14 @@ Verhindert, dass dein Mac in den Ruhezustand wechselt – kein dunkler Bildschir
 2. Die große Taste schaltet es für die Standardzeit ein oder aus. Klicke darunter auf ∞, 15 Min., 30 Min., 1 Std., 2 Std. oder 5 Std., um es so lange einzuschalten.
 3. Solange es an ist, steht die Restzeit neben der eingeklappten Notch. Ist die Zeit um oder schaltest du es aus, schläft der Mac wieder wie gewohnt.
 
+## Tastenkürzel
+
+| Kürzel | Aktion |
+|---|---|
+| `—` | Wachhalten ein/aus |
+
+`—` bedeutet, dass es anfangs keinen Kurzbefehl gibt. Lege sie unter **Einstellungen → Tastaturkurzbefehle** fest, ändere oder deaktiviere sie – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 ## Einstellungen
 
 Unter **Einstellungen → Wachhalten**. Unten stehen die Standardwerte.

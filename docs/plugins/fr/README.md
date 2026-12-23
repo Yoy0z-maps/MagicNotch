@@ -8,7 +8,7 @@ Les plug-ins ajoutent des fonctions à Magic Notch. Installez seulement ceux qui
 |---|---|
 | [Ajustement des fenêtres](windowsnap.md) | Placez les fenêtres en moitiés, quarts ou tiers en les glissant ou avec un raccourci. |
 | [Barre des menus épurée](menubartidy.md) | Cachez derrière une flèche les icônes de la barre des menus que vous utilisez peu. |
-| [Capture](capture.md) | Captures d’écran, annotations et enregistrement de l’écran, façon CleanShot. |
+| [Capture](capture.md) | Faites des captures d’écran, annotez-les et enregistrez l’écran. |
 | [Compression](compress.md) | Des zip qui s’ouvrent proprement sous Windows, et des zip Windows sans noms illisibles. |
 | [Mémo](memo.md) | Notez ou dictez de courts mémos avec le bouton Mémo de l’encoche ou avec ⌃⌥N. |
 | [Anti-veille](keepawake.md) | Garde votre Mac éveillé jusqu’à ce que vous l’arrêtiez, pendant une durée choisie ou tant que certaines apps sont ouvertes. |

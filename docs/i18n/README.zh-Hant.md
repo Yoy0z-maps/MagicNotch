@@ -66,7 +66,7 @@
 |---|---|
 | [**視窗排列**](../../docs/plugins/zh-Hant/windowsnap.md) | 拖移視窗或按快速鍵，把視窗排列為二分之一、四分之一或三分之一。 |
 | [**選單列整理**](../../docs/plugins/zh-Hant/menubartidy.md) | 把不常用的選單列圖示藏到箭頭後面。 |
-| [**擷取**](../../docs/plugins/zh-Hant/capture.md) | 像 CleanShot 一樣截圖、標註並錄製螢幕。 |
+| [**擷取**](../../docs/plugins/zh-Hant/capture.md) | 截圖、標註並錄製螢幕。 |
 | [**壓縮**](../../docs/plugins/zh-Hant/compress.md) | 製作在 Windows 上不亂碼的 zip，也能正確解壓縮 Windows 製作的 zip。 |
 | [**備忘錄**](../../docs/plugins/zh-Hant/memo.md) | 用瀏海中的備忘錄按鈕或 ⌃⌥N 記下或聽寫簡短備忘。 |
 | [**防睡眠**](../../docs/plugins/zh-Hant/keepawake.md) | 在你關閉前、設定的時間內或所選 App 執行時，讓 Mac 不進入睡眠。 |
@@ -79,7 +79,7 @@
 | [**iPhone 接近偵測**](../../docs/plugins/zh-Hant/proximity.md) | 已登記的 iPhone 靠近時喚醒休眠的螢幕，並打開工作區。 |
 | [**事件提示音**](../../docs/plugins/zh-Hant/eventsounds.md) | 在充電器、電池、Thunderbolt/USB 裝置、睡眠等情況下播放你選擇的聲音。 |
 
-每篇說明都詳細介紹用法，並附有截圖、快速鍵、設定和權限。安裝、更新和疑難排解請見[外掛總覽](../../docs/plugins/zh-Hant/README.md)。
+每個外掛的快速鍵都可以在**設定 → 鍵盤快速鍵**中設定或更改，也會顯示在各外掛設定頁面的底部。大多數外掛需要 Magic Notch 1.3 或以上版本；如果商店中沒有顯示，請先更新 App。 每篇說明都詳細介紹用法，並附有截圖、快速鍵、設定和權限。安裝、更新和疑難排解請見[外掛總覽](../../docs/plugins/zh-Hant/README.md)。
 
 ## 安裝
 
@@ -127,7 +127,7 @@ Magic Notch 每天檢查一次新版本，安裝前會先詢問你。也可以�
 | `⌘1` – `⌘9` | 快速貼上前九項之一 |
 | `esc` | 關閉 |
 
-在**設定 → 鍵盤快速鍵**中，可以更改這些快速鍵，也可以為打開瀏海和檔案托盤、暫停剪貼簿記錄、打開設定加入快速鍵。如果與 macOS 快速鍵衝突，Magic Notch 會顯示是哪一個，並直接打開 macOS 設定。外掛快速鍵請見各外掛的說明（[外掛](#外掛)）。
+在**設定 → 鍵盤快速鍵**中，可以更改這些快速鍵，也可以為打開瀏海和檔案托盤、暫停剪貼簿記錄、打開設定加入快速鍵。如果與 macOS 快速鍵衝突，Magic Notch 會顯示是哪一個，並直接打開 macOS 設定。開啟外掛後，它的快速鍵也會顯示在這裡，可以設定、更改或關閉。預設快速鍵請見各外掛的說明（[外掛](#外掛)）。
 
 ## 隱私權
 

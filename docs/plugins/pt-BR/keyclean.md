@@ -38,6 +38,14 @@ Bloqueia todas as teclas enquanto você limpa o teclado: sem letras soltas nem a
 2. Abra o notch, clique no botão do teclado na barra superior e depois em **Iniciar limpeza**. Também dá para começar pelo menu ao clicar com o botão direito na varinha mágica.
 3. Quando a tela escurecer, limpe o teclado. Ao terminar, segure com o trackpad o botão **Segure para encerrar** na tela.
 
+## Atalhos
+
+| Atalho | Ação |
+|---|---|
+| `—` | Iniciar limpeza do teclado |
+
+`—` significa que não há atalho no início. Defina, altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
+
 ## Ajustes
 
 Abra **Ajustes → Limpar teclado**. Os valores padrão estão abaixo.

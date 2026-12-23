@@ -32,6 +32,14 @@ Se a barra de menus está cheia, esconda atrás de uma seta os ícones que você
 2. Mantenha ⌘ pressionado e arraste os ícones que deseja ocultar para a esquerda da seta. No macOS 27 você também pode ativá-los na lista **Apps para ocultar** em **Ajustes → Barra de menus**. No macOS 26, arraste-os para a esquerda do divisor.
 3. Clique na seta para ocultá-los. Clique de novo para mostrá-los.
 
+## Atalhos
+
+| Atalho | Ação |
+|---|---|
+| `—` | Mostrar/ocultar ícones ocultos |
+
+`—` significa que não há atalho no início. Defina, altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
+
 ## Ajustes
 
 Abra **Ajustes → Barra de menus**. Os valores padrão estão abaixo.

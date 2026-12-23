@@ -61,6 +61,8 @@ Placez les fenêtres en les faisant glisser vers un bord de l’écran ou avec u
 | `⌃⌥⌘←` | Écran précédent |
 | `⌃⌥⌘→` | Écran suivant |
 
+Ce sont les raccourcis par défaut. Modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+
 Les lettres suivent la forme de l’écran : `U` `I` en haut et `J` `K` en bas pour les quarts ; `D` `F` `G` pour les tiers de gauche à droite ; `E` `R` `T` pour les deux tiers.
 
 ## Réglages
@@ -81,7 +83,7 @@ Ouvrez **Réglages → Ajustement des fenêtres**. Les valeurs par défaut sont 
 - Zones de dépôt : le bord gauche ou droit donne une moitié, le bord supérieur agrandit, un coin donne un quart et le bord inférieur un tiers.
 - `⌃⌥⌫` rend à la fenêtre la taille qu’elle avait avant d’être placée.
 - Avec plusieurs écrans, `⌃⌥⌘←` et `⌃⌥⌘→` envoient la fenêtre sur l’écran précédent ou suivant.
-- Si les Réglages indiquent qu’un raccourci n’a pas pu être enregistré, une autre app l’utilise déjà. Modifiez-le dans cette app ou glissez les fenêtres.
+- Si un raccourci ne fait rien, une autre app utilise peut-être la même combinaison. Choisissez-en une autre dans **Réglages → Raccourcis clavier**, ou glissez les fenêtres.
 
 ---
 

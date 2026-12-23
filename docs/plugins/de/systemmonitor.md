@@ -34,6 +34,14 @@ Sieh auf einen Blick in der Notch, wie ausgelastet dein Mac ist.
 2. CPU, GPU, Speicher und Netzwerk erscheinen mit einem Verlauf der letzten Minute. Darunter stehen freier Speicherplatz, Lese- und Schreibtempo, Swap und Speicherdruck.
 3. Rechts siehst du die fünf Apps mit der aktuell höchsten CPU-Last.
 
+## Tastenkürzel
+
+| Kürzel | Aktion |
+|---|---|
+| `—` | Systemmonitor öffnen |
+
+`—` bedeutet, dass es anfangs keinen Kurzbefehl gibt. Lege sie unter **Einstellungen → Tastaturkurzbefehle** fest, ändere oder deaktiviere sie – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 ## Einstellungen
 
 Unter **Einstellungen → Systemmonitor**. Unten stehen die Standardwerte.

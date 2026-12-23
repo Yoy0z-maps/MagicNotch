@@ -39,6 +39,14 @@ Keep your Mac from going to sleep — no more dark screens during long downloads
 2. The big button turns it on for the default time, or off. Click ∞, 15 min, 30 min, 1 hr, 2 hr or 5 hr below to turn it on for that long.
 3. While it’s on, the time left shows beside the collapsed notch. When the time is up or you turn it off, your Mac sleeps as usual again.
 
+## Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `—` | Turn Keep Awake On/Off |
+
+`—` means there is no shortcut at first. Set, change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 ## Settings
 
 Open **Settings → Keep Awake**. Defaults are shown below.

@@ -34,6 +34,14 @@ Convertissez les photos et vidéos de votre Mac dans des formats lisibles partou
 2. Ou cliquez droit sur la baguette magique de la barre des menus → **Convertir des fichiers…** pour ouvrir la fenêtre, puis déposez-y les fichiers. Choisissez en haut de la fenêtre en quoi convertir les photos et les vidéos.
 3. L’original reste intact et un nouveau fichier du même nom est créé. Si le nom est déjà pris, un numéro est ajouté.
 
+## Raccourcis
+
+| Raccourci | Action |
+|---|---|
+| `—` | Ouvrir la fenêtre de conversion |
+
+`—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+
 ## Réglages
 
 Ouvrez **Réglages → Convertir des fichiers**. Les valeurs par défaut sont indiquées ci-dessous.

@@ -32,6 +32,14 @@ Si tu barra de menús está llena, esconde tras una flecha los iconos que casi n
 2. Mantén pulsada ⌘ y arrastra los iconos que quieras ocultar a la izquierda de la flecha. En macOS 27 también puedes activarlos en la lista **Apps que ocultar** de **Ajustes → Barra de menús**. En macOS 26, arrástralos a la izquierda del separador.
 3. Haz clic en la flecha para ocultarlos. Vuelve a hacer clic para mostrarlos.
 
+## Atajos
+
+| Atajo | Acción |
+|---|---|
+| `—` | Mostrar/ocultar iconos ocultos |
+
+`—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+
 ## Ajustes
 
 Ábrelos en **Ajustes → Barra de menús**. Abajo están los valores por omisión.

@@ -34,6 +34,14 @@ Voyez d’un coup d’œil, dans l’encoche, à quel point votre Mac est occup�
 2. CPU, GPU, mémoire et réseau s’affichent avec un graphique de la dernière minute. En dessous : espace disque libre, vitesse de lecture et d’écriture, swap et pression mémoire.
 3. À droite, les cinq apps qui utilisent le plus le processeur en ce moment.
 
+## Raccourcis
+
+| Raccourci | Action |
+|---|---|
+| `—` | Ouvrir le moniteur système |
+
+`—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+
 ## Réglages
 
 Ouvrez **Réglages → Moniteur système**. Les valeurs par défaut sont indiquées ci-dessous.

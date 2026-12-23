@@ -2,7 +2,7 @@
 
 # Capture
 
-**Captures d’écran, annotations et enregistrement de l’écran, façon CleanShot.**
+**Faites des captures d’écran, annotez-les et enregistrez l’écran.**
 
 > Installez-le d’un clic droit sur l’icône de la barre des menus → **Boutique de plug-ins…** → **Capture** → **Installer l’extension**.
 
@@ -49,6 +49,8 @@ Capturez une zone, une fenêtre ou tout l’écran, annotez aussitôt ou enregis
 | `⌥⇧7` | Enregistrement de l’écran |
 | `⌥⇧8` | Reconnaître le texte (OCR) |
 | `⌥⇧9` | Prélever une couleur |
+
+Ce sont les raccourcis par défaut. Modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
 
 ## Réglages
 

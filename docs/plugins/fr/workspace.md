@@ -39,9 +39,10 @@ Ouvrez d’un coup les apps avec lesquelles vous travaillez et placez chacune à
 
 | Raccourci | Action |
 |---|---|
+| `—` | Ouvrir l’espace de travail maintenant |
 | `⌃⌥⌘M` | Activer ou désactiver la détection des claquements |
 
-Ce sont les raccourcis par défaut. Modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+`—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
 
 Quand la détection des applaudissements est active, `⌃⌥⌘M` la met en pause et la reprend — pratique en réunion ou avec de la musique forte.
 

@@ -38,6 +38,15 @@ Um cronômetro, um timer Pomodoro e uma contagem regressiva no notch, sem janela
 2. Escolha Cronômetro, Pomodoro ou Timer e clique em ▶. Continua contando mesmo com o notch recolhido.
 3. Quando uma fase Pomodoro ou o timer termina, o notch avisa com um som. Clique no tempo ao lado do notch recolhido para abrir esta tela de novo.
 
+## Atalhos
+
+| Atalho | Ação |
+|---|---|
+| `—` | Abrir cronômetro e timer |
+| `—` | Iniciar/pausar Pomodoro |
+
+`—` significa que não há atalho no início. Defina, altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
+
 ## Ajustes
 
 Abra **Ajustes → Cronômetro**. Os valores padrão estão abaixo.

@@ -34,6 +34,14 @@ Consultez votre batterie en détail et soyez prévenu quand elle atteint la char
 2. Quand la batterie atteint votre objectif (80 % par défaut), l’encoche vous prévient avec un son : c’est le moment de débrancher.
 3. Elle vous prévient aussi quand la batterie passe sous un seuil choisi (20 % par défaut) ou dépasse une température (40 °C par défaut).
 
+## Raccourcis
+
+| Raccourci | Action |
+|---|---|
+| `—` | Ouvrir l’état de la batterie |
+
+`—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+
 ## Réglages
 
 Ouvrez **Réglages → Batterie**. Les valeurs par défaut sont indiquées ci-dessous.

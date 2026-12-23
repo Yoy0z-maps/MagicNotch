@@ -8,7 +8,7 @@
 |---|---|
 | [視窗排列](windowsnap.md) | 拖移視窗或按快速鍵，把視窗排列為二分之一、四分之一或三分之一。 |
 | [選單列整理](menubartidy.md) | 把不常用的選單列圖示藏到箭頭後面。 |
-| [擷取](capture.md) | 像 CleanShot 一樣截圖、標註並錄製螢幕。 |
+| [擷取](capture.md) | 截圖、標註並錄製螢幕。 |
 | [壓縮](compress.md) | 製作在 Windows 上不亂碼的 zip，也能正確解壓縮 Windows 製作的 zip。 |
 | [備忘錄](memo.md) | 用瀏海中的備忘錄按鈕或 ⌃⌥N 記下或聽寫簡短備忘。 |
 | [防睡眠](keepawake.md) | 在你關閉前、設定的時間內或所選 App 執行時，讓 Mac 不進入睡眠。 |

@@ -38,6 +38,14 @@ Bloquez toutes les touches pendant que vous nettoyez le clavier : ni lettres par
 2. Ouvrez l’encoche, cliquez sur le bouton clavier dans la barre du haut, puis sur **Démarrer le nettoyage**. Vous pouvez aussi démarrer depuis le menu du clic droit sur la baguette magique.
 3. Quand l’écran s’assombrit, nettoyez le clavier. Une fois fini, maintenez avec le trackpad le bouton **Maintenez pour terminer** à l’écran.
 
+## Raccourcis
+
+| Raccourci | Action |
+|---|---|
+| `—` | Démarrer le nettoyage du clavier |
+
+`—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+
 ## Réglages
 
 Ouvrez **Réglages → Nettoyage du clavier**. Les valeurs par défaut sont indiquées ci-dessous.

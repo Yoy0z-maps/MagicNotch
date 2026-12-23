@@ -61,6 +61,8 @@ Organize janelas arrastando-as até a borda da tela ou com um atalho.
 | `⌃⌥⌘←` | Tela anterior |
 | `⌃⌥⌘→` | Próxima tela |
 
+Estes são os atalhos padrão. Altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
+
 As letras seguem o formato da tela: `U` `I` em cima e `J` `K` embaixo para os quartos; `D` `F` `G` para os terços da esquerda para a direita; `E` `R` `T` para os dois terços.
 
 ## Ajustes
@@ -81,7 +83,7 @@ Abra **Ajustes → Ajuste de janelas**. Os valores padrão estão abaixo.
 - Zonas de arraste: a borda esquerda ou direita dá uma metade, a borda superior maximiza, um canto dá um quarto e a borda inferior um terço.
 - `⌃⌥⌫` volta a janela ao tamanho que ela tinha antes de ser encaixada.
 - Com mais de uma tela, `⌃⌥⌘←` e `⌃⌥⌘→` levam a janela para a tela anterior ou a seguinte.
-- Se os Ajustes avisarem que um atalho não pôde ser registrado, outro app já está usando esse atalho. Mude-o nesse app ou arraste as janelas.
+- Se um atalho não fizer nada, outro app pode estar usando a mesma combinação. Escolha outra em **Ajustes → Atalhos de teclado** ou arraste as janelas.
 
 ---
 

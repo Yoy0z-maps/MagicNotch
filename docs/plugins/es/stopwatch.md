@@ -38,6 +38,15 @@ Un cronómetro, un temporizador Pomodoro y una cuenta atrás en el notch, sin ve
 2. Elige Cronómetro, Pomodoro o Temporizador y pulsa ▶. Sigue contando aunque pliegues el notch.
 3. Cuando termina una fase Pomodoro o el temporizador, el notch te avisa con un sonido. Pulsa el tiempo junto al notch plegado para volver a abrir esta pantalla.
 
+## Atajos
+
+| Atajo | Acción |
+|---|---|
+| `—` | Abrir cronómetro y temporizador |
+| `—` | Iniciar/pausar Pomodoro |
+
+`—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+
 ## Ajustes
 
 Ábrelos en **Ajustes → Cronómetro**. Abajo están los valores por omisión.

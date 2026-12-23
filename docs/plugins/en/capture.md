@@ -2,7 +2,7 @@
 
 # Capture
 
-**Screenshots, markup and screen recording, in the style of CleanShot.**
+**Take screenshots, mark them up and record your screen.**
 
 > Install by right-clicking the menu bar icon → **Plugin Store…** → **Capture** → **Install Extension**.
 
@@ -49,6 +49,8 @@ Grab an area, a window or the whole screen, mark it up right away, or record a v
 | `⌥⇧7` | Screen Recording |
 | `⌥⇧8` | Capture Text (OCR) |
 | `⌥⇧9` | Pick Color |
+
+These are the default shortcuts. Change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
 
 ## Settings
 

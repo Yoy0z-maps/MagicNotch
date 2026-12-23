@@ -34,6 +34,14 @@ Sieh dir den Akku im Detail an und lass dich benachrichtigen, wenn er die gewün
 2. Erreicht der Akku dein Ladeziel (standardmäßig 80 %), meldet sich die Notch mit einem Ton – ein guter Moment zum Abstecken.
 3. Sie warnt auch, wenn der Akku unter einen gewählten Wert fällt (standardmäßig 20 %) oder wärmer als eine gewählte Temperatur wird (standardmäßig 40 °C).
 
+## Tastenkürzel
+
+| Kürzel | Aktion |
+|---|---|
+| `—` | Akkustatus öffnen |
+
+`—` bedeutet, dass es anfangs keinen Kurzbefehl gibt. Lege sie unter **Einstellungen → Tastaturkurzbefehle** fest, ändere oder deaktiviere sie – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 ## Einstellungen
 
 Unter **Einstellungen → Batterie**. Unten stehen die Standardwerte.

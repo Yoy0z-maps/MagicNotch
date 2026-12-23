@@ -66,7 +66,7 @@ Die Bildschirmfotos zeigen Beispieldaten.
 |---|---|
 | [**Fensteranordnung**](../../docs/plugins/de/windowsnap.md) | Fenster per Ziehen oder Tastenkürzel auf Hälften, Viertel oder Drittel setzen. |
 | [**Menüleiste aufräumen**](../../docs/plugins/de/menubartidy.md) | Versteckt selten genutzte Menüleistensymbole hinter einem Pfeil. |
-| [**Aufnahme**](../../docs/plugins/de/capture.md) | Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot. |
+| [**Aufnahme**](../../docs/plugins/de/capture.md) | Bildschirmfotos aufnehmen, markieren und den Bildschirm aufzeichnen. |
 | [**Komprimieren**](../../docs/plugins/de/compress.md) | Zips, die unter Windows sauber aufgehen, und Windows-Zips ohne Zeichensalat. |
 | [**Notizen**](../../docs/plugins/de/memo.md) | Schnelle Notizen tippen oder diktieren – über die Notiztaste in der Notch oder mit ⌃⌥N. |
 | [**Wachhalten**](../../docs/plugins/de/keepawake.md) | Hält deinen Mac wach – bis zum Ausschalten, für eine gewählte Zeit oder solange bestimmte Apps laufen. |
@@ -79,7 +79,7 @@ Die Bildschirmfotos zeigen Beispieldaten.
 | [**iPhone-Nähe**](../../docs/plugins/de/proximity.md) | Kommt dein registriertes iPhone in die Nähe, wacht der Bildschirm auf und dein Arbeitsbereich öffnet sich. |
 | [**Ereignistöne**](../../docs/plugins/de/eventsounds.md) | Spielt den Ton deiner Wahl für Ladegerät, Akku, Thunderbolt-/USB-Geräte, Ruhezustand und mehr. |
 
-Jede Anleitung erklärt die Bedienung mit Bildschirmfotos, Tastenkürzeln, Einstellungen und Berechtigungen. Installation, Updates und Fehlerbehebung: [Alle Plug-ins](../../docs/plugins/de/README.md).
+Die Kurzbefehle jedes Plug-ins legst du unter **Einstellungen → Tastaturkurzbefehle** fest oder änderst sie dort; sie stehen auch unten auf seiner Einstellungsseite. Die meisten Plug-ins brauchen Magic Notch 1.3 oder neuer – erscheint eines nicht im Store, aktualisiere zuerst die App. Jede Anleitung erklärt die Bedienung mit Bildschirmfotos, Tastenkürzeln, Einstellungen und Berechtigungen. Installation, Updates und Fehlerbehebung: [Alle Plug-ins](../../docs/plugins/de/README.md).
 
 ## Installation
 
@@ -127,7 +127,7 @@ Ohne Bedienungshilfen wird ein gewählter Eintrag nur kopiert, und du setzt ihn 
 | `⌘1` – `⌘9` | Einen der ersten neun Einträge direkt einsetzen |
 | `esc` | Schließen |
 
-Unter **Einstellungen → Tastaturkurzbefehle** kannst du diese ändern und Kurzbefehle zum Öffnen der Notch und der Dateiablage, zum Pausieren des Zwischenablage-Verlaufs und zum Öffnen der Einstellungen hinzufügen. Kollidiert einer mit einem macOS-Kurzbefehl, zeigt Magic Notch an, mit welchem, und öffnet die macOS-Einstellung. Die Kurzbefehle der Plug-ins stehen in der jeweiligen Anleitung (siehe [Plug-ins](#plug-ins)).
+Unter **Einstellungen → Tastaturkurzbefehle** kannst du diese ändern und Kurzbefehle zum Öffnen der Notch und der Dateiablage, zum Pausieren des Zwischenablage-Verlaufs und zum Öffnen der Einstellungen hinzufügen. Kollidiert einer mit einem macOS-Kurzbefehl, zeigt Magic Notch an, mit welchem, und öffnet die macOS-Einstellung. Ist ein Plug-in eingeschaltet, erscheinen seine Kurzbefehle an derselben Stelle – dort kannst du sie festlegen, ändern oder ausschalten. Die Standardkurzbefehle stehen in der jeweiligen Anleitung (siehe [Plug-ins](#plug-ins)).
 
 ## Datenschutz
 

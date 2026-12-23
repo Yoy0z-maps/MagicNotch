@@ -38,6 +38,14 @@ Corrige zips do Mac que aparecem quebrados no Windows e zips do Windows cujos no
 2. Solte arquivos ou pastas em **Compactar** para criar um zip compatível com Windows, ou em **Extrair** para descompactar. Solte os arquivos com nomes quebrados em **Corrigir nomes ilegíveis**.
 3. Você também pode clicar com o botão direito num arquivo da bandeja de arquivos, ou clicar com o botão direito num arquivo compactado no Finder → **Abrir com** → **Magic Notch**.
 
+## Atalhos
+
+| Atalho | Ação |
+|---|---|
+| `—` | Abrir janela de compactação |
+
+`—` significa que não há atalho no início. Defina, altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
+
 ## Ajustes
 
 Abra **Ajustes → Compactar**. Os valores padrão estão abaixo.

@@ -66,7 +66,7 @@
 |---|---|
 | [**窗口排列**](../../docs/plugins/zh-Hans/windowsnap.md) | 拖移窗口或按快捷键，把窗口排列为二分之一、四分之一或三分之一。 |
 | [**菜单栏整理**](../../docs/plugins/zh-Hans/menubartidy.md) | 把不常用的菜单栏图标藏到箭头后面。 |
-| [**截图**](../../docs/plugins/zh-Hans/capture.md) | 像 CleanShot 一样截图、标注并录制屏幕。 |
+| [**截图**](../../docs/plugins/zh-Hans/capture.md) | 截图、标注并录制屏幕。 |
 | [**压缩**](../../docs/plugins/zh-Hans/compress.md) | 制作在 Windows 上不乱码的 zip，也能正确解压 Windows 制作的 zip。 |
 | [**备忘录**](../../docs/plugins/zh-Hans/memo.md) | 用刘海中的备忘录按钮或 ⌃⌥N 记下或听写简短备忘。 |
 | [**防睡眠**](../../docs/plugins/zh-Hans/keepawake.md) | 在你关闭前、设定的时间内或所选 App 运行时，让 Mac 不进入睡眠。 |
@@ -79,7 +79,7 @@
 | [**iPhone 接近检测**](../../docs/plugins/zh-Hans/proximity.md) | 已登记的 iPhone 靠近时唤醒休眠的屏幕，并打开工作区。 |
 | [**事件提示音**](../../docs/plugins/zh-Hans/eventsounds.md) | 在充电器、电池、Thunderbolt/USB 设备、睡眠等情况下播放你选择的声音。 |
 
-每篇说明都详细介绍用法，并附有截图、快捷键、设置和权限。安装、更新和故障排除请见[插件总览](../../docs/plugins/zh-Hans/README.md)。
+每个插件的快捷键都可以在**设置 → 键盘快捷键**中设定或更改，也会显示在各插件设置页面的底部。大多数插件需要 Magic Notch 1.3 或更高版本；如果商店中没有显示，请先更新 App。 每篇说明都详细介绍用法，并附有截图、快捷键、设置和权限。安装、更新和故障排除请见[插件总览](../../docs/plugins/zh-Hans/README.md)。
 
 ## 安装
 
@@ -127,7 +127,7 @@ Magic Notch 每天检查一次新版本，安装前会先征求你的同意。�
 | `⌘1` – `⌘9` | 快速粘贴前九项之一 |
 | `esc` | 关闭 |
 
-在**设置 → 键盘快捷键**中，可以更改这些快捷键，也可以为打开刘海和文件托盘、暂停剪贴板历史、打开设置添加快捷键。如果与 macOS 快捷键冲突，Magic Notch 会显示是哪一个，并直接打开 macOS 设置。插件快捷键见各插件的说明（[插件](#插件)）。
+在**设置 → 键盘快捷键**中，可以更改这些快捷键，也可以为打开刘海和文件托盘、暂停剪贴板历史、打开设置添加快捷键。如果与 macOS 快捷键冲突，Magic Notch 会显示是哪一个，并直接打开 macOS 设置。开启插件后，它的快捷键也会显示在这里，可以设定、更改或关闭。默认快捷键见各插件的说明（[插件](#插件)）。
 
 ## 隐私
 

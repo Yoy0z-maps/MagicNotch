@@ -34,6 +34,14 @@ Convierte fotos y vídeos del Mac a formatos que se abren en cualquier parte: id
 2. O haz clic derecho en la varita mágica de la barra de menús → **Convertir archivos…** para abrir la ventana y suelta ahí los archivos. Elige en qué se convierten las fotos y los vídeos en la parte superior.
 3. El original no se toca y se crea un archivo nuevo con el mismo nombre. Si el nombre ya existe, se añade un número.
 
+## Atajos
+
+| Atajo | Acción |
+|---|---|
+| `—` | Abrir ventana de conversión |
+
+`—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+
 ## Ajustes
 
 Ábrelos en **Ajustes → Convertir archivos**. Abajo están los valores por omisión.

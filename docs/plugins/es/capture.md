@@ -2,7 +2,7 @@
 
 # Captura
 
-**Capturas, anotaciones y grabación de pantalla al estilo de CleanShot.**
+**Haz capturas de pantalla, anótalas y graba la pantalla.**
 
 > Instálalo con clic derecho en el icono de la barra de menús → **Tienda de plugins…** → **Captura** → **Instalar extensión**.
 
@@ -49,6 +49,8 @@ Captura un área, una ventana o toda la pantalla, anótala al momento o graba un
 | `⌥⇧7` | Grabación de pantalla |
 | `⌥⇧8` | Reconocer texto (OCR) |
 | `⌥⇧9` | Seleccionar color |
+
+Estos son los atajos predeterminados. Cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
 
 ## Ajustes
 

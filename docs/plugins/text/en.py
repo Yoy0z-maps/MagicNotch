@@ -9,6 +9,7 @@ UI = dict(
     th_plugin="Plugin", th_what="What it does",
     save_folder="Save folder", desktop="Desktop", clap_toggle="Turn clap detection on or off",
     keys_change='These are the default shortcuts. Change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.',
+    keys_set='`—` means there is no shortcut at first. Set, change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.',
 )
 
 INDEX = dict(
@@ -45,7 +46,7 @@ plugins = dict(
             "Drag zones: the left or right edge makes a half, the top edge maximizes, a corner makes a quarter and the bottom edge makes a third.",
             "`⌃⌥⌫` puts the window back to the size it had before you snapped it.",
             "With more than one display, `⌃⌥⌘←` and `⌃⌥⌘→` move the window to the previous or next display.",
-            "If Settings shows a shortcut failed to register, another app is already using it. Change it in that app or use dragging.",
+            "If a shortcut does nothing, another app may be using the same combination. Pick another one in **Settings → Keyboard Shortcuts**, or use dragging.",
         ],
     ),
     menubartidy=dict(
@@ -67,7 +68,7 @@ plugins = dict(
         ],
     ),
     capture=dict(
-        one="Screenshots, markup and screen recording, in the style of CleanShot.",
+        one="Take screenshots, mark them up and record your screen.",
         extra_shots=[("../../screenshots/{code}/capture.jpg", "The editor in your language: arrows, numbers, text, highlight, blur and redaction")],
         steps=[
             "The first time, turn on Magic Notch in **System Settings → Privacy & Security → Screen & System Audio Recording**, then reopen Magic Notch.",

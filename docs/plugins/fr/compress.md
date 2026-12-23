@@ -38,6 +38,14 @@ Corrige les zip créés sur Mac qui s’affichent mal sous Windows, et les zip d
 2. Déposez des fichiers ou dossiers sur **Compresser** pour créer un zip compatible Windows, ou sur **Extraire** pour décompresser. Déposez les fichiers aux noms cassés sur **Corriger les noms illisibles**.
 3. Vous pouvez aussi faire un clic droit sur un fichier du plateau de fichiers, ou faire un clic droit sur une archive dans le Finder → **Ouvrir avec** → **Magic Notch**.
 
+## Raccourcis
+
+| Raccourci | Action |
+|---|---|
+| `—` | Ouvrir la fenêtre de compression |
+
+`—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+
 ## Réglages
 
 Ouvrez **Réglages → Compression**. Les valeurs par défaut sont indiquées ci-dessous.

@@ -61,6 +61,8 @@ Snap windows into place by dragging them to a screen edge or pressing a shortcut
 | `⌃⌥⌘←` | Previous Display |
 | `⌃⌥⌘→` | Next Display |
 
+These are the default shortcuts. Change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 Letters are laid out like the screen: `U` `I` on top, `J` `K` below for quarters; `D` `F` `G` for thirds from left to right; `E` `R` `T` for two-thirds.
 
 ## Settings
@@ -81,7 +83,7 @@ Open **Settings → Window Snap**. Defaults are shown below.
 - Drag zones: the left or right edge makes a half, the top edge maximizes, a corner makes a quarter and the bottom edge makes a third.
 - `⌃⌥⌫` puts the window back to the size it had before you snapped it.
 - With more than one display, `⌃⌥⌘←` and `⌃⌥⌘→` move the window to the previous or next display.
-- If Settings shows a shortcut failed to register, another app is already using it. Change it in that app or use dragging.
+- If a shortcut does nothing, another app may be using the same combination. Pick another one in **Settings → Keyboard Shortcuts**, or use dragging.
 
 ---
 

@@ -295,7 +295,11 @@ xcrun notarytool store-credentials "MagicNotch" \
 
 - `PluginHost.registerShortcut(_:action:)`: `PluginShortcut`(ID, 이름, 처음 조합 `KeyCombo`)를 앱에 맡깁니다. 사용자는 설정 → 단축키에서 플러그인 이름 아래에 보이는 이 단축키를 바꾸거나 끕니다. ID는 "<플러그인 ID>."으로 시작해야 플러그인을 끄거나 지울 때 함께 내려갑니다.
 - `unregisterShortcut(id:)`로 내리고, `currentShortcut(id:)`로 지금 조합(끄면 `nil`)을 읽어 화면에 보여 줍니다. 조합이 바뀌면 `ShortcutEvents.didChange` 알림이 옵니다. `openShortcutSettings()`는 설정 → 단축키를 엽니다.
-- 메모(`memo.open` ⌃⌥N)와 작업 공간(`workspace.clap` ⌃⌥⌘M)이 씁니다. 캡처·창 정렬은 단축키가 많아 지금처럼 `HotKey`로 직접 등록하고 각자 설정에서 켜고 끕니다.
+- `PluginShortcuts`(Kit 도우미): 플러그인이 맡긴 ID를 모아 두고 `unregisterAll()`로 한꺼번에 내리며, `apply(_:to:)`로 메뉴 항목에 지금 조합을 보여 줍니다(`KeyCombo.menuKeyEquivalent`). `isRegistered(_:)`가 false면(플러그인을 켜기 전이거나 단축키를 끔) 설정 화면에는 처음 조합을 흐리게 보여 줍니다.
+- 앱 1.3 플러그인은 모두 이 방식입니다: 캡처 7개(`capture.<동작>` ⌥⇧3~9), 창 정렬 19개(`windowsnap.<동작>` ⌃⌥), 메모(`memo.open` ⌃⌥N), 작업 공간(`workspace.clap` ⌃⌥⌘M, `workspace.run`), 그리고 처음에는 없는 메뉴 막대 정리·압축·잠자기 방지·스톱워치(2개)·시스템 모니터·배터리·파일 변환·키보드 청소. iPhone 근접 감지와 이벤트 사운드는 일이 생길 때 반응하는 기능이라 단축키가 없습니다.
+- 캡처·창 정렬의 "키보드 단축키 사용"을 끄면 단축키를 내려서 설정 → 단축키에서도 사라집니다.
+- 앱은 플러그인 설정 화면 아래에 그 플러그인의 단축키와 "단축키 설정…" 버튼(`PluginShortcutBar`)을 붙입니다. 플러그인이 따로 그릴 필요가 없습니다.
+- 여러 단축키를 잇달아 맡겨도 `ShortcutCenter`는 다음 실행 루프에서 한 번만 다시 등록합니다.
 - 기본 구현이 있어서 예전 앱(1.2 이하)에서는 아무 일도 하지 않습니다. 이 API를 쓰는 플러그인은 `MNPluginMinimumAppVersion`을 1.3.0 이상으로 둡니다.
 
 **접힌 노치 옆 표시** (`MagicNotchKit`, 앱 1.3.0부터)

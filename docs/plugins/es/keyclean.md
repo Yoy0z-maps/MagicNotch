@@ -38,6 +38,14 @@ Bloquea todas las teclas mientras limpias el teclado: sin letras sueltas ni ataj
 2. Abre el notch, pulsa el botón del teclado en la barra superior y luego **Iniciar limpieza**. También puedes empezar desde el menú al hacer clic derecho en la varita mágica.
 3. Cuando la pantalla se oscurezca, limpia el teclado. Al terminar, mantén pulsado con el trackpad el botón **Mantén pulsado para terminar** de la pantalla.
 
+## Atajos
+
+| Atajo | Acción |
+|---|---|
+| `—` | Iniciar limpieza del teclado |
+
+`—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+
 ## Ajustes
 
 Ábrelos en **Ajustes → Limpiar teclado**. Abajo están los valores por omisión.

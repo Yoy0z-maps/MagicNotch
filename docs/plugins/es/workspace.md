@@ -39,9 +39,10 @@ Abre de una vez las apps con las que trabajas y coloca cada una en su sitio.
 
 | Atajo | Acción |
 |---|---|
+| `—` | Abrir espacio de trabajo ahora |
 | `⌃⌥⌘M` | Activar o desactivar la detección de palmadas |
 
-Estos son los atajos predeterminados. Cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+`—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
 
 Con la detección de palmadas activada, `⌃⌥⌘M` la pausa y la reanuda; útil en reuniones o con música alta.
 

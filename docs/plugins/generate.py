@@ -29,12 +29,20 @@ KEYS = {
         ("⌥⇧3", "전체 화면 캡처"), ("⌥⇧4", "영역 캡처"), ("⌥⇧5", "창 캡처"), ("⌥⇧6", "스크롤 캡처"),
         ("⌥⇧7", "화면 녹화"), ("⌥⇧8", "글자 인식 (OCR)"), ("⌥⇧9", "색상 추출"),
     ],
-    "workspace": [("⌃⌥⌘M", ("text", "clap_toggle"))],
+    "menubartidy": [(None, "숨긴 아이콘 보이기·숨기기")],
+    "compress": [(None, "압축 창 열기")],
     "memo": [("⌃⌥N", "메모 열기")],
+    "keepawake": [(None, "잠자기 방지 켜기·끄기")],
+    "stopwatch": [(None, "스톱워치·타이머 열기"), (None, "포모도로 시작·일시정지")],
+    "systemmonitor": [(None, "시스템 모니터 열기")],
+    "battery": [(None, "배터리 상태 열기")],
+    "convert": [(None, "파일 변환 창 열기")],
+    "keyclean": [(None, "키보드 청소 시작")],
+    "workspace": [(None, "지금 작업 공간 열기"), ("⌃⌥⌘M", ("text", "clap_toggle"))],
 }
 
-# 설정 → 단축키에서 바꾸는 플러그인 (앱에 단축키를 맡긴다)
-APP_MANAGED_KEYS = {"workspace", "memo"}
+# 설정 → 단축키에서 바꾸는 플러그인 (1.3부터 단축키가 있는 플러그인 모두 앱에 맡긴다). 키가 None이면 처음에는 없음
+APP_MANAGED_KEYS = set(KEYS)
 
 # 소수 1.5를 쓸 때 쉼표를 쓰는 언어
 DECIMAL_COMMA = {"es", "fr", "de", "pt-BR", "ru"}
@@ -216,9 +224,10 @@ def build_plugin(code, pid):
     lines += [f"## {ui['h_how']}", ""] + [f"{i}. {s}" for i, s in enumerate(p["steps"], 1)] + [""]
     if pid in KEYS:
         lines += [f"## {ui['h_keys']}", "", f"| {ui['th_key']} | {ui['th_action']} |", "|---|---|"]
-        lines += [f"| `{k}` | {cat(a)} |" for k, a in KEYS[pid]] + [""]
-        # 앱이 관리하는 단축키 (설정 → 단축키에서 바꾼다)
-        if pid in APP_MANAGED_KEYS: lines += [ui["keys_change"], ""]
+        lines += [f"| {f'`{k}`' if k else '`—`'} | {cat(a)} |" for k, a in KEYS[pid]] + [""]
+        # 앱이 관리하는 단축키 (설정 → 단축키에서 바꾼다). 처음에는 없는 단축키가 있으면 그 뜻도 알린다
+        if pid in APP_MANAGED_KEYS:
+            lines += [ui["keys_set"] if any(k is None for k, _ in KEYS[pid]) else ui["keys_change"], ""]
         if p.get("keys_note"): lines += [p["keys_note"], ""]
     # 설정 창 사이드바의 이름 (플러그인 이름과 다를 때)
     pane = b.string(PANE_TITLE[pid], code) if pid in PANE_TITLE else name

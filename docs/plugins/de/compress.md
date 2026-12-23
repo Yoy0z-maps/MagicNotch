@@ -38,6 +38,14 @@ Behebt zips vom Mac, die unter Windows kaputt aussehen, und zips aus Windows, de
 2. Lege Dateien oder Ordner auf **Komprimieren**, um ein Windows-taugliches Zip zu erstellen, oder auf **Entpacken**, um ein Archiv zu entpacken. Dateien mit kaputten Namen gehören auf **Zeichensalat korrigieren**.
 3. Du kannst auch eine Datei in der Dateiablage mit rechts anklicken oder ein Archiv im Finder mit rechts anklicken → **Öffnen mit** → **Magic Notch**.
 
+## Tastenkürzel
+
+| Kürzel | Aktion |
+|---|---|
+| `—` | Komprimierungsfenster öffnen |
+
+`—` bedeutet, dass es anfangs keinen Kurzbefehl gibt. Lege sie unter **Einstellungen → Tastaturkurzbefehle** fest, ändere oder deaktiviere sie – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 ## Einstellungen
 
 Unter **Einstellungen → Komprimieren**. Unten stehen die Standardwerte.

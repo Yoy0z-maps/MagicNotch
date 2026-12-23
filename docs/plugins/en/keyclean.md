@@ -38,6 +38,14 @@ Block every key press while you wipe your keyboard — no stray letters or accid
 2. Open the notch, click the keyboard button in the top bar, then click **Start Cleaning**. You can also start it from the menu when you right-click the magic wand.
 3. When the screen dims, wipe the keyboard. When you’re done, press and hold the on-screen **Hold to finish** button with the trackpad.
 
+## Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `—` | Start Keyboard Cleaning |
+
+`—` means there is no shortcut at first. Set, change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 ## Settings
 
 Open **Settings → Keyboard Clean**. Defaults are shown below.

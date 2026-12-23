@@ -34,6 +34,14 @@ Consulta la batería en detalle y recibe un aviso cuando llegue a la carga que q
 2. Al llegar a tu objetivo de carga (80 % por omisión), el notch te avisa con un sonido: buen momento para desenchufar.
 3. También avisa si la batería baja de un nivel que elijas (20 % por omisión) o supera una temperatura (40 °C por omisión).
 
+## Atajos
+
+| Atajo | Acción |
+|---|---|
+| `—` | Abrir estado de la batería |
+
+`—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+
 ## Ajustes
 
 Ábrelos en **Ajustes → Batería**. Abajo están los valores por omisión.

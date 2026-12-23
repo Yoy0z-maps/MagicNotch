@@ -32,6 +32,14 @@ If your menu bar is crowded, tuck the icons you rarely use behind an arrow.
 2. Hold ⌘ and drag the icons you want to hide to the left of the arrow. On macOS 27 you can also turn them on in the **Apps to Hide** list in **Settings → Menu Bar**. On macOS 26, drag them to the left of the divider.
 3. Click the arrow to hide them. Click it again to show them.
 
+## Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `—` | Show/Hide Hidden Icons |
+
+`—` means there is no shortcut at first. Set, change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 ## Settings
 
 Open **Settings → Menu Bar**. Defaults are shown below.

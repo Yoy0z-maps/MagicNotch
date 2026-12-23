@@ -32,6 +32,14 @@ Ist deine Menüleiste überfüllt, verstecke selten genutzte Symbole hinter eine
 2. Halte ⌘ gedrückt und ziehe die Symbole, die du ausblenden willst, links neben den Pfeil. Unter macOS 27 kannst du sie auch in der Liste **Auszublendende Apps** unter **Einstellungen → Menüleiste** einschalten. Unter macOS 26 ziehst du sie links neben die Trennlinie.
 3. Klicke auf den Pfeil, um sie auszublenden, und erneut, um sie einzublenden.
 
+## Tastenkürzel
+
+| Kürzel | Aktion |
+|---|---|
+| `—` | Ausgeblendete Symbole ein-/ausblenden |
+
+`—` bedeutet, dass es anfangs keinen Kurzbefehl gibt. Lege sie unter **Einstellungen → Tastaturkurzbefehle** fest, ändere oder deaktiviere sie – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 ## Einstellungen
 
 Unter **Einstellungen → Menüleiste**. Unten stehen die Standardwerte.

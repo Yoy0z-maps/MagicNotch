@@ -9,6 +9,7 @@ UI = dict(
     th_plugin="Plug-in", th_what="Ce qu’il fait",
     save_folder="Dossier d’enregistrement", desktop="Bureau", clap_toggle="Activer ou désactiver la détection des claquements",
     keys_change='Ce sont les raccourcis par défaut. Modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.',
+    keys_set='`—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.',
 )
 
 INDEX = dict(
@@ -45,7 +46,7 @@ plugins = dict(
             "Zones de dépôt : le bord gauche ou droit donne une moitié, le bord supérieur agrandit, un coin donne un quart et le bord inférieur un tiers.",
             "`⌃⌥⌫` rend à la fenêtre la taille qu’elle avait avant d’être placée.",
             "Avec plusieurs écrans, `⌃⌥⌘←` et `⌃⌥⌘→` envoient la fenêtre sur l’écran précédent ou suivant.",
-            "Si les Réglages indiquent qu’un raccourci n’a pas pu être enregistré, une autre app l’utilise déjà. Modifiez-le dans cette app ou glissez les fenêtres.",
+            "Si un raccourci ne fait rien, une autre app utilise peut-être la même combinaison. Choisissez-en une autre dans **Réglages → Raccourcis clavier**, ou glissez les fenêtres.",
         ],
     ),
     menubartidy=dict(
@@ -67,7 +68,7 @@ plugins = dict(
         ],
     ),
     capture=dict(
-        one="Captures d’écran, annotations et enregistrement de l’écran, façon CleanShot.",
+        one="Faites des captures d’écran, annotez-les et enregistrez l’écran.",
         extra_shots=[("../../screenshots/{code}/capture.jpg", "L’éditeur : flèches, numéros, texte, surlignage, flou et masquage")],
         steps=[
             "La première fois, activez Magic Notch dans **Réglages Système → Confidentialité et sécurité → Enregistrement de l’écran et de l’audio du système**, puis rouvrez Magic Notch.",

@@ -9,6 +9,7 @@ UI = dict(
     th_plugin="Plugin", th_what="Qué hace",
     save_folder="Carpeta de destino", desktop="Escritorio", clap_toggle="Activar o desactivar la detección de palmadas",
     keys_change='Estos son los atajos predeterminados. Cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.',
+    keys_set='`—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.',
 )
 
 INDEX = dict(
@@ -45,7 +46,7 @@ plugins = dict(
             "Zonas de arrastre: el borde izquierdo o derecho da una mitad, el borde superior maximiza, una esquina da un cuarto y el borde inferior un tercio.",
             "`⌃⌥⌫` devuelve la ventana al tamaño que tenía antes de colocarla.",
             "Con varias pantallas, `⌃⌥⌘←` y `⌃⌥⌘→` llevan la ventana a la pantalla anterior o siguiente.",
-            "Si Ajustes indica que un atajo no se pudo registrar, otra app ya lo usa. Cámbialo en esa app o usa el arrastre.",
+            "Si un atajo no hace nada, puede que otra app use la misma combinación. Elige otra en **Ajustes → Atajos de teclado** o usa el arrastre.",
         ],
     ),
     menubartidy=dict(
@@ -67,7 +68,7 @@ plugins = dict(
         ],
     ),
     capture=dict(
-        one="Capturas, anotaciones y grabación de pantalla al estilo de CleanShot.",
+        one="Haz capturas de pantalla, anótalas y graba la pantalla.",
         extra_shots=[("../../screenshots/{code}/capture.jpg", "El editor: flechas, números, texto, resaltado, desenfoque y tachado")],
         steps=[
             "La primera vez, activa Magic Notch en **Ajustes del Sistema → Privacidad y seguridad → Grabación de pantalla y audio del sistema** y vuelve a abrir Magic Notch.",

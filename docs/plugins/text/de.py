@@ -9,6 +9,7 @@ UI = dict(
     th_plugin="Plug-in", th_what="Was es macht",
     save_folder="Speicherordner", desktop="Schreibtisch", clap_toggle="Klatscherkennung ein- oder ausschalten",
     keys_change='Das sind die Standardkurzbefehle. Ändere oder deaktiviere sie unter **Einstellungen → Tastaturkurzbefehle** – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.',
+    keys_set='`—` bedeutet, dass es anfangs keinen Kurzbefehl gibt. Lege sie unter **Einstellungen → Tastaturkurzbefehle** fest, ändere oder deaktiviere sie – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.',
 )
 
 INDEX = dict(
@@ -45,7 +46,7 @@ plugins = dict(
             "Zielbereiche: linker oder rechter Rand ergibt eine Hälfte, der obere Rand maximiert, eine Ecke ergibt ein Viertel, der untere Rand ein Drittel.",
             "`⌃⌥⌫` stellt die Größe wieder her, die das Fenster vor dem Einrasten hatte.",
             "Mit mehreren Displays schicken `⌃⌥⌘←` und `⌃⌥⌘→` das Fenster auf das vorherige oder nächste Display.",
-            "Melden die Einstellungen, dass ein Kürzel nicht registriert werden konnte, nutzt es schon eine andere App. Ändere es dort oder ziehe die Fenster.",
+            "Reagiert ein Kurzbefehl nicht, nutzt vielleicht eine andere App dieselbe Kombination. Wähle unter **Einstellungen → Tastaturkurzbefehle** eine andere oder ziehe die Fenster.",
         ],
     ),
     menubartidy=dict(
@@ -67,7 +68,7 @@ plugins = dict(
         ],
     ),
     capture=dict(
-        one="Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot.",
+        one="Bildschirmfotos aufnehmen, markieren und den Bildschirm aufzeichnen.",
         extra_shots=[("../../screenshots/{code}/capture.jpg", "Der Editor: Pfeile, Nummern, Text, Hervorheben, Weichzeichnen und Schwärzen")],
         steps=[
             "Schalte Magic Notch beim ersten Mal unter **Systemeinstellungen → Datenschutz & Sicherheit → Bildschirm- & Systemaudioaufnahme** ein und öffne Magic Notch erneut.",

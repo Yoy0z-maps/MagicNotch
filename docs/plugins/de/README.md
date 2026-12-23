@@ -8,7 +8,7 @@ Plug-ins erweitern Magic Notch um Funktionen. Installiere nur die, die du brauch
 |---|---|
 | [Fensteranordnung](windowsnap.md) | Fenster per Ziehen oder Tastenkürzel auf Hälften, Viertel oder Drittel setzen. |
 | [Menüleiste aufräumen](menubartidy.md) | Versteckt selten genutzte Menüleistensymbole hinter einem Pfeil. |
-| [Aufnahme](capture.md) | Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot. |
+| [Aufnahme](capture.md) | Bildschirmfotos aufnehmen, markieren und den Bildschirm aufzeichnen. |
 | [Komprimieren](compress.md) | Zips, die unter Windows sauber aufgehen, und Windows-Zips ohne Zeichensalat. |
 | [Notizen](memo.md) | Schnelle Notizen tippen oder diktieren – über die Notiztaste in der Notch oder mit ⌃⌥N. |
 | [Wachhalten](keepawake.md) | Hält deinen Mac wach – bis zum Ausschalten, für eine gewählte Zeit oder solange bestimmte Apps laufen. |

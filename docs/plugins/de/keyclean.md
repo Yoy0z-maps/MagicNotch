@@ -38,6 +38,14 @@ Blockiert jeden Tastendruck, während du die Tastatur abwischst – keine verirr
 2. Öffne die Notch, klicke in der oberen Leiste auf die Tastatur-Taste und dann auf **Reinigung starten**. Starten geht auch im Menü per Rechtsklick auf den Zauberstab.
 3. Wird der Bildschirm dunkel, wisch die Tastatur ab. Danach hältst du die Taste **Gedrückt halten zum Beenden** auf dem Bildschirm mit dem Trackpad gedrückt.
 
+## Tastenkürzel
+
+| Kürzel | Aktion |
+|---|---|
+| `—` | Tastaturreinigung starten |
+
+`—` bedeutet, dass es anfangs keinen Kurzbefehl gibt. Lege sie unter **Einstellungen → Tastaturkurzbefehle** fest, ändere oder deaktiviere sie – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 ## Einstellungen
 
 Unter **Einstellungen → Tastatur reinigen**. Unten stehen die Standardwerte.

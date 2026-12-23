@@ -39,6 +39,14 @@ Impede que o Mac entre em repouso: nada de tela apagada durante downloads longos
 2. O botão grande liga pelo tempo padrão ou desliga. Clique em ∞, 15 min, 30 min, 1 h, 2 h ou 5 h abaixo para ligar por esse tempo.
 3. Enquanto está ligado, o tempo restante aparece ao lado do notch recolhido. Quando o tempo acaba ou você desliga, o Mac volta a entrar em repouso normalmente.
 
+## Atalhos
+
+| Atalho | Ação |
+|---|---|
+| `—` | Ativar/desativar Manter acordado |
+
+`—` significa que não há atalho no início. Defina, altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
+
 ## Ajustes
 
 Abra **Ajustes → Sem repouso**. Os valores padrão estão abaixo.

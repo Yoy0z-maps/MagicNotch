@@ -66,7 +66,7 @@ Abra **Loja de plugins…** clicando com o botão direito no ícone da barra de 
 |---|---|
 | [**Ajuste de janelas**](../../docs/plugins/pt-BR/windowsnap.md) | Encaixe janelas em metades, quartos ou terços arrastando ou com um atalho. |
 | [**Organizar barra de menus**](../../docs/plugins/pt-BR/menubartidy.md) | Esconda atrás de uma seta os ícones da barra de menus que você pouco usa. |
-| [**Captura**](../../docs/plugins/pt-BR/capture.md) | Capturas de tela, anotações e gravação de tela no estilo do CleanShot. |
+| [**Captura**](../../docs/plugins/pt-BR/capture.md) | Faça capturas de tela, adicione anotações e grave a tela. |
 | [**Compactar**](../../docs/plugins/pt-BR/compress.md) | Zips que abrem direitinho no Windows, e zips do Windows sem nomes embaralhados. |
 | [**Notas**](../../docs/plugins/pt-BR/memo.md) | Anote ou dite notas rápidas pelo botão de notas do notch ou com ⌃⌥N. |
 | [**Sem repouso**](../../docs/plugins/pt-BR/keepawake.md) | Mantém o Mac acordado até você desligar, por um tempo definido ou enquanto apps escolhidos estiverem abertos. |
@@ -79,7 +79,7 @@ Abra **Loja de plugins…** clicando com o botão direito no ícone da barra de 
 | [**Proximidade do iPhone**](../../docs/plugins/pt-BR/proximity.md) | Quando o iPhone registrado chega perto, a tela em repouso acorda e seu espaço de trabalho abre. |
 | [**Sons de eventos**](../../docs/plugins/pt-BR/eventsounds.md) | Toca o som que você escolher para carregador, bateria, dispositivos Thunderbolt/USB, repouso e mais. |
 
-Cada guia explica como usar o plugin, com capturas, atalhos, ajustes e permissões. Instalação, atualizações e solução de problemas: [Todos os plugins](../../docs/plugins/pt-BR/README.md).
+Os atalhos de cada plugin podem ser definidos ou alterados em **Ajustes → Atalhos de teclado** e também aparecem no rodapé da página de ajustes do plugin. A maioria dos plugins precisa do Magic Notch 1.3 ou posterior; se algum não aparecer na loja, atualize o app primeiro. Cada guia explica como usar o plugin, com capturas, atalhos, ajustes e permissões. Instalação, atualizações e solução de problemas: [Todos os plugins](../../docs/plugins/pt-BR/README.md).
 
 ## Instalação
 
@@ -127,7 +127,7 @@ Sem Acessibilidade, escolher um item da área de transferência apenas o copia; 
 | `⌘1` – `⌘9` | Colar um dos nove primeiros itens |
 | `esc` | Fechar |
 
-Em **Ajustes → Atalhos de teclado**, você pode alterá-los e adicionar atalhos para abrir o notch e a bandeja de arquivos, pausar o histórico da área de transferência e abrir os Ajustes. Se algum conflitar com um atalho do macOS, o Magic Notch mostra qual é e abre o ajuste do macOS. Os atalhos de cada plugin estão no guia dele (veja [Plugins](#plugins)).
+Em **Ajustes → Atalhos de teclado**, você pode alterá-los e adicionar atalhos para abrir o notch e a bandeja de arquivos, pausar o histórico da área de transferência e abrir os Ajustes. Se algum conflitar com um atalho do macOS, o Magic Notch mostra qual é e abre o ajuste do macOS. Quando um plugin está ativado, os atalhos dele aparecem no mesmo lugar, onde você pode defini-los, alterá-los ou desativá-los. Os atalhos padrão estão no guia de cada plugin (veja [Plugins](#plugins)).
 
 ## Privacidade
 

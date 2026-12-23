@@ -38,6 +38,15 @@ A stopwatch, Pomodoro timer and countdown timer in the notch — no extra window
 2. Choose Stopwatch, Pomodoro or Timer and click ▶. It keeps running when you collapse the notch.
 3. When a Pomodoro step or the timer ends, the notch lets you know with a sound. Click the time beside the collapsed notch to open this screen again.
 
+## Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `—` | Open Stopwatch & Timer |
+| `—` | Start/Pause Pomodoro |
+
+`—` means there is no shortcut at first. Set, change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 ## Settings
 
 Open **Settings → Stopwatch**. Defaults are shown below.

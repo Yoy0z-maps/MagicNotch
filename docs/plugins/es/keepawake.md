@@ -39,6 +39,14 @@ Evita que el Mac entre en reposo: nada de pantallas apagadas durante descargas l
 2. El botón grande lo activa con el tiempo predeterminado o lo apaga. Pulsa ∞, 15 min, 30 min, 1 h, 2 h o 5 h debajo para activarlo durante ese tiempo.
 3. Mientras está activo, el tiempo restante aparece junto al notch plegado. Cuando se acaba el tiempo o lo apagas, el Mac vuelve a dormir como siempre.
 
+## Atajos
+
+| Atajo | Acción |
+|---|---|
+| `—` | Activar/desactivar Mantener despierto |
+
+`—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+
 ## Ajustes
 
 Ábrelos en **Ajustes → Sin reposo**. Abajo están los valores por omisión.

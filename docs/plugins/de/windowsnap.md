@@ -61,6 +61,8 @@ Fenster per Ziehen an den Bildschirmrand oder per Kurzbefehl anordnen.
 | `⌃⌥⌘←` | Vorheriger Bildschirm |
 | `⌃⌥⌘→` | Nächster Bildschirm |
 
+Das sind die Standardkurzbefehle. Ändere oder deaktiviere sie unter **Einstellungen → Tastaturkurzbefehle** – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
+
 Die Buchstaben folgen der Bildschirmform: `U` `I` oben und `J` `K` unten für Viertel; `D` `F` `G` für Drittel von links nach rechts; `E` `R` `T` für zwei Drittel.
 
 ## Einstellungen
@@ -81,7 +83,7 @@ Unter **Einstellungen → Fensteranordnung**. Unten stehen die Standardwerte.
 - Zielbereiche: linker oder rechter Rand ergibt eine Hälfte, der obere Rand maximiert, eine Ecke ergibt ein Viertel, der untere Rand ein Drittel.
 - `⌃⌥⌫` stellt die Größe wieder her, die das Fenster vor dem Einrasten hatte.
 - Mit mehreren Displays schicken `⌃⌥⌘←` und `⌃⌥⌘→` das Fenster auf das vorherige oder nächste Display.
-- Melden die Einstellungen, dass ein Kürzel nicht registriert werden konnte, nutzt es schon eine andere App. Ändere es dort oder ziehe die Fenster.
+- Reagiert ein Kurzbefehl nicht, nutzt vielleicht eine andere App dieselbe Kombination. Wähle unter **Einstellungen → Tastaturkurzbefehle** eine andere oder ziehe die Fenster.
 
 ---
 

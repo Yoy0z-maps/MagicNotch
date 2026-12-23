@@ -9,6 +9,7 @@ UI = dict(
     th_plugin="Plugin", th_what="O que faz",
     save_folder="Pasta de destino", desktop="Mesa", clap_toggle="Ativar ou desativar a detecção de palmas",
     keys_change='Estes são os atalhos padrão. Altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.',
+    keys_set='`—` significa que não há atalho no início. Defina, altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.',
 )
 
 INDEX = dict(
@@ -45,7 +46,7 @@ plugins = dict(
             "Zonas de arraste: a borda esquerda ou direita dá uma metade, a borda superior maximiza, um canto dá um quarto e a borda inferior um terço.",
             "`⌃⌥⌫` volta a janela ao tamanho que ela tinha antes de ser encaixada.",
             "Com mais de uma tela, `⌃⌥⌘←` e `⌃⌥⌘→` levam a janela para a tela anterior ou a seguinte.",
-            "Se os Ajustes avisarem que um atalho não pôde ser registrado, outro app já está usando esse atalho. Mude-o nesse app ou arraste as janelas.",
+            "Se um atalho não fizer nada, outro app pode estar usando a mesma combinação. Escolha outra em **Ajustes → Atalhos de teclado** ou arraste as janelas.",
         ],
     ),
     menubartidy=dict(
@@ -67,7 +68,7 @@ plugins = dict(
         ],
     ),
     capture=dict(
-        one="Capturas de tela, anotações e gravação de tela no estilo do CleanShot.",
+        one="Faça capturas de tela, adicione anotações e grave a tela.",
         extra_shots=[("../../screenshots/{code}/capture.jpg", "O editor: setas, números, texto, marca-texto, desfoque e tarja")],
         steps=[
             "Na primeira vez, ative o Magic Notch em **Ajustes do Sistema → Privacidade e Segurança → Gravação de Tela e Áudio do Sistema** e abra o Magic Notch de novo.",

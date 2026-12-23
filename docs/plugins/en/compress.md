@@ -38,6 +38,14 @@ Fixes zips from your Mac that look garbled on Windows, and zips from Windows who
 2. Drop files or folders on **Compress** to make a Windows-friendly zip, or on **Extract** to unpack an archive. Drop files with broken names on **Fix Garbled Names**.
 3. You can also right-click a file in the file tray, or right-click an archive in Finder → **Open With** → **Magic Notch**.
 
+## Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `—` | Open Compress Window |
+
+`—` means there is no shortcut at first. Set, change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 ## Settings
 
 Open **Settings → Compress**. Defaults are shown below.

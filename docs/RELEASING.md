@@ -166,7 +166,7 @@ curl -sL https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/appca
 
 플러그인 zip과 목록(`catalog.json`)은 앱 릴리스와 다른 **`plugins` 태그**의 릴리스에 모아 둡니다. 앱은 `releases/download/plugins/catalog.json`을 읽습니다. 이 릴리스는 늘 **시험판(prerelease)이고 "최신"이 아니어야** 합니다. "최신"이 되면 README 다운로드 링크와 앱 자동 업데이트(`releases/latest/download/…`)가 이 릴리스를 가리켜 깨집니다.
 
-**1. 버전 올리기:** 바꾼 플러그인의 `Plugins/Bundles/<이름>/Info.plist`에서 `CFBundleShortVersionString`과 `CFBundleVersion`을 올립니다. 앱은 `CFBundleVersion`(정수)이 더 큰 것을 업데이트로 봅니다. 새 앱 기능이 필요하면 `MNPluginMinimumAppVersion`도 올립니다. 그보다 낮은 앱에서는 목록에 보이지 않습니다. 스토어 소개를 바꿨다면 `Plugins/Bundles/<이름>/Store/store.json`을, 화면이 바뀌었다면 `./scripts/store-art.sh`로 스크린샷도 다시 만듭니다.
+**1. 버전 올리기:** 바꾼 플러그인의 `Plugins/Bundles/<이름>/Info.plist`에서 `CFBundleShortVersionString`과 `CFBundleVersion`을 올립니다. 앱은 `CFBundleVersion`(정수)이 더 큰 것을 업데이트로 봅니다. 새 앱 기능(새 Kit API 포함)이 필요하면 `MNPluginMinimumAppVersion`도 올립니다. 그보다 낮은 앱에서는 그 버전이 목록에 보이지 않고, 아래처럼 남겨 둔 옛 버전이 보입니다. 스토어 소개를 바꿨다면 `Plugins/Bundles/<이름>/Store/store.json`을, 화면이 바뀌었다면 `./scripts/store-art.sh`로 스크린샷도 다시 만듭니다.
 
 **2. 빌드·공증·목록:**
 
@@ -178,6 +178,7 @@ curl -sL https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/appca
 - Developer ID로 서명하고 플러그인마다 공증합니다(몇 분씩).
 - `dist/plugins/<id>-<버전>.zip`을 만들고 Sparkle 키로 서명해 `dist/plugins/catalog.json`에 넣습니다.
 - 스토어 소개(`Store/store.json`)를 목록 항목에 합치고, 스크린샷을 `dist/plugins/<id>-<파일 이름>.jpg`로 복사합니다. 목록에는 `plugins` 릴리스 주소로 들어갑니다.
+- **예전 앱용 옛 버전:** 지금 올라가 있는 `catalog.json`을 받아, 새 버전보다 낮은 앱 버전에서 도는 옛 항목을 목록에 함께 남깁니다(예: 캡처 1.1.0은 앱 1.3이 필요하므로, 앱 1.0~1.2를 위해 캡처 1.0.1 항목을 남김). 버전도 같거나 높고 요구하는 앱 버전도 같거나 낮은 항목이 있으면 옛 항목은 뺍니다. 앱 1.3부터는 플러그인마다 쓸 수 있는 가장 새 버전 하나만 고르고, 1.0~1.2 앱은 자기가 쓸 수 있는 항목만 봅니다. 처음 올릴 때처럼 받을 목록이 없으면 `NO_LIVE_CATALOG=1`을 붙입니다.
 
 **3. 올리기:**
 
@@ -186,11 +187,11 @@ curl -sL https://github.com/Yoy0z-maps/MagicNotch/releases/latest/download/appca
 gh release create plugins --prerelease --latest=false --title "Magic Notch Plugins" \
     --notes "Plugins for Magic Notch. Install them from the Plugin Store in the app." \
     dist/plugins/*.zip dist/plugins/*.jpg dist/plugins/catalog.json
-# 그다음부터
-gh release upload plugins dist/plugins/*.zip dist/plugins/*.jpg dist/plugins/catalog.json --clobber
+# 그다음부터: plugins.sh가 마지막에 출력하는 명령 (이번에 만든 zip·그림과 catalog.json만)
+gh release upload plugins dist/plugins/capture-1.1.0.zip dist/plugins/capture-*.jpg … dist/plugins/catalog.json --clobber
 ```
 
-zip 이름에 버전이 들어 있으므로 예전 zip은 그대로 남고, 새로 올린 `catalog.json`만 새 zip을 가리킵니다. 스크린샷(`*.jpg`)은 이름에 버전이 없어서 새 그림으로 바뀝니다. **스크린샷을 빠뜨리면 스토어에 그림이 비어 보입니다.**
+**예전 zip은 다시 올리지 않습니다.** 목록에 남긴 옛 항목은 지금 릴리스에 있는 zip의 해시를 가리키므로, `dist/plugins/*.zip`을 통째로 `--clobber`하면 다시 묶인 zip과 해시가 달라져 예전 앱에서 설치가 실패할 수 있습니다. zip 이름에 버전이 들어 있으므로 예전 zip은 그대로 남고, 새로 올린 `catalog.json`이 새 zip과 옛 zip을 함께 가리킵니다. 스크린샷(`*.jpg`)은 이름에 버전이 없어서 새 그림으로 바뀝니다. **스크린샷을 빠뜨리면 스토어에 그림이 비어 보입니다.**
 
 **4. 확인:**
 

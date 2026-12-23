@@ -34,6 +34,14 @@ Mira de un vistazo, en el notch, cuánto trabaja tu Mac.
 2. CPU, GPU, memoria y red aparecen con un gráfico del último minuto. Debajo están el espacio libre en disco, la velocidad de lectura y escritura, el swap y la presión de memoria.
 3. A la derecha están las cinco apps que más CPU usan ahora mismo.
 
+## Atajos
+
+| Atajo | Acción |
+|---|---|
+| `—` | Abrir monitor del sistema |
+
+`—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+
 ## Ajustes
 
 Ábrelos en **Ajustes → Monitor del sistema**. Abajo están los valores por omisión.

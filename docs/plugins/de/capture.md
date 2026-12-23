@@ -2,7 +2,7 @@
 
 # Aufnahme
 
-**Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot.**
+**Bildschirmfotos aufnehmen, markieren und den Bildschirm aufzeichnen.**
 
 > Installieren per Rechtsklick auf das Symbol in der Menüleiste → **Plug-in-Store …** → **Aufnahme** → **Erweiterung installieren**.
 
@@ -49,6 +49,8 @@ Nimm einen Bereich, ein Fenster oder den ganzen Bildschirm auf, kommentiere sofo
 | `⌥⇧7` | Bildschirmaufnahme |
 | `⌥⇧8` | Text erkennen (OCR) |
 | `⌥⇧9` | Farbe aufnehmen |
+
+Das sind die Standardkurzbefehle. Ändere oder deaktiviere sie unter **Einstellungen → Tastaturkurzbefehle** – dort siehst du auch, wenn einer mit einem macOS-Kurzbefehl kollidiert.
 
 ## Einstellungen
 

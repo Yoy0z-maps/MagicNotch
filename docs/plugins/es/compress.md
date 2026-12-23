@@ -38,6 +38,14 @@ Arregla los zip de tu Mac que se ven mal en Windows y los zip de Windows cuyos n
 2. Suelta archivos o carpetas en **Comprimir** para crear un zip compatible con Windows, o en **Extraer** para descomprimir. Suelta los archivos con nombres rotos en **Corregir nombres ilegibles**.
 3. También puedes hacer clic derecho en un archivo de la bandeja de archivos, o hacer clic derecho en un archivo comprimido en el Finder → **Abrir con** → **Magic Notch**.
 
+## Atajos
+
+| Atajo | Acción |
+|---|---|
+| `—` | Abrir ventana de compresión |
+
+`—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
+
 ## Ajustes
 
 Ábrelos en **Ajustes → Comprimir**. Abajo están los valores por omisión.

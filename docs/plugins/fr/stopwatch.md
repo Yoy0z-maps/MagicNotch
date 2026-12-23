@@ -38,6 +38,15 @@ Un chronomètre, un minuteur Pomodoro et un compte à rebours dans l’encoche, 
 2. Choisissez Chronomètre, Pomodoro ou Minuteur et cliquez sur ▶. Le temps continue quand l’encoche se replie.
 3. À la fin d’une phase Pomodoro ou du minuteur, l’encoche vous prévient avec un son. Cliquez sur le temps à côté de l’encoche repliée pour rouvrir cet écran.
 
+## Raccourcis
+
+| Raccourci | Action |
+|---|---|
+| `—` | Ouvrir chronomètre et minuteur |
+| `—` | Démarrer/mettre en pause le Pomodoro |
+
+`—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+
 ## Réglages
 
 Ouvrez **Réglages → Chronomètre**. Les valeurs par défaut sont indiquées ci-dessous.

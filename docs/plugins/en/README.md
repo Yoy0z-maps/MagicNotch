@@ -8,7 +8,7 @@ Plugins add features to Magic Notch. Install only the ones you want from the Plu
 |---|---|
 | [Window Snap](windowsnap.md) | Snap windows to halves, quarters or thirds by dragging or with a shortcut. |
 | [Menu Bar Tidy](menubartidy.md) | Hide the menu bar icons you rarely use behind an arrow. |
-| [Capture](capture.md) | Screenshots, markup and screen recording, in the style of CleanShot. |
+| [Capture](capture.md) | Take screenshots, mark them up and record your screen. |
 | [Compress](compress.md) | Zips that open cleanly on Windows, and Windows zips without garbled names. |
 | [Memo](memo.md) | Jot down or dictate quick notes from the notch’s memo button or ⌃⌥N. |
 | [Keep Awake](keepawake.md) | Keeps your Mac awake until you turn it off, for a set time, or while chosen apps are running. |

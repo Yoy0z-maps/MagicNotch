@@ -39,6 +39,14 @@ Empêchez votre Mac de se mettre en veille : plus d’écran noir pendant les lo
 2. Le grand bouton l’active pour la durée par défaut ou le désactive. Cliquez sur ∞, 15 min, 30 min, 1 h, 2 h ou 5 h en dessous pour l’activer pendant cette durée.
 3. Tant qu’il est actif, le temps restant s’affiche à côté de l’encoche repliée. Quand le temps est écoulé ou que vous l’arrêtez, le Mac se met en veille comme d’habitude.
 
+## Raccourcis
+
+| Raccourci | Action |
+|---|---|
+| `—` | Activer/désactiver Rester éveillé |
+
+`—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
+
 ## Réglages
 
 Ouvrez **Réglages → Anti-veille**. Les valeurs par défaut sont indiquées ci-dessous.

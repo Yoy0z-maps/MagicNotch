@@ -66,7 +66,7 @@ Open **Plugin Store…** by right-clicking the menu bar icon to search plugins, 
 |---|---|
 | [**Window Snap**](docs/plugins/en/windowsnap.md) | Snap windows to halves, quarters or thirds by dragging or with a shortcut. |
 | [**Menu Bar Tidy**](docs/plugins/en/menubartidy.md) | Hide the menu bar icons you rarely use behind an arrow. |
-| [**Capture**](docs/plugins/en/capture.md) | Screenshots, markup and screen recording, in the style of CleanShot. |
+| [**Capture**](docs/plugins/en/capture.md) | Take screenshots, mark them up and record your screen. |
 | [**Compress**](docs/plugins/en/compress.md) | Zips that open cleanly on Windows, and Windows zips without garbled names. |
 | [**Memo**](docs/plugins/en/memo.md) | Jot down or dictate quick notes from the notch’s memo button or ⌃⌥N. |
 | [**Keep Awake**](docs/plugins/en/keepawake.md) | Keeps your Mac awake until you turn it off, for a set time, or while chosen apps are running. |
@@ -79,7 +79,7 @@ Open **Plugin Store…** by right-clicking the menu bar icon to search plugins, 
 | [**iPhone Proximity**](docs/plugins/en/proximity.md) | When your registered iPhone comes near, the sleeping screen wakes and your workspace opens. |
 | [**Event Sounds**](docs/plugins/en/eventsounds.md) | Plays the sound you pick for the charger, battery, Thunderbolt/USB devices, sleep and more. |
 
-Each guide explains how to use the plugin, with screenshots, shortcuts, settings and permissions. Installing, updates and troubleshooting: [All plugins](docs/plugins/en/README.md).
+Each plugin’s shortcuts can be set or changed in **Settings → Keyboard Shortcuts**, and its settings page shows them too. Most plugins need Magic Notch 1.3 or later; if one doesn’t appear in the store, update the app first. Each guide explains how to use the plugin, with screenshots, shortcuts, settings and permissions. Installing, updates and troubleshooting: [All plugins](docs/plugins/en/README.md).
 
 ## Install
 
@@ -127,7 +127,7 @@ Without Accessibility, choosing a clipboard item copies it so you can paste it y
 | `⌘1` – `⌘9` | Quick paste one of the first nine items |
 | `esc` | Close |
 
-You can change these and add shortcuts for opening the notch, the file tray, pausing clipboard history and Settings in **Settings → Keyboard Shortcuts**. If one conflicts with a macOS shortcut, Magic Notch shows which one and opens the macOS setting for you. Plugin shortcuts are in each plugin's guide (see [Plugins](#plugins)).
+You can change these and add shortcuts for opening the notch, the file tray, pausing clipboard history and Settings in **Settings → Keyboard Shortcuts**. If one conflicts with a macOS shortcut, Magic Notch shows which one and opens the macOS setting for you. Plugin shortcuts show up in the same place once a plugin is on, so you can set, change or turn them off there too. Their defaults are in each plugin's guide (see [Plugins](#plugins)).
 
 ## Privacy
 

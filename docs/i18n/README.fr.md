@@ -66,7 +66,7 @@ Ouvrez **Boutique de plug-ins…** d’un clic droit sur l’icône de la barre 
 |---|---|
 | [**Ajustement des fenêtres**](../../docs/plugins/fr/windowsnap.md) | Placez les fenêtres en moitiés, quarts ou tiers en les glissant ou avec un raccourci. |
 | [**Barre des menus épurée**](../../docs/plugins/fr/menubartidy.md) | Cachez derrière une flèche les icônes de la barre des menus que vous utilisez peu. |
-| [**Capture**](../../docs/plugins/fr/capture.md) | Captures d’écran, annotations et enregistrement de l’écran, façon CleanShot. |
+| [**Capture**](../../docs/plugins/fr/capture.md) | Faites des captures d’écran, annotez-les et enregistrez l’écran. |
 | [**Compression**](../../docs/plugins/fr/compress.md) | Des zip qui s’ouvrent proprement sous Windows, et des zip Windows sans noms illisibles. |
 | [**Mémo**](../../docs/plugins/fr/memo.md) | Notez ou dictez de courts mémos avec le bouton Mémo de l’encoche ou avec ⌃⌥N. |
 | [**Anti-veille**](../../docs/plugins/fr/keepawake.md) | Garde votre Mac éveillé jusqu’à ce que vous l’arrêtiez, pendant une durée choisie ou tant que certaines apps sont ouvertes. |
@@ -79,7 +79,7 @@ Ouvrez **Boutique de plug-ins…** d’un clic droit sur l’icône de la barre 
 | [**Proximité de l’iPhone**](../../docs/plugins/fr/proximity.md) | Quand votre iPhone enregistré approche, l’écran en veille se réveille et votre espace de travail s’ouvre. |
 | [**Sons d’événements**](../../docs/plugins/fr/eventsounds.md) | Joue le son de votre choix pour le chargeur, la batterie, les appareils Thunderbolt/USB, la veille et plus. |
 
-Chaque guide explique comment utiliser le plug-in, avec captures, raccourcis, réglages et autorisations. Installation, mises à jour et dépannage : [Tous les plug-ins](../../docs/plugins/fr/README.md).
+Les raccourcis de chaque plug-in se définissent ou se modifient dans **Réglages → Raccourcis clavier**, et apparaissent aussi en bas de sa page de réglages. La plupart des plug-ins nécessitent Magic Notch 1.3 ou ultérieur ; si l’un n’apparaît pas dans la boutique, mettez d’abord l’app à jour. Chaque guide explique comment utiliser le plug-in, avec captures, raccourcis, réglages et autorisations. Installation, mises à jour et dépannage : [Tous les plug-ins](../../docs/plugins/fr/README.md).
 
 ## Installation
 
@@ -127,7 +127,7 @@ Sans Accessibilité, choisir un élément du presse-papiers le copie seulement ;
 | `⌘1` – `⌘9` | Coller l’un des neuf premiers éléments |
 | `esc` | Fermer |
 
-Dans **Réglages → Raccourcis clavier**, vous pouvez les modifier et ajouter des raccourcis pour ouvrir l’encoche et le plateau de fichiers, suspendre l’historique du presse-papiers et ouvrir les Réglages. Si l’un d’eux entre en conflit avec un raccourci macOS, Magic Notch indique lequel et ouvre le réglage macOS. Les raccourcis de chaque plug-in figurent dans son guide (voir [Plug-ins](#plug-ins)).
+Dans **Réglages → Raccourcis clavier**, vous pouvez les modifier et ajouter des raccourcis pour ouvrir l’encoche et le plateau de fichiers, suspendre l’historique du presse-papiers et ouvrir les Réglages. Si l’un d’eux entre en conflit avec un raccourci macOS, Magic Notch indique lequel et ouvre le réglage macOS. Quand un plug-in est activé, ses raccourcis apparaissent au même endroit : vous pouvez les définir, les modifier ou les désactiver. Les raccourcis par défaut figurent dans le guide de chaque plug-in (voir [Plug-ins](#plug-ins)).
 
 ## Confidentialité
 

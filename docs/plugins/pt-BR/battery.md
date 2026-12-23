@@ -34,6 +34,14 @@ Veja a bateria em detalhes e receba um aviso quando ela chegar à carga que voc�
 2. Quando a bateria chega à meta de carga (80% por padrão), o notch avisa com um som — boa hora para tirar da tomada.
 3. Também avisa quando a bateria fica abaixo de um nível escolhido (20% por padrão) ou passa de uma temperatura (40 °C por padrão).
 
+## Atalhos
+
+| Atalho | Ação |
+|---|---|
+| `—` | Abrir estado da bateria |
+
+`—` significa que não há atalho no início. Defina, altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
+
 ## Ajustes
 
 Abra **Ajustes → Bateria**. Os valores padrão estão abaixo.

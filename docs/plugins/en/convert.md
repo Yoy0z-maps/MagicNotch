@@ -34,6 +34,14 @@ Turn photos and videos from your Mac into formats that open anywhere — handy f
 2. Or right-click the magic wand in the menu bar → **File Convert…** to open the window, then drop files on it. Choose what photos and videos become at the top of the window.
 3. The original stays as it is, and a new file with the same name is created. If the name is taken, a number is added.
 
+## Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `—` | Open File Convert Window |
+
+`—` means there is no shortcut at first. Set, change or turn them off in **Settings → Keyboard Shortcuts**, which also tells you if one conflicts with a macOS shortcut.
+
 ## Settings
 
 Open **Settings → File Convert**. Defaults are shown below.
