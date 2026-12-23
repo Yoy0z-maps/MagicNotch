@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.stopwatch</string>
+	<key>CFBundleName</key>
+	<string>Stopwatch</string>
+	<key>CFBundleDisplayName</key>
+	<string>스톱워치</string>
+	<key>CFBundleExecutable</key>
+	<string>Stopwatch</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>StopwatchPlugin</string>
+	<key>MNPluginID</key>
+	<string>stopwatch</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.3.0</string>
+	<key>MNPluginSymbol</key>
+	<string>stopwatch</string>
+	<key>MNPluginSummary</key>
+	<string>스톱워치·포모도로·타이머를 노치에서 쓰고, 접힌 노치 옆에서 흐르는 시간을 봅니다.</string>
+	<key>MNPluginPermissions</key>
+	<array/>
+	<key>MNPluginTryIt</key>
+	<string>노치를 펼쳐 스톱워치 버튼을 누르고 ▶를 눌러 시작해 보세요</string>
+	<key>MNPluginTryItEvent</key>
+	<string>stopwatch.started</string>
+</dict>
+</plist>

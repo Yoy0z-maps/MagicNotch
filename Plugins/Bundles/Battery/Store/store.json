@@ -1,0 +1,94 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "system"
+  ],
+  "keywords": [
+    "battery",
+    "charge",
+    "charging",
+    "charge limit",
+    "battery health",
+    "cycle count",
+    "temperature",
+    "power",
+    "배터리",
+    "충전",
+    "충전 한도",
+    "배터리 성능",
+    "충전 횟수",
+    "배터리 관리",
+    "バッテリー",
+    "充電",
+    "充電上限",
+    "バッテリーの状態",
+    "电池",
+    "充电",
+    "充电上限",
+    "电池健康",
+    "電池",
+    "充電",
+    "充電上限",
+    "電池健康度",
+    "batería",
+    "carga",
+    "límite de carga",
+    "batterie",
+    "charge",
+    "limite de charge",
+    "Akku",
+    "Laden",
+    "Ladegrenze",
+    "bateria",
+    "carregamento",
+    "limite de carga",
+    "батарея",
+    "зарядка",
+    "предел заряда"
+  ],
+  "description": {
+    "ko": "배터리 상태를 자세히 보고, 정한 충전량에 닿으면 알려 줍니다.\n\n- **자세한 상태:** 남은 시간, 충전기와 시스템 전력, 온도, 충전 횟수, 최대 용량\n- **충전 알림:** 정한 충전량(기본 80%)에 닿으면 노치에 알리고 소리를 냅니다. 배터리가 낮거나 뜨거울 때도 알립니다\n- **macOS 충전 한도:** macOS에 정해 둔 충전 한도를 보여 주고, 바꾸는 설정 화면을 바로 엽니다\n- **접힌 노치 옆 표시:** 충전 중일 때나 늘 배터리 잔량을 띄울 수 있습니다\n- 이 플러그인은 충전을 직접 멈추거나 바꾸지 않습니다. 충전 한도는 macOS 설정에서 정합니다\n- 권한이 필요 없습니다\n- Magic Notch 1.3.0 이상이 필요합니다",
+    "en": "See your battery in detail, and get a heads-up when it reaches the charge you want.\n\n- **Full details:** Time left, adapter and system power, temperature, cycle count and maximum capacity\n- **Charge alerts:** The notch lets you know with a sound when the battery reaches your target (80% by default). It also warns when the battery is low or hot\n- **macOS charge limit:** Shows the charge limit set in macOS and opens the setting to change it\n- **Beside the collapsed notch:** Show the battery level while charging, or all the time\n- This plugin never stops or changes charging itself. You set the charge limit in macOS Settings\n- No permissions needed\n- Requires Magic Notch 1.3.0 or later",
+    "ja": "バッテリーの状態を詳しく確認し、決めた充電量に達したらお知らせします。\n\n- **詳しい状態:** 残り時間、電源アダプタとシステムの電力、温度、充放電回数、最大容量\n- **充電のお知らせ:** 決めた充電量（標準は80%）に達すると、ノッチでお知らせし音を鳴らします。残量が少ないときや熱いときも知らせます\n- **macOS の充電上限:** macOS で設定した充電上限を表示し、変更する設定画面をすぐに開きます\n- **閉じたノッチの横に表示:** 充電中だけ、または常にバッテリー残量を表示できます\n- このプラグインが充電を止めたり変えたりすることはありません。充電上限は macOS の設定で決めます\n- 権限は必要ありません\n- Magic Notch 1.3.0 以降が必要です",
+    "zh-Hans": "详细查看电池状态，充到设定电量时提醒你。\n\n- **详细状态：**剩余时间、电源适配器与系统功率、温度、循环次数和最大容量\n- **充电提醒：**达到设定电量（默认 80%）时，刘海会提醒并发出声音。电量低或电池过热时也会提醒\n- **macOS 充电上限：**显示在 macOS 中设定的充电上限，并可直接打开更改它的设置\n- **在收起的刘海旁显示：**可在充电时或一直显示电量\n- 此插件不会自行停止或更改充电。充电上限在 macOS 设置中设定\n- 无需任何权限\n- 需要 Magic Notch 1.3.0 或更高版本",
+    "zh-Hant": "詳細查看電池狀態，充到設定電量時提醒你。\n\n- **詳細狀態：**剩餘時間、電源轉接器與系統功率、溫度、循環次數和最大容量\n- **充電提醒：**達到設定電量（預設 80%）時，瀏海會提醒並發出聲音。電量低或電池過熱時也會提醒\n- **macOS 充電上限：**顯示在 macOS 中設定的充電上限，並可直接打開更改它的設定\n- **在收起的瀏海旁顯示：**可在充電時或一直顯示電量\n- 此外掛不會自行停止或更改充電。充電上限在 macOS 設定中設定\n- 無需任何權限\n- 需要 Magic Notch 1.3.0 或以上版本",
+    "es": "Consulta la batería en detalle y recibe un aviso cuando llegue a la carga que quieres.\n\n- **Todos los detalles:** Tiempo restante, potencia del adaptador y del sistema, temperatura, ciclos y capacidad máxima\n- **Avisos de carga:** El notch te avisa con un sonido al llegar a tu objetivo (80 % por omisión). También avisa si la batería está baja o caliente\n- **Límite de carga de macOS:** Muestra el límite de carga fijado en macOS y abre el ajuste para cambiarlo\n- **Junto al notch plegado:** Muestra el nivel de batería al cargar o siempre\n- Este complemento nunca detiene ni cambia la carga por sí mismo. El límite se fija en los Ajustes de macOS\n- No necesita permisos\n- Requiere Magic Notch 1.3.0 o posterior",
+    "fr": "Consultez votre batterie en détail et soyez prévenu quand elle atteint la charge voulue.\n\n- **Tous les détails:** Temps restant, puissance de l’adaptateur et du système, température, nombre de cycles et capacité maximale\n- **Alertes de charge:** L’encoche vous prévient avec un son quand la batterie atteint votre objectif (80 % par défaut). Elle signale aussi une batterie faible ou chaude\n- **Limite de charge de macOS:** Affiche la limite de charge définie dans macOS et ouvre le réglage pour la modifier\n- **À côté de l’encoche repliée:** Affichez le niveau de batterie pendant la charge ou en permanence\n- Ce module ne coupe ni ne modifie jamais la charge lui-même. La limite se règle dans les Réglages de macOS\n- Aucune autorisation requise\n- Nécessite Magic Notch 1.3.0 ou ultérieur",
+    "de": "Sieh dir den Akku im Detail an und lass dich benachrichtigen, wenn er die gewünschte Ladung erreicht.\n\n- **Alle Details:** Restzeit, Netzteil- und Systemleistung, Temperatur, Ladezyklen und maximale Kapazität\n- **Lade-Hinweise:** Die Notch meldet sich mit einem Ton, wenn der Akku dein Ziel erreicht (standardmäßig 80 %). Sie warnt auch bei niedrigem oder heißem Akku\n- **macOS-Ladegrenze:** Zeigt die in macOS festgelegte Ladegrenze und öffnet die Einstellung zum Ändern\n- **Neben der eingeklappten Notch:** Zeige den Akkustand beim Laden oder dauerhaft\n- Dieses Plug-in stoppt oder ändert das Laden nie selbst. Die Ladegrenze legst du in den macOS-Einstellungen fest\n- Keine Berechtigungen nötig\n- Erfordert Magic Notch 1.3.0 oder neuer",
+    "pt-BR": "Veja a bateria em detalhes e receba um aviso quando ela chegar à carga que você quer.\n\n- **Todos os detalhes:** Tempo restante, potência do carregador e do sistema, temperatura, ciclos e capacidade máxima\n- **Avisos de carga:** O notch avisa com um som quando a bateria chega à meta (80% por padrão). Também avisa quando a bateria está baixa ou quente\n- **Limite de carga do macOS:** Mostra o limite de carga definido no macOS e abre o ajuste para alterá-lo\n- **Ao lado do notch recolhido:** Mostre o nível da bateria ao carregar ou sempre\n- Este plug-in nunca interrompe nem altera o carregamento. O limite é definido nos Ajustes do macOS\n- Não precisa de permissões\n- Requer o Magic Notch 1.3.0 ou posterior",
+    "ru": "Подробно показывает состояние батареи и сообщает, когда заряд дойдёт до нужного уровня.\n\n- **Подробности:** Оставшееся время, мощность адаптера и системы, температура, число циклов и максимальная ёмкость\n- **Оповещения о заряде:** Вырез сообщит со звуком, когда заряд дойдёт до цели (по умолчанию 80 %). Он также предупредит о низком заряде и перегреве\n- **Предел заряда macOS:** Показывает предел заряда, заданный в macOS, и открывает настройку, чтобы его изменить\n- **Рядом со свёрнутым вырезом:** Показывайте заряд во время зарядки или всегда\n- Плагин сам не останавливает и не меняет зарядку. Предел заряда задаётся в настройках macOS\n- Разрешения не нужны\n- Требуется Magic Notch 1.3.0 или новее"
+  },
+  "screenshots": [
+    {
+      "file": "1-notch.jpg",
+      "caption": {
+        "ko": "충전 상태와 배터리 정보를 자세히",
+        "en": "Charging status and battery details",
+        "ja": "充電状態とバッテリー情報を詳しく",
+        "zh-Hans": "充电状态与电池详情",
+        "zh-Hant": "充電狀態與電池詳情",
+        "es": "Estado de carga y detalles de la batería",
+        "fr": "État de charge et détails de la batterie",
+        "de": "Ladestatus und Akku-Details",
+        "pt-BR": "Status de carga e detalhes da bateria",
+        "ru": "Состояние зарядки и подробности о батарее"
+      }
+    },
+    {
+      "file": "2-settings.jpg",
+      "caption": {
+        "ko": "충전 알림과 macOS 충전 한도",
+        "en": "Charge alerts and the macOS charge limit",
+        "ja": "充電のお知らせと macOS の充電上限",
+        "zh-Hans": "充电提醒与 macOS 充电上限",
+        "zh-Hant": "充電提醒與 macOS 充電上限",
+        "es": "Avisos de carga y límite de carga de macOS",
+        "fr": "Alertes de charge et limite de charge de macOS",
+        "de": "Lade-Hinweise und macOS-Ladegrenze",
+        "pt-BR": "Avisos de carga e limite de carga do macOS",
+        "ru": "Оповещения о заряде и предел заряда macOS"
+      }
+    }
+  ]
+}

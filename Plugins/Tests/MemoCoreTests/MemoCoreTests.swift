@@ -95,3 +95,18 @@ import Testing
         #expect(store.exportText { _ in "D" } == "D\ntwo\n\n---\n\nD\none\n")
     }
 }
+
+@Suite struct MemoTextTests {
+    @Test func appendsWithSpaces() {
+        #expect(MemoText.appending("우유 사기", to: "") == "우유 사기")
+        #expect(MemoText.appending("우유 사기", to: "장보기:") == "장보기: 우유 사기")
+        #expect(MemoText.appending("buy milk", to: "todo ") == "todo buy milk")
+        #expect(MemoText.appending("  ", to: "todo") == "todo")
+    }
+
+    @Test func joinsChineseAndJapaneseWithoutSpaces() {
+        #expect(MemoText.appending("牛乳を買う", to: "明日、") == "明日、牛乳を買う")
+        #expect(MemoText.appending("买牛奶", to: "明天") == "明天买牛奶")
+        #expect(MemoText.appending("milk", to: "明天") == "明天 milk")
+    }
+}

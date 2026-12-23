@@ -1,0 +1,97 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "system"
+  ],
+  "keywords": [
+    "system monitor",
+    "activity",
+    "cpu",
+    "gpu",
+    "memory",
+    "ram",
+    "network",
+    "disk",
+    "usage",
+    "stats",
+    "시스템 모니터",
+    "사용량",
+    "메모리",
+    "네트워크",
+    "디스크",
+    "리소스",
+    "システムモニタ",
+    "使用率",
+    "メモリ",
+    "ネットワーク",
+    "系统监视",
+    "使用率",
+    "内存",
+    "网络",
+    "系統監視",
+    "記憶體",
+    "網路",
+    "monitor del sistema",
+    "memoria",
+    "red",
+    "moniteur système",
+    "mémoire",
+    "réseau",
+    "Systemmonitor",
+    "Auslastung",
+    "Speicher",
+    "Netzwerk",
+    "monitor do sistema",
+    "memória",
+    "rede",
+    "системный монитор",
+    "нагрузка",
+    "память",
+    "сеть"
+  ],
+  "description": {
+    "ko": "Mac이 지금 얼마나 바쁜지 노치에서 한눈에 봅니다.\n\n- **CPU·GPU·메모리·네트워크:** 최근 1분 그래프와 함께 보입니다\n- **디스크와 메모리 상태:** 디스크 여유 공간, 읽기·쓰기 속도, 스왑, 메모리 압박\n- **CPU를 많이 쓰는 앱:** 지금 CPU를 가장 많이 쓰는 앱 5개\n- **접힌 노치 옆 표시:** CPU, 메모리, 내려받기 속도 중 하나를 늘 띄워 둘 수 있습니다\n- **가볍게:** 노치에서 이 화면을 보고 있을 때만 잽니다. 잰 값은 저장하거나 보내지 않습니다\n- 권한이 필요 없습니다\n- Magic Notch 1.3.0 이상이 필요합니다",
+    "en": "See how busy your Mac is at a glance, right in the notch.\n\n- **CPU, GPU, memory, network:** Each with a graph of the last minute\n- **Disk and memory health:** Free disk space, read and write speed, swap and memory pressure\n- **Top CPU apps:** The five apps using the most CPU right now\n- **Beside the collapsed notch:** Keep CPU, memory or download speed always on show\n- **Lightweight:** It only measures while you’re looking at it in the notch. Nothing is saved or sent anywhere\n- No permissions needed\n- Requires Magic Notch 1.3.0 or later",
+    "ja": "Mac がいまどれだけ忙しいか、ノッチでひと目でわかります。\n\n- **CPU・GPU・メモリ・ネットワーク:** 直近1分のグラフと一緒に表示します\n- **ディスクとメモリの状態:** ディスクの空き容量、読み書きの速度、スワップ、メモリプレッシャー\n- **CPU を多く使うアプリ:** いま CPU を最も多く使っているアプリ5つ\n- **閉じたノッチの横に表示:** CPU、メモリ、ダウンロード速度のどれかを常に表示できます\n- **軽量:** ノッチでこの画面を見ている間だけ計測します。計測値は保存も送信もしません\n- 権限は必要ありません\n- Magic Notch 1.3.0 以降が必要です",
+    "zh-Hans": "在刘海中一眼看清 Mac 现在有多忙。\n\n- **CPU、GPU、内存、网络：**附带最近 1 分钟的曲线图\n- **磁盘与内存状态：**磁盘可用空间、读写速度、交换空间和内存压力\n- **占用 CPU 最多的 App：**当前占用 CPU 最多的 5 个 App\n- **在收起的刘海旁显示：**可一直显示 CPU、内存或下载速度之一\n- **轻量：**仅在刘海中查看此画面时才测量。测量值不会保存或发送\n- 无需任何权限\n- 需要 Magic Notch 1.3.0 或更高版本",
+    "zh-Hant": "在瀏海中一眼看清 Mac 現在有多忙。\n\n- **CPU、GPU、記憶體、網路：**附帶最近 1 分鐘的曲線圖\n- **磁碟與記憶體狀態：**磁碟可用空間、讀寫速度、交換空間和記憶體壓力\n- **佔用 CPU 最多的 App：**目前佔用 CPU 最多的 5 個 App\n- **在收起的瀏海旁顯示：**可一直顯示 CPU、記憶體或下載速度之一\n- **輕量：**僅在瀏海中檢視此畫面時才測量。測量值不會儲存或傳送\n- 無需任何權限\n- 需要 Magic Notch 1.3.0 或以上版本",
+    "es": "Mira de un vistazo, en el notch, cuánto trabaja tu Mac.\n\n- **CPU, GPU, memoria y red:** Cada uno con un gráfico del último minuto\n- **Disco y memoria:** Espacio libre, velocidad de lectura y escritura, swap y presión de memoria\n- **Apps que más CPU usan:** Las cinco apps que más CPU usan ahora\n- **Junto al notch plegado:** Muestra siempre la CPU, la memoria o la velocidad de descarga\n- **Ligero:** Solo mide mientras lo miras en el notch. No guarda ni envía nada\n- No necesita permisos\n- Requiere Magic Notch 1.3.0 o posterior",
+    "fr": "Voyez d’un coup d’œil, dans l’encoche, à quel point votre Mac est occupé.\n\n- **CPU, GPU, mémoire, réseau:** Chacun avec un graphique de la dernière minute\n- **Disque et mémoire:** Espace libre, vitesse de lecture et d’écriture, swap et pression mémoire\n- **Apps les plus gourmandes:** Les cinq apps qui utilisent le plus le processeur\n- **À côté de l’encoche repliée:** Affichez en permanence le processeur, la mémoire ou le débit descendant\n- **Léger:** Ne mesure que lorsque vous le regardez dans l’encoche. Rien n’est enregistré ni envoyé\n- Aucune autorisation requise\n- Nécessite Magic Notch 1.3.0 ou ultérieur",
+    "de": "Sieh auf einen Blick in der Notch, wie ausgelastet dein Mac ist.\n\n- **CPU, GPU, Speicher, Netzwerk:** Jeweils mit einem Verlauf der letzten Minute\n- **Festplatte und Speicher:** Freier Speicherplatz, Lese- und Schreibtempo, Swap und Speicherdruck\n- **Apps mit der höchsten CPU-Last:** Die fünf Apps mit der aktuell höchsten CPU-Last\n- **Neben der eingeklappten Notch:** Zeige dauerhaft CPU, Speicher oder Download-Tempo an\n- **Sparsam:** Misst nur, während du es in der Notch ansiehst. Es wird nichts gespeichert oder gesendet\n- Keine Berechtigungen nötig\n- Erfordert Magic Notch 1.3.0 oder neuer",
+    "pt-BR": "Veja num relance, no notch, o quanto o Mac está ocupado.\n\n- **CPU, GPU, memória e rede:** Cada um com um gráfico do último minuto\n- **Disco e memória:** Espaço livre, velocidade de leitura e gravação, swap e pressão de memória\n- **Apps que mais usam CPU:** Os cinco apps que mais usam CPU agora\n- **Ao lado do notch recolhido:** Mostre sempre a CPU, a memória ou a velocidade de download\n- **Leve:** Só mede enquanto você olha no notch. Nada é salvo nem enviado\n- Não precisa de permissões\n- Requer o Magic Notch 1.3.0 ou posterior",
+    "ru": "Сразу видно в вырезе, насколько загружен Mac.\n\n- **CPU, GPU, память, сеть:** Каждый с графиком за последнюю минуту\n- **Диск и память:** Свободное место, скорость чтения и записи, своп и нагрузка на память\n- **Самые прожорливые программы:** Пять программ, которые сейчас больше всех нагружают CPU\n- **Рядом со свёрнутым вырезом:** Можно постоянно показывать CPU, память или скорость загрузки\n- **Экономно:** Измеряет, только пока вы смотрите на панель в вырезе. Ничего не сохраняет и не отправляет\n- Разрешения не нужны\n- Требуется Magic Notch 1.3.0 или новее"
+  },
+  "screenshots": [
+    {
+      "file": "1-notch.jpg",
+      "caption": {
+        "ko": "CPU·GPU·메모리·네트워크를 한눈에",
+        "en": "CPU, GPU, memory and network at a glance",
+        "ja": "CPU・GPU・メモリ・ネットワークをひと目で",
+        "zh-Hans": "CPU、GPU、内存和网络一目了然",
+        "zh-Hant": "CPU、GPU、記憶體和網路一目了然",
+        "es": "CPU, GPU, memoria y red de un vistazo",
+        "fr": "CPU, GPU, mémoire et réseau d’un coup d’œil",
+        "de": "CPU, GPU, Speicher und Netzwerk auf einen Blick",
+        "pt-BR": "CPU, GPU, memória e rede num relance",
+        "ru": "CPU, GPU, память и сеть с одного взгляда"
+      }
+    },
+    {
+      "file": "2-settings.jpg",
+      "caption": {
+        "ko": "재는 간격과 접힌 노치 옆 표시",
+        "en": "Update interval and what shows beside the notch",
+        "ja": "計測間隔と閉じたノッチ横の表示",
+        "zh-Hans": "测量间隔与刘海旁的显示",
+        "zh-Hant": "測量間隔與瀏海旁的顯示",
+        "es": "Intervalo de medida y qué mostrar junto al notch",
+        "fr": "Intervalle de mesure et affichage près de l’encoche",
+        "de": "Messintervall und Anzeige neben der Notch",
+        "pt-BR": "Intervalo de medição e o que mostrar ao lado do notch",
+        "ru": "Частота замеров и показ рядом с вырезом"
+      }
+    }
+  ]
+}

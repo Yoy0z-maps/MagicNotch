@@ -104,7 +104,7 @@ struct WindowSettingsView: View {
                         .font(.callout)
                 }
             } footer: {
-                Text(L("왼쪽·오른쪽 가장자리는 절반, 위는 최대화, 모서리는 4분의 1, 아래 가장자리는 3분의 1로 맞춥니다. 메뉴 막대의 마법봉 → 창 정렬에서도 고를 수 있습니다."))
+                Text(L("왼쪽·오른쪽 가장자리는 절반, 위는 최대화, 모서리는 4분의 1, 아래 가장자리는 3분의 1로 맞춥니다. 메뉴 막대의 마법봉을 오른쪽 클릭 → 창 정렬에서도 고를 수 있습니다."))
                     .font(.caption).foregroundStyle(.secondary)
             }
 

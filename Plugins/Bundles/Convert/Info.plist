@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.convert</string>
+	<key>CFBundleName</key>
+	<string>Convert</string>
+	<key>CFBundleDisplayName</key>
+	<string>파일 변환</string>
+	<key>CFBundleExecutable</key>
+	<string>Convert</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>ConvertPlugin</string>
+	<key>MNPluginID</key>
+	<string>convert</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.3.0</string>
+	<key>MNPluginSymbol</key>
+	<string>arrow.triangle.2.circlepath.doc.on.clipboard</string>
+	<key>MNPluginSummary</key>
+	<string>HEIC·WebP·MOV 같은 Mac 사진·동영상을 어디서나 열리는 JPG·PNG·MP4·GIF로 바꿉니다.</string>
+	<key>MNPluginPermissions</key>
+	<array/>
+	<key>MNPluginTryIt</key>
+	<string>파일 트레이의 사진을 오른쪽 클릭하고 JPG로 변환해 보세요</string>
+	<key>MNPluginTryItEvent</key>
+	<string>convert.finished</string>
+</dict>
+</plist>

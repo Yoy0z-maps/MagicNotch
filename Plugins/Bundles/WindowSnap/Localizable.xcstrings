@@ -1451,60 +1451,60 @@
         }
       }
     },
-    "왼쪽·오른쪽 가장자리는 절반, 위는 최대화, 모서리는 4분의 1, 아래 가장자리는 3분의 1로 맞춥니다. 메뉴 막대의 마법봉 → 창 정렬에서도 고를 수 있습니다.": {
+    "왼쪽·오른쪽 가장자리는 절반, 위는 최대화, 모서리는 4분의 1, 아래 가장자리는 3분의 1로 맞춥니다. 메뉴 막대의 마법봉을 오른쪽 클릭 → 창 정렬에서도 고를 수 있습니다.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Linker und rechter Rand: Hälften, oberer Rand: maximieren, Ecken: Viertel, unterer Rand: Drittel. Du kannst auch über den Zauberstab → Fenster einrasten in der Menüleiste wählen."
+            "value": "Linker und rechter Rand: Hälften, oberer Rand: maximieren, Ecken: Viertel, unterer Rand: Drittel. Du kannst auch per Rechtsklick auf den Zauberstab in der Menüleiste → Fenster einrasten wählen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Left and right edges snap to halves, the top edge maximizes, corners snap to quarters and the bottom edge snaps to thirds. You can also choose from the magic wand → Window Snapping in the menu bar."
+            "value": "Left and right edges snap to halves, the top edge maximizes, corners snap to quarters and the bottom edge snaps to thirds. You can also right-click the magic wand in the menu bar → Window Snapping."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los bordes izquierdo y derecho ajustan a mitades, el superior maximiza, las esquinas ajustan a cuartos y el inferior a tercios. También puedes elegir desde la varita mágica → Ajuste de ventanas en la barra de menús."
+            "value": "Los bordes izquierdo y derecho ajustan a mitades, el superior maximiza, las esquinas ajustan a cuartos y el inferior a tercios. También puedes hacer clic derecho en la varita mágica de la barra de menús → Ajuste de ventanas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les bords gauche et droit placent sur une moitié, le bord supérieur agrandit, les coins placent sur un quart et le bord inférieur sur un tiers. Vous pouvez aussi choisir via la baguette magique → Ancrage des fenêtres dans la barre des menus."
+            "value": "Les bords gauche et droit placent sur une moitié, le bord supérieur agrandit, les coins placent sur un quart et le bord inférieur sur un tiers. Vous pouvez aussi cliquer droit sur la baguette magique de la barre des menus → Ancrage des fenêtres."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "左右の端は半分、上端は最大化、角は4分の1、下端は3分の1に合わせます。メニューバーの魔法の杖 → ウインドウ整列からも選べます。"
+            "value": "左右の端は半分、上端は最大化、角は4分の1、下端は3分の1に合わせます。メニューバーの魔法の杖を右クリック → ウインドウ整列からも選べます。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As bordas esquerda e direita encaixam em metades, a borda superior maximiza, os cantos encaixam em quartos e a borda inferior em terços. Também é possível escolher pela varinha mágica → Encaixe de janelas na barra de menus."
+            "value": "As bordas esquerda e direita encaixam em metades, a borda superior maximiza, os cantos encaixam em quartos e a borda inferior em terços. Também dá para clicar com o botão direito na varinha mágica da barra de menus → Encaixe de janelas."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Левый и правый края — половины, верхний край — на весь экран, углы — четверти, нижний край — трети. Выбрать можно и через волшебную палочку → «Привязка окон» в строке меню."
+            "value": "Левый и правый края — половины, верхний край — на весь экран, углы — четверти, нижний край — трети. Выбрать можно и правым щелчком по волшебной палочке в строке меню → «Привязка окон»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "左右边缘排列为一半，上边缘最大化，四角排列为四分之一，下边缘排列为三分之一。也可以从菜单栏的魔杖 → 窗口排列中选择。"
+            "value": "左右边缘排列为一半，上边缘最大化，四角排列为四分之一，下边缘排列为三分之一。也可以右键点按菜单栏的魔杖 → 窗口排列来选择。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "左右邊緣排列為一半，上邊緣最大化，四角排列為四分之一，下邊緣排列為三分之一。也可以從選單列的魔杖 → 視窗排列中選擇。"
+            "value": "左右邊緣排列為一半，上邊緣最大化，四角排列為四分之一，下邊緣排列為三分之一。也可以右鍵按一下選單列的魔杖 → 視窗排列來選擇。"
           }
         }
       }

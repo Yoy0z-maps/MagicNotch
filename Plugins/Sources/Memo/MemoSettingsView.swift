@@ -22,6 +22,22 @@ struct MemoSettingsView: View {
             }
 
             Section {
+                Toggle(L("받아쓰기 버튼 보이기"), isOn: $settings.dictationEnabled)
+                Picker(L("받아쓰기 언어"), selection: $settings.dictationLocale) {
+                    Text(L("Mac 언어 설정 따르기")).tag("")
+                    ForEach(MemoDictation.choices, id: \.self) { identifier in
+                        Text(verbatim: Locale.current.localizedString(forIdentifier: identifier) ?? identifier).tag(identifier)
+                    }
+                }
+                .disabled(!settings.dictationEnabled)
+            } header: {
+                Text(L("받아쓰기"))
+            } footer: {
+                Text(L("입력칸의 마이크 버튼을 누르고 말하면 글로 적힙니다. 말한 내용은 Mac 안에서 글로 바꾸며, 음성은 저장하거나 보내지 않습니다. 언어마다 처음 한 번 Apple의 받아쓰기 모델을 내려받습니다."))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+
+            Section {
                 LabeledContent(L("저장된 메모"), value: L("\(store.memos.count)개"))
                 HStack {
                     Button(L("텍스트 파일로 내보내기…"), action: export)
@@ -44,7 +60,7 @@ struct MemoSettingsView: View {
 
             Section(L("사용법")) {
                 Label(L("노치를 펼치고 핀 왼쪽의 메모 버튼을 누르거나 ⌃⌥N을 누릅니다."), systemImage: "1.circle")
-                Label(L("글을 적고 Return을 누르면 저장됩니다."), systemImage: "2.circle")
+                Label(L("글을 적거나 마이크 버튼을 누르고 말한 뒤, Return을 누르면 저장됩니다."), systemImage: "2.circle")
                 Label(L("메모에 마우스를 올리면 복사·고치기·지우기 버튼이 보입니다. 두 번 클릭해도 고칠 수 있습니다."), systemImage: "3.circle")
             }
         }

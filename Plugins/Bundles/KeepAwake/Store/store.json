@@ -1,0 +1,99 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "system",
+    "productivity"
+  ],
+  "keywords": [
+    "keep awake",
+    "awake",
+    "caffeine",
+    "no sleep",
+    "prevent sleep",
+    "insomnia",
+    "screen on",
+    "잠자기 방지",
+    "잠자기",
+    "화면 켜두기",
+    "절전 방지",
+    "카페인",
+    "スリープ防止",
+    "スリープ",
+    "画面オン",
+    "防止休眠",
+    "保持唤醒",
+    "不休眠",
+    "防止睡眠",
+    "保持喚醒",
+    "evitar suspensión",
+    "mantener despierto",
+    "empêcher la veille",
+    "rester éveillé",
+    "Ruhezustand verhindern",
+    "wach halten",
+    "evitar repouso",
+    "manter acordado",
+    "не спать",
+    "запрет сна"
+  ],
+  "description": {
+    "ko": "Mac이 잠들지 않게 붙잡아 둡니다. 긴 내려받기, 발표, 빌드 중에 화면이 꺼지거나 잠들 걱정이 없습니다.\n\n- **커피 잔 버튼:** 노치를 펼치고 위쪽 막대의 커피 잔을 누르면 켜집니다. 마법봉을 오른쪽 클릭한 메뉴에서도 켤 수 있습니다\n- **시간 고르기:** 끌 때까지(∞), 15분, 30분, 1시간, 2시간, 5시간 중에서 고릅니다. 남은 시간은 접힌 노치 옆에 보입니다\n- **앱 조건:** 고른 앱이 실행 중이거나 맨 앞에 있는 동안 저절로 켜집니다. 예: 발표 중인 Keynote, 회의 중인 화상 회의 앱\n- **배터리 보호:** 배터리가 정한 값 아래로 내려가면 저절로 꺼집니다. 앱 조건은 전원에 연결돼 있을 때만 쓰게 할 수도 있습니다\n- **화면은 꺼지게:** 화면은 꺼지게 두고 Mac만 깨어 있게 할 수 있습니다\n- 권한이 필요 없습니다\n- Magic Notch 1.3.0 이상이 필요합니다",
+    "en": "Keep your Mac from going to sleep — no more dark screens during long downloads, presentations or builds.\n\n- **Coffee cup button:** Open the notch and click the coffee cup in the top bar. You can also turn it on from the menu when you right-click the wand\n- **Pick a duration:** Until you turn it off (∞), 15 min, 30 min, 1 hr, 2 hr or 5 hr. The time left shows beside the collapsed notch\n- **App triggers:** Turns on by itself while a chosen app is running or in front — for example Keynote while you present, or your video call app during a meeting\n- **Battery guard:** Turns itself off when the battery drops below a level you set. App triggers can also be limited to when you’re plugged in\n- **Let the display sleep:** Keep the Mac awake while still letting the screen turn off\n- No permissions needed\n- Requires Magic Notch 1.3.0 or later",
+    "ja": "Mac がスリープしないようにします。長いダウンロードやプレゼン、ビルドの途中で画面が消えたりスリープしたりしません。\n\n- **コーヒーカップボタン:** ノッチを開いて上部バーのコーヒーカップをクリックするとオンになります。魔法の杖を右クリックしたメニューからもオンにできます\n- **時間を選ぶ:** オフにするまで（∞）、15分、30分、1時間、2時間、5時間から選びます。残り時間は閉じたノッチの横に表示されます\n- **アプリ条件:** 選んだアプリが実行中、または最前面にある間は自動でオンになります。例：プレゼン中の Keynote、会議中のビデオ会議アプリ\n- **バッテリー保護:** バッテリーが設定値を下回ると自動でオフになります。アプリ条件を電源接続中だけにすることもできます\n- **画面はスリープ可:** 画面は消えても、Mac 本体は起きたままにできます\n- 権限は必要ありません\n- Magic Notch 1.3.0 以降が必要です",
+    "zh-Hans": "让 Mac 不进入睡眠。长时间下载、演示或构建时，屏幕不会变暗，也不会休眠。\n\n- **咖啡杯按钮：**展开刘海，点按顶部栏的咖啡杯即可开启。也可以在右键点按魔法棒的菜单中开启\n- **选择时长：**可选直到关闭（∞）、15 分钟、30 分钟、1 小时、2 小时或 5 小时。剩余时间显示在收起的刘海旁\n- **App 条件：**所选 App 运行中或位于最前面时自动开启。例如演示时的 Keynote、会议中的视频会议 App\n- **电池保护：**电量低于设定值时自动关闭。也可以设置为仅在接通电源时使用 App 条件\n- **允许显示器睡眠：**让屏幕照常关闭，只保持 Mac 唤醒\n- 无需任何权限\n- 需要 Magic Notch 1.3.0 或更高版本",
+    "zh-Hant": "讓 Mac 不進入睡眠。長時間下載、簡報或建置時，螢幕不會變暗，也不會休眠。\n\n- **咖啡杯按鈕：**展開瀏海，按一下頂部列的咖啡杯即可開啟。也可以在右鍵按一下魔法棒的選單中開啟\n- **選擇時長：**可選直到關閉（∞）、15 分鐘、30 分鐘、1 小時、2 小時或 5 小時。剩餘時間顯示在收起的瀏海旁\n- **App 條件：**所選 App 執行中或位於最前面時自動開啟。例如簡報時的 Keynote、會議中的視訊會議 App\n- **電池保護：**電量低於設定值時自動關閉。也可以設定為僅在接上電源時使用 App 條件\n- **允許顯示器睡眠：**讓螢幕照常關閉，只保持 Mac 喚醒\n- 無需任何權限\n- 需要 Magic Notch 1.3.0 或以上版本",
+    "es": "Evita que el Mac entre en reposo: nada de pantallas apagadas durante descargas largas, presentaciones o compilaciones.\n\n- **Botón de la taza:** Abre el notch y haz clic en la taza de la barra superior. También puedes activarlo desde el menú al hacer clic derecho en la varita\n- **Elige la duración:** Hasta que lo apagues (∞), 15 min, 30 min, 1 h, 2 h o 5 h. El tiempo restante aparece junto al notch plegado\n- **Activadores por app:** Se activa solo mientras una app elegida está abierta o al frente; por ejemplo, Keynote al presentar o tu app de videollamadas en una reunión\n- **Protección de batería:** Se apaga solo cuando la batería baja de un nivel que tú eliges. Los activadores por app pueden limitarse a cuando está enchufado\n- **Dejar dormir la pantalla:** Mantén el Mac activo aunque la pantalla se apague\n- No necesita permisos\n- Requiere Magic Notch 1.3.0 o posterior",
+    "fr": "Empêchez votre Mac de se mettre en veille : plus d’écran noir pendant les longs téléchargements, présentations ou compilations.\n\n- **Bouton tasse:** Ouvrez l’encoche et cliquez sur la tasse dans la barre du haut. Vous pouvez aussi l’activer depuis le menu en cliquant droit sur la baguette\n- **Choisissez la durée:** Jusqu’à désactivation (∞), 15 min, 30 min, 1 h, 2 h ou 5 h. Le temps restant s’affiche à côté de l’encoche repliée\n- **Déclencheurs d’app:** S’active tout seul quand une app choisie est ouverte ou au premier plan, par exemple Keynote pendant une présentation ou votre app de visio en réunion\n- **Protection de la batterie:** Se désactive tout seul quand la batterie passe sous un seuil choisi. Les déclencheurs d’app peuvent aussi ne fonctionner que sur secteur\n- **Laisser l’écran se mettre en veille:** Gardez le Mac éveillé tout en laissant l’écran s’éteindre\n- Aucune autorisation requise\n- Nécessite Magic Notch 1.3.0 ou ultérieur",
+    "de": "Verhindert, dass dein Mac in den Ruhezustand wechselt – kein dunkler Bildschirm mehr bei langen Downloads, Präsentationen oder Builds.\n\n- **Kaffeetassen-Taste:** Öffne die Notch und klicke oben auf die Kaffeetasse. Du kannst es auch im Menü einschalten, das sich per Rechtsklick auf den Zauberstab öffnet\n- **Dauer wählen:** Bis zum Ausschalten (∞), 15 Min., 30 Min., 1 Std., 2 Std. oder 5 Std. Die Restzeit steht neben der eingeklappten Notch\n- **App-Auslöser:** Schaltet sich von selbst ein, solange eine gewählte App läuft oder vorne ist – etwa Keynote beim Präsentieren oder die Videokonferenz-App im Meeting\n- **Akkuschutz:** Schaltet sich ab, wenn der Akku unter einen gewählten Wert fällt. App-Auslöser lassen sich auf Netzbetrieb beschränken\n- **Display darf ausgehen:** Der Mac bleibt wach, der Bildschirm darf trotzdem ausgehen\n- Keine Berechtigungen nötig\n- Erfordert Magic Notch 1.3.0 oder neuer",
+    "pt-BR": "Impede que o Mac entre em repouso: nada de tela apagada durante downloads longos, apresentações ou compilações.\n\n- **Botão da xícara:** Abra o notch e clique na xícara da barra superior. Você também pode ativar pelo menu ao clicar com o botão direito na varinha\n- **Escolha a duração:** Até desligar (∞), 15 min, 30 min, 1 h, 2 h ou 5 h. O tempo restante aparece ao lado do notch recolhido\n- **Gatilhos por app:** Liga sozinho enquanto um app escolhido está aberto ou em primeiro plano, por exemplo o Keynote numa apresentação ou o app de videochamada numa reunião\n- **Proteção da bateria:** Desliga sozinho quando a bateria fica abaixo de um nível escolhido. Os gatilhos por app podem valer só quando estiver na tomada\n- **Deixar a tela apagar:** Mantenha o Mac acordado mesmo com a tela apagada\n- Não precisa de permissões\n- Requer o Magic Notch 1.3.0 ou posterior",
+    "ru": "Не даёт Mac уснуть — экран не гаснет во время долгих загрузок, презентаций и сборок.\n\n- **Кнопка с чашкой:** Раскройте вырез и нажмите на чашку в верхней панели. Включить можно и из меню, которое открывается правым щелчком по волшебной палочке\n- **Выбор времени:** До выключения (∞), 15 мин, 30 мин, 1 ч, 2 ч или 5 ч. Оставшееся время видно рядом со свёрнутым вырезом\n- **Условия по программам:** Включается сам, пока выбранная программа запущена или на переднем плане — например, Keynote во время презентации или программа видеозвонков на встрече\n- **Защита батареи:** Выключается сам, когда заряд опускается ниже заданного. Условия по программам можно включать только при питании от сети\n- **Экран может гаснуть:** Mac не засыпает, а экран при этом может гаснуть\n- Разрешения не нужны\n- Требуется Magic Notch 1.3.0 или новее"
+  },
+  "screenshots": [
+    {
+      "file": "1-notch.jpg",
+      "caption": {
+        "ko": "시간을 골라 Mac을 깨워 둡니다",
+        "en": "Pick a duration and keep your Mac awake",
+        "ja": "時間を選んで Mac を起こしたままに",
+        "zh-Hans": "选择时长，让 Mac 保持唤醒",
+        "zh-Hant": "選擇時長，讓 Mac 保持喚醒",
+        "es": "Elige cuánto tiempo y mantén el Mac activo",
+        "fr": "Choisissez une durée et gardez le Mac éveillé",
+        "de": "Dauer wählen und den Mac wach halten",
+        "pt-BR": "Escolha a duração e mantenha o Mac acordado",
+        "ru": "Выберите время, и Mac не уснёт"
+      }
+    },
+    {
+      "file": "2-live.jpg",
+      "caption": {
+        "ko": "남은 시간은 접힌 노치 옆에",
+        "en": "Time left, right beside the collapsed notch",
+        "ja": "残り時間は閉じたノッチの横に",
+        "zh-Hans": "剩余时间显示在收起的刘海旁",
+        "zh-Hant": "剩餘時間顯示在收起的瀏海旁",
+        "es": "El tiempo restante, junto al notch plegado",
+        "fr": "Le temps restant, à côté de l’encoche repliée",
+        "de": "Restzeit direkt neben der eingeklappten Notch",
+        "pt-BR": "O tempo restante, ao lado do notch recolhido",
+        "ru": "Оставшееся время — рядом со свёрнутым вырезом"
+      }
+    },
+    {
+      "file": "3-settings.jpg",
+      "caption": {
+        "ko": "앱 조건과 배터리 보호",
+        "en": "App triggers and battery guard",
+        "ja": "アプリ条件とバッテリー保護",
+        "zh-Hans": "App 条件与电池保护",
+        "zh-Hant": "App 條件與電池保護",
+        "es": "Activadores por app y protección de batería",
+        "fr": "Déclencheurs d’app et protection de la batterie",
+        "de": "App-Auslöser und Akkuschutz",
+        "pt-BR": "Gatilhos por app e proteção da bateria",
+        "ru": "Условия по программам и защита батареи"
+      }
+    }
+  ]
+}

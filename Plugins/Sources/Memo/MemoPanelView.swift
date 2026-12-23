@@ -15,17 +15,32 @@ final class MemoPanelModel {
     var editText = ""
     /// 방금 복사한 메모 (잠깐 체크 표시)
     var copiedID: UUID?
+    let dictation = MemoDictation()
 
     init(store: MemoStore, settings: MemoSettings) {
         self.store = store
         self.settings = settings
+        dictation.onText = { [weak self] text in
+            guard let self else { return }
+            draft = MemoText.appending(text, to: draft)
+        }
     }
 
-    /// 글을 쓰는 중이면 마우스가 노치 밖으로 나가도 접지 않는다
-    var isWriting: Bool { !draft.isEmpty || editingID != nil }
+    /// 글을 쓰거나 받아쓰는 중이면 마우스가 노치 밖으로 나가도 접지 않는다
+    var isWriting: Bool { !draft.isEmpty || editingID != nil || dictation.isActive }
+
+    func toggleDictation() {
+        dictation.toggle(localeID: settings.dictationLocale)
+    }
 
     func save(context: PluginNotchContext) {
-        guard store.add(draft) != nil else { return }
+        // 받아쓰는 중이면 아직 확정되지 않은 글까지 함께 저장한다
+        var text = draft
+        if dictation.isActive {
+            text = MemoText.appending(dictation.partial, to: text)
+            dictation.cancel()
+        }
+        guard store.add(text) != nil else { return }
         draft = ""
         PluginEvent.post("memo.added")
         if settings.closeAfterSaving { context.collapse() }
@@ -98,10 +113,20 @@ struct MemoPanelView: View {
             context.keepsOpen = model.isWriting
         }
         .onChange(of: model.isWriting) { context.keepsOpen = model.isWriting }
+        .onDisappear {
+            if model.dictation.isActive { model.dictation.stop() }
+        }
         .onChange(of: model.editingID) { editFocused = model.editingID != nil }
     }
 
     private var input: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            inputField
+            DictationStatusLine(dictation: model.dictation)
+        }
+    }
+
+    private var inputField: some View {
         HStack(spacing: 8) {
             Image(systemName: "square.and.pencil")
                 .font(.system(size: 12, weight: .semibold))
@@ -113,7 +138,10 @@ struct MemoPanelView: View {
                 .foregroundStyle(.white)
                 .focused($inputFocused)
                 .onSubmit { model.save(context: context) }
-            if !MemoStore.normalized(model.draft).isEmpty {
+            if model.settings.dictationEnabled {
+                DictationButton(dictation: model.dictation) { model.toggleDictation() }
+            }
+            if !MemoStore.normalized(model.draft).isEmpty || !model.dictation.partial.isEmpty {
                 Button { model.save(context: context) } label: {
                     Image(systemName: "return")
                         .font(.system(size: 11, weight: .bold))
@@ -241,5 +269,77 @@ private struct RowButton: View {
         .buttonStyle(.plain)
         .help(help)
         .accessibilityLabel(help)
+    }
+}
+
+/// 입력칸의 마이크 버튼
+private struct DictationButton: View {
+    let dictation: MemoDictation
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            ZStack {
+                if dictation.state == .listening {
+                    Circle()
+                        .fill(Color.red.opacity(0.25))
+                        .scaleEffect(1 + dictation.level * 0.6)
+                        .animation(.easeOut(duration: 0.1), value: dictation.level)
+                }
+                switch dictation.state {
+                case .preparing, .downloading:
+                    ProgressView().controlSize(.mini).tint(.white)
+                case .listening:
+                    Image(systemName: "mic.fill")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(.red)
+                default:
+                    Image(systemName: "mic")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.7))
+                }
+            }
+            .frame(width: 22, height: 22)
+            .background(Color.white.opacity(dictation.state == .listening ? 0.18 : 0.1),
+                        in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .help(dictation.isActive ? L("받아쓰기 멈추기") : L("받아쓰기 (말로 적기)"))
+    }
+}
+
+/// 받아쓰기 상태: 듣는 중인 글, 모델 내려받기, 오류
+private struct DictationStatusLine: View {
+    let dictation: MemoDictation
+
+    var body: some View {
+        switch dictation.state {
+        case .listening:
+            line(symbol: "waveform", tint: .red,
+                 text: dictation.partial.isEmpty ? L("듣는 중… 말하고 마이크를 다시 누르면 멈춥니다") : dictation.partial)
+        case .downloading(let fraction):
+            line(symbol: "arrow.down.circle", tint: .white.opacity(0.6),
+                 text: L("받아쓰기 모델 내려받는 중 \(Int((fraction * 100).rounded()))%"))
+        case .failed(let message):
+            HStack(spacing: 6) {
+                line(symbol: "exclamationmark.triangle.fill", tint: .orange, text: message)
+                Button { dictation.dismissError() } label: {
+                    Image(systemName: "xmark").font(.system(size: 9, weight: .bold)).foregroundStyle(.white.opacity(0.5))
+                }
+                .buttonStyle(.plain)
+            }
+        case .idle, .preparing:
+            EmptyView()
+        }
+    }
+
+    private func line(symbol: String, tint: Color, text: String) -> some View {
+        Label {
+            Text(verbatim: text).lineLimit(2).foregroundStyle(.white.opacity(0.55))
+        } icon: {
+            Image(systemName: symbol).foregroundStyle(tint)
+        }
+        .font(.system(size: 11))
+        .padding(.horizontal, 10)
     }
 }

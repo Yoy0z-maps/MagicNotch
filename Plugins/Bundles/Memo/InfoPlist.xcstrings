@@ -78,55 +78,55 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jot down quick notes from the memo button in the notch or with ⌃⌥N, then copy or edit them."
+            "value": "Jot down quick notes or dictate them from the memo button in the notch or with ⌃⌥N, then copy or edit them."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ノッチのメモボタンか ⌃⌥N で短いメモをすぐに書き、コピーや編集ができます。"
+            "value": "ノッチのメモボタンや ⌃⌥N で短いメモを入力・音声入力し、コピーや編集ができます。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用刘海中的备忘录按钮或 ⌃⌥N 立即记下简短备忘，并可拷贝或编辑。"
+            "value": "通过刘海中的备忘录按钮或 ⌃⌥N 快速记下或听写简短备忘录，并可拷贝和编辑。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "用瀏海中的備忘錄按鈕或 ⌃⌥N 立即記下簡短備忘，並可拷貝或編輯。"
+            "value": "透過瀏海中的備忘錄按鈕或 ⌃⌥N 快速記下或聽寫簡短備忘錄，並可拷貝和編輯。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apunta notas rápidas con el botón de notas del notch o con ⌃⌥N, y cópialas o edítalas."
+            "value": "Escribe o dicta notas rápidas desde el botón de notas del notch o con ⌃⌥N, y cópialas o edítalas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notez de courts mémos depuis le bouton Mémo de l’encoche ou avec ⌃⌥N, puis copiez-les ou modifiez-les."
+            "value": "Notez ou dictez des mémos rapides depuis le bouton mémo de l’encoche ou avec ⌃⌥N, puis copiez-les ou modifiez-les."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schnelle Notizen über die Notiztaste in der Notch oder mit ⌃⌥N festhalten, kopieren und bearbeiten."
+            "value": "Schreib oder diktiere kurze Notizen über die Notiztaste in der Notch oder mit ⌃⌥N, dann kopiere oder bearbeite sie."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anote notas rápidas pelo botão de notas do notch ou com ⌃⌥N e copie ou edite depois."
+            "value": "Anote ou dite notas rápidas pelo botão de notas no notch ou com ⌃⌥N, depois copie ou edite."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Быстрые заметки кнопкой в вырезе или сочетанием ⌃⌥N — их можно скопировать или изменить."
+            "value": "Быстро записывайте или диктуйте заметки кнопкой заметок в вырезе или сочетанием ⌃⌥N, а затем копируйте и редактируйте их."
           }
         }
       }

@@ -34,6 +34,7 @@ final class MemoPlugin: NSObject, MagicNotchPlugin, PluginNotchPanels {
     func stop() {
         running = false
         hotKey = nil
+        panelModel.dictation.cancel()
         store.clearUndo()
     }
 

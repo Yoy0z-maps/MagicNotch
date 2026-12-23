@@ -53,7 +53,7 @@ struct CompressSettingsView: View {
             }
 
             Section(L("사용법")) {
-                Label(L("메뉴 막대의 마법봉 → 압축 → 압축 창 열기에서 파일을 끌어다 놓습니다."), systemImage: "1.circle")
+                Label(L("메뉴 막대의 마법봉을 오른쪽 클릭 → 압축 → 압축 창 열기에서 파일을 끌어다 놓습니다."), systemImage: "1.circle")
                 Label(L("파일 트레이의 파일을 오른쪽 클릭해도 압축하거나 풀 수 있습니다."), systemImage: "2.circle")
                 Label(L("압축 파일을 오른쪽 클릭 → 다음으로 열기 → Magic Notch를 고르면 바로 풉니다."), systemImage: "3.circle")
             }

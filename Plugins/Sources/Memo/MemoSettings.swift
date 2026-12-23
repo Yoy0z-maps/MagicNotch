@@ -9,14 +9,21 @@ final class MemoSettings {
     var hotKeyEnabled: Bool { didSet { defaults.set(hotKeyEnabled, forKey: "memo.hotKeyEnabled"); onChange?() } }
     /// 메모를 저장하면 노치를 닫는다
     var closeAfterSaving: Bool { didSet { defaults.set(closeAfterSaving, forKey: "memo.closeAfterSaving") } }
+    /// 입력칸에 받아쓰기(마이크) 버튼을 보인다
+    var dictationEnabled: Bool { didSet { defaults.set(dictationEnabled, forKey: "memo.dictationEnabled") } }
+    /// 받아쓰기 언어 ("" = Mac 언어 설정 순서대로)
+    var dictationLocale: String { didSet { defaults.set(dictationLocale, forKey: "memo.dictationLocale") } }
 
     @ObservationIgnored var onChange: (() -> Void)?
     @ObservationIgnored private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        defaults.register(defaults: ["memo.hotKeyEnabled": true, "memo.closeAfterSaving": false])
+        defaults.register(defaults: ["memo.hotKeyEnabled": true, "memo.closeAfterSaving": false,
+                                     "memo.dictationEnabled": true, "memo.dictationLocale": ""])
         hotKeyEnabled = defaults.bool(forKey: "memo.hotKeyEnabled")
         closeAfterSaving = defaults.bool(forKey: "memo.closeAfterSaving")
+        dictationEnabled = defaults.bool(forKey: "memo.dictationEnabled")
+        dictationLocale = defaults.string(forKey: "memo.dictationLocale") ?? ""
     }
 }

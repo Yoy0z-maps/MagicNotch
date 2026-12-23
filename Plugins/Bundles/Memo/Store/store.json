@@ -33,49 +33,62 @@
     "Notizzettel",
     "anotações",
     "заметки",
-    "блокнот"
+    "блокнот",
+    "dictation",
+    "voice",
+    "speech to text",
+    "받아쓰기",
+    "음성 메모",
+    "音声入力",
+    "听写",
+    "語音",
+    "dictado",
+    "dictée",
+    "Diktat",
+    "ditado",
+    "диктовка"
   ],
   "description": {
-    "ko": "떠오른 생각을 노치에 바로 적어 두세요. 앱을 바꾸거나 창을 열 필요가 없습니다.\n\n- **핀 왼쪽의 메모 버튼:** 노치를 펼치고 누르면 메모 화면이 열립니다. **⌃⌥N**을 누르면 어디서든 바로 열립니다\n- **Return으로 저장:** 짧게 적고 Return을 누르면 맨 위에 쌓입니다. 쓰는 동안에는 마우스가 나가도 노치가 접히지 않습니다\n- **복사·고치기·지우기:** 메모에 마우스를 올리면 버튼이 보입니다. 두 번 클릭해 고치고, 지운 메모는 잠깐 되돌릴 수 있습니다\n- **텍스트로 내보내기:** 설정에서 모든 메모를 텍스트 파일로 내보냅니다\n- 메모는 이 Mac에만 저장됩니다. 권한이 필요 없습니다\n- Magic Notch 1.2.0 이상이 필요합니다",
-    "en": "Jot down a thought right in the notch — no switching apps, no windows to open.\n\n- **Memo button left of the pin:** open the notch and click it to show your notes. Press **⌃⌥N** to open them from anywhere\n- **Return to save:** type a short note and press Return; it goes to the top. While you type, the notch stays open even if the pointer leaves\n- **Copy, edit, delete:** hover over a note to see the buttons. Double-click to edit, and undo a delete for a few seconds\n- **Export as text:** export all notes to a text file from Settings\n- Notes are stored only on this Mac. No permissions needed\n- Requires Magic Notch 1.2.0 or later",
-    "ja": "思いついたことをノッチにすぐ書き留めましょう。アプリを切り替えたりウインドウを開いたりする必要はありません。\n\n- **ピンの左のメモボタン:** ノッチを開いて押すとメモ画面が開きます。**⌃⌥N** でどこからでもすぐに開けます\n- **Return で保存:** 短く書いて Return を押すと一番上に追加されます。入力中はポインタが離れてもノッチは閉じません\n- **コピー・編集・削除:** メモにポインタを合わせるとボタンが表示されます。ダブルクリックで編集でき、削除したメモはしばらく元に戻せます\n- **テキストに書き出し:** 設定からすべてのメモをテキストファイルに書き出せます\n- メモはこの Mac にだけ保存されます。許可は不要です\n- Magic Notch 1.2.0 以降が必要です",
-    "zh-Hans": "想到什么就直接记在刘海里，无需切换 App 或打开窗口。\n\n- **图钉左边的备忘录按钮：**展开刘海后点按即可打开备忘。按 **⌃⌥N** 可在任何地方直接打开\n- **按 Return 存储：**写下简短内容后按 Return，就会放在最上面。输入时即使指针离开，刘海也不会收起\n- **拷贝、编辑、删除：**将指针移到备忘上就会显示按钮。连按两次即可编辑，删除后短时间内可撤销\n- **导出为文本：**可在设置中把全部备忘导出为文本文件\n- 备忘只存储在这台 Mac 上，无需任何权限\n- 需要 Magic Notch 1.2.0 或更高版本",
-    "zh-Hant": "想到什麼就直接記在瀏海裡，無需切換 App 或打開視窗。\n\n- **圖釘左邊的備忘錄按鈕：**展開瀏海後按一下即可打開備忘。按 **⌃⌥N** 可在任何地方直接打開\n- **按 Return 儲存：**寫下簡短內容後按 Return，就會放在最上面。輸入時即使指標離開，瀏海也不會收起\n- **拷貝、編輯、刪除：**將指標移到備忘上就會顯示按鈕。按兩下即可編輯，刪除後短時間內可還原\n- **輸出為文字：**可在設定中把全部備忘輸出為文字檔\n- 備忘只儲存在這部 Mac 上，不需要任何權限\n- 需要 Magic Notch 1.2.0 或以上版本",
-    "es": "Apunta una idea directamente en el notch, sin cambiar de app ni abrir ventanas.\n\n- **Botón de notas a la izquierda del pin:** abre el notch y haz clic para ver tus notas. Pulsa **⌃⌥N** para abrirlas desde cualquier sitio\n- **Retorno para guardar:** escribe una nota corta y pulsa Retorno; se coloca arriba. Mientras escribes, el notch no se cierra aunque el puntero salga\n- **Copiar, editar, eliminar:** pasa el puntero por una nota para ver los botones. Doble clic para editar; puedes deshacer un borrado durante unos segundos\n- **Exportar como texto:** exporta todas las notas a un archivo de texto desde Ajustes\n- Las notas se guardan solo en este Mac. No necesita permisos\n- Requiere Magic Notch 1.2.0 o posterior",
-    "fr": "Notez une idée directement dans l’encoche, sans changer d’app ni ouvrir de fenêtre.\n\n- **Bouton Mémo à gauche de l’épingle :** ouvrez l’encoche et cliquez dessus pour voir vos mémos. Appuyez sur **⌃⌥N** pour les ouvrir de n’importe où\n- **Retour pour enregistrer :** saisissez un court mémo et appuyez sur Retour ; il s’ajoute en haut. Pendant la saisie, l’encoche reste ouverte même si le pointeur s’éloigne\n- **Copier, modifier, supprimer :** survolez un mémo pour voir les boutons. Double-cliquez pour modifier ; une suppression peut être annulée pendant quelques secondes\n- **Export en texte :** exportez tous les mémos dans un fichier texte depuis les Réglages\n- Les mémos restent uniquement sur ce Mac. Aucune autorisation requise\n- Nécessite Magic Notch 1.2.0 ou ultérieur",
-    "de": "Halte einen Gedanken direkt in der Notch fest – ohne App-Wechsel und ohne Fenster.\n\n- **Notiztaste links neben der Stecknadel:** Notch öffnen und klicken, um deine Notizen zu sehen. Mit **⌃⌥N** öffnest du sie von überall\n- **Return zum Sichern:** kurze Notiz eingeben und Return drücken – sie landet oben. Beim Tippen bleibt die Notch offen, auch wenn der Zeiger sie verlässt\n- **Kopieren, bearbeiten, löschen:** Zeiger über eine Notiz bewegen, um die Tasten zu sehen. Doppelklick zum Bearbeiten; Löschen lässt sich einige Sekunden widerrufen\n- **Als Text exportieren:** alle Notizen in den Einstellungen als Textdatei exportieren\n- Notizen bleiben nur auf diesem Mac. Keine Berechtigungen nötig\n- Erfordert Magic Notch 1.2.0 oder neuer",
-    "pt-BR": "Anote uma ideia direto no notch, sem trocar de app nem abrir janelas.\n\n- **Botão de notas à esquerda do alfinete:** abra o notch e clique para ver suas notas. Pressione **⌃⌥N** para abri-las de qualquer lugar\n- **Return para salvar:** digite uma nota curta e pressione Return; ela vai para o topo. Enquanto você digita, o notch não fecha mesmo se o ponteiro sair\n- **Copiar, editar, apagar:** passe o ponteiro sobre uma nota para ver os botões. Clique duplo para editar; dá para desfazer uma exclusão por alguns segundos\n- **Exportar como texto:** exporte todas as notas para um arquivo de texto nos Ajustes\n- As notas ficam só neste Mac. Não precisa de permissões\n- Requer Magic Notch 1.2.0 ou posterior",
-    "ru": "Записывайте мысли прямо в вырезе — без переключения программ и лишних окон.\n\n- **Кнопка заметок слева от булавки:** откройте вырез и нажмите её, чтобы увидеть заметки. Сочетание **⌃⌥N** открывает их откуда угодно\n- **Return — сохранить:** напишите короткую заметку и нажмите Return — она появится сверху. Пока вы печатаете, вырез не закроется, даже если увести указатель\n- **Копировать, изменить, удалить:** наведите указатель на заметку, чтобы увидеть кнопки. Двойной щелчок — изменить; удаление можно отменить в течение нескольких секунд\n- **Экспорт в текст:** все заметки можно выгрузить в текстовый файл в настройках\n- Заметки хранятся только на этом Mac. Разрешения не нужны\n- Нужна Magic Notch 1.2.0 или новее"
+    "ko": "떠오른 생각을 노치에 바로 적어 두세요. 앱을 바꾸거나 창을 열 필요가 없습니다.\n\n- **핀 왼쪽의 메모 버튼:** 노치를 펼치고 누르면 메모 화면이 열립니다. **⌃⌥N**을 누르면 어디서든 바로 열립니다\n- **Return으로 저장:** 짧게 적고 Return을 누르면 맨 위에 쌓입니다. 쓰는 동안에는 마우스가 나가도 노치가 접히지 않습니다\n- **복사·고치기·지우기:** 메모에 마우스를 올리면 버튼이 보입니다. 두 번 클릭해 고치고, 지운 메모는 잠깐 되돌릴 수 있습니다\n- **받아쓰기:** 입력 칸의 마이크 버튼을 누르고 말하면 글로 적힙니다. Mac 안에서 처리하고, 언어마다 처음 한 번 음성 모델을 내려받습니다\n- **텍스트로 내보내기:** 설정에서 모든 메모를 텍스트 파일로 내보냅니다\n- 메모는 이 Mac에만 저장됩니다. 받아쓰기를 처음 쓸 때만 마이크와 음성 인식 권한을 묻습니다\n- Magic Notch 1.3.0 이상이 필요합니다",
+    "en": "Jot down a thought right in the notch — no switching apps, no windows to open.\n\n- **Memo button left of the pin:** open the notch and click it to show your notes. Press **⌃⌥N** to open them from anywhere\n- **Return to save:** type a short note and press Return; it goes to the top. While you type, the notch stays open even if the pointer leaves\n- **Copy, edit, delete:** hover over a note to see the buttons. Double-click to edit, and undo a delete for a few seconds\n- **Dictation:** click the microphone in the input field and speak — your words are typed for you. It runs on your Mac; the speech model for each language downloads once the first time\n- **Export as text:** export all notes to a text file from Settings\n- Notes are stored only on this Mac. Microphone and speech recognition permission are asked for only when you first use dictation\n- Requires Magic Notch 1.3.0 or later",
+    "ja": "思いついたことをノッチにすぐ書き留めましょう。アプリを切り替えたりウインドウを開いたりする必要はありません。\n\n- **ピンの左のメモボタン:** ノッチを開いて押すとメモ画面が開きます。**⌃⌥N** でどこからでもすぐに開けます\n- **Return で保存:** 短く書いて Return を押すと一番上に追加されます。入力中はポインタが離れてもノッチは閉じません\n- **コピー・編集・削除:** メモにポインタを合わせるとボタンが表示されます。ダブルクリックで編集でき、削除したメモはしばらく元に戻せます\n- **音声入力:** 入力欄のマイクボタンを押して話すと文字になります。処理は Mac の中で行い、言語ごとに初回だけ音声モデルをダウンロードします\n- **テキストに書き出し:** 設定からすべてのメモをテキストファイルに書き出せます\n- メモはこの Mac にだけ保存されます。マイクと音声認識の権限は、音声入力を初めて使うときだけ確認します\n- Magic Notch 1.3.0 以降が必要です",
+    "zh-Hans": "想到什么就直接记在刘海里，无需切换 App 或打开窗口。\n\n- **图钉左边的备忘录按钮：**展开刘海后点按即可打开备忘。按 **⌃⌥N** 可在任何地方直接打开\n- **按 Return 存储：**写下简短内容后按 Return，就会放在最上面。输入时即使指针离开，刘海也不会收起\n- **拷贝、编辑、删除：**将指针移到备忘上就会显示按钮。连按两次即可编辑，删除后短时间内可撤销\n- **听写：**点按输入框中的麦克风按钮并说话，即可转为文字。在 Mac 上处理，每种语言首次使用时下载一次语音模型\n- **导出为文本：**可在设置中把全部备忘导出为文本文件\n- 备忘只保存在这台 Mac 上。仅在首次使用听写时请求麦克风和语音识别权限\n- 需要 Magic Notch 1.3.0 或更高版本",
+    "zh-Hant": "想到什麼就直接記在瀏海裡，無需切換 App 或打開視窗。\n\n- **圖釘左邊的備忘錄按鈕：**展開瀏海後按一下即可打開備忘。按 **⌃⌥N** 可在任何地方直接打開\n- **按 Return 儲存：**寫下簡短內容後按 Return，就會放在最上面。輸入時即使指標離開，瀏海也不會收起\n- **拷貝、編輯、刪除：**將指標移到備忘上就會顯示按鈕。按兩下即可編輯，刪除後短時間內可還原\n- **聽寫：**按一下輸入欄中的麥克風按鈕並說話，即可轉為文字。在 Mac 上處理，每種語言首次使用時下載一次語音模型\n- **輸出為文字：**可在設定中把全部備忘輸出為文字檔\n- 備忘只儲存在這台 Mac 上。僅在首次使用聽寫時要求麥克風和語音辨識權限\n- 需要 Magic Notch 1.3.0 或以上版本",
+    "es": "Apunta una idea directamente en el notch, sin cambiar de app ni abrir ventanas.\n\n- **Botón de notas a la izquierda del pin:** abre el notch y haz clic para ver tus notas. Pulsa **⌃⌥N** para abrirlas desde cualquier sitio\n- **Retorno para guardar:** escribe una nota corta y pulsa Retorno; se coloca arriba. Mientras escribes, el notch no se cierra aunque el puntero salga\n- **Copiar, editar, eliminar:** pasa el puntero por una nota para ver los botones. Doble clic para editar; puedes deshacer un borrado durante unos segundos\n- **Dictado:** pulsa el micrófono del campo de texto y habla; se escribe por ti. Funciona en tu Mac y el modelo de voz de cada idioma se descarga una vez\n- **Exportar como texto:** exporta todas las notas a un archivo de texto desde Ajustes\n- Las notas se guardan solo en este Mac. Los permisos de micrófono y reconocimiento de voz se piden solo la primera vez que dictas\n- Requiere Magic Notch 1.3.0 o posterior",
+    "fr": "Notez une idée directement dans l’encoche, sans changer d’app ni ouvrir de fenêtre.\n\n- **Bouton Mémo à gauche de l’épingle :** ouvrez l’encoche et cliquez dessus pour voir vos mémos. Appuyez sur **⌃⌥N** pour les ouvrir de n’importe où\n- **Retour pour enregistrer :** saisissez un court mémo et appuyez sur Retour ; il s’ajoute en haut. Pendant la saisie, l’encoche reste ouverte même si le pointeur s’éloigne\n- **Copier, modifier, supprimer :** survolez un mémo pour voir les boutons. Double-cliquez pour modifier ; une suppression peut être annulée pendant quelques secondes\n- **Dictée :** cliquez sur le micro du champ de saisie et parlez, le texte s’écrit tout seul. Tout se fait sur votre Mac ; le modèle vocal de chaque langue se télécharge une fois\n- **Export en texte :** exportez tous les mémos dans un fichier texte depuis les Réglages\n- Les notes restent sur ce Mac. Les autorisations micro et reconnaissance vocale ne sont demandées qu’à la première dictée\n- Nécessite Magic Notch 1.3.0 ou ultérieur",
+    "de": "Halte einen Gedanken direkt in der Notch fest – ohne App-Wechsel und ohne Fenster.\n\n- **Notiztaste links neben der Stecknadel:** Notch öffnen und klicken, um deine Notizen zu sehen. Mit **⌃⌥N** öffnest du sie von überall\n- **Return zum Sichern:** kurze Notiz eingeben und Return drücken – sie landet oben. Beim Tippen bleibt die Notch offen, auch wenn der Zeiger sie verlässt\n- **Kopieren, bearbeiten, löschen:** Zeiger über eine Notiz bewegen, um die Tasten zu sehen. Doppelklick zum Bearbeiten; Löschen lässt sich einige Sekunden widerrufen\n- **Diktieren:** Klicke auf das Mikrofon im Eingabefeld und sprich – der Text wird für dich geschrieben. Läuft auf deinem Mac; das Sprachmodell jeder Sprache wird einmalig geladen\n- **Als Text exportieren:** alle Notizen in den Einstellungen als Textdatei exportieren\n- Notizen werden nur auf diesem Mac gespeichert. Mikrofon und Spracherkennung werden erst beim ersten Diktieren angefragt\n- Erfordert Magic Notch 1.3.0 oder neuer",
+    "pt-BR": "Anote uma ideia direto no notch, sem trocar de app nem abrir janelas.\n\n- **Botão de notas à esquerda do alfinete:** abra o notch e clique para ver suas notas. Pressione **⌃⌥N** para abri-las de qualquer lugar\n- **Return para salvar:** digite uma nota curta e pressione Return; ela vai para o topo. Enquanto você digita, o notch não fecha mesmo se o ponteiro sair\n- **Copiar, editar, apagar:** passe o ponteiro sobre uma nota para ver os botões. Clique duplo para editar; dá para desfazer uma exclusão por alguns segundos\n- **Ditado:** clique no microfone do campo de texto e fale; o texto é digitado para você. Funciona no seu Mac, e o modelo de voz de cada idioma é baixado uma vez\n- **Exportar como texto:** exporte todas as notas para um arquivo de texto nos Ajustes\n- As notas ficam só neste Mac. As permissões de microfone e reconhecimento de fala são pedidas só no primeiro ditado\n- Requer o Magic Notch 1.3.0 ou posterior",
+    "ru": "Записывайте мысли прямо в вырезе — без переключения программ и лишних окон.\n\n- **Кнопка заметок слева от булавки:** откройте вырез и нажмите её, чтобы увидеть заметки. Сочетание **⌃⌥N** открывает их откуда угодно\n- **Return — сохранить:** напишите короткую заметку и нажмите Return — она появится сверху. Пока вы печатаете, вырез не закроется, даже если увести указатель\n- **Копировать, изменить, удалить:** наведите указатель на заметку, чтобы увидеть кнопки. Двойной щелчок — изменить; удаление можно отменить в течение нескольких секунд\n- **Диктовка:** нажмите на микрофон в поле ввода и говорите — текст напишется сам. Работает на Mac; речевая модель для каждого языка скачивается один раз\n- **Экспорт в текст:** все заметки можно выгрузить в текстовый файл в настройках\n- Заметки хранятся только на этом Mac. Доступ к микрофону и распознаванию речи запрашивается только при первой диктовке\n- Требуется Magic Notch 1.3.0 или новее"
   },
   "screenshots": [
     {
       "file": "1-notch.jpg",
       "caption": {
-        "ko": "노치에서 바로 적고, 복사하고, 고칩니다",
-        "en": "Write, copy and edit notes right in the notch",
-        "ja": "ノッチですぐに書いて、コピーして、編集",
-        "zh-Hans": "在刘海中直接记录、拷贝和编辑",
-        "zh-Hant": "在瀏海中直接記錄、拷貝和編輯",
-        "es": "Escribe, copia y edita notas en el notch",
-        "fr": "Écrivez, copiez et modifiez dans l’encoche",
-        "de": "Notizen direkt in der Notch schreiben, kopieren, bearbeiten",
-        "pt-BR": "Escreva, copie e edite notas no notch",
-        "ru": "Пишите, копируйте и правьте заметки прямо в вырезе"
+        "ko": "노치에서 바로 적거나 말로 받아씁니다",
+        "en": "Type or dictate notes right in the notch",
+        "ja": "ノッチですぐに入力・音声入力",
+        "zh-Hans": "在刘海中直接输入或听写",
+        "zh-Hant": "在瀏海中直接輸入或聽寫",
+        "es": "Escribe o dicta notas en el notch",
+        "fr": "Tapez ou dictez vos notes dans l’encoche",
+        "de": "Notizen direkt in der Notch tippen oder diktieren",
+        "pt-BR": "Digite ou dite notas no notch",
+        "ru": "Пишите или диктуйте заметки прямо в вырезе"
       }
     },
     {
       "file": "2-settings.jpg",
       "caption": {
-        "ko": "단축키, 저장 뒤 닫기, 내보내기",
-        "en": "Shortcut, close after saving and export",
-        "ja": "ショートカット・保存後に閉じる・書き出し",
-        "zh-Hans": "快捷键、存储后关闭与导出",
-        "zh-Hant": "快速鍵、儲存後關閉與輸出",
-        "es": "Atajo, cerrar al guardar y exportar",
-        "fr": "Raccourci, fermeture après enregistrement et export",
-        "de": "Tastenkürzel, nach dem Sichern schließen, Export",
-        "pt-BR": "Atalho, fechar ao salvar e exportar",
-        "ru": "Сочетание клавиш, закрытие после сохранения и экспорт"
+        "ko": "단축키, 받아쓰기 언어, 내보내기",
+        "en": "Shortcut, dictation language and export",
+        "ja": "ショートカット・音声入力の言語・書き出し",
+        "zh-Hans": "快捷键、听写语言与导出",
+        "zh-Hant": "快速鍵、聽寫語言與輸出",
+        "es": "Atajo, idioma de dictado y exportar",
+        "fr": "Raccourci, langue de dictée et export",
+        "de": "Tastenkürzel, Diktiersprache und Export",
+        "pt-BR": "Atalho, idioma do ditado e exportar",
+        "ru": "Сочетание клавиш, язык диктовки и экспорт"
       }
     }
   ]

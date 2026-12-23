@@ -1393,60 +1393,60 @@
         }
       }
     },
-    "메뉴 막대의 마법봉 → 압축 → 압축 창 열기에서 파일을 끌어다 놓습니다.": {
+    "메뉴 막대의 마법봉을 오른쪽 클릭 → 압축 → 압축 창 열기에서 파일을 끌어다 놓습니다.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open the magic wand in the menu bar → Compress → Open Compress Window, then drop files on it."
+            "value": "Right-click the magic wand in the menu bar → Compress → Open Compress Window, then drop files on it."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "メニューバーの魔法の杖 → 圧縮 → 圧縮ウインドウを開く で、ファイルをドロップします。"
+            "value": "メニューバーの魔法の杖を右クリック → 圧縮 → 圧縮ウインドウを開く で、ファイルをドロップします。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在菜单栏的魔杖 → 压缩 → 打开压缩窗口 中拖入文件。"
+            "value": "右键点按菜单栏的魔杖 → 压缩 → 打开压缩窗口，然后拖入文件。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在選單列的魔杖 → 壓縮 → 打開壓縮視窗 中拖入檔案。"
+            "value": "右鍵按一下選單列的魔杖 → 壓縮 → 打開壓縮視窗，然後拖入檔案。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre la varita de la barra de menús → Comprimir → Abrir ventana de compresión y suelta los archivos."
+            "value": "Haz clic derecho en la varita de la barra de menús → Comprimir → Abrir ventana de compresión y suelta los archivos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez la baguette de la barre des menus → Compression → Ouvrir la fenêtre de compression, puis déposez les fichiers."
+            "value": "Cliquez droit sur la baguette de la barre des menus → Compression → Ouvrir la fenêtre de compression, puis déposez les fichiers."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zauberstab in der Menüleiste → Komprimieren → Komprimierungsfenster öffnen, dann Dateien hineinziehen."
+            "value": "Rechtsklick auf den Zauberstab in der Menüleiste → Komprimieren → Komprimierungsfenster öffnen, dann Dateien hineinziehen."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra a varinha na barra de menus → Compactar → Abrir janela de compactação e solte os arquivos."
+            "value": "Clique com o botão direito na varinha da barra de menus → Compactar → Abrir janela de compactação e solte os arquivos."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте волшебную палочку в строке меню → Архиватор → Открыть окно архиватора и перетащите файлы."
+            "value": "Щёлкните правой кнопкой по волшебной палочке в строке меню → Архиватор → Открыть окно архиватора и перетащите файлы."
           }
         }
       }

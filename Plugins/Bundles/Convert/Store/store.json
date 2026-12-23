@@ -1,0 +1,91 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "files"
+  ],
+  "keywords": [
+    "convert",
+    "converter",
+    "heic",
+    "jpg",
+    "jpeg",
+    "png",
+    "webp",
+    "avif",
+    "raw",
+    "mov",
+    "mp4",
+    "gif",
+    "hevc",
+    "video",
+    "photo",
+    "파일 변환",
+    "변환",
+    "사진 변환",
+    "동영상 변환",
+    "HEIC 변환",
+    "変換",
+    "ファイル変換",
+    "写真変換",
+    "動画変換",
+    "转换",
+    "格式转换",
+    "视频转换",
+    "轉換",
+    "格式轉換",
+    "影片轉換",
+    "convertir",
+    "conversor",
+    "convertisseur",
+    "konvertieren",
+    "umwandeln",
+    "converter",
+    "конвертер",
+    "преобразование"
+  ],
+  "description": {
+    "ko": "Mac에서 만든 사진과 동영상을 어디서나 열리는 형식으로 바꿉니다. Windows나 Android로 보내거나 웹 사이트에 올릴 때 편합니다.\n\n- **사진 → JPG·PNG:** HEIC, WebP, AVIF, RAW 사진 등. 사진 방향을 바로잡고, 위치 정보는 기본으로 지웁니다\n- **동영상 → MP4·GIF:** iPhone과 화면 기록의 MOV를 H.264 MP4로 바꿔 Windows·Android에서도 재생됩니다. 짧은 클립은 GIF로 만듭니다\n- **여러 파일을 한 번에:** 마법봉 메뉴의 파일 변환 창에 끌어다 놓거나, 파일 트레이에서 오른쪽 클릭합니다\n- **원본은 그대로:** 새 파일을 원본 옆이나 고른 폴더에 만들고, 같은 이름이 있으면 덮어쓰지 않습니다\n- **크기 줄이기:** 사진 최대 크기와 JPEG 품질, 동영상 해상도, GIF 프레임 수와 너비를 고릅니다\n- Mac 안에서만 처리합니다. 권한이 필요 없습니다\n- Magic Notch 1.3.0 이상이 필요합니다",
+    "en": "Turn photos and videos from your Mac into formats that open anywhere — handy for sending to Windows or Android, or uploading to websites.\n\n- **Photos → JPG or PNG:** HEIC, WebP, AVIF, RAW and more. Orientation is fixed, and location data is removed by default\n- **Videos → MP4 or GIF:** MOV files from iPhone and screen recordings become H.264 MP4 that plays on Windows and Android. Short clips can become GIFs\n- **Many files at once:** Drop them on the File Convert window from the wand menu, or right-click them in the file tray\n- **Originals stay put:** New files go next to the original or into a folder you choose, and nothing is ever overwritten\n- **Make files smaller:** Choose the maximum photo size, JPEG quality, video resolution, and GIF frame rate and width\n- Everything happens on your Mac. No permissions needed\n- Requires Magic Notch 1.3.0 or later",
+    "ja": "Mac で作った写真や動画を、どこでも開ける形式に変換します。Windows や Android に送るとき、Web サイトにアップロードするときに便利です。\n\n- **写真 → JPG・PNG:** HEIC、WebP、AVIF、RAW など。写真の向きを直し、位置情報は標準で削除します\n- **動画 → MP4・GIF:** iPhone や画面収録の MOV を H.264 の MP4 にして、Windows・Android でも再生できます。短いクリップは GIF にできます\n- **まとめて変換:** 魔法の杖メニューから開く変換ウインドウにドロップするか、ファイルトレイで右クリックします\n- **元のファイルはそのまま:** 新しいファイルは元のファイルの横か選んだフォルダに作り、同じ名前があっても上書きしません\n- **サイズを小さく:** 写真の最大サイズと JPEG 品質、動画の解像度、GIF のフレームレートと幅を選べます\n- 処理はすべて Mac の中で行います。権限は必要ありません\n- Magic Notch 1.3.0 以降が必要です",
+    "zh-Hans": "把 Mac 上的照片和视频转换为到处都能打开的格式，发给 Windows 或 Android 用户、上传到网站时很方便。\n\n- **照片 → JPG、PNG：**支持 HEIC、WebP、AVIF、RAW 等。自动校正方向，默认删除位置信息\n- **视频 → MP4、GIF：**把 iPhone 和录屏的 MOV 转成 H.264 MP4，在 Windows 和 Android 上也能播放。短片段可做成 GIF\n- **批量转换：**拖到魔法棒菜单中的转换窗口，或在文件托盘中右键点按\n- **原文件保持不变：**新文件放在原文件旁或所选文件夹中，重名时不会覆盖\n- **缩小文件：**可选择照片最大尺寸、JPEG 质量、视频分辨率以及 GIF 帧率和宽度\n- 全部在 Mac 上处理，无需任何权限\n- 需要 Magic Notch 1.3.0 或更高版本",
+    "zh-Hant": "把 Mac 上的照片和影片轉換為到處都能打開的格式，傳給 Windows 或 Android 使用者、上傳到網站時很方便。\n\n- **照片 → JPG、PNG：**支援 HEIC、WebP、AVIF、RAW 等。自動校正方向，預設刪除位置資訊\n- **影片 → MP4、GIF：**把 iPhone 和螢幕錄影的 MOV 轉成 H.264 MP4，在 Windows 和 Android 上也能播放。短片段可做成 GIF\n- **批次轉換：**拖到魔法棒選單中的轉換視窗，或在檔案托盤中右鍵按一下\n- **原始檔保持不變：**新檔案放在原始檔旁或所選資料夾中，重名時不會覆蓋\n- **縮小檔案：**可選擇照片最大尺寸、JPEG 品質、影片解析度以及 GIF 影格速率和寬度\n- 全部在 Mac 上處理，無需任何權限\n- 需要 Magic Notch 1.3.0 或以上版本",
+    "es": "Convierte fotos y vídeos del Mac a formatos que se abren en cualquier parte: ideal para enviarlos a Windows o Android o subirlos a webs.\n\n- **Fotos → JPG o PNG:** HEIC, WebP, AVIF, RAW y más. Corrige la orientación y quita la ubicación por omisión\n- **Vídeos → MP4 o GIF:** Los MOV del iPhone y de las grabaciones de pantalla pasan a MP4 H.264 que se reproduce en Windows y Android. Los clips cortos, a GIF\n- **Varios archivos a la vez:** Suéltalos en la ventana de conversión del menú de la varita, o haz clic derecho en la bandeja de archivos\n- **Los originales no se tocan:** Los archivos nuevos van junto al original o a la carpeta que elijas, sin sobrescribir nunca\n- **Archivos más ligeros:** Elige el tamaño máximo de foto, la calidad JPEG, la resolución de vídeo y los fps y el ancho del GIF\n- Todo se hace en tu Mac. No necesita permisos\n- Requiere Magic Notch 1.3.0 o posterior",
+    "fr": "Convertissez les photos et vidéos de votre Mac dans des formats lisibles partout : pratique pour Windows, Android ou les sites web.\n\n- **Photos → JPG ou PNG:** HEIC, WebP, AVIF, RAW et plus. L’orientation est corrigée et la localisation retirée par défaut\n- **Vidéos → MP4 ou GIF:** Les MOV de l’iPhone et des enregistrements d’écran deviennent des MP4 H.264 lisibles sous Windows et Android. Les clips courts deviennent des GIF\n- **Plusieurs fichiers à la fois:** Déposez-les dans la fenêtre de conversion du menu de la baguette, ou cliquez droit dans le plateau de fichiers\n- **Les originaux restent intacts:** Les nouveaux fichiers vont à côté de l’original ou dans le dossier choisi, sans jamais rien écraser\n- **Fichiers plus légers:** Choisissez la taille maximale des photos, la qualité JPEG, la résolution vidéo, la cadence et la largeur des GIF\n- Tout se passe sur votre Mac. Aucune autorisation requise\n- Nécessite Magic Notch 1.3.0 ou ultérieur",
+    "de": "Wandelt Fotos und Videos vom Mac in Formate um, die sich überall öffnen lassen – praktisch für Windows, Android oder Websites.\n\n- **Fotos → JPG oder PNG:** HEIC, WebP, AVIF, RAW und mehr. Die Ausrichtung wird korrigiert, Ortsdaten werden standardmäßig entfernt\n- **Videos → MP4 oder GIF:** MOV vom iPhone und aus Bildschirmaufnahmen wird zu H.264-MP4, das auch unter Windows und Android läuft. Kurze Clips werden zu GIFs\n- **Viele Dateien auf einmal:** Zieh sie ins Umwandeln-Fenster aus dem Zauberstab-Menü oder klicke sie in der Dateiablage rechts an\n- **Originale bleiben unverändert:** Neue Dateien landen neben dem Original oder in einem Ordner deiner Wahl – nichts wird überschrieben\n- **Dateien verkleinern:** Wähle maximale Fotogröße, JPEG-Qualität, Videoauflösung sowie Bildrate und Breite für GIFs\n- Alles passiert auf deinem Mac. Keine Berechtigungen nötig\n- Erfordert Magic Notch 1.3.0 oder neuer",
+    "pt-BR": "Converta fotos e vídeos do Mac para formatos que abrem em qualquer lugar: ótimo para enviar ao Windows ou Android ou subir em sites.\n\n- **Fotos → JPG ou PNG:** HEIC, WebP, AVIF, RAW e mais. Corrige a orientação e remove a localização por padrão\n- **Vídeos → MP4 ou GIF:** MOV do iPhone e de gravações de tela viram MP4 H.264, que roda no Windows e no Android. Clipes curtos viram GIF\n- **Vários arquivos de uma vez:** Solte na janela de conversão do menu da varinha ou clique com o botão direito na bandeja de arquivos\n- **Os originais ficam intactos:** Os novos arquivos ficam ao lado do original ou numa pasta escolhida, sem nunca sobrescrever\n- **Arquivos menores:** Escolha o tamanho máximo da foto, a qualidade JPEG, a resolução do vídeo e os fps e a largura do GIF\n- Tudo acontece no seu Mac. Não precisa de permissões\n- Requer o Magic Notch 1.3.0 ou posterior",
+    "ru": "Преобразует фото и видео с Mac в форматы, которые открываются где угодно, — удобно для Windows, Android и сайтов.\n\n- **Фото → JPG или PNG:** HEIC, WebP, AVIF, RAW и другие. Ориентация исправляется, геоданные по умолчанию удаляются\n- **Видео → MP4 или GIF:** MOV с iPhone и записи экрана превращаются в MP4 H.264, который играет на Windows и Android. Короткие ролики — в GIF\n- **Сразу много файлов:** Перетащите их в окно конвертера из меню палочки или нажмите правой кнопкой в лотке файлов\n- **Оригиналы не трогаются:** Новые файлы появляются рядом с оригиналом или в выбранной папке, ничего не перезаписывается\n- **Уменьшение размера:** Выберите максимальный размер фото, качество JPEG, разрешение видео, частоту кадров и ширину GIF\n- Всё обрабатывается на Mac. Разрешения не нужны\n- Требуется Magic Notch 1.3.0 или новее"
+  },
+  "screenshots": [
+    {
+      "file": "1-window.jpg",
+      "caption": {
+        "ko": "끌어다 놓으면 바로 바뀝니다",
+        "en": "Drop files in and they’re converted",
+        "ja": "ドロップするだけで変換",
+        "zh-Hans": "拖进来即可转换",
+        "zh-Hant": "拖進來即可轉換",
+        "es": "Suelta los archivos y se convierten",
+        "fr": "Déposez les fichiers, ils sont convertis",
+        "de": "Dateien hineinziehen – fertig umgewandelt",
+        "pt-BR": "Solte os arquivos e pronto",
+        "ru": "Перетащите файлы — и они преобразованы"
+      }
+    },
+    {
+      "file": "2-settings.jpg",
+      "caption": {
+        "ko": "품질·크기·저장 위치",
+        "en": "Quality, size and where to save",
+        "ja": "品質・サイズ・保存先",
+        "zh-Hans": "质量、尺寸与存储位置",
+        "zh-Hant": "品質、尺寸與儲存位置",
+        "es": "Calidad, tamaño y dónde guardar",
+        "fr": "Qualité, taille et emplacement",
+        "de": "Qualität, Größe und Speicherort",
+        "pt-BR": "Qualidade, tamanho e onde salvar",
+        "ru": "Качество, размер и место сохранения"
+      }
+    }
+  ]
+}

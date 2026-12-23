@@ -17,9 +17,9 @@
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>1.1.0</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
 	<key>NSPrincipalClass</key>
@@ -29,13 +29,16 @@
 	<key>MNPluginAPIVersion</key>
 	<integer>1</integer>
 	<key>MNPluginMinimumAppVersion</key>
-	<string>1.2.0</string>
+	<string>1.3.0</string>
 	<key>MNPluginSymbol</key>
 	<string>note.text</string>
 	<key>MNPluginSummary</key>
-	<string>노치의 메모 버튼이나 ⌃⌥N으로 짧은 메모를 바로 적고, 복사하고, 고칩니다.</string>
+	<string>노치의 메모 버튼이나 ⌃⌥N으로 짧은 메모를 적거나 말로 받아쓰고, 복사하고, 고칩니다.</string>
 	<key>MNPluginPermissions</key>
-	<array/>
+	<array>
+		<string>microphone</string>
+		<string>speech</string>
+	</array>
 	<key>MNPluginTryIt</key>
 	<string>노치를 펼쳐 핀 왼쪽의 메모 버튼을 누르고 메모를 하나 적어 보세요</string>
 	<key>MNPluginTryItEvent</key>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.keyclean</string>
+	<key>CFBundleName</key>
+	<string>KeyClean</string>
+	<key>CFBundleDisplayName</key>
+	<string>키보드 청소</string>
+	<key>CFBundleExecutable</key>
+	<string>KeyClean</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>KeyCleanPlugin</string>
+	<key>MNPluginID</key>
+	<string>keyclean</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.3.0</string>
+	<key>MNPluginSymbol</key>
+	<string>keyboard</string>
+	<key>MNPluginSummary</key>
+	<string>키보드를 닦는 동안 키 입력을 막아, 어떤 키가 눌려도 아무 일도 일어나지 않게 합니다.</string>
+	<key>MNPluginPermissions</key>
+	<array>
+		<string>accessibility</string>
+	</array>
+	<key>MNPluginTryIt</key>
+	<string>노치를 펼쳐 키보드 버튼을 누르고 청소를 시작했다가, 화면의 버튼을 눌러 끝내 보세요</string>
+	<key>MNPluginTryItEvent</key>
+	<string>keyclean.finished</string>
+</dict>
+</plist>

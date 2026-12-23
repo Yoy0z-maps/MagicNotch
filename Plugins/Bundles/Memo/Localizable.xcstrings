@@ -59,6 +59,64 @@
         }
       }
     },
+    "Mac 언어 설정 따르기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow Mac language settings"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac の言語設定に従う"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随 Mac 语言设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟隨 Mac 語言設定"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir el idioma del Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivre la langue du Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac-Spracheinstellung folgen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir o idioma do Mac"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как в языковых настройках Mac"
+          }
+        }
+      }
+    },
     "Return으로 저장 · 두 번 클릭해 고치기 · ⌃⌥N으로 바로 열기": {
       "localizations": {
         "en": {
@@ -180,113 +238,113 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit"
+            "value": "Fix"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "編集"
+            "value": "修正"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "编辑"
+            "value": "修正"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "編輯"
+            "value": "修正"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editar"
+            "value": "Corregir"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modifier"
+            "value": "Corriger"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bearbeiten"
+            "value": "Korrigieren"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editar"
+            "value": "Corrigir"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Изменить"
+            "value": "Исправить"
           }
         }
       }
     },
-    "글을 적고 Return을 누르면 저장됩니다.": {
+    "글을 적거나 마이크 버튼을 누르고 말한 뒤, Return을 누르면 저장됩니다.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type a note and press Return to save it."
+            "value": "Type, or click the microphone button and speak, then press Return to save."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "文字を入力して Return を押すと保存されます。"
+            "value": "入力するか、マイクボタンを押して話してから Return を押すと保存されます。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "输入文字后按 Return 即可存储。"
+            "value": "输入文字，或点按麦克风按钮后说话，然后按 Return 存储。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "輸入文字後按 Return 即可儲存。"
+            "value": "輸入文字，或按一下麥克風按鈕後說話，然後按 Return 儲存。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escribe una nota y pulsa Retorno para guardarla."
+            "value": "Escribe, o haz clic en el micrófono y habla; luego pulsa Retorno para guardar."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisissez un mémo et appuyez sur Retour pour l’enregistrer."
+            "value": "Tapez, ou cliquez sur le micro et parlez, puis appuyez sur Retour pour enregistrer."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notiz eingeben und mit Return sichern."
+            "value": "Tippe oder klicke auf das Mikrofon und sprich, dann drücke den Zeilenschalter zum Sichern."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digite uma nota e pressione Return para salvar."
+            "value": "Digite, ou clique no microfone e fale, e pressione Return para salvar."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Введите заметку и нажмите Return, чтобы сохранить её."
+            "value": "Введите текст или нажмите кнопку микрофона и говорите, затем нажмите Return, чтобы сохранить."
           }
         }
       }
@@ -461,6 +519,180 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отменить"
+          }
+        }
+      }
+    },
+    "듣는 중… 말하고 마이크를 다시 누르면 멈춥니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening… Speak, then click the microphone again to stop"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聞き取り中… 話し終えたらマイクをもう一度押して停止"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在聆听… 说完后再次点按麦克风即可停止"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在聆聽… 說完後再次按一下麥克風即可停止"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchando… Habla y vuelve a pulsar el micrófono para parar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écoute… Parlez, puis recliquez sur le micro pour arrêter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hört zu … Sprich und klicke erneut aufs Mikrofon zum Stoppen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvindo… Fale e clique no microfone de novo para parar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слушаю… Говорите, затем снова нажмите микрофон, чтобы остановить"
+          }
+        }
+      }
+    },
+    "마이크 권한이 없습니다. 시스템 설정 → 개인정보 보호 및 보안 → 마이크에서 Magic Notch를 켜 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No microphone access. Turn on Magic Notch in System Settings → Privacy & Security → Microphone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マイクへのアクセスが許可されていません。システム設定 → プライバシーとセキュリティ → マイクで Magic Notch をオンにしてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有麦克风权限。请在“系统设置”→“隐私与安全性”→“麦克风”中打开 Magic Notch。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有麥克風權限。請在「系統設定」→「隱私權與安全性」→「麥克風」中開啟 Magic Notch。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin acceso al micrófono. Activa Magic Notch en Ajustes del Sistema → Privacidad y seguridad → Micrófono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d’accès au micro. Activez Magic Notch dans Réglages Système → Confidentialité et sécurité → Micro."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Mikrofonzugriff. Aktiviere Magic Notch in Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem acesso ao microfone. Ative o Magic Notch em Ajustes do Sistema → Privacidade e Segurança → Microfone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет доступа к микрофону. Включите Magic Notch в Системных настройках → Конфиденциальность и безопасность → Микрофон."
+          }
+        }
+      }
+    },
+    "마이크를 찾지 못했습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No microphone found"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マイクが見つかりません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到麦克风"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到麥克風"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró ningún micrófono"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun micro trouvé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Mikrofon gefunden"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum microfone encontrado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Микрофон не найден"
           }
         }
       }
@@ -987,6 +1219,412 @@
         }
       }
     },
+    "받아쓰기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声入力"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "听写"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聽寫"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diktat"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диктовка"
+          }
+        }
+      }
+    },
+    "받아쓰기 (말로 적기)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation (speak to type)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声入力 (話して入力)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "听写(说话输入)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聽寫(說話輸入)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictado (habla para escribir)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictée (parlez pour écrire)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diktat (sprechen statt tippen)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditado (fale para digitar)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диктовка (говорите вместо набора)"
+          }
+        }
+      }
+    },
+    "받아쓰기 멈추기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop Dictation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声入力を停止"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止听写"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止聽寫"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener dictado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter la dictée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diktat stoppen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parar ditado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остановить диктовку"
+          }
+        }
+      }
+    },
+    "받아쓰기 모델 내려받는 중 %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading dictation model %lld%%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声入力モデルをダウンロード中 %lld%%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在下载听写模型 %lld%%"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在下載聽寫模型 %lld%%"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargando modelo de dictado %lld %%"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement du modèle de dictée %lld %%"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diktatmodell wird geladen: %lld %%"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixando modelo de ditado %lld%%"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка модели диктовки %lld%%"
+          }
+        }
+      }
+    },
+    "받아쓰기 버튼 보이기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show dictation button"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声入力ボタンを表示"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示听写按钮"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示聽寫按鈕"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar botón de dictado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le bouton de dictée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diktat-Taste zeigen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar botão de ditado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывать кнопку диктовки"
+          }
+        }
+      }
+    },
+    "받아쓰기 언어": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation language"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声入力の言語"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "听写语言"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聽寫語言"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma del dictado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue de dictée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diktatsprache"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma do ditado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Язык диктовки"
+          }
+        }
+      }
+    },
+    "받아쓰기를 시작하지 못했습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t start dictation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声入力を開始できませんでした"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法开始听写"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法開始聽寫"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo iniciar el dictado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de démarrer la dictée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diktat konnte nicht gestartet werden"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível iniciar o ditado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось начать диктовку"
+          }
+        }
+      }
+    },
     "복사": {
       "localizations": {
         "en": {
@@ -1080,7 +1718,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilisation"
+            "value": "Mode d’emploi"
           }
         },
         "de": {
@@ -1161,6 +1799,180 @@
         }
       }
     },
+    "음성 인식 권한이 없습니다. 시스템 설정 → 개인정보 보호 및 보안 → 음성 인식에서 Magic Notch를 켜 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No speech recognition access. Turn on Magic Notch in System Settings → Privacy & Security → Speech Recognition."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声認識へのアクセスが許可されていません。システム設定 → プライバシーとセキュリティ → 音声認識で Magic Notch をオンにしてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有语音识别权限。请在“系统设置”→“隐私与安全性”→“语音识别”中打开 Magic Notch。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有語音辨識權限。請在「系統設定」→「隱私權與安全性」→「語音辨識」中開啟 Magic Notch。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin acceso al reconocimiento de voz. Activa Magic Notch en Ajustes del Sistema → Privacidad y seguridad → Reconocimiento de voz."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d’accès à la reconnaissance vocale. Activez Magic Notch dans Réglages Système → Confidentialité et sécurité → Reconnaissance vocale."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Zugriff auf die Spracherkennung. Aktiviere Magic Notch in Systemeinstellungen → Datenschutz & Sicherheit → Spracherkennung."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem acesso ao reconhecimento de fala. Ative o Magic Notch em Ajustes do Sistema → Privacidade e Segurança → Reconhecimento de Fala."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет доступа к распознаванию речи. Включите Magic Notch в Системных настройках → Конфиденциальность и безопасность → Распознавание речи."
+          }
+        }
+      }
+    },
+    "이 언어는 받아쓰기를 지원하지 않습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation doesn’t support this language"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この言語は音声入力に対応していません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "听写不支持此语言"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聽寫不支援此語言"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dictado no admite este idioma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dictée ne prend pas en charge cette langue"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diktat unterstützt diese Sprache nicht"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ditado não é compatível com este idioma"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диктовка не поддерживает этот язык"
+          }
+        }
+      }
+    },
+    "입력칸의 마이크 버튼을 누르고 말하면 글로 적힙니다. 말한 내용은 Mac 안에서 글로 바꾸며, 음성은 저장하거나 보내지 않습니다. 언어마다 처음 한 번 Apple의 받아쓰기 모델을 내려받습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click the microphone button in the input field and speak to type. Speech is turned into text on your Mac, and the audio is never saved or sent. Each language downloads Apple’s dictation model once the first time."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入力欄のマイクボタンを押して話すと文字になります。話した内容は Mac 内で文字に変換し、音声を保存したり送信したりしません。言語ごとに最初の 1 回だけ Apple の音声入力モデルをダウンロードします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按输入框中的麦克风按钮并说话即可输入文字。语音在 Mac 上转换为文字，音频不会被存储或发送。每种语言首次使用时会下载一次 Apple 的听写模型。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下輸入框中的麥克風按鈕並說話即可輸入文字。語音在 Mac 上轉換為文字，音訊不會被儲存或傳送。每種語言首次使用時會下載一次 Apple 的聽寫模型。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa el botón del micrófono del campo de texto y habla para escribir. La voz se convierte en texto en tu Mac y el audio nunca se guarda ni se envía. Cada idioma descarga una vez el modelo de dictado de Apple la primera vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur le bouton micro du champ de saisie et parlez pour écrire. La voix est convertie en texte sur votre Mac, et l’audio n’est jamais enregistré ni envoyé. Chaque langue télécharge une fois le modèle de dictée d’Apple au premier usage."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke im Eingabefeld auf das Mikrofon und sprich, um zu schreiben. Die Sprache wird auf deinem Mac in Text umgewandelt; der Ton wird weder gespeichert noch gesendet. Für jede Sprache wird beim ersten Mal einmalig Apples Diktatmodell geladen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique no botão do microfone no campo de texto e fale para digitar. A fala vira texto no seu Mac, e o áudio nunca é salvo nem enviado. Cada idioma baixa uma vez o modelo de ditado da Apple no primeiro uso."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите кнопку микрофона в поле ввода и говорите — речь превратится в текст. Распознавание идёт на вашем Mac, звук не сохраняется и никуда не отправляется. Для каждого языка при первом использовании один раз загружается модель диктовки Apple."
+          }
+        }
+      }
+    },
     "저장": {
       "localizations": {
         "en": {
@@ -1196,13 +2008,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrer"
+            "value": "Enregistrement"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sichern"
+            "value": "Speichern"
           }
         },
         "pt-BR": {
@@ -1214,7 +2026,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сохранить"
+            "value": "Сохранение"
           }
         }
       }

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.battery</string>
+	<key>CFBundleName</key>
+	<string>Battery</string>
+	<key>CFBundleDisplayName</key>
+	<string>배터리</string>
+	<key>CFBundleExecutable</key>
+	<string>Battery</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>BatteryPlugin</string>
+	<key>MNPluginID</key>
+	<string>battery</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.3.0</string>
+	<key>MNPluginSymbol</key>
+	<string>battery.75percent</string>
+	<key>MNPluginSummary</key>
+	<string>배터리 전력·온도·최대 용량·충전 한도를 보고, 충전 목표·배터리 부족·온도 알림을 받습니다.</string>
+	<key>MNPluginPermissions</key>
+	<array/>
+	<key>MNPluginTryIt</key>
+	<string>노치를 펼쳐 배터리 버튼을 눌러 보세요</string>
+	<key>MNPluginTryItEvent</key>
+	<string>battery.opened</string>
+</dict>
+</plist>
