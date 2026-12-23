@@ -143,6 +143,10 @@ final class NotchViewModel {
     var state: State = .collapsed
     var tab: NotchTab = .home
     var peek: NotchPeek?
+    /// 펼친 화면을 붙여 둘지. 접힐 때 SwiftUI의 사라짐 효과에 맡기면 가끔 효과가 멈춰서,
+    /// 접힌 노치 안에 펼친 화면(클립보드 목록 등)이 잘린 채 남는다. 그래서 투명도로 숨기고, 접는 애니메이션이
+    /// 끝난 뒤 애니메이션 없이 떼어 낸다 (NotchWindowController).
+    var expandedContentMounted = false
     var geometry: NotchGeometry
     var isDropTargeted = false
     /// 사용자가 핀을 눌러 열어 둔 상태 (마우스가 나가도 안 접힘)

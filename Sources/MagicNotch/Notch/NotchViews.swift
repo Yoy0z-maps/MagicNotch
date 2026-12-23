@@ -53,11 +53,21 @@ struct NotchRootView: View {
             content
                 // 위쪽 휘는 모서리 폭만큼 안쪽에 배치
                 .padding(.horizontal, model.topRadius)
+            if expanded || model.expandedContentMounted {
+                // 사라짐 효과(transition)를 쓰지 않는다: 접힌 뒤에도 남는 일이 있었다. 투명도·크기는 상태에 따라 정해진다.
+                ExpandedNotchView(model: model)
+                    .padding(.horizontal, model.topRadius)
+                    .opacity(expanded ? 1 : 0)
+                    .scaleEffect(expanded ? 1 : 0.94, anchor: .top)
+                    .allowsHitTesting(expanded)
+                    .accessibilityHidden(!expanded)
+                    .transition(.identity)
+            }
         }
         .frame(width: size.width, height: size.height)
         .clipShape(shape)
         .shadow(color: .black.opacity(expanded ? (isGlass ? 0.25 : 0.45) : 0), radius: 16, y: 8)
-        .animation(NotchWindowController.spring, value: model.showsLiveActivity)
+        .animation(NotchWindowController.spring, value: model.collapsedWing)
         .overlay {
             if model.isDropTargeted {
                 shape.stroke(Color.accentColor.opacity(0.9), lineWidth: 2)
@@ -96,8 +106,7 @@ struct NotchRootView: View {
                     .onTapGesture { model.requestExpand(nil) }
             }
         case .expanded:
-            ExpandedNotchView(model: model)
-                .transition(.opacity.combined(with: .scale(scale: 0.94, anchor: .top)))
+            EmptyView()  // 펼친 화면은 body에서 따로 붙인다
         }
     }
 

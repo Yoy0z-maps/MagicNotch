@@ -24,6 +24,8 @@ final class NotchWindowController {
     private var peekWork: DispatchWorkItem?
     /// 접는 애니메이션이 끝난 뒤 창을 줄이는 작업
     private var shrinkWork: DispatchWorkItem?
+    /// 접힌 뒤 펼친 화면을 떼어 내기
+    private var unmountWork: DispatchWorkItem?
 
     private var settings: AppSettings { model.services.settings }
 
@@ -265,7 +267,10 @@ final class NotchWindowController {
             // 마우스를 올려 새로 펼칠 때는 탭으로 시작한다 (플러그인 화면은 버튼·단축키로 연다)
             if tab == nil, !byKeyboard { model.pluginPanelID = nil }
             notchLog.debug("expand (keyboard: \(byKeyboard))")
-            // 창을 먼저 키운 뒤 모양을 애니메이션
+            // 펼친 화면을 투명하게 먼저 붙이고, 창을 먼저 키운 뒤 모양을 애니메이션
+            unmountWork?.cancel()
+            unmountWork = nil
+            model.expandedContentMounted = true
             setPanelFrame(model.geometry.windowFrame)
             shrinkWork?.cancel()
             withAnimation(Self.spring) {
@@ -299,7 +304,24 @@ final class NotchWindowController {
             model.peek = nil
         }
         shrinkAfterAnimation()
+        unmountExpandedContentLater()
         onTrackingNeedsUpdate?()
+    }
+
+    /// 접는 애니메이션이 끝나면 펼친 화면을 애니메이션 없이 떼어 낸다.
+    /// (창 줄이기와 따로 둔다: 창 줄이기는 접힌 노치 옆 표시가 바뀔 때 취소될 수 있다)
+    private func unmountExpandedContentLater() {
+        unmountWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            self.unmountWork = nil
+            guard self.model.state != .expanded, self.model.expandedContentMounted else { return }
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) { self.model.expandedContentMounted = false }
+        }
+        unmountWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8, execute: work)
     }
 
     func toggle(tab: NotchTab) {
