@@ -1,0 +1,136 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 근접 감지"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Proximity"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 近接検知"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 接近检测"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 接近偵測"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proximidad del iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proximité de l’iPhone"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone-Nähe"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proximidade do iPhone"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Близость iPhone"
+          }
+        }
+      }
+    },
+    "MNPluginSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "등록한 iPhone이 가까이 오면 잠든 화면을 깨우고, 작업 공간 플러그인이 있으면 정해 둔 앱을 엽니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When your registered iPhone comes near, the sleeping screen wakes, and with the Workspace plugin your chosen apps open."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登録した iPhone が近づくとスリープ中の画面を起こし、ワークスペースプラグインがあれば決めたアプリを開きます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已登记的 iPhone 靠近时唤醒休眠的屏幕；装有“工作区”插件时，还会打开设定的 App。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已登記的 iPhone 靠近時喚醒休眠的螢幕；裝有「工作區」外掛時，還會打開設定的 App。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando tu iPhone registrado se acerca, activa la pantalla en reposo y, con el plugin Espacio de trabajo, abre tus apps."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand votre iPhone enregistré approche, l’écran en veille se réveille et, avec le plug-in Espace de travail, vos apps s’ouvrent."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommt dein registriertes iPhone in die Nähe, wacht der Bildschirm auf – mit dem Plug-in Arbeitsbereich öffnen sich deine Apps."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando o iPhone registrado chega perto, a tela em repouso acorda e, com o plugin Espaço de trabalho, seus apps abrem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда зарегистрированный iPhone приближается, спящий экран просыпается, а с плагином «Рабочее пространство» открываются ваши приложения."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

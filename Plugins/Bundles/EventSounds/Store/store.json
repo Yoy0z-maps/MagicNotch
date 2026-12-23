@@ -1,0 +1,59 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "system",
+    "fun"
+  ],
+  "keywords": [
+    "sound",
+    "chime",
+    "charger",
+    "battery",
+    "usb",
+    "thunderbolt",
+    "sleep",
+    "소리",
+    "충전",
+    "배터리",
+    "サウンド",
+    "充電",
+    "声音",
+    "充电",
+    "聲音",
+    "sonido",
+    "son",
+    "Ton",
+    "som",
+    "звук"
+  ],
+  "description": {
+    "ko": "Mac에서 일어나는 일을 소리로 알려 줍니다.\n\n- **전원:** 충전기를 연결하거나 뺄 때\n- **배터리:** 20%·10% 아래로 내려갈 때, 100% 찼을 때\n- **기기:** Thunderbolt·USB 기기를 꽂거나 뺄 때\n- **잠자기:** 화면이 켜지거나 꺼질 때, Mac이 잠들 때\n- 일마다 켜고 끌 수 있고, 갖고 있는 소리 파일로 바꿀 수 있습니다\n- macOS 기본 충전음을 끄고 고른 소리만 낼 수도 있습니다 (플러그인을 끄면 되돌립니다)\n- 권한이 필요 없습니다",
+    "en": "Hear what’s happening on your Mac.\n\n- **Power:** when a charger is connected or removed\n- **Battery:** when it drops below 20% or 10%, and when it’s full\n- **Devices:** when a Thunderbolt or USB device is plugged in or out\n- **Sleep:** when the screen wakes or sleeps, and when the Mac sleeps\n- Turn each one on or off and swap in your own sound files\n- Optionally mute the macOS charging chime and play only yours (restored when the plugin is off)\n- No permissions needed",
+    "ja": "Mac で起きたことを音で知らせます。\n\n- **電源:** 充電器を接続・取り外したとき\n- **バッテリー:** 20%・10% を下回ったとき、満充電になったとき\n- **デバイス:** Thunderbolt・USB デバイスを接続・取り外したとき\n- **スリープ:** 画面がオン・オフになったとき、Mac がスリープしたとき\n- イベントごとにオン・オフでき、手持ちの音声ファイルに変えられます\n- macOS の充電音を消して選んだ音だけ鳴らすこともできます（プラグインをオフにすると元に戻ります）\n- 許可は不要です",
+    "zh-Hans": "用声音告诉你 Mac 上发生了什么。\n\n- **电源：**连接或拔下充电器时\n- **电池：**低于 20%、10% 时，以及充满时\n- **设备：**插入或拔出 Thunderbolt、USB 设备时\n- **睡眠：**屏幕打开或关闭时，Mac 睡眠时\n- 每种情况都可单独开关，并换成你自己的声音文件\n- 也可以关闭 macOS 自带的充电提示音，只播放你选的声音（关闭插件后恢复）\n- 无需任何权限",
+    "zh-Hant": "用聲音告訴你 Mac 上發生了什麼。\n\n- **電源：**連接或拔下充電器時\n- **電池：**低於 20%、10% 時，以及充滿時\n- **裝置：**插入或拔出 Thunderbolt、USB 裝置時\n- **睡眠：**螢幕開啟或關閉時，Mac 睡眠時\n- 每種情況都可個別開關，並換成你自己的聲音檔\n- 也可以關閉 macOS 內建的充電提示音，只播放你選的聲音（關閉外掛後恢復）\n- 不需要任何權限",
+    "es": "Escucha lo que pasa en tu Mac.\n\n- **Corriente:** al conectar o quitar el cargador\n- **Batería:** al bajar del 20 % o del 10 % y al cargarse por completo\n- **Dispositivos:** al conectar o quitar un dispositivo Thunderbolt o USB\n- **Reposo:** cuando la pantalla se enciende o se apaga y cuando el Mac entra en reposo\n- Activa o desactiva cada uno y usa tus propios archivos de sonido\n- Puedes silenciar el sonido de carga de macOS y oír solo el tuyo (se restaura al desactivar el plugin)\n- No necesita permisos",
+    "fr": "Entendez ce qui se passe sur votre Mac.\n\n- **Alimentation :** quand un chargeur est branché ou débranché\n- **Batterie :** sous 20 % ou 10 %, et une fois pleine\n- **Appareils :** quand un appareil Thunderbolt ou USB est branché ou retiré\n- **Veille :** quand l’écran s’allume ou s’éteint, et quand le Mac se met en veille\n- Activez ou désactivez chaque son et utilisez vos propres fichiers\n- Coupez au besoin le son de charge de macOS pour n’entendre que le vôtre (rétabli quand le plug-in est désactivé)\n- Aucune autorisation requise",
+    "de": "Hör, was auf deinem Mac passiert.\n\n- **Strom:** wenn ein Ladegerät angeschlossen oder getrennt wird\n- **Akku:** unter 20 % oder 10 % und wenn er voll ist\n- **Geräte:** wenn ein Thunderbolt- oder USB-Gerät eingesteckt oder entfernt wird\n- **Ruhezustand:** wenn der Bildschirm an- oder ausgeht und wenn der Mac schläft\n- Jedes Ereignis einzeln ein- und ausschalten und eigene Tondateien verwenden\n- Optional den Ladeton von macOS stummschalten und nur deine Töne hören (wird beim Ausschalten des Plug-ins zurückgesetzt)\n- Keine Berechtigungen nötig",
+    "pt-BR": "Ouça o que acontece no seu Mac.\n\n- **Energia:** ao conectar ou remover o carregador\n- **Bateria:** abaixo de 20 % ou 10 % e quando estiver cheia\n- **Dispositivos:** ao conectar ou remover um dispositivo Thunderbolt ou USB\n- **Repouso:** quando a tela liga ou desliga e quando o Mac entra em repouso\n- Ative ou desative cada um e use seus próprios arquivos de som\n- Se quiser, silencie o som de carga do macOS e ouça só o seu (volta ao desativar o plugin)\n- Não precisa de permissões",
+    "ru": "Звуки сообщают, что происходит на Mac.\n\n- **Питание:** при подключении и отключении зарядки\n- **Батарея:** ниже 20 % и 10 %, а также при полном заряде\n- **Устройства:** при подключении и отключении устройств Thunderbolt и USB\n- **Сон:** когда экран включается или гаснет и когда Mac засыпает\n- Каждое событие включается отдельно, звуки можно заменить своими файлами\n- Можно выключить звук зарядки macOS и слышать только свой (вернётся, если выключить плагин)\n- Разрешения не нужны"
+  },
+  "screenshots": [
+    {
+      "file": "1-sounds.jpg",
+      "caption": {
+        "ko": "충전기·배터리·기기 연결 때 나는 소리 고르기",
+        "en": "Pick sounds for charging, battery and devices",
+        "ja": "充電・バッテリー・デバイス接続の音を選ぶ",
+        "zh-Hans": "为充电、电池和设备连接选择声音",
+        "zh-Hant": "為充電、電池和裝置連接選擇聲音",
+        "es": "Elige sonidos para carga, batería y dispositivos",
+        "fr": "Choisissez les sons de charge, batterie et appareils",
+        "de": "Töne für Laden, Akku und Geräte wählen",
+        "pt-BR": "Escolha sons para carga, bateria e dispositivos",
+        "ru": "Звуки для зарядки, батареи и устройств"
+      }
+    }
+  ]
+}

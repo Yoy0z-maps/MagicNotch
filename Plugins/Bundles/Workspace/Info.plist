@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.workspace</string>
+	<key>CFBundleName</key>
+	<string>Workspace</string>
+	<key>CFBundleDisplayName</key>
+	<string>작업 공간</string>
+	<key>CFBundleExecutable</key>
+	<string>Workspace</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>WorkspacePlugin</string>
+	<key>MNPluginID</key>
+	<string>workspace</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.3.0</string>
+	<key>MNPluginSymbol</key>
+	<string>rectangle.3.group</string>
+	<key>MNPluginSummary</key>
+	<string>박수 두 번, 손 제스처, ⌃⌥⌘M·메뉴로 정해 둔 앱들을 한 번에 열고 정해 둔 화면·자리에 놓습니다.</string>
+	<key>MNPluginPermissions</key>
+	<array>
+		<string>microphone</string>
+		<string>camera</string>
+		<string>automation</string>
+		<string>accessibility</string>
+	</array>
+	<key>MNPluginTryIt</key>
+	<string>설정에서 열 앱을 고른 뒤, 메뉴 막대의 마법봉을 오른쪽 클릭해 지금 작업 공간 열기를 눌러 보세요</string>
+	<key>MNPluginTryItEvent</key>
+	<string>workspace.opened</string>
+</dict>
+</plist>

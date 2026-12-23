@@ -1,0 +1,72 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "windows",
+    "productivity"
+  ],
+  "keywords": [
+    "workspace",
+    "layout",
+    "clap",
+    "gesture",
+    "apps",
+    "작업 공간",
+    "박수",
+    "제스처",
+    "앱 배치",
+    "ワークスペース",
+    "拍手",
+    "工作区",
+    "工作區",
+    "palmadas",
+    "espace",
+    "Arbeitsbereich",
+    "palmas",
+    "хлопок"
+  ],
+  "description": {
+    "ko": "일할 때 쓰는 앱들을 한 번에 열고 정해 둔 자리에 놓습니다.\n\n- **앱 묶음:** 열 앱과 그 앱을 둘 화면·자리(왼쪽 절반, 전체 화면 등)를 정해 둡니다\n- **박수 두 번:** 마이크로 박수를 알아듣고 엽니다 (감도 조절, ⌃⌥⌘M으로 켜고 끄기)\n- **손 제스처:** 카메라 앞에서 양손을 모았다가 벌리면 엽니다 (영상은 저장하지 않습니다)\n- **메뉴:** 마법봉 오른쪽 클릭 → 지금 작업 공간 열기\n- **iPhone 근접 감지 플러그인과 함께:** iPhone이 가까이 오면 엽니다\n- 창 하나를 화면 가장자리에 붙이는 것은 창 정렬 플러그인이 합니다\n- 켠 기능에 따라 마이크·카메라·자동화 권한을 묻습니다",
+    "en": "Open the apps you work with all at once and put each in its place.\n\n- **App set:** choose the apps and where each goes (left half, full screen and more, on any display)\n- **Double clap:** the microphone listens for two claps (adjustable sensitivity, ⌃⌥⌘M to turn listening on or off)\n- **Hand gesture:** bring your hands together in front of the camera, then spread them (no video is saved)\n- **Menu:** right-click the wand → Open Workspace Now\n- **With iPhone Proximity:** it opens when your iPhone comes near\n- Snapping a single window to a screen edge is what the Window Snap plugin does\n- Asks for microphone, camera or Automation only for the features you turn on",
+    "ja": "仕事で使うアプリをまとめて開き、決めた場所に置きます。\n\n- **アプリのセット:** 開くアプリと、置く画面・位置（左半分、フルスクリーンなど）を決めておきます\n- **2回の拍手:** マイクで拍手を聞き取って開きます（感度調整、⌃⌥⌘M でオン・オフ）\n- **ハンドジェスチャ:** カメラの前で両手を合わせてから広げると開きます（映像は保存しません）\n- **メニュー:** 杖を右クリック → 今すぐワークスペースを開く\n- **iPhone 近接検知プラグインと一緒に:** iPhone が近づくと開きます\n- ウインドウを1つ画面の端に寄せるのはウインドウ整列プラグインの役目です\n- オンにした機能に応じてマイク・カメラ・オートメーションの許可を確認します",
+    "zh-Hans": "一次打开工作要用的 App，并放到设定的位置。\n\n- **App 组合：**设定要打开的 App，以及每个 App 放在哪个屏幕、哪个位置（左半边、全屏等）\n- **拍两下手：**用麦克风识别拍手后打开（可调灵敏度，⌃⌥⌘M 开关监听）\n- **手势：**在摄像头前双手合拢再张开即可打开（不保存视频）\n- **菜单：**右键点按魔杖 →“立即打开工作区”\n- **搭配“iPhone 接近检测”插件：**iPhone 靠近时自动打开\n- 把单个窗口贴到屏幕边缘，请用“窗口排列”插件\n- 仅为你打开的功能请求麦克风、摄像头或自动化权限",
+    "zh-Hant": "一次打開工作要用的 App，並放到設定的位置。\n\n- **App 組合：**設定要打開的 App，以及每個 App 放在哪個螢幕、哪個位置（左半邊、全螢幕等）\n- **拍兩下手：**用麥克風辨識拍手後打開（可調靈敏度，⌃⌥⌘M 開關監聽）\n- **手勢：**在相機前雙手合攏再張開即可打開（不儲存影片）\n- **選單：**在魔杖上按右鍵 →「立即打開工作區」\n- **搭配「iPhone 接近偵測」外掛：**iPhone 靠近時自動打開\n- 把單一視窗貼到螢幕邊緣，請用「視窗排列」外掛\n- 僅為你開啟的功能請求麥克風、相機或自動化權限",
+    "es": "Abre de una vez las apps con las que trabajas y coloca cada una en su sitio.\n\n- **Grupo de apps:** elige las apps y dónde va cada una (mitad izquierda, pantalla completa y más, en cualquier pantalla)\n- **Dos palmadas:** el micrófono reconoce dos palmadas (sensibilidad ajustable, ⌃⌥⌘M para activar o desactivar la escucha)\n- **Gesto con la mano:** junta las manos frente a la cámara y luego sepáralas (no se guarda vídeo)\n- **Menú:** clic derecho en la varita → Abrir espacio de trabajo ahora\n- **Con Proximidad del iPhone:** se abre cuando tu iPhone se acerca\n- Para pegar una sola ventana a un borde de la pantalla está el plugin Ajuste de ventanas\n- Pide permiso de micrófono, cámara o Automatización solo para lo que actives",
+    "fr": "Ouvrez d’un coup les apps avec lesquelles vous travaillez et placez chacune à sa place.\n\n- **Groupe d’apps :** choisissez les apps et l’emplacement de chacune (moitié gauche, plein écran…, sur n’importe quel écran)\n- **Deux claps :** le micro reconnaît deux claps (sensibilité réglable, ⌃⌥⌘M pour activer ou couper l’écoute)\n- **Geste de la main :** joignez les mains devant la caméra puis écartez-les (aucune vidéo enregistrée)\n- **Menu :** clic droit sur la baguette → Ouvrir l’espace de travail maintenant\n- **Avec Proximité de l’iPhone :** l’espace s’ouvre quand votre iPhone approche\n- Pour coller une seule fenêtre à un bord de l’écran, utilisez le plug-in Ajustement des fenêtres\n- Demande le micro, la caméra ou l’automatisation seulement pour les fonctions activées",
+    "de": "Öffne die Apps, mit denen du arbeitest, auf einmal und lege jede an ihren Platz.\n\n- **App-Gruppe:** lege fest, welche Apps sich öffnen und wohin jede kommt (linke Hälfte, Vollbild und mehr, auf jedem Bildschirm)\n- **Zweimal klatschen:** das Mikrofon erkennt zwei Klatscher (Empfindlichkeit einstellbar, ⌃⌥⌘M schaltet das Zuhören ein oder aus)\n- **Handgeste:** Hände vor der Kamera zusammenführen und dann auseinanderziehen (kein Video wird gespeichert)\n- **Menü:** Rechtsklick auf den Zauberstab → Arbeitsbereich jetzt öffnen\n- **Mit iPhone-Nähe:** öffnet sich, wenn dein iPhone in die Nähe kommt\n- Ein einzelnes Fenster an den Bildschirmrand legen – das macht das Plug-in Fensteranordnung\n- Fragt nur für eingeschaltete Funktionen nach Mikrofon, Kamera oder Automation",
+    "pt-BR": "Abra de uma vez os apps com que você trabalha e coloque cada um no lugar.\n\n- **Grupo de apps:** escolha os apps e onde cada um fica (metade esquerda, tela cheia e mais, em qualquer tela)\n- **Duas palmas:** o microfone reconhece duas palmas (sensibilidade ajustável, ⌃⌥⌘M liga ou desliga a escuta)\n- **Gesto com a mão:** junte as mãos na frente da câmera e depois afaste-as (nenhum vídeo é salvo)\n- **Menu:** clique com o botão direito na varinha → Abrir espaço de trabalho agora\n- **Com Proximidade do iPhone:** abre quando o iPhone chega perto\n- Para encaixar uma única janela na borda da tela, use o plugin Ajuste de janelas\n- Pede microfone, câmera ou Automação só para os recursos que você ativar",
+    "ru": "Открывает сразу все приложения для работы и ставит каждое на место.\n\n- **Набор приложений:** выберите приложения и место для каждого (левая половина, весь экран и др., на любом мониторе)\n- **Два хлопка:** микрофон распознаёт хлопки (чувствительность настраивается, ⌃⌥⌘M включает и выключает прослушивание)\n- **Жест рукой:** сведите руки перед камерой и разведите их (видео не сохраняется)\n- **Меню:** правый клик по волшебной палочке → «Открыть рабочее пространство»\n- **Вместе с «Близостью iPhone»:** открывается, когда iPhone рядом\n- Прикрепить одно окно к краю экрана — это задача плагина «Упорядочивание окон»\n- Запрашивает микрофон, камеру или автоматизацию только для включённых функций"
+  },
+  "screenshots": [
+    {
+      "file": "1-workspace.jpg",
+      "caption": {
+        "ko": "박수 두 번이면 일할 때 쓰는 앱이 제자리에",
+        "en": "Clap twice and your work apps open in place",
+        "ja": "2回拍手すれば仕事のアプリが定位置に",
+        "zh-Hans": "拍两下手，工作用的 App 各就各位",
+        "zh-Hant": "拍兩下手，工作用的 App 各就各位",
+        "es": "Dos palmadas y tus apps de trabajo, en su sitio",
+        "fr": "Deux claps et vos apps de travail sont en place",
+        "de": "Zweimal klatschen – deine Arbeits-Apps an ihrem Platz",
+        "pt-BR": "Duas palmas e seus apps de trabalho no lugar",
+        "ru": "Два хлопка — и рабочие приложения на местах"
+      }
+    },
+    {
+      "file": "2-settings.jpg",
+      "caption": {
+        "ko": "열 앱과 둘 화면·자리를 정해 둡니다",
+        "en": "Choose the apps and where each one goes",
+        "ja": "開くアプリと置く画面・位置を決めておきます",
+        "zh-Hans": "设定要打开的 App 与位置",
+        "zh-Hant": "設定要打開的 App 與位置",
+        "es": "Elige las apps y dónde va cada una",
+        "fr": "Choisissez les apps et l’emplacement de chacune",
+        "de": "Apps und ihren Platz festlegen",
+        "pt-BR": "Escolha os apps e onde cada um fica",
+        "ru": "Выберите приложения и их места"
+      }
+    }
+  ]
+}

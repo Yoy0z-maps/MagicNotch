@@ -1,0 +1,201 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작업 공간"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workspace"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ワークスペース"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作区"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作區"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espacio de trabajo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace de travail"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arbeitsbereich"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espaço de trabalho"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рабочее пространство"
+          }
+        }
+      }
+    },
+    "MNPluginSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "박수 두 번, 손 제스처, ⌃⌥⌘M·메뉴로 정해 둔 앱들을 한 번에 열고 정해 둔 화면·자리에 놓습니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a set of apps at once and put each one on its screen and spot, with a double clap, a hand gesture, or the menu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2回の拍手、ハンドジェスチャ、メニューで、決めておいたアプリをまとめて開き、決めた画面と位置に置きます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍两下手、手势或菜单，一次打开设定的一组 App，并放到指定的屏幕和位置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍兩下手、手勢或選單，一次打開設定的一組 App，並放到指定的螢幕和位置。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre de una vez un grupo de apps y coloca cada una en su pantalla y lugar, con dos palmadas, un gesto con la mano o el menú."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez d’un coup un groupe d’apps et placez chacune sur son écran et à sa place, avec deux claps, un geste de la main ou le menu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen, einer Handgeste oder dem Menü."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra de uma vez um grupo de apps e coloque cada um na sua tela e lugar, com duas palmas, um gesto com a mão ou o menu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открывает сразу набор приложений и ставит каждое на свой экран и место — двумя хлопками, жестом руки или через меню."
+          }
+        }
+      }
+    },
+    "MNPluginTryIt": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정에서 열 앱을 고른 뒤, 메뉴 막대의 마법봉을 오른쪽 클릭해 지금 작업 공간 열기를 눌러 보세요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the apps in Settings, then right-click the wand in the menu bar and choose Open Workspace Now"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定で開くアプリを選び、メニューバーの杖を右クリックして「今すぐワークスペースを開く」を選んでみてください"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在设置中选好要打开的 App，然后右键点按菜单栏的魔杖，选择“立即打开工作区”"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在設定中選好要打開的 App，然後在選單列的魔杖上按右鍵，選擇「立即打開工作區」"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige las apps en Ajustes y luego haz clic derecho en la varita de la barra de menús y elige Abrir espacio de trabajo ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez les apps dans Réglages, puis faites un clic droit sur la baguette de la barre des menus et choisissez Ouvrir l’espace de travail maintenant"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle die Apps in den Einstellungen, klicke dann mit der rechten Maustaste auf den Zauberstab in der Menüleiste und wähle Arbeitsbereich jetzt öffnen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha os apps nos Ajustes, clique com o botão direito na varinha da barra de menus e escolha Abrir espaço de trabalho agora"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите приложения в настройках, затем нажмите правой кнопкой на волшебную палочку в строке меню и выберите «Открыть рабочее пространство»"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

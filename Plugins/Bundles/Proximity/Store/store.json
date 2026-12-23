@@ -1,0 +1,71 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "productivity",
+    "fun"
+  ],
+  "keywords": [
+    "iphone",
+    "bluetooth",
+    "proximity",
+    "wake",
+    "near",
+    "근접",
+    "블루투스",
+    "깨우기",
+    "近接",
+    "接近",
+    "蓝牙",
+    "藍牙",
+    "proximidad",
+    "proximité",
+    "Nähe",
+    "proximidade",
+    "близость"
+  ],
+  "description": {
+    "ko": "자리에 돌아오면 Mac이 먼저 알아봅니다.\n\n- **iPhone 등록:** 설정에서 주변 기기를 찾아 내 iPhone을 고릅니다\n- **화면 깨우기:** 등록한 iPhone이 가까이 오면 잠든 화면을 깨웁니다\n- **작업 공간 열기:** 작업 공간 플러그인이 있으면 정해 둔 앱을 엽니다. 화면이 잠겨 있으면 잠금을 푼 뒤에 엽니다\n- **감지 거리:** 책상 위·같은 방·문 근처 중에서 고릅니다\n- 켤 때 이미 옆에 있던 iPhone에는 반응하지 않고, 한 번 실행한 뒤 10분은 쉽니다\n- 블루투스 신호 세기만 듣고, 기기 정보나 위치를 저장하거나 보내지 않습니다\n- 블루투스 권한을 묻습니다",
+    "en": "Your Mac notices when you’re back.\n\n- **Register your iPhone:** find nearby devices in Settings and pick yours\n- **Wake the screen:** when your registered iPhone comes near, the sleeping screen wakes\n- **Open your workspace:** with the Workspace plugin your chosen apps open — after you unlock, if the screen was locked\n- **Range:** on the desk, same room or by the door\n- Ignores an iPhone that’s already nearby when it starts, and rests for 10 minutes after running\n- Listens only to Bluetooth signal strength; no device info or location is saved or sent\n- Asks for Bluetooth permission",
+    "ja": "席に戻ると Mac が先に気づきます。\n\n- **iPhone を登録:** 設定で周りのデバイスを探して自分の iPhone を選びます\n- **画面を起こす:** 登録した iPhone が近づくと、スリープ中の画面を起こします\n- **ワークスペースを開く:** ワークスペースプラグインがあれば決めたアプリを開きます。画面がロック中ならロック解除後に開きます\n- **検知距離:** 机の上・同じ部屋・ドアのそばから選べます\n- 開始時にすでに近くにある iPhone には反応せず、一度実行したあと 10 分は休みます\n- Bluetooth の信号の強さだけを聞き、デバイス情報や位置は保存も送信もしません\n- Bluetooth の許可を確認します",
+    "zh-Hans": "回到座位时，Mac 会先发现你。\n\n- **登记 iPhone：**在设置中搜索附近设备，选择你的 iPhone\n- **唤醒屏幕：**已登记的 iPhone 靠近时，唤醒休眠的屏幕\n- **打开工作区：**装有“工作区”插件时，打开设定的 App；如果屏幕已锁定，会在解锁后打开\n- **检测距离：**桌上、同一房间或门口，任选其一\n- 开始时已在旁边的 iPhone 不会触发；运行一次后休息 10 分钟\n- 只读取蓝牙信号强度，不保存也不发送设备信息或位置\n- 需要蓝牙权限",
+    "zh-Hant": "回到座位時，Mac 會先發現你。\n\n- **登記 iPhone：**在設定中搜尋附近裝置，選擇你的 iPhone\n- **喚醒螢幕：**已登記的 iPhone 靠近時，喚醒休眠的螢幕\n- **打開工作區：**裝有「工作區」外掛時，打開設定的 App；如果螢幕已鎖定，會在解鎖後打開\n- **偵測距離：**桌上、同一房間或門口，任選其一\n- 開始時已在旁邊的 iPhone 不會觸發；執行一次後休息 10 分鐘\n- 只讀取藍牙訊號強度，不儲存也不傳送裝置資訊或位置\n- 需要藍牙權限",
+    "es": "Tu Mac nota cuando vuelves.\n\n- **Registra tu iPhone:** busca dispositivos cercanos en Ajustes y elige el tuyo\n- **Activa la pantalla:** cuando tu iPhone registrado se acerca, la pantalla en reposo se enciende\n- **Abre tu espacio de trabajo:** con el plugin Espacio de trabajo se abren tus apps; si la pantalla estaba bloqueada, al desbloquear\n- **Distancia:** en el escritorio, en la misma habitación o junto a la puerta\n- No reacciona a un iPhone que ya estaba cerca al empezar y descansa 10 minutos tras ejecutarse\n- Solo escucha la intensidad de la señal Bluetooth; no guarda ni envía información ni ubicación\n- Pide permiso de Bluetooth",
+    "fr": "Votre Mac remarque quand vous revenez.\n\n- **Enregistrez votre iPhone :** cherchez les appareils proches dans Réglages et choisissez le vôtre\n- **Réveillez l’écran :** quand votre iPhone enregistré approche, l’écran en veille se rallume\n- **Ouvrez votre espace de travail :** avec le plug-in Espace de travail, vos apps s’ouvrent — après le déverrouillage si l’écran était verrouillé\n- **Distance :** sur le bureau, dans la même pièce ou près de la porte\n- Ignore un iPhone déjà proche au démarrage et se met en pause 10 minutes après chaque exécution\n- N’écoute que la force du signal Bluetooth ; aucune info ni position n’est enregistrée ou envoyée\n- Demande l’autorisation Bluetooth",
+    "de": "Dein Mac merkt, wenn du zurück bist.\n\n- **iPhone registrieren:** in den Einstellungen Geräte in der Nähe suchen und deins wählen\n- **Bildschirm wecken:** kommt dein registriertes iPhone in die Nähe, wacht der Bildschirm auf\n- **Arbeitsbereich öffnen:** mit dem Plug-in Arbeitsbereich öffnen sich deine Apps – bei gesperrtem Bildschirm nach dem Entsperren\n- **Abstand:** auf dem Schreibtisch, im gleichen Raum oder an der Tür\n- Reagiert nicht auf ein iPhone, das beim Start schon da ist, und pausiert nach jedem Durchlauf 10 Minuten\n- Hört nur die Bluetooth-Signalstärke; Geräteinfos oder Standorte werden weder gespeichert noch gesendet\n- Fragt nach der Bluetooth-Berechtigung",
+    "pt-BR": "Seu Mac percebe quando você volta.\n\n- **Registre seu iPhone:** procure dispositivos próximos nos Ajustes e escolha o seu\n- **Acorde a tela:** quando o iPhone registrado chega perto, a tela em repouso acorda\n- **Abra seu espaço de trabalho:** com o plugin Espaço de trabalho seus apps abrem — depois do desbloqueio, se a tela estiver bloqueada\n- **Distância:** na mesa, no mesmo cômodo ou perto da porta\n- Ignora um iPhone que já está perto quando começa e descansa 10 minutos depois de executar\n- Só escuta a intensidade do sinal Bluetooth; não salva nem envia informações ou localização\n- Pede permissão de Bluetooth",
+    "ru": "Mac замечает, что вы вернулись.\n\n- **Регистрация iPhone:** найдите устройства рядом в настройках и выберите свой\n- **Пробуждение экрана:** когда зарегистрированный iPhone приближается, спящий экран просыпается\n- **Рабочее пространство:** с плагином «Рабочее пространство» открываются ваши приложения — после разблокировки, если экран был заблокирован\n- **Дальность:** на столе, в той же комнате или у двери\n- Не реагирует на iPhone, который уже был рядом при запуске, и отдыхает 10 минут после срабатывания\n- Слушает только уровень Bluetooth-сигнала; данные устройств и местоположение не сохраняются и не отправляются\n- Запрашивает разрешение на Bluetooth"
+  },
+  "screenshots": [
+    {
+      "file": "1-proximity.jpg",
+      "caption": {
+        "ko": "iPhone을 들고 돌아오면 화면이 먼저 켜집니다",
+        "en": "Come back with your iPhone and the screen wakes first",
+        "ja": "iPhone を持って戻ると、画面が先に点きます",
+        "zh-Hans": "带着 iPhone 回来，屏幕先亮起",
+        "zh-Hant": "帶著 iPhone 回來，螢幕先亮起",
+        "es": "Vuelve con tu iPhone y la pantalla se enciende",
+        "fr": "Revenez avec votre iPhone, l’écran s’allume",
+        "de": "Mit dem iPhone zurück – der Bildschirm wacht auf",
+        "pt-BR": "Volte com o iPhone e a tela acende",
+        "ru": "Вернулись с iPhone — экран уже включён"
+      }
+    },
+    {
+      "file": "2-settings.jpg",
+      "caption": {
+        "ko": "내 iPhone을 등록하고 감지 거리를 고릅니다",
+        "en": "Register your iPhone and pick the range",
+        "ja": "自分の iPhone を登録して検知距離を選ぶ",
+        "zh-Hans": "登记 iPhone 并选择检测距离",
+        "zh-Hant": "登記 iPhone 並選擇偵測距離",
+        "es": "Registra tu iPhone y elige la distancia",
+        "fr": "Enregistrez votre iPhone et choisissez la distance",
+        "de": "iPhone registrieren und Abstand wählen",
+        "pt-BR": "Registre o iPhone e escolha a distância",
+        "ru": "Зарегистрируйте iPhone и выберите дальность"
+      }
+    }
+  ]
+}

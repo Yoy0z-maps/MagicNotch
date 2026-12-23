@@ -16,6 +16,15 @@ let package = Package(
         .library(name: "Capture", type: .dynamic, targets: ["Capture"]),
         .library(name: "Compress", type: .dynamic, targets: ["Compress"]),
         .library(name: "Memo", type: .dynamic, targets: ["Memo"]),
+        .library(name: "KeepAwake", type: .dynamic, targets: ["KeepAwake"]),
+        .library(name: "Stopwatch", type: .dynamic, targets: ["Stopwatch"]),
+        .library(name: "KeyClean", type: .dynamic, targets: ["KeyClean"]),
+        .library(name: "Convert", type: .dynamic, targets: ["Convert"]),
+        .library(name: "SystemMonitor", type: .dynamic, targets: ["SystemMonitor"]),
+        .library(name: "Battery", type: .dynamic, targets: ["Battery"]),
+        .library(name: "EventSounds", type: .dynamic, targets: ["EventSounds"]),
+        .library(name: "Workspace", type: .dynamic, targets: ["Workspace"]),
+        .library(name: "Proximity", type: .dynamic, targets: ["Proximity"]),
     ],
     dependencies: [
         .package(path: "../Kit"),
@@ -30,9 +39,19 @@ let package = Package(
         .target(name: "MenuBarTidy", dependencies: [kit], path: "Sources/MenuBarTidy", swiftSettings: v5),
         .testTarget(name: "MenuBarTidyTests", dependencies: ["MenuBarTidy"], path: "Tests/MenuBarTidyTests", swiftSettings: v5),
 
-        // 매직: 앱 창 배치(박수·근접·제스처)와 이벤트 사운드 (예전 MacMagic)
+        // 매직: 앱 창 배치(박수·근접·제스처)와 이벤트 사운드 (예전 MacMagic). 앱 1.0~1.2용으로만 남긴다.
+        // 1.3부터는 아래 세 플러그인으로 나뉘었다.
         .target(name: "Magic", dependencies: [kit], path: "Sources/Magic", swiftSettings: v5,
                 linkerSettings: [.linkedFramework("IOKit")]),
+        // 이벤트 사운드: 충전기·배터리·Thunderbolt/USB·잠자기 때 소리 (예전 매직의 사운드)
+        .target(name: "EventSounds", dependencies: [kit], path: "Sources/EventSounds", swiftSettings: v5,
+                linkerSettings: [.linkedFramework("IOKit")]),
+        // 작업 공간: 박수·손 제스처·단축키로 앱 묶음을 열고 정해 둔 자리에 (예전 매직의 앱 배치)
+        .target(name: "Workspace", dependencies: [kit], path: "Sources/Workspace", swiftSettings: v5),
+        // iPhone 근접 감지: 등록한 iPhone이 가까이 오면 화면 깨우기·작업 공간 열기 (예전 매직의 근접 감지)
+        .target(name: "ProximityCore", path: "Sources/ProximityCore", swiftSettings: v5),
+        .target(name: "Proximity", dependencies: [kit, "ProximityCore"], path: "Sources/Proximity", swiftSettings: v5),
+        .testTarget(name: "ProximityCoreTests", dependencies: ["ProximityCore"], path: "Tests/ProximityCoreTests", swiftSettings: v5),
 
         // 캡처 (CleanShot 방식): 스크린샷·스크롤 캡처·고정·주석·녹화
         .target(name: "CaptureCore", path: "Sources/CaptureCore", swiftSettings: v5),
@@ -49,5 +68,37 @@ let package = Package(
         .target(name: "MemoCore", path: "Sources/MemoCore", swiftSettings: v5),
         .target(name: "Memo", dependencies: [kit, "MemoCore"], path: "Sources/Memo", swiftSettings: v5),
         .testTarget(name: "MemoCoreTests", dependencies: ["MemoCore"], path: "Tests/MemoCoreTests", swiftSettings: v5),
+
+        // 잠자기 방지 (Amphetamine 방식): 끌 때까지·정한 시간·앱 조건
+        .target(name: "KeepAwakeCore", path: "Sources/KeepAwakeCore", swiftSettings: v5),
+        .target(name: "KeepAwake", dependencies: [kit, "KeepAwakeCore"], path: "Sources/KeepAwake", swiftSettings: v5,
+                linkerSettings: [.linkedFramework("IOKit")]),
+        .testTarget(name: "KeepAwakeCoreTests", dependencies: ["KeepAwakeCore"], path: "Tests/KeepAwakeCoreTests", swiftSettings: v5),
+
+        // 스톱워치·포모도로·타이머
+        .target(name: "StopwatchCore", path: "Sources/StopwatchCore", swiftSettings: v5),
+        .target(name: "Stopwatch", dependencies: [kit, "StopwatchCore"], path: "Sources/Stopwatch", swiftSettings: v5),
+        .testTarget(name: "StopwatchCoreTests", dependencies: ["StopwatchCore"], path: "Tests/StopwatchCoreTests", swiftSettings: v5),
+
+        // 키보드 청소: 닦는 동안 키 입력 막기 (손쉬운 사용 권한)
+        .target(name: "KeyClean", dependencies: [kit], path: "Sources/KeyClean", swiftSettings: v5),
+
+        // 파일 변환: HEIC·WebP·MOV 등 → JPG·PNG·MP4(H.264)·GIF
+        .target(name: "ConvertCore", path: "Sources/ConvertCore", swiftSettings: v5),
+        .target(name: "Convert", dependencies: [kit, "ConvertCore"], path: "Sources/Convert", swiftSettings: v5),
+        .testTarget(name: "ConvertCoreTests", dependencies: ["ConvertCore"], path: "Tests/ConvertCoreTests", swiftSettings: v5),
+
+        // 시스템 모니터: CPU·GPU·메모리·네트워크·디스크
+        .target(name: "SystemMonitorCore", path: "Sources/SystemMonitorCore", swiftSettings: v5),
+        .target(name: "SystemMonitor", dependencies: [kit, "SystemMonitorCore"], path: "Sources/SystemMonitor", swiftSettings: v5,
+                linkerSettings: [.linkedFramework("IOKit")]),
+        .testTarget(name: "SystemMonitorCoreTests", dependencies: ["SystemMonitorCore"], path: "Tests/SystemMonitorCoreTests", swiftSettings: v5),
+
+        // 배터리: 상태·알림·충전 한도 보기 (충전은 바꾸지 않는다)
+        .target(name: "BatteryCore", path: "Sources/BatteryCore", swiftSettings: v5),
+        .target(name: "SMCRead", path: "Sources/SMCRead", linkerSettings: [.linkedFramework("IOKit")]),
+        .target(name: "Battery", dependencies: [kit, "BatteryCore", "SMCRead"], path: "Sources/Battery", swiftSettings: v5,
+                linkerSettings: [.linkedFramework("IOKit")]),
+        .testTarget(name: "BatteryCoreTests", dependencies: ["BatteryCore"], path: "Tests/BatteryCoreTests", swiftSettings: v5),
     ]
 )

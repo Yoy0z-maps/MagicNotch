@@ -1,0 +1,136 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이벤트 사운드"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Event Sounds"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベントサウンド"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "事件提示音"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "事件提示音"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonidos de eventos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sons d’événements"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ereignistöne"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sons de eventos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звуки событий"
+          }
+        }
+      }
+    },
+    "MNPluginSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "충전기 연결·해제, 배터리 부족·완충, Thunderbolt·USB 연결, 잠자기 때 고른 소리를 냅니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plays the sounds you pick when a charger is connected or removed, the battery runs low or is full, a Thunderbolt or USB device connects, or the Mac sleeps."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "充電器の接続・取り外し、バッテリー残量低下・満充電、Thunderbolt・USB の接続、スリープのときに選んだ音を鳴らします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在连接或拔下充电器、电量不足或充满、连接 Thunderbolt 或 USB 设备以及睡眠时，播放你选择的声音。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在連接或拔下充電器、電量不足或充滿、連接 Thunderbolt 或 USB 裝置以及睡眠時，播放你選擇的聲音。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduce los sonidos que elijas al conectar o quitar el cargador, con batería baja o llena, al conectar un dispositivo Thunderbolt o USB o al poner el Mac en reposo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joue les sons de votre choix quand un chargeur est branché ou débranché, que la batterie est faible ou pleine, qu’un appareil Thunderbolt ou USB se connecte ou que le Mac se met en veille."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spielt die Töne deiner Wahl, wenn ein Ladegerät angeschlossen oder getrennt wird, der Akku schwach oder voll ist, ein Thunderbolt- oder USB-Gerät verbunden wird oder der Mac schläft."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca os sons que você escolher ao conectar ou remover o carregador, com bateria fraca ou cheia, ao conectar um dispositivo Thunderbolt ou USB ou quando o Mac entra em repouso."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Воспроизводит выбранные звуки при подключении и отключении зарядки, низком и полном заряде, подключении устройств Thunderbolt и USB и уходе Mac в сон."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

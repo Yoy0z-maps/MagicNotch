@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.proximity</string>
+	<key>CFBundleName</key>
+	<string>Proximity</string>
+	<key>CFBundleDisplayName</key>
+	<string>iPhone 근접 감지</string>
+	<key>CFBundleExecutable</key>
+	<string>Proximity</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>ProximityPlugin</string>
+	<key>MNPluginID</key>
+	<string>proximity</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.3.0</string>
+	<key>MNPluginSymbol</key>
+	<string>iphone.radiowaves.left.and.right</string>
+	<key>MNPluginSummary</key>
+	<string>등록한 iPhone이 가까이 오면 잠든 화면을 깨우고, 작업 공간 플러그인이 있으면 정해 둔 앱을 엽니다.</string>
+	<key>MNPluginPermissions</key>
+	<array>
+		<string>bluetooth</string>
+	</array>
+</dict>
+</plist>
