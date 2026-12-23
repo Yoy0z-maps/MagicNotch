@@ -9,6 +9,7 @@
 Un cronómetro, un temporizador Pomodoro y una cuenta atrás en el notch, sin ventanas extra abiertas.
 
 - **Tres modos:** Abre el notch, pulsa el botón del cronómetro en la barra superior, elige Cronómetro, Pomodoro o Temporizador y pulsa ▶
+- **Ajústalo en el notch:** Cambia la duración de concentración y descanso del Pomodoro, las rondas, el tiempo del temporizador y el sonido final desde el notch
 - **Pomodoro:** Alterna 25 minutos de concentración con 5 de descanso y descansa 15 minutos tras 4 rondas. Cambia tiempos y rondas en Ajustes
 - **Sigue contando:** El tiempo sigue corriendo con el notch plegado y aparece a su lado. Haz clic para volver a abrir el panel
 - **Avisos:** Cuando termina una fase Pomodoro o el temporizador, el notch te avisa con un sonido
@@ -18,8 +19,8 @@ Un cronómetro, un temporizador Pomodoro y una cuenta atrás en el notch, sin ve
 ## Capturas de pantalla
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Stopwatch/Store/1-notch.jpg" alt="Cronómetro, Pomodoro y temporizador"><br>
-  <sub>Cronómetro, Pomodoro y temporizador</sub>
+  <img src="../../../Plugins/Bundles/Stopwatch/Store/1-notch.jpg" alt="Cambia las duraciones desde el notch"><br>
+  <sub>Cambia las duraciones desde el notch</sub>
 </p>
 
 <p align="center">

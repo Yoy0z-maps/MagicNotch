@@ -9,6 +9,7 @@
 Keep your Mac from going to sleep — no more dark screens during long downloads, presentations or builds.
 
 - **Coffee cup button:** Open the notch and click the coffee cup in the top bar. You can also turn it on from the menu when you right-click the wand
+- **Set it up in the notch:** Change the duration, app triggers (add or remove running apps), the battery limit and display sleep right in the notch
 - **Pick a duration:** Until you turn it off (∞), 15 min, 30 min, 1 hr, 2 hr or 5 hr. The time left shows beside the collapsed notch
 - **App triggers:** Turns on by itself while a chosen app is running or in front — for example Keynote while you present, or your video call app during a meeting
 - **Battery guard:** Turns itself off when the battery drops below a level you set. App triggers can also be limited to when you’re plugged in
@@ -19,8 +20,8 @@ Keep your Mac from going to sleep — no more dark screens during long downloads
 ## Screenshots
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/KeepAwake/Store/1-notch.jpg" alt="Pick a duration and keep your Mac awake"><br>
-  <sub>Pick a duration and keep your Mac awake</sub>
+  <img src="../../../Plugins/Bundles/KeepAwake/Store/1-notch.jpg" alt="Set the time and app triggers right in the notch"><br>
+  <sub>Set the time and app triggers right in the notch</sub>
 </p>
 
 <p align="center">

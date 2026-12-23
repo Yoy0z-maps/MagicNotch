@@ -9,6 +9,7 @@
 Stoppuhr, Pomodoro und Countdown-Timer in der Notch – kein zusätzliches Fenster nötig.
 
 - **Drei Modi:** Öffne die Notch, klicke oben auf die Stoppuhr-Taste, wähle Stoppuhr, Pomodoro oder Timer und drücke ▶
+- **Direkt in der Notch einstellen:** Fokus- und Pausenlänge, Durchgänge, Timerdauer und Endton direkt in der Notch ändern
 - **Pomodoro:** 25 Minuten Fokus und 5 Minuten Pause im Wechsel, nach 4 Runden 15 Minuten lange Pause. Zeiten und Runden in den Einstellungen änderbar
 - **Läuft weiter:** Die Zeit läuft weiter, wenn die Notch einklappt, und steht daneben. Ein Klick öffnet das Fenster wieder
 - **Hinweise:** Endet eine Pomodoro-Phase oder der Timer, meldet sich die Notch mit einem Ton
@@ -18,8 +19,8 @@ Stoppuhr, Pomodoro und Countdown-Timer in der Notch – kein zusätzliches Fenst
 ## Bildschirmfotos
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Stopwatch/Store/1-notch.jpg" alt="Stoppuhr, Pomodoro und Timer"><br>
-  <sub>Stoppuhr, Pomodoro und Timer</sub>
+  <img src="../../../Plugins/Bundles/Stopwatch/Store/1-notch.jpg" alt="Dauer direkt in der Notch ändern"><br>
+  <sub>Dauer direkt in der Notch ändern</sub>
 </p>
 
 <p align="center">

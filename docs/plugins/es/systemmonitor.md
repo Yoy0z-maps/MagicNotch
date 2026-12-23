@@ -9,6 +9,7 @@
 Mira de un vistazo, en el notch, cuánto trabaja tu Mac.
 
 - **CPU, GPU, memoria y red:** Cada uno con un gráfico del último minuto
+- **Fija un valor:** Pasa el puntero sobre una tarjeta y haz clic en la chincheta para verlo (CPU, memoria o velocidad de descarga) junto al notch contraído
 - **Disco y memoria:** Espacio libre, velocidad de lectura y escritura, swap y presión de memoria
 - **Apps que más CPU usan:** Las cinco apps que más CPU usan ahora
 - **Junto al notch plegado:** Muestra siempre la CPU, la memoria o la velocidad de descarga

@@ -9,6 +9,7 @@
 Veja a bateria em detalhes e receba um aviso quando ela chegar à carga que você quer.
 
 - **Todos os detalhes:** Tempo restante, potência do carregador e do sistema, temperatura, ciclos e capacidade máxima
+- **Ajuste no notch:** Mude os níveis de alerta de carga alvo e bateria fraca direto no notch
 - **Avisos de carga:** O notch avisa com um som quando a bateria chega à meta (80% por padrão). Também avisa quando a bateria está baixa ou quente
 - **Limite de carga do macOS:** Mostra o limite de carga definido no macOS e abre o ajuste para alterá-lo
 - **Ao lado do notch recolhido:** Mostre o nível da bateria ao carregar ou sempre
@@ -19,8 +20,8 @@ Veja a bateria em detalhes e receba um aviso quando ela chegar à carga que voc�
 ## Capturas de tela
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Battery/Store/1-notch.jpg" alt="Status de carga e detalhes da bateria"><br>
-  <sub>Status de carga e detalhes da bateria</sub>
+  <img src="../../../Plugins/Bundles/Battery/Store/1-notch.jpg" alt="Detalhes da bateria e alertas no notch"><br>
+  <sub>Detalhes da bateria e alertas no notch</sub>
 </p>
 
 <p align="center">

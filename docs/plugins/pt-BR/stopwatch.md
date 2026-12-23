@@ -9,6 +9,7 @@
 Um cronômetro, um timer Pomodoro e uma contagem regressiva no notch, sem janelas extras abertas.
 
 - **Três modos:** Abra o notch, clique no botão do cronômetro na barra superior, escolha Cronômetro, Pomodoro ou Timer e toque em ▶
+- **Ajuste no notch:** Mude a duração de foco e pausa do Pomodoro, os ciclos, o tempo do timer e o som final direto no notch
 - **Pomodoro:** Alterne 25 minutos de foco com 5 de pausa e descanse 15 minutos após 4 rodadas. Mude tempos e rodadas nos Ajustes
 - **Continua contando:** O tempo continua com o notch recolhido e aparece ao lado dele. Clique para abrir o painel de novo
 - **Avisos:** Quando uma fase Pomodoro ou o timer termina, o notch avisa com um som
@@ -18,8 +19,8 @@ Um cronômetro, um timer Pomodoro e uma contagem regressiva no notch, sem janela
 ## Capturas de tela
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Stopwatch/Store/1-notch.jpg" alt="Cronômetro, Pomodoro e timer"><br>
-  <sub>Cronômetro, Pomodoro e timer</sub>
+  <img src="../../../Plugins/Bundles/Stopwatch/Store/1-notch.jpg" alt="Mude as durações direto no notch"><br>
+  <sub>Mude as durações direto no notch</sub>
 </p>
 
 <p align="center">

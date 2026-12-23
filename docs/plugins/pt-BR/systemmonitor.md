@@ -9,6 +9,7 @@
 Veja num relance, no notch, o quanto o Mac está ocupado.
 
 - **CPU, GPU, memória e rede:** Cada um com um gráfico do último minuto
+- **Fixe um valor:** Passe o ponteiro sobre um bloco e clique no alfinete para vê-lo (CPU, memória ou velocidade de download) ao lado do notch recolhido
 - **Disco e memória:** Espaço livre, velocidade de leitura e gravação, swap e pressão de memória
 - **Apps que mais usam CPU:** Os cinco apps que mais usam CPU agora
 - **Ao lado do notch recolhido:** Mostre sempre a CPU, a memória ou a velocidade de download

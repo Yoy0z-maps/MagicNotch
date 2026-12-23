@@ -9,6 +9,7 @@
 See how busy your Mac is at a glance, right in the notch.
 
 - **CPU, GPU, memory, network:** Each with a graph of the last minute
+- **Pin a value:** Hover over a tile and click the pin to show it (CPU, memory or download speed) beside the collapsed notch
 - **Disk and memory health:** Free disk space, read and write speed, swap and memory pressure
 - **Top CPU apps:** The five apps using the most CPU right now
 - **Beside the collapsed notch:** Keep CPU, memory or download speed always on show

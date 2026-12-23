@@ -9,6 +9,7 @@
 Sieh dir den Akku im Detail an und lass dich benachrichtigen, wenn er die gewünschte Ladung erreicht.
 
 - **Alle Details:** Restzeit, Netzteil- und Systemleistung, Temperatur, Ladezyklen und maximale Kapazität
+- **Direkt in der Notch einstellen:** Schwellen für Ladeziel- und Akku-niedrig-Hinweise direkt in der Notch ändern
 - **Lade-Hinweise:** Die Notch meldet sich mit einem Ton, wenn der Akku dein Ziel erreicht (standardmäßig 80 %). Sie warnt auch bei niedrigem oder heißem Akku
 - **macOS-Ladegrenze:** Zeigt die in macOS festgelegte Ladegrenze und öffnet die Einstellung zum Ändern
 - **Neben der eingeklappten Notch:** Zeige den Akkustand beim Laden oder dauerhaft
@@ -19,8 +20,8 @@ Sieh dir den Akku im Detail an und lass dich benachrichtigen, wenn er die gewün
 ## Bildschirmfotos
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Battery/Store/1-notch.jpg" alt="Ladestatus und Akku-Details"><br>
-  <sub>Ladestatus und Akku-Details</sub>
+  <img src="../../../Plugins/Bundles/Battery/Store/1-notch.jpg" alt="Akkudetails und Hinweise in der Notch"><br>
+  <sub>Akkudetails und Hinweise in der Notch</sub>
 </p>
 
 <p align="center">

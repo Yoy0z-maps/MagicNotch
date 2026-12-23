@@ -9,6 +9,7 @@
 A stopwatch, Pomodoro timer and countdown timer in the notch — no extra window to keep open while you time things.
 
 - **Three modes:** Open the notch, click the stopwatch button in the top bar, choose Stopwatch, Pomodoro or Timer and press ▶
+- **Set it up in the notch:** Change Pomodoro focus and break lengths, rounds, the timer length and the end sound right in the notch
 - **Pomodoro:** Alternate 25-minute focus sessions with 5-minute breaks, and take a 15-minute break after 4 sessions. Change the times and rounds in Settings
 - **Keeps running:** The clock keeps going when the notch collapses, and the time shows beside it. Click it to open the panel again
 - **Alerts:** When a Pomodoro phase or timer ends, the notch lets you know with a sound
@@ -18,8 +19,8 @@ A stopwatch, Pomodoro timer and countdown timer in the notch — no extra window
 ## Screenshots
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Stopwatch/Store/1-notch.jpg" alt="Stopwatch, Pomodoro and Timer"><br>
-  <sub>Stopwatch, Pomodoro and Timer</sub>
+  <img src="../../../Plugins/Bundles/Stopwatch/Store/1-notch.jpg" alt="Change durations right in the notch"><br>
+  <sub>Change durations right in the notch</sub>
 </p>
 
 <p align="center">

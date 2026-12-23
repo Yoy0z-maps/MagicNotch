@@ -9,6 +9,7 @@
 Blockiert jeden Tastendruck, während du die Tastatur abwischst – keine verirrten Buchstaben oder versehentlichen Kurzbefehle.
 
 - **Reinigung starten:** Öffne die Notch, klicke oben auf die Tastatur-Taste und dann auf „Reinigung starten“. Starten geht auch über das Zauberstab-Menü
+- **Direkt in der Notch einstellen:** Automatisches Ende und wie lange die Ende-Taste gehalten wird direkt in der Notch ändern
 - **Zum Beenden halten:** Wenn du fertig bist, halte die Taste auf dem Bildschirm mit dem Trackpad gedrückt. Die Tastatur kann es nicht beenden – kein versehentliches Stoppen
 - **Automatisch beenden:** Lass es nach 30 Sekunden bis 5 Minuten selbst enden. Auch im manuellen Modus endet es nach 15 Minuten
 - Ein-/Aus-Taste und Touch ID lassen sich nicht blockieren. Das Trackpad funktioniert weiter
@@ -23,8 +24,8 @@ Blockiert jeden Tastendruck, während du die Tastatur abwischst – keine verirr
 </p>
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/KeyClean/Store/2-notch.jpg" alt="Reinigung direkt aus der Notch starten"><br>
-  <sub>Reinigung direkt aus der Notch starten</sub>
+  <img src="../../../Plugins/Bundles/KeyClean/Store/2-notch.jpg" alt="Direkt in der Notch starten und einstellen"><br>
+  <sub>Direkt in der Notch starten und einstellen</sub>
 </p>
 
 <p align="center">

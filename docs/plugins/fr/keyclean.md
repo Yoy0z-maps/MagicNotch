@@ -9,6 +9,7 @@
 Bloquez toutes les touches pendant que vous nettoyez le clavier : ni lettres parasites ni raccourcis accidentels.
 
 - **Commencer le nettoyage:** Ouvrez l’encoche, cliquez sur le bouton clavier dans la barre du haut, puis sur Démarrer le nettoyage. Vous pouvez aussi démarrer depuis le menu de la baguette
+- **Réglages dans l’encoche:** Changez la fin automatique et la durée d’appui sur le bouton de fin directement dans l’encoche
 - **Maintenir pour terminer:** Une fois fini, maintenez le bouton à l’écran avec le trackpad. Le clavier ne peut pas l’arrêter, donc pas d’arrêt accidentel
 - **Fin automatique:** Faites-le s’arrêter seul après 30 secondes à 5 minutes. Même en mode manuel, il s’arrête au bout de 15 minutes
 - Le bouton d’alimentation et Touch ID ne peuvent pas être bloqués. Le trackpad reste utilisable
@@ -23,8 +24,8 @@ Bloquez toutes les touches pendant que vous nettoyez le clavier : ni lettres par
 </p>
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/KeyClean/Store/2-notch.jpg" alt="Lancez le nettoyage depuis l’encoche"><br>
-  <sub>Lancez le nettoyage depuis l’encoche</sub>
+  <img src="../../../Plugins/Bundles/KeyClean/Store/2-notch.jpg" alt="Lancez et réglez depuis l’encoche"><br>
+  <sub>Lancez et réglez depuis l’encoche</sub>
 </p>
 
 <p align="center">

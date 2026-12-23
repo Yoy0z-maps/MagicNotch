@@ -9,6 +9,7 @@
 Impede que o Mac entre em repouso: nada de tela apagada durante downloads longos, apresentações ou compilações.
 
 - **Botão da xícara:** Abra o notch e clique na xícara da barra superior. Você também pode ativar pelo menu ao clicar com o botão direito na varinha
+- **Ajuste no notch:** Mude a duração, as condições de apps (adicione ou remova apps abertos), o limite de bateria e o desligamento da tela direto no notch
 - **Escolha a duração:** Até desligar (∞), 15 min, 30 min, 1 h, 2 h ou 5 h. O tempo restante aparece ao lado do notch recolhido
 - **Gatilhos por app:** Liga sozinho enquanto um app escolhido está aberto ou em primeiro plano, por exemplo o Keynote numa apresentação ou o app de videochamada numa reunião
 - **Proteção da bateria:** Desliga sozinho quando a bateria fica abaixo de um nível escolhido. Os gatilhos por app podem valer só quando estiver na tomada
@@ -19,8 +20,8 @@ Impede que o Mac entre em repouso: nada de tela apagada durante downloads longos
 ## Capturas de tela
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/KeepAwake/Store/1-notch.jpg" alt="Escolha a duração e mantenha o Mac acordado"><br>
-  <sub>Escolha a duração e mantenha o Mac acordado</sub>
+  <img src="../../../Plugins/Bundles/KeepAwake/Store/1-notch.jpg" alt="Ajuste o tempo e as condições de apps no notch"><br>
+  <sub>Ajuste o tempo e as condições de apps no notch</sub>
 </p>
 
 <p align="center">
@@ -43,7 +44,7 @@ Impede que o Mac entre em repouso: nada de tela apagada durante downloads longos
 
 | Atalho | Ação |
 |---|---|
-| `—` | Ativar/desativar Manter acordado |
+| `—` | Ativar/desativar Sem repouso |
 
 `—` significa que não há atalho no início. Defina, altere ou desative-os em **Ajustes → Atalhos de teclado**, que também avisa se algum conflitar com um atalho do macOS.
 

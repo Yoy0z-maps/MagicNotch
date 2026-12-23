@@ -9,6 +9,7 @@
 Consultez votre batterie en détail et soyez prévenu quand elle atteint la charge voulue.
 
 - **Tous les détails:** Temps restant, puissance de l’adaptateur et du système, température, nombre de cycles et capacité maximale
+- **Réglages dans l’encoche:** Changez les seuils d’alerte de charge cible et de batterie faible directement dans l’encoche
 - **Alertes de charge:** L’encoche vous prévient avec un son quand la batterie atteint votre objectif (80 % par défaut). Elle signale aussi une batterie faible ou chaude
 - **Limite de charge de macOS:** Affiche la limite de charge définie dans macOS et ouvre le réglage pour la modifier
 - **À côté de l’encoche repliée:** Affichez le niveau de batterie pendant la charge ou en permanence
@@ -19,8 +20,8 @@ Consultez votre batterie en détail et soyez prévenu quand elle atteint la char
 ## Captures d’écran
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Battery/Store/1-notch.jpg" alt="État de charge et détails de la batterie"><br>
-  <sub>État de charge et détails de la batterie</sub>
+  <img src="../../../Plugins/Bundles/Battery/Store/1-notch.jpg" alt="Détails de la batterie et alertes dans l’encoche"><br>
+  <sub>Détails de la batterie et alertes dans l’encoche</sub>
 </p>
 
 <p align="center">

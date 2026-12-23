@@ -9,6 +9,7 @@
 See your battery in detail, and get a heads-up when it reaches the charge you want.
 
 - **Full details:** Time left, adapter and system power, temperature, cycle count and maximum capacity
+- **Set it up in the notch:** Change the charge target and low battery alert levels right in the notch
 - **Charge alerts:** The notch lets you know with a sound when the battery reaches your target (80% by default). It also warns when the battery is low or hot
 - **macOS charge limit:** Shows the charge limit set in macOS and opens the setting to change it
 - **Beside the collapsed notch:** Show the battery level while charging, or all the time
@@ -19,8 +20,8 @@ See your battery in detail, and get a heads-up when it reaches the charge you wa
 ## Screenshots
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Battery/Store/1-notch.jpg" alt="Charging status and battery details"><br>
-  <sub>Charging status and battery details</sub>
+  <img src="../../../Plugins/Bundles/Battery/Store/1-notch.jpg" alt="Battery details and alerts in the notch"><br>
+  <sub>Battery details and alerts in the notch</sub>
 </p>
 
 <p align="center">

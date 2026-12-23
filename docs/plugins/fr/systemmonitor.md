@@ -9,6 +9,7 @@
 Voyez d’un coup d’œil, dans l’encoche, à quel point votre Mac est occupé.
 
 - **CPU, GPU, mémoire, réseau:** Chacun avec un graphique de la dernière minute
+- **Épingler une valeur:** Survolez une tuile et cliquez sur l’épingle pour l’afficher (CPU, mémoire ou débit de téléchargement) à côté de l’encoche refermée
 - **Disque et mémoire:** Espace libre, vitesse de lecture et d’écriture, swap et pression mémoire
 - **Apps les plus gourmandes:** Les cinq apps qui utilisent le plus le processeur
 - **À côté de l’encoche repliée:** Affichez en permanence le processeur, la mémoire ou le débit descendant

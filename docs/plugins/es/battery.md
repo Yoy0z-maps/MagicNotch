@@ -9,6 +9,7 @@
 Consulta la batería en detalle y recibe un aviso cuando llegue a la carga que quieres.
 
 - **Todos los detalles:** Tiempo restante, potencia del adaptador y del sistema, temperatura, ciclos y capacidad máxima
+- **Ajústalo en el notch:** Cambia los niveles de aviso de carga objetivo y batería baja desde el notch
 - **Avisos de carga:** El notch te avisa con un sonido al llegar a tu objetivo (80 % por omisión). También avisa si la batería está baja o caliente
 - **Límite de carga de macOS:** Muestra el límite de carga fijado en macOS y abre el ajuste para cambiarlo
 - **Junto al notch plegado:** Muestra el nivel de batería al cargar o siempre
@@ -19,8 +20,8 @@ Consulta la batería en detalle y recibe un aviso cuando llegue a la carga que q
 ## Capturas de pantalla
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/Battery/Store/1-notch.jpg" alt="Estado de carga y detalles de la batería"><br>
-  <sub>Estado de carga y detalles de la batería</sub>
+  <img src="../../../Plugins/Bundles/Battery/Store/1-notch.jpg" alt="Detalles de la batería y avisos en el notch"><br>
+  <sub>Detalles de la batería y avisos en el notch</sub>
 </p>
 
 <p align="center">

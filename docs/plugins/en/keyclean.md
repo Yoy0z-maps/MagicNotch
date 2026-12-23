@@ -9,6 +9,7 @@
 Block every key press while you wipe your keyboard — no stray letters or accidental shortcuts.
 
 - **Start cleaning:** Open the notch, click the keyboard button in the top bar, then Start Cleaning. You can also start from the wand menu
+- **Set it up in the notch:** Change auto finish and how long to hold the finish button right in the notch
 - **Hold to finish:** When you’re done, press and hold the on-screen button with the trackpad. The keyboard can’t end it, so it won’t stop by accident
 - **Auto finish:** Have it end by itself after 30 seconds to 5 minutes. Even in manual mode it ends after 15 minutes
 - The power button and Touch ID can’t be blocked. The trackpad keeps working
@@ -23,8 +24,8 @@ Block every key press while you wipe your keyboard — no stray letters or accid
 </p>
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/KeyClean/Store/2-notch.jpg" alt="Start cleaning right from the notch"><br>
-  <sub>Start cleaning right from the notch</sub>
+  <img src="../../../Plugins/Bundles/KeyClean/Store/2-notch.jpg" alt="Start and set it up right in the notch"><br>
+  <sub>Start and set it up right in the notch</sub>
 </p>
 
 <p align="center">

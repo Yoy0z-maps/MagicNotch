@@ -9,6 +9,7 @@
 Verhindert, dass dein Mac in den Ruhezustand wechselt – kein dunkler Bildschirm mehr bei langen Downloads, Präsentationen oder Builds.
 
 - **Kaffeetassen-Taste:** Öffne die Notch und klicke oben auf die Kaffeetasse. Du kannst es auch im Menü einschalten, das sich per Rechtsklick auf den Zauberstab öffnet
+- **Direkt in der Notch einstellen:** Dauer, App-Auslöser (laufende Apps hinzufügen oder entfernen), Akkugrenze und Bildschirm-Ruhezustand direkt in der Notch ändern
 - **Dauer wählen:** Bis zum Ausschalten (∞), 15 Min., 30 Min., 1 Std., 2 Std. oder 5 Std. Die Restzeit steht neben der eingeklappten Notch
 - **App-Auslöser:** Schaltet sich von selbst ein, solange eine gewählte App läuft oder vorne ist – etwa Keynote beim Präsentieren oder die Videokonferenz-App im Meeting
 - **Akkuschutz:** Schaltet sich ab, wenn der Akku unter einen gewählten Wert fällt. App-Auslöser lassen sich auf Netzbetrieb beschränken
@@ -19,8 +20,8 @@ Verhindert, dass dein Mac in den Ruhezustand wechselt – kein dunkler Bildschir
 ## Bildschirmfotos
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/KeepAwake/Store/1-notch.jpg" alt="Dauer wählen und den Mac wach halten"><br>
-  <sub>Dauer wählen und den Mac wach halten</sub>
+  <img src="../../../Plugins/Bundles/KeepAwake/Store/1-notch.jpg" alt="Dauer und App-Auslöser direkt in der Notch einstellen"><br>
+  <sub>Dauer und App-Auslöser direkt in der Notch einstellen</sub>
 </p>
 
 <p align="center">

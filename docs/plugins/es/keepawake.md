@@ -9,6 +9,7 @@
 Evita que el Mac entre en reposo: nada de pantallas apagadas durante descargas largas, presentaciones o compilaciones.
 
 - **Botón de la taza:** Abre el notch y haz clic en la taza de la barra superior. También puedes activarlo desde el menú al hacer clic derecho en la varita
+- **Ajústalo en el notch:** Cambia la duración, las condiciones de apps (añade o quita apps abiertas), el límite de batería y el apagado de pantalla desde el notch
 - **Elige la duración:** Hasta que lo apagues (∞), 15 min, 30 min, 1 h, 2 h o 5 h. El tiempo restante aparece junto al notch plegado
 - **Activadores por app:** Se activa solo mientras una app elegida está abierta o al frente; por ejemplo, Keynote al presentar o tu app de videollamadas en una reunión
 - **Protección de batería:** Se apaga solo cuando la batería baja de un nivel que tú eliges. Los activadores por app pueden limitarse a cuando está enchufado
@@ -19,8 +20,8 @@ Evita que el Mac entre en reposo: nada de pantallas apagadas durante descargas l
 ## Capturas de pantalla
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/KeepAwake/Store/1-notch.jpg" alt="Elige cuánto tiempo y mantén el Mac activo"><br>
-  <sub>Elige cuánto tiempo y mantén el Mac activo</sub>
+  <img src="../../../Plugins/Bundles/KeepAwake/Store/1-notch.jpg" alt="Elige el tiempo y las condiciones de apps desde el notch"><br>
+  <sub>Elige el tiempo y las condiciones de apps desde el notch</sub>
 </p>
 
 <p align="center">
@@ -43,7 +44,7 @@ Evita que el Mac entre en reposo: nada de pantallas apagadas durante descargas l
 
 | Atajo | Acción |
 |---|---|
-| `—` | Activar/desactivar Mantener despierto |
+| `—` | Activar/desactivar Sin reposo |
 
 `—` significa que al principio no hay atajo. Asígnalos, cámbialos o desactívalos en **Ajustes → Atajos de teclado**, donde también se avisa si alguno coincide con una función rápida de macOS.
 

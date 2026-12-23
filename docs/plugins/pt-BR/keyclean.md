@@ -9,6 +9,7 @@
 Bloqueia todas as teclas enquanto você limpa o teclado: sem letras soltas nem atalhos por engano.
 
 - **Começar a limpar:** Abra o notch, clique no botão do teclado na barra superior e depois em Iniciar limpeza. Também dá para começar pelo menu da varinha
+- **Ajuste no notch:** Mude o fim automático e quanto tempo segurar o botão de terminar direto no notch
 - **Segure para terminar:** Ao terminar, segure o botão na tela com o trackpad. O teclado não consegue encerrar, então não para por engano
 - **Fim automático:** Faça terminar sozinho após 30 segundos a 5 minutos. Mesmo no modo manual, termina após 15 minutos
 - O botão liga/desliga e o Touch ID não podem ser bloqueados. O trackpad continua funcionando
@@ -23,8 +24,8 @@ Bloqueia todas as teclas enquanto você limpa o teclado: sem letras soltas nem a
 </p>
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/KeyClean/Store/2-notch.jpg" alt="Comece a limpar direto do notch"><br>
-  <sub>Comece a limpar direto do notch</sub>
+  <img src="../../../Plugins/Bundles/KeyClean/Store/2-notch.jpg" alt="Comece e ajuste direto no notch"><br>
+  <sub>Comece e ajuste direto no notch</sub>
 </p>
 
 <p align="center">

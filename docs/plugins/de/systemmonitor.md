@@ -9,6 +9,7 @@
 Sieh auf einen Blick in der Notch, wie ausgelastet dein Mac ist.
 
 - **CPU, GPU, Speicher, Netzwerk:** Jeweils mit einem Verlauf der letzten Minute
+- **Wert anheften:** Zeiger über eine Kachel bewegen und auf die Nadel klicken, um den Wert (CPU, Speicher oder Download-Rate) neben der eingeklappten Notch zu zeigen
 - **Festplatte und Speicher:** Freier Speicherplatz, Lese- und Schreibtempo, Swap und Speicherdruck
 - **Apps mit der höchsten CPU-Last:** Die fünf Apps mit der aktuell höchsten CPU-Last
 - **Neben der eingeklappten Notch:** Zeige dauerhaft CPU, Speicher oder Download-Tempo an

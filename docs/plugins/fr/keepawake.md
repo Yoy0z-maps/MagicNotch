@@ -9,6 +9,7 @@
 Empêchez votre Mac de se mettre en veille : plus d’écran noir pendant les longs téléchargements, présentations ou compilations.
 
 - **Bouton tasse:** Ouvrez l’encoche et cliquez sur la tasse dans la barre du haut. Vous pouvez aussi l’activer depuis le menu en cliquant droit sur la baguette
+- **Réglages dans l’encoche:** Changez la durée, les déclencheurs d’apps (ajoutez ou retirez des apps ouvertes), le seuil de batterie et la veille de l’écran directement dans l’encoche
 - **Choisissez la durée:** Jusqu’à désactivation (∞), 15 min, 30 min, 1 h, 2 h ou 5 h. Le temps restant s’affiche à côté de l’encoche repliée
 - **Déclencheurs d’app:** S’active tout seul quand une app choisie est ouverte ou au premier plan, par exemple Keynote pendant une présentation ou votre app de visio en réunion
 - **Protection de la batterie:** Se désactive tout seul quand la batterie passe sous un seuil choisi. Les déclencheurs d’app peuvent aussi ne fonctionner que sur secteur
@@ -19,8 +20,8 @@ Empêchez votre Mac de se mettre en veille : plus d’écran noir pendant les lo
 ## Captures d’écran
 
 <p align="center">
-  <img src="../../../Plugins/Bundles/KeepAwake/Store/1-notch.jpg" alt="Choisissez une durée et gardez le Mac éveillé"><br>
-  <sub>Choisissez une durée et gardez le Mac éveillé</sub>
+  <img src="../../../Plugins/Bundles/KeepAwake/Store/1-notch.jpg" alt="Réglez la durée et les déclencheurs d’apps dans l’encoche"><br>
+  <sub>Réglez la durée et les déclencheurs d’apps dans l’encoche</sub>
 </p>
 
 <p align="center">
@@ -43,7 +44,7 @@ Empêchez votre Mac de se mettre en veille : plus d’écran noir pendant les lo
 
 | Raccourci | Action |
 |---|---|
-| `—` | Activer/désactiver Rester éveillé |
+| `—` | Activer/désactiver Anti-veille |
 
 `—` signifie qu’il n’y a pas de raccourci au départ. Définissez-les, modifiez-les ou désactivez-les dans **Réglages → Raccourcis clavier**, qui signale aussi un conflit avec un raccourci macOS.
 
