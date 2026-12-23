@@ -123,64 +123,6 @@
         }
       }
     },
-    "%@ 기능을 플러그인으로 옮겼습니다": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„%@“ ist jetzt ein Plug-in"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moved %@ to a plugin"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ ahora es un plugin"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ est désormais un plug-in"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ をプラグインに移行しました"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ agora é um plugin"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«%@» теперь плагин"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已将“%@”移至插件"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已將「%@」移至外掛"
-          }
-        }
-      }
-    },
     "%@ 남음": {
       "localizations": {
         "de": {
@@ -798,6 +740,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 項"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld개"
           }
         }
       }
@@ -2099,6 +2047,64 @@
         }
       }
     },
+    "macOS 스크린샷도 기록에 넣기": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch macOS-Bildschirmfotos zum Verlauf hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add macOS screenshots to history"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir también las capturas de macOS al historial"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter aussi les captures d’écran macOS à l’historique"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS のスクリーンショットも履歴に入れる"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar também as capturas de tela do macOS ao histórico"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавлять в историю и снимки экрана macOS"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 macOS 截屏也加入历史记录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將 macOS 截圖也加入歷史記錄"
+          }
+        }
+      }
+    },
     "menu.favorite": {
       "localizations": {
         "de": {
@@ -2403,6 +2409,122 @@
           "stringUnit": {
             "state": "translated",
             "value": "按下 ⇧⌘V 打開記錄"
+          }
+        }
+      }
+    },
+    "⋯ 안에": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In ⋯"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⋯ の中"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ⋯ 中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ⋯ 中"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ⋯"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans ⋯"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In ⋯"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em ⋯"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В ⋯"
+          }
+        }
+      }
+    },
+    "⌘⇧3·⌘⇧4로 찍어 파일로 저장한 스크린샷을 기록에 넣습니다. 처음 켤 때 macOS가 저장 폴더(보통 데스크탑)에 접근해도 되는지 물어볼 수 있습니다. 캡처 플러그인으로 찍은 것은 \"클립보드에 복사\"가 켜져 있으면 이미 기록에 들어갑니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt mit ⌘⇧3 oder ⌘⇧4 aufgenommene und als Datei gesicherte Bildschirmfotos zum Verlauf hinzu. Beim ersten Mal fragt macOS eventuell, ob Magic Notch auf den Speicherordner (meist den Schreibtisch) zugreifen darf. Aufnahmen des Plug-ins Aufnahme landen bereits im Verlauf, wenn „In die Zwischenablage kopieren“ aktiv ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds screenshots taken with ⌘⇧3 or ⌘⇧4 and saved as files to the history. The first time, macOS may ask whether Magic Notch can access the save folder (usually the Desktop). Shots from the Capture plugin are already added when “Copy to Clipboard” is on."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade al historial las capturas hechas con ⌘⇧3 o ⌘⇧4 y guardadas como archivo. La primera vez, macOS puede preguntar si Magic Notch puede acceder a la carpeta donde se guardan (normalmente el escritorio). Las del plugin Captura ya se añaden si “Copiar al portapapeles” está activado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute à l’historique les captures prises avec ⌘⇧3 ou ⌘⇧4 et enregistrées en fichier. La première fois, macOS peut demander si Magic Notch peut accéder au dossier d’enregistrement (en général le Bureau). Celles du plug-in Capture y sont déjà ajoutées si « Copier dans le presse-papiers » est activé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘⇧3・⌘⇧4 で撮ってファイルに保存したスクリーンショットを履歴に入れます。初めてオンにすると、保存先フォルダ（通常はデスクトップ）へのアクセスを macOS が確認することがあります。キャプチャプラグインで撮ったものは「クリップボードにコピー」がオンなら、すでに履歴に入ります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adiciona ao histórico as capturas feitas com ⌘⇧3 ou ⌘⇧4 e salvas como arquivo. Na primeira vez, o macOS pode perguntar se o Magic Notch pode acessar a pasta onde elas são salvas (geralmente a Mesa). As do plugin Captura já entram no histórico se “Copiar para a área de transferência” estiver ativado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавляет в историю снимки, сделанные ⌘⇧3 или ⌘⇧4 и сохранённые в файл. В первый раз macOS может спросить, можно ли Magic Notch открыть папку сохранения (обычно Рабочий стол). Снимки плагина «Захват» уже попадают в историю, если включено «Копировать в буфер обмена»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将用 ⌘⇧3、⌘⇧4 拍摄并存为文件的截屏加入历史记录。首次打开时，macOS 可能会询问是否允许访问存储文件夹（通常为桌面）。用“截图”插件拍摄的截图，只要打开了“拷贝到剪贴板”，就已经会加入历史记录。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將用 ⌘⇧3、⌘⇧4 拍攝並存成檔案的截圖加入歷史記錄。首次開啟時，macOS 可能會詢問是否允許取用儲存檔案夾（通常為桌面）。用「截圖」外掛拍攝的截圖，只要開啟了「拷貝到剪貼簿」，就已經會加入歷史記錄。"
           }
         }
       }
@@ -4612,6 +4734,122 @@
         }
       }
     },
+    "더 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ещё"
+          }
+        }
+      }
+    },
+    "뒤로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Down"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下へ移動"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下移"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下移"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bajar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descendre"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach unten"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover para baixo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ниже"
+          }
+        }
+      }
+    },
     "디스플레이": {
       "extractionState": "stale",
       "localizations": {
@@ -5136,6 +5374,122 @@
         }
       }
     },
+    "매직은 스토어의 새 플러그인으로 바뀌었습니다": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magie ist jetzt in neue Plug-ins im Store aufgeteilt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic is now new plugins in the Store"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magia ahora son plugins nuevos en la Tienda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magie est remplacé par de nouveaux plug-ins dans la boutique"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マジックはストアの新しいプラグインになりました"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mágica agora são novos plugins na Loja"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Магия» теперь — новые плагины в магазине"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“魔法”已改为商店中的新插件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「魔法」已改為商店中的新外掛"
+          }
+        }
+      }
+    },
+    "매직을 새 플러그인으로 옮겼습니다": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magie wurde in neue Plug-ins verschoben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moved Magic to new plugins"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magia se ha pasado a plugins nuevos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magie a été déplacé vers de nouveaux plug-ins"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マジックを新しいプラグインに移しました"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mágica foi movida para novos plugins"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Магия» перенесена в новые плагины"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已将“魔法”迁移到新插件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已將「魔法」移到新外掛"
+          }
+        }
+      }
+    },
     "메뉴 막대": {
       "localizations": {
         "de": {
@@ -5249,6 +5603,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "整理選單列"
+          }
+        }
+      }
+    },
+    "메뉴 막대의 마법봉 아이콘을 누르면 노치가 열리고, 오른쪽 클릭하면 설정과 메뉴가 나옵니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click the magic wand icon in the menu bar to open the notch. Right-click it for Settings and the menu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニューバーの魔法の杖アイコンをクリックするとノッチが開き、右クリックすると設定とメニューが表示されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按菜单栏的魔杖图标即可打开刘海，右键点按可打开设置和菜单。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下選單列的魔杖圖像即可打開瀏海，右鍵按一下可打開設定和選單。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en el icono de la varita mágica de la barra de menús para abrir el notch. Haz clic derecho para ver los ajustes y el menú."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur l’icône de baguette magique dans la barre des menus pour ouvrir l’encoche. Cliquez droit pour les réglages et le menu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf das Zauberstab-Symbol in der Menüleiste, um die Notch zu öffnen. Ein Rechtsklick zeigt Einstellungen und Menü."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique no ícone da varinha mágica na barra de menus para abrir o notch. Clique com o botão direito para ver os ajustes e o menu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите на значок волшебной палочки в строке меню, чтобы открыть вырез. Правый щелчок открывает настройки и меню."
           }
         }
       }
@@ -6249,6 +6661,64 @@
         }
       }
     },
+    "버튼이 없습니다. 아래에서 플러그인이나 앱을 추가하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No buttons. Add a plugin or an app below."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボタンがありません。下からプラグインやアプリを追加してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有按钮。请在下方添加插件或应用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有按鈕。請在下方加入外掛或 App。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay botones. Añade un complemento o una app abajo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun bouton. Ajoutez un module ou une app ci-dessous."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Tasten. Füge unten ein Plug-in oder eine App hinzu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum botão. Adicione um plug-in ou app abaixo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кнопок нет. Добавьте плагин или приложение ниже."
+          }
+        }
+      }
+    },
     "복사": {
       "localizations": {
         "de": {
@@ -6941,6 +7411,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "密碼管理器和標記為隱藏的項目"
+          }
+        }
+      }
+    },
+    "빼기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取り除く"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрать"
           }
         }
       }
@@ -7764,7 +8292,8 @@
             "value": "設定"
           }
         }
-      }
+      },
+      "extractionState": "stale"
     },
     "설정 열기": {
       "localizations": {
@@ -8590,6 +9119,64 @@
         }
       }
     },
+    "스크린샷 저장 폴더를 읽을 수 없습니다. 시스템 설정 → 개인정보 보호 및 보안 → 파일 및 폴더에서 Magic Notch를 허용해 주세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Ordner für Bildschirmfotos kann nicht gelesen werden. Erlaube Magic Notch unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can’t read the screenshot folder. Allow Magic Notch in System Settings → Privacy & Security → Files & Folders."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede leer la carpeta de capturas. Permite Magic Notch en Ajustes del Sistema → Privacidad y seguridad → Archivos y carpetas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire le dossier des captures. Autorisez Magic Notch dans Réglages Système → Confidentialité et sécurité → Fichiers et dossiers."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショットの保存先フォルダを読み取れません。システム設定 → プライバシーとセキュリティ → ファイルとフォルダ で Magic Notch を許可してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não é possível ler a pasta das capturas. Permita o Magic Notch em Ajustes do Sistema → Privacidade e Segurança → Arquivos e Pastas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удаётся прочитать папку снимков экрана. Разрешите Magic Notch в разделе «Системные настройки» → «Конфиденциальность и безопасность» → «Файлы и папки»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取截屏存储文件夹。请在“系统设置”→“隐私与安全性”→“文件与文件夹”中允许 Magic Notch。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法讀取截圖儲存檔案夾。請在「系統設定」→「隱私權與安全性」→「檔案與檔案夾」中允許 Magic Notch。"
+          }
+        }
+      }
+    },
     "스크립트를 만들 수 없음": {
       "localizations": {
         "de": {
@@ -8766,6 +9353,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "打開商店"
+          }
+        }
+      }
+    },
+    "시스템": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系統"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Système"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Система"
           }
         }
       }
@@ -9583,6 +10228,64 @@
         }
       }
     },
+    "앞으로": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Up"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上へ移動"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上移"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上移"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach oben"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover para cima"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выше"
+          }
+        }
+      }
+    },
     "앨범 아트·제어를 쓰려면 자동화 권한 허용": {
       "localizations": {
         "de": {
@@ -9700,7 +10403,6 @@
       }
     },
     "앱": {
-      "extractionState": "stale",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -9754,6 +10456,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "App"
+          }
+        }
+      }
+    },
+    "앱 고르기…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose App…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを選択…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择应用…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇 App…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir app…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir une app…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App auswählen …"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher app…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать приложение…"
           }
         }
       }
@@ -9933,6 +10693,64 @@
         }
       }
     },
+    "앱을 찾을 수 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App not found"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリが見つかりません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到 App"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encuentra la app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App introuvable"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App nicht gefunden"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App não encontrado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приложение не найдено"
+          }
+        }
+      }
+    },
     "언제든 메뉴 막대의 마법봉 아이콘에서 설정을 열 수 있습니다.": {
       "localizations": {
         "de": {
@@ -9989,7 +10807,8 @@
             "value": "隨時可以從選單列的魔杖圖像打開設定。"
           }
         }
-      }
+      },
+      "extractionState": "stale"
     },
     "업데이트": {
       "localizations": {
@@ -11060,6 +11879,180 @@
         }
       }
     },
+    "위쪽 막대 버튼": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top Bar Buttons"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上部バーのボタン"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顶部栏按钮"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "頂部列按鈕"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botones de la barra superior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boutons de la barre du haut"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasten der oberen Leiste"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botões da barra superior"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кнопки верхней панели"
+          }
+        }
+      }
+    },
+    "위쪽 막대 설정…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top Bar Settings…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上部バーの設定…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顶部栏设置…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "頂部列設定…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes de la barra superior…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages de la barre du haut…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obere Leiste einstellen …"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes da barra superior…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки верхней панели…"
+          }
+        }
+      }
+    },
+    "위쪽 막대에서 빼기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from Top Bar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上部バーから取り除く"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从顶部栏移除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從頂部列移除"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar de la barra superior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer de la barre du haut"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus der oberen Leiste entfernen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover da barra superior"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрать из верхней панели"
+          }
+        }
+      }
+    },
     "위쪽 여백": {
       "localizations": {
         "de": {
@@ -11230,6 +12223,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "有線"
+          }
+        }
+      }
+    },
+    "음성 인식": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech Recognition"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声認識"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音识别"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "語音辨識"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconocimiento de voz"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnaissance vocale"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spracherkennung"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconhecimento de fala"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Распознавание речи"
           }
         }
       }
@@ -14340,6 +15391,122 @@
         }
       }
     },
+    "추가": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzufügen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить"
+          }
+        }
+      }
+    },
+    "추가할 플러그인 버튼이 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No plugin buttons to add"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加できるプラグインのボタンはありません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有可添加的插件按钮"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有可加入的外掛按鈕"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay botones de complementos para añadir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun bouton de module à ajouter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Plug-in-Tasten zum Hinzufügen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum botão de plug-in para adicionar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет кнопок плагинов для добавления"
+          }
+        }
+      }
+    },
     "출력 장치": {
       "localizations": {
         "de": {
@@ -14871,6 +16038,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "尺寸"
+          }
+        }
+      }
+    },
+    "클릭: 노치 열기 · 오른쪽 클릭: 메뉴": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click: open the notch · Right-click: menu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリック: ノッチを開く · 右クリック: メニュー"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按：打开刘海 · 右键点按：菜单"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下：打開瀏海 · 右鍵按一下：選單"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clic: abrir el notch · Clic derecho: menú"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clic : ouvrir l’encoche · Clic droit : menu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klick: Notch öffnen · Rechtsklick: Menü"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique: abrir o notch · Botão direito: menu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щелчок: открыть вырез · Правый щелчок: меню"
           }
         }
       }
@@ -15594,6 +16819,12 @@
             "state": "translated",
             "value": "托盤中有 %lld 個檔案"
           }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "트레이 파일 %lld개"
+          }
         }
       }
     },
@@ -16173,6 +17404,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "展開的瀏海呈現透出背景的玻璃質感。收合的瀏海以及拷貝、音量等只向兩側展開的提示維持黑色，與實際瀏海融為一體。"
+          }
+        }
+      }
+    },
+    "펼친 노치에서 핀 왼쪽에 보일 버튼입니다. 지금 크기에서는 %lld개까지 보이고, 넘치면 ⋯ 버튼에 모입니다. 설정은 메뉴 막대의 마법봉 아이콘을 오른쪽 클릭해 엽니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buttons shown left of the pin in the open notch. At the current size, up to %lld fit; the rest go into the ⋯ button. Open Settings by right-clicking the magic wand icon in the menu bar."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開いたノッチでピンの左に表示するボタンです。いまのサイズでは %lld 個まで表示でき、あふれた分は ⋯ ボタンにまとまります。設定はメニューバーの魔法の杖アイコンを右クリックして開きます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些按钮显示在展开的刘海中图钉的左边。当前尺寸下最多显示 %lld 个，多出的会收进 ⋯ 按钮。右键点按菜单栏的魔杖图标即可打开设置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這些按鈕顯示在展開的瀏海中圖釘的左邊。目前尺寸下最多顯示 %lld 個，多出的會收進 ⋯ 按鈕。右鍵按一下選單列的魔杖圖像即可打開設定。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botones que aparecen a la izquierda del alfiler en el notch abierto. Con el tamaño actual caben hasta %lld; el resto va al botón ⋯. Abre los ajustes con clic derecho en el icono de la varita mágica de la barra de menús."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boutons affichés à gauche de l’épingle dans l’encoche ouverte. À la taille actuelle, %lld au maximum ; les autres vont dans le bouton ⋯. Ouvrez les réglages d’un clic droit sur l’icône de baguette magique de la barre des menus."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasten links von der Stecknadel in der geöffneten Notch. In der aktuellen Größe passen bis zu %lld; der Rest landet in der ⋯-Taste. Einstellungen öffnest du per Rechtsklick auf das Zauberstab-Symbol in der Menüleiste."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botões exibidos à esquerda do alfinete no notch aberto. No tamanho atual cabem até %lld; o resto vai para o botão ⋯. Abra os ajustes clicando com o botão direito no ícone da varinha mágica na barra de menus."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кнопки слева от булавки в раскрытом вырезе. В текущем размере помещается до %lld, остальные уходят в кнопку ⋯. Настройки открываются правым щелчком по значку волшебной палочки в строке меню."
           }
         }
       }
@@ -17079,6 +18368,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "瀏覽外掛，查看介紹和截圖後再安裝。"
+          }
+        }
+      }
+    },
+    "플러그인이 꺼져 있거나 지워져 보이지 않습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The plugin is off or removed, so it isn’t shown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プラグインがオフか削除されているため表示されません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "插件已关闭或已删除，因此不显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外掛已關閉或已刪除，因此不顯示"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El complemento está desactivado o eliminado, así que no se muestra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le module est désactivé ou supprimé : il n’est pas affiché"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Plug-in ist aus oder entfernt und wird nicht angezeigt"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O plug-in está desativado ou removido, então não aparece"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Плагин выключен или удалён, поэтому не показывается"
           }
         }
       }

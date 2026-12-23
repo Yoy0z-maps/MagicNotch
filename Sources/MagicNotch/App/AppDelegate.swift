@@ -16,7 +16,7 @@ final class AppServices {
     let media = NowPlayingService()
     /// 자동 업데이트 (Sparkle). 스냅샷 구성에서는 nil.
     let updates: UpdateController?
-    /// 플러그인 (창 정렬, 메뉴 막대 정리, 매직, 캡처 …)
+    /// 플러그인 (창 정렬, 메뉴 막대 정리, 작업 공간, 캡처 …)
     let plugins: PluginManager
 
     init(pluginHost: any PluginHost) {
@@ -53,12 +53,18 @@ final class SnapshotPluginHost: PluginHost {
             ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
     }
 
+    /// 스토어 그림에서 권한이 있는 모습으로 그릴 때 켠다
+    var assumesTrusted = false
+
     func showPeek(symbol: String, tint: Color, text: String) {}
-    var isAccessibilityTrusted: Bool { false }
+    var isAccessibilityTrusted: Bool { assumesTrusted }
     func requestAccessibility() {}
     func addToFileTray(_ urls: [URL]) {}
     func setNeedsMenuUpdate() {}
     func openSettings(paneID: String?) {}
+    /// 스토어 그림이 플러그인 표시를 그릴 수 있게 받아 둔다
+    private(set) var liveActivities: [String: PluginLiveActivity] = [:]
+    func setLiveActivity(_ activity: PluginLiveActivity?, id: String) { liveActivities[id] = activity }
 }
 
 @MainActor
@@ -73,6 +79,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// 메뉴에 넣은 플러그인 항목 (다시 만들 때 지운다)
     private var pluginMenuItems: [NSMenuItem] = []
     private var settingsMenuItem: NSMenuItem?
+    /// 마법봉을 오른쪽 클릭하면 보이는 메뉴 (왼쪽 클릭은 노치를 펼친다)
+    private var statusMenu: NSMenu?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -137,20 +145,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// 마법봉 항목을 먼저 만든 뒤에 불러와야, 플러그인이 만드는 메뉴 막대 항목(화살표·구분선 등)이 마법봉 왼쪽에 놓인다
     private func startPlugins() {
-        services.plugins.onChange = { [weak self] in self?.rebuildPluginMenu() }
+        services.plugins.onChange = { [weak self] in
+            self?.rebuildPluginMenu()
+            self?.syncHeaderItems()
+        }
         // 플러그인을 직접 설치하면 그 플러그인에 필요한 권한(손쉬운 사용·화면 기록)을 바로 안내한다
         services.plugins.onInstalledByUser = { info in
             PluginPermissionWindowController.shared.showIfNeeded(name: info.name, symbol: info.symbol, declared: info.permissions)
         }
         services.plugins.start()
         rebuildPluginMenu()
+        syncHeaderItems()
         if let crashed = services.plugins.crashedPluginName {
             screens.showPeek(NotchPeek(kind: .plugin, symbol: "exclamationmark.triangle.fill", tint: .orange,
                                        text: String(localized: "\(crashed) 플러그인을 껐습니다")))
         }
-        services.plugins.onMigrated = { [weak self] name in
+        services.plugins.onMigrated = { [weak self] names in
+            NSLog("Magic Notch: 매직을 새 플러그인으로 옮김 — \(names.joined(separator: ", "))")
             self?.screens.showPeek(NotchPeek(kind: .plugin, symbol: "puzzlepiece.extension.fill", tint: .purple,
-                                             text: String(localized: "\(name) 기능을 플러그인으로 옮겼습니다")))
+                                             text: String(localized: "매직을 새 플러그인으로 옮겼습니다")))
+        }
+        services.plugins.onMagicRetired = { [weak self] in
+            self?.screens.showPeek(NotchPeek(kind: .plugin, symbol: "puzzlepiece.extension.fill", tint: .purple,
+                                             text: String(localized: "매직은 스토어의 새 플러그인으로 바뀌었습니다")))
         }
         Task { await services.plugins.migrateBuiltInFeatures() }
         pluginsStarted = true
@@ -161,20 +178,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    private var askedForPermission = false
 
     private func showPermissionNeeded() {
         screens.showPeek(NotchPeek(kind: .plugin, symbol: "hand.raised.fill", tint: .orange,
                                    text: String(localized: "손쉬운 사용 권한 필요")))
-        // 시스템 안내 창은 한 번만 띄운다 (같은 실행 중에는 노치 알림만)
-        guard !askedForPermission else { return }
-        askedForPermission = true
-        PasteSimulator.requestTrust()
+        // 요청 창이 다시 뜨지 않으면 시스템 설정의 손쉬운 사용을 연다 (예전에는 노치 알림만 떠서 어디서 허용할지 몰랐다)
+        PasteSimulator.requestTrustOrOpenSettings()
+    }
+
+    /// 새로 켜진 플러그인 화면의 버튼을 위쪽 막대에 넣는다 (처음 한 번만)
+    private func syncHeaderItems() {
+        services.settings.syncHeaderPanels(services.plugins.notchPanels.map(\.id))
     }
 
     /// 켜져 있는 플러그인의 메뉴 항목을 "설정…" 위에 넣는다
     private func rebuildPluginMenu() {
-        guard let menu = statusItem?.menu, let settingsMenuItem else { return }
+        guard let menu = statusMenu, let settingsMenuItem else { return }
         for item in pluginMenuItems { menu.removeItem(item) }
         pluginMenuItems = []
         let items = services.plugins.menuItems()
@@ -245,6 +264,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         services?.clipboard.flush()
+        services?.plugins.stopAll()
     }
 
     private func handleCapture(_ event: ClipboardService.CaptureEvent) {
@@ -295,8 +315,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             && menuItem.submenu == nil {
             menuItem.target = self
         }
-        item.menu = menu
+        // 왼쪽 클릭: 노치 펼치기·접기, 오른쪽 클릭(또는 ⌃ 클릭): 메뉴 (설정은 여기서만 연다)
+        item.button?.target = self
+        item.button?.action = #selector(statusItemClicked(_:))
+        item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
+        item.button?.toolTip = String(localized: "클릭: 노치 열기 · 오른쪽 클릭: 메뉴")
+        statusMenu = menu
         statusItem = item
+    }
+
+    @objc private func statusItemClicked(_ sender: Any?) {
+        let event = NSApp.currentEvent
+        if event?.type == .rightMouseUp || event?.modifierFlags.contains(.control) == true {
+            showStatusMenu()
+        } else {
+            screens.toggle(tab: .home)
+        }
+    }
+
+    /// 메뉴를 마법봉 아래에 띄운다 (메뉴를 잠깐 달았다가 떼야 강조 표시가 제대로 된다)
+    private func showStatusMenu() {
+        guard let statusItem, let statusMenu else { return }
+        statusItem.menu = statusMenu
+        statusItem.button?.performClick(nil)
+        statusItem.menu = nil
     }
 
     // MARK: 자동 업데이트
@@ -389,5 +431,9 @@ extension AppDelegate: PluginHost {
 
     func toggleNotchPanel(id: String) {
         screens?.togglePluginPanel(id)
+    }
+
+    func setLiveActivity(_ activity: PluginLiveActivity?, id: String) {
+        services?.plugins.setLiveActivity(activity, id: id)
     }
 }

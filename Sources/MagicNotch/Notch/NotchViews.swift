@@ -1,3 +1,4 @@
+import MagicNotchKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -89,7 +90,10 @@ struct NotchRootView: View {
         switch model.state {
         case .collapsed:
             Group {
-                if model.showsLiveActivity {
+                if let activity = model.pluginLiveActivity {
+                    PluginActivityView(activity: activity, collapsedWidth: model.geometry.collapsedSize.width)
+                        .transition(.opacity)
+                } else if model.showsLiveActivity {
                     LiveActivityView(media: model.services.media, collapsedWidth: model.geometry.collapsedSize.width)
                         .transition(.opacity)
                 } else {
@@ -97,7 +101,14 @@ struct NotchRootView: View {
                 }
             }
             .contentShape(Rectangle())
-            .onTapGesture { model.requestExpand(nil) }
+            .onTapGesture {
+                if let panelID = model.pluginLiveActivity?.panelID,
+                   model.pluginPanels.contains(where: { $0.id == panelID }) {
+                    model.requestPluginPanel(panelID)
+                } else {
+                    model.requestExpand(nil)
+                }
+            }
         case .peek:
             if let peek = model.peek {
                 PeekView(peek: peek, collapsedWidth: model.geometry.collapsedSize.width)
@@ -169,6 +180,78 @@ struct PeekView: View {
             .frame(maxWidth: .infinity)
         }
         .frame(maxHeight: .infinity)
+    }
+}
+
+/// 플러그인 표시: 왼쪽 날개에 아이콘(진행 고리), 오른쪽 날개에 짧은 글이나 흐르는 시간
+struct PluginActivityView: View {
+    let activity: PluginLiveActivity
+    let collapsedWidth: CGFloat
+
+    var body: some View {
+        HStack(spacing: 0) {
+            icon.frame(maxWidth: .infinity)
+            Color.clear.frame(width: collapsedWidth)
+            label
+                .font(.system(size: 12, weight: .semibold).monospacedDigit())
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .padding(.horizontal, 4)
+                .frame(maxWidth: .infinity)
+        }
+        .frame(maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var icon: some View {
+        let symbol = Image(systemName: activity.symbol)
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(activity.tint)
+        if let interval = activity.timerInterval, activity.countsDown {
+            // 남은 시간 비율은 앱이 매초 계산한다
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                let total = interval.upperBound.timeIntervalSince(interval.lowerBound)
+                let left = interval.upperBound.timeIntervalSince(context.date)
+                ProgressRing(value: total > 0 ? max(0, min(1, left / total)) : 0, tint: activity.tint) { symbol }
+            }
+        } else if let progress = activity.progress {
+            ProgressRing(value: progress, tint: activity.tint) { symbol }
+        } else {
+            symbol
+        }
+    }
+
+    @ViewBuilder
+    private var label: some View {
+        if let interval = activity.timerInterval {
+            if activity.countsDown {
+                Text(timerInterval: interval, countsDown: true)
+            } else {
+                Text(interval.lowerBound, style: .timer)
+            }
+        } else {
+            Text(verbatim: activity.text)
+        }
+    }
+}
+
+/// 아이콘 둘레의 진행 고리
+private struct ProgressRing<Label: View>: View {
+    let value: Double
+    let tint: Color
+    @ViewBuilder let label: Label
+
+    var body: some View {
+        ZStack {
+            Circle().stroke(Color.white.opacity(0.16), lineWidth: 2)
+            Circle()
+                .trim(from: 0, to: max(0, min(1, value)))
+                .stroke(tint, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            label.scaleEffect(0.8)
+        }
+        .frame(width: 20, height: 20)
     }
 }
 
@@ -264,25 +347,99 @@ struct NotchHeaderBar: View {
             Spacer(minLength: model.geometry.hasNotch ? model.geometry.collapsedSize.width + 8 : 8)
 
             if let peek = model.peek {
+                // 잠깐 보이는 알림이 버튼 자리를 쓴다 (노치 자리를 넘지 않게)
                 HeaderPeek(peek: peek).transition(.opacity)
-            }
-            // 플러그인 버튼 (메모 등): 핀 왼쪽
-            ForEach(model.pluginPanels) { panel in
-                HeaderIconButton(symbol: panel.symbol, help: panel.title,
-                                 isSelected: model.activePluginPanel?.id == panel.id) {
-                    model.togglePluginPanel(panel.id)
-                }
+            } else {
+                HeaderEntriesView(model: model)
             }
             HeaderIconButton(symbol: model.keepOpen ? "pin.fill" : "pin", help: String(localized: "열어 두기")) {
                 model.keepOpen.toggle()
             }
-            HeaderIconButton(symbol: "gearshape.fill", help: String(localized: "설정")) {
-                model.requestCollapse()
-                SettingsWindowController.shared.show(services: model.services)
-            }
         }
         .padding(.horizontal, 14)
         .padding(.top, model.geometry.hasNotch ? 0 : 6)
+    }
+}
+
+/// 핀 왼쪽 버튼들: 플러그인 화면(메모 등)과 앱 바로 가기. 설정 → 모양에서 고른다.
+/// 자리가 모자라면 마지막 자리에 ⋯ 메뉴를 두고 나머지를 넣는다.
+private struct HeaderEntriesView: View {
+    @Bindable var model: NotchViewModel
+
+    var body: some View {
+        let entries = model.headerEntries
+        let capacity = HeaderEntry.capacity(for: model.geometry)
+        let shown = entries.count > capacity ? Array(entries.prefix(capacity - 1)) : entries
+        let overflow = entries.count > capacity ? Array(entries.dropFirst(capacity - 1)) : []
+        ForEach(shown) { entry in
+            button(entry)
+                .contextMenu {
+                    Button("위쪽 막대에서 빼기") { model.removeHeaderItem(entry.id) }
+                    Button("위쪽 막대 설정…") { openHeaderSettings() }
+                }
+        }
+        if !overflow.isEmpty {
+            Menu {
+                ForEach(overflow) { entry in
+                    Button { perform(entry) } label: {
+                        switch entry.kind {
+                        case .plugin(let panel): Label(panel.title, systemImage: panel.symbol)
+                        case .app(let url): Label { Text(verbatim: entry.title) } icon: { Image(nsImage: AppShortcut.icon(for: url)) }
+                        }
+                    }
+                }
+                Divider()
+                Button("위쪽 막대 설정…") { openHeaderSettings() }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.75))
+                    .frame(width: 26, height: 22)
+                    .contentShape(Rectangle())
+            }
+            .menuStyle(.button)
+            .buttonStyle(.plain)
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .help(String(localized: "더 보기"))
+        }
+    }
+
+    @ViewBuilder
+    private func button(_ entry: HeaderEntry) -> some View {
+        switch entry.kind {
+        case .plugin(let panel):
+            HeaderIconButton(symbol: panel.symbol, help: panel.title,
+                             isSelected: model.activePluginPanel?.id == panel.id) {
+                model.togglePluginPanel(panel.id)
+            }
+        case .app(let url):
+            Button { perform(entry) } label: {
+                Image(nsImage: AppShortcut.icon(for: url))
+                    .resizable()
+                    .frame(width: 18, height: 18)
+                    .frame(width: 26, height: 22)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(entry.title)
+            .accessibilityLabel(entry.title)
+        }
+    }
+
+    private func perform(_ entry: HeaderEntry) {
+        switch entry.kind {
+        case .plugin(let panel):
+            model.togglePluginPanel(panel.id)
+        case .app(let url):
+            model.requestCollapse()
+            AppShortcut.open(url)
+        }
+    }
+
+    private func openHeaderSettings() {
+        model.requestCollapse()
+        SettingsWindowController.shared.show(services: model.services, paneID: SettingsPane.appearance.rawValue)
     }
 }
 

@@ -65,6 +65,8 @@ final class PluginManager {
     private(set) var installed: [InstalledPlugin] = []
     private(set) var catalog: [PluginCatalog.Entry] = []
     private(set) var catalogState: CatalogState = .idle
+    /// 플러그인이 접힌 노치 옆에 띄운 표시 (켠 순서. 마지막 것이 보인다)
+    private(set) var liveActivities: [(id: String, activity: PluginLiveActivity)] = []
     /// 설치·업데이트 중인 플러그인 ID
     private(set) var busy: Set<String> = []
     private(set) var installErrors: [String: String] = [:]
@@ -156,8 +158,38 @@ final class PluginManager {
         } else {
             if plugin.state == .running { plugin.instance?.stop() }
             plugin.state = .disabled
+            clearLiveActivities(of: plugin.id)
         }
         onChange?()
+    }
+
+    /// 앱을 끝낼 때: 켜져 있는 플러그인을 정리한다 (키 입력 막기, 잠자기 방지 등을 확실히 푼다)
+    func stopAll() {
+        for plugin in installed where plugin.state == .running {
+            plugin.instance?.stop()
+        }
+    }
+
+    // MARK: 접힌 노치 옆 표시
+
+    /// 지금 보일 표시 (가장 나중에 켠 것)
+    var currentLiveActivity: PluginLiveActivity? { liveActivities.last?.activity }
+
+    func setLiveActivity(_ activity: PluginLiveActivity?, id: String) {
+        if let activity {
+            if let index = liveActivities.firstIndex(where: { $0.id == id }) {
+                // 내용만 바뀌면 순서는 그대로 (매초 바뀌는 글이 다른 플러그인 표시를 밀어내지 않게)
+                if liveActivities[index].activity != activity { liveActivities[index].activity = activity }
+            } else {
+                liveActivities.append((id, activity))
+            }
+        } else {
+            liveActivities.removeAll { $0.id == id }
+        }
+    }
+
+    private func clearLiveActivities(of pluginID: String) {
+        liveActivities.removeAll { $0.id == pluginID || $0.id.hasPrefix(pluginID + ".") }
     }
 
     private func load(_ plugin: InstalledPlugin) {
@@ -199,14 +231,27 @@ final class PluginManager {
         plugin.state = .running
     }
 
-    /// 0.x에서 앱에 들어 있던 매직(사운드·앱 배치)을 켜 두었던 사용자는, 1.0에서 플러그인으로 바뀐 뒤에도
-    /// 그대로 쓰도록 한 번만 자동으로 설치한다. 끈 적이 있거나 지운 플러그인은 다시 설치하지 않는다.
+    /// 예전 매직을 쓰던 사람을 1.3의 플러그인으로 한 번만 옮긴다.
+    /// (0.x에서는 앱 기능, 1.0~1.2에서는 매직 플러그인이었고, 1.3에서 작업 공간·iPhone 근접 감지·이벤트 사운드로 나뉘었다)
+    /// - 쓰던 기능만 조용히 설치한다. 설정은 새 플러그인이 같은 키를 읽어 그대로 이어진다.
+    /// - 모두 설치되면 매직 플러그인을 지운다. 하나라도 실패하면 새로 넣은 것을 지우고 매직을 다시 켜 두었다가 다음 실행 때 다시 해 본다.
+    /// - 매직 플러그인을 꺼 두었거나 아무 기능도 켜지 않았다면, 매직만 지우고 스토어에서 고르게 알린다.
     func migrateBuiltInFeatures() async {
-        let key = "pluginMigration.magic"
+        let key = "pluginMigration.magicSplit"
         guard !safeMode, !defaults.bool(forKey: key) else { return }
-        let usedMagic = defaults.bool(forKey: "magicSoundsEnabled") || defaults.bool(forKey: "magicLayoutEnabled")
-        guard usedMagic, !isInstalled("magic") else {
+        let magic = installed.first { $0.id == "magic" }
+        // 매직 플러그인이 켜져 있거나, 0.x에서 1.0의 자동 설치를 거치지 않고 바로 올라온 사람
+        let active = magic.map { !defaults.bool(forKey: Self.disabledKey($0.id)) }
+            ?? !defaults.bool(forKey: "pluginMigration.magic")
+        let wanted = active ? Self.magicFeatures(in: defaults) : []
+        let missing = wanted.filter { !isInstalled($0) }
+        guard !missing.isEmpty else {
+            if let magic {
+                uninstall(magic)
+                if wanted.isEmpty { onMagicRetired?() } else { onMigrated?(wanted) }
+            }
             defaults.set(true, forKey: key)
+            defaults.set(true, forKey: "pluginMigration.magic")
             return
         }
         // 시작할 때 하루 한 번 하는 목록 확인과 겹치면 그쪽이 끝나기를 기다린다
@@ -214,16 +259,58 @@ final class PluginManager {
             try? await Task.sleep(for: .milliseconds(500))
         }
         if catalog.isEmpty { await refreshCatalog() }
-        guard let entry = catalog.first(where: { $0.id == "magic" }) else { return }  // 다음 실행 때 다시 해 본다
-        await install(entry)
-        if isInstalled("magic") {
+        let entries = missing.compactMap { id in catalog.first { $0.id == id } }
+        guard entries.count == missing.count else { return }  // 목록을 못 받았다: 다음 실행 때 다시 해 본다
+
+        // 매직이 켜져 있으면 먼저 멈춘다 (박수·소리가 두 번 나거나 마이크를 둘이 잡지 않게)
+        let magicWasRunning = magic?.state == .running
+        if let magic, magicWasRunning {
+            magic.instance?.stop()
+            magic.state = .disabled
+        }
+        for entry in entries { await install(entry) }
+        if missing.allSatisfy(isInstalled) {
+            if let magic { uninstall(magic) }
             defaults.set(true, forKey: key)
-            onMigrated?(entry.localizedName(preferred: Locale.preferredLanguages))
+            defaults.set(true, forKey: "pluginMigration.magic")
+            onMigrated?(entries.map { $0.localizedName(preferred: Locale.preferredLanguages) })
+        } else {
+            for id in missing { if let plugin = installed.first(where: { $0.id == id }) { uninstall(plugin) } }
+            if let magic, magicWasRunning {
+                magic.instance?.start()
+                magic.state = .running
+            }
         }
     }
 
-    /// 자동으로 옮겨 설치한 플러그인 이름
-    @ObservationIgnored var onMigrated: ((String) -> Void)?
+    /// 예전 매직에서 켜 두었던 기능 → 1.3의 플러그인 ID
+    nonisolated static func magicFeatures(in defaults: UserDefaults) -> [String] {
+        var ids: [String] = []
+        if defaults.bool(forKey: "magicLayoutEnabled") {
+            ids.append("workspace")
+            if let data = defaults.data(forKey: "macmagic.layoutProfile"),
+               let profile = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               profile["proximityEnabled"] as? Bool == true {
+                ids.append("proximity")
+            }
+        }
+        if defaults.bool(forKey: "magicSoundsEnabled") { ids.append("eventsounds") }
+        return ids
+    }
+
+    /// 나뉘거나 바뀌어 스토어에서 숨기는 플러그인과, 숨기기 시작한 앱 버전.
+    /// 목록에서는 지우지 않는다: 그보다 예전 앱은 계속 설치·업데이트할 수 있다.
+    nonisolated static let retiredPlugins: [String: String] = ["magic": "1.3.0"]
+
+    nonisolated static func isRetired(_ id: String, appVersion: String) -> Bool {
+        guard let since = retiredPlugins[id] else { return false }
+        return AppVersion.isVersion(appVersion, atLeast: since)
+    }
+
+    /// 예전 매직을 새 플러그인으로 옮겼다 (설치한 플러그인 이름)
+    @ObservationIgnored var onMigrated: (([String]) -> Void)?
+    /// 쓰지 않던 매직 플러그인을 지웠다 (스토어에서 새 플러그인을 고르게 알린다)
+    @ObservationIgnored var onMagicRetired: (() -> Void)?
 
     // MARK: 설치·업데이트·제거
 
@@ -319,6 +406,7 @@ final class PluginManager {
 
     func uninstall(_ plugin: InstalledPlugin) {
         if plugin.state == .running { plugin.instance?.stop() }
+        clearLiveActivities(of: plugin.id)
         plugin.instance = nil
         try? FileManager.default.removeItem(at: plugin.bundleURL)
         defaults.removeObject(forKey: Self.disabledKey(plugin.id))
@@ -356,7 +444,10 @@ final class PluginManager {
                 throw InstallError.download(http.statusCode)
             }
             let decoded = try JSONDecoder().decode(PluginCatalog.self, from: data)
-            catalog = decoded.plugins.filter { $0.isCompatible(appVersion: host.appVersion, apiVersion: MagicNotchKit.apiVersion) }
+            catalog = decoded.plugins.filter {
+                $0.isCompatible(appVersion: host.appVersion, apiVersion: MagicNotchKit.apiVersion)
+                    && !Self.isRetired($0.id, appVersion: host.appVersion)
+            }
             catalogState = .loaded
             defaults.set(Date(), forKey: Self.lastCatalogCheckKey)
         } catch {

@@ -1,6 +1,7 @@
 #!/bin/bash
 # 플러그인 스토어 그림을 만든다 → Plugins/Bundles/<이름>/Store/*.jpg (1600×1000, 영어 화면)
-#   ./scripts/store-art.sh
+#   ./scripts/store-art.sh            모든 플러그인
+#   ./scripts/store-art.sh memo stopwatch …   이 ID의 플러그인 그림만 바꾼다
 # 디버그 빌드 앱의 --store-art 모드가 디버그 빌드 플러그인을 불러와 예시 그림·설정 화면·설명 그림을 그린다.
 # 실제 화면·사용자 데이터는 쓰지 않는다. 그림 설명(캡션)과 소개 글은 Plugins/Bundles/<이름>/Store/store.json에 있다.
 set -euo pipefail
@@ -17,6 +18,8 @@ APP="$WORK/Magic Notch.app/Contents/MacOS/MagicNotch"
 
 for FOLDER in "$WORK"/art/*/; do
     ID="$(basename "$FOLDER")"
+    [ "$ID" = "_samples" ] && continue
+    if [ $# -gt 0 ] && [[ " $* " != *" $ID "* ]]; then continue; fi
     NAME=""
     for BUNDLE in Plugins/Bundles/*/; do
         if [ "$(/usr/libexec/PlistBuddy -c 'Print :MNPluginID' "$BUNDLE/Info.plist")" = "$ID" ]; then NAME="$(basename "$BUNDLE")"; fi

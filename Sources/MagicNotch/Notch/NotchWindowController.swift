@@ -75,6 +75,7 @@ final class NotchWindowController {
         model.requestCollapse = { [weak self] in self?.collapse() }
         model.requestExpand = { [weak self] tab in self?.expand(tab: tab) }
         model.requestFocus = { [weak self] in self?.panel.makeKeyAndOrderFront(nil) }
+        model.requestPluginPanel = { [weak self] id in self?.openPluginPanel(id) }
 
         fitWindow()
         panel.orderFrontRegardless()
@@ -138,18 +139,19 @@ final class NotchWindowController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.55, execute: work)
     }
 
-    /// 재생 중 표시가 켜지고 꺼질 때 창 크기를 따라가게
+    /// 재생 중 표시·플러그인 표시가 켜지고 꺼질 때 창 크기를 따라가게
     private func observeLiveActivity() {
+        let wing = model.collapsedWing
         withObservationTracking {
-            _ = model.showsLiveActivity
+            _ = model.collapsedWing
         } onChange: { [weak self] in
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     guard let self else { return }
                     if self.model.state == .collapsed {
-                        if self.model.showsLiveActivity {
+                        if self.model.collapsedWing > wing {
                             self.fitWindow()
-                        } else {
+                        } else if self.model.collapsedWing < wing {
                             // 줄어드는 애니메이션이 잘리지 않도록 잠시 큰 창 유지
                             self.shrinkAfterAnimation()
                         }
@@ -339,6 +341,13 @@ final class NotchWindowController {
             return
         }
         expand(byKeyboard: true)
+        model.pluginPanelID = id
+        panel.makeKeyAndOrderFront(nil)
+    }
+
+    /// 노치를 펼치고 플러그인 화면을 보인다 (접힌 노치 옆 플러그인 표시를 눌렀을 때)
+    func openPluginPanel(_ id: String) {
+        expand()
         model.pluginPanelID = id
         panel.makeKeyAndOrderFront(nil)
     }

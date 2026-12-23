@@ -123,6 +123,7 @@ func pluginPermissionTitle(_ permission: String) -> String {
     case "accessibility": String(localized: "손쉬운 사용")
     case "screenRecording": String(localized: "화면 기록")
     case "microphone": String(localized: "마이크")
+    case "speech": String(localized: "음성 인식")
     case "camera": String(localized: "카메라")
     case "bluetooth": String(localized: "블루투스")
     case "automation": String(localized: "자동화")

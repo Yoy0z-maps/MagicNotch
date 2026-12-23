@@ -71,10 +71,44 @@ public protocol PluginHost: AnyObject {
     /// 노치를 펼쳐 플러그인 화면(`PluginNotchPanel.id`)을 보여 주고 입력을 받을 수 있게 한다.
     /// 이미 그 화면이 펼쳐져 있으면 접는다. (Magic Notch 1.2.0부터)
     func toggleNotchPanel(id: String)
+    /// 접힌 노치 양옆에 계속 보이는 표시를 켜거나(`activity`) 끈다(`nil`). (Magic Notch 1.3.0부터)
+    /// `id`는 플러그인 ID이거나 "플러그인 ID."으로 시작해야 한다. 플러그인을 끄면 앱이 지운다.
+    func setLiveActivity(_ activity: PluginLiveActivity?, id: String)
 }
 
 extension PluginHost {
     public func toggleNotchPanel(id: String) {}
+    public func setLiveActivity(_ activity: PluginLiveActivity?, id: String) {}
+}
+
+/// 접힌 노치 양옆에 계속 보이는 표시 (타이머 남은 시간, 잠자기 방지 중 등). Magic Notch 1.3.0부터.
+/// 왼쪽 날개에 아이콘, 오른쪽 날개에 짧은 글이나 흐르는 시간이 보인다.
+/// 여러 플러그인이 켜면 가장 나중에 켠 것이 보이고, 재생 중인 음악보다 앞선다.
+public struct PluginLiveActivity: Equatable {
+    public var symbol: String
+    public var tint: Color
+    /// 오른쪽 날개의 짧은 글 (`timerInterval`이 있으면 쓰지 않는다)
+    public var text: String
+    /// 있으면 오른쪽 날개에 흐르는 시간을 앱이 직접 그린다 (매초 다시 보낼 필요 없음).
+    /// `countsDown`이 true면 끝까지 남은 시간, false면 시작부터 지난 시간.
+    public var timerInterval: ClosedRange<Date>?
+    public var countsDown: Bool
+    /// 0...1이면 아이콘 둘레에 진행 고리 (`timerInterval`과 `countsDown`이 있으면 앱이 계산한다)
+    public var progress: Double?
+    /// 누르면 펼칠 플러그인 화면 (`PluginNotchPanel.id`). 없으면 노치를 그냥 펼친다.
+    public var panelID: String?
+
+    public init(symbol: String, tint: Color = .white, text: String = "",
+                timerInterval: ClosedRange<Date>? = nil, countsDown: Bool = false,
+                progress: Double? = nil, panelID: String? = nil) {
+        self.symbol = symbol
+        self.tint = tint
+        self.text = text
+        self.timerInterval = timerInterval
+        self.countsDown = countsDown
+        self.progress = progress
+        self.panelID = panelID
+    }
 }
 
 /// 플러그인이 앱에 알리는 일 (환영 화면의 "직접 해 보기" 확인 등)

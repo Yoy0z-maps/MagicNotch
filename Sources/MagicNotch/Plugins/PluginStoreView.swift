@@ -422,6 +422,7 @@ func storeCategoryTitle(_ id: String) -> String {
     case "windows": String(localized: "창 관리")
     case "menubar": String(localized: "메뉴 막대")
     case "fun": String(localized: "재미")
+    case "system": String(localized: "시스템")
     default: id
     }
 }

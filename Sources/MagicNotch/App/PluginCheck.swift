@@ -137,11 +137,22 @@ enum PluginCheck {
                      : "  ✗ 압축 파일 처리: \(actions) \(handled) \(store ?? "-")")
             if !ok { failures += 1 }
         }
-        // 메모 플러그인: 노치 위쪽 막대 버튼 (켜지 않았으므로 실제 메모 파일은 읽지 않는다)
-        if manager.isInstalled("memo") {
+        // 노치 화면이 있는 플러그인: 위쪽 막대 버튼 (켜지 않았으므로 실제 메모 파일 등은 읽지 않는다)
+        let panelPlugins = ["memo", "keepawake", "stopwatch", "systemmonitor", "battery", "keyclean"]
+            .filter { manager.isInstalled($0) }
+        if !panelPlugins.isEmpty {
             let panels = manager.notchPanels.map(\.id)
-            let ok = panels == ["memo"]
-            print(ok ? "  ✓ 메모: 노치 버튼 \(panels)" : "  ✗ 메모 노치 버튼: \(panels)")
+            let ok = Set(panels) == Set(panelPlugins)
+            print(ok ? "  ✓ 노치 버튼 \(panels)" : "  ✗ 노치 버튼: \(panels), 기대 \(panelPlugins)")
+            if !ok { failures += 1 }
+        }
+        // 파일 변환 플러그인: 파일 트레이 동작 (없는 경로라 실제로는 아무 일도 하지 않는다)
+        if manager.isInstalled("convert") {
+            let photo = manager.fileActions(for: [URL(filePath: "/nonexistent/magicnotch-check/a.heic")]).map(\.id)
+            let video = manager.fileActions(for: [URL(filePath: "/nonexistent/magicnotch-check/b.mov")]).map(\.id)
+            let ok = photo.contains("convert.jpg") && photo.contains("convert.png")
+                && video.contains("convert.mp4") && video.contains("convert.gif")
+            print(ok ? "  ✓ 파일 변환: 사진 \(photo), 동영상 \(video)" : "  ✗ 파일 변환 동작: \(photo) \(video)")
             if !ok { failures += 1 }
         }
         // 위조한 zip은 거부해야 한다
@@ -152,37 +163,102 @@ enum PluginCheck {
             print(rejected ? "  ✓ 위조한 항목 거부: \(manager.installErrors[forged.id] ?? "")" : "  ✗ 위조한 항목을 받아들임")
             if !rejected { failures += 1 }
         }
-        // 0.x에서 매직을 켜 두었던 사용자 → 매직 플러그인 자동 설치
+        // 1.3 스토어에는 나뉜 매직이 보이지 않는다
+        let retiredHidden = !manager.catalog.contains { PluginManager.retiredPlugins[$0.id] != nil }
+        print(retiredHidden ? "  ✓ 1.3 스토어에 매직이 보이지 않음" : "  ✗ 1.3 스토어에 매직이 보임")
+        if !retiredHidden { failures += 1 }
+        // 예전 매직 사용자 → 1.3의 새 플러그인으로 옮기기 (임시 폴더·임시 설정, 플러그인은 켜지 않는다)
+        func sandbox(_ name: String, _ setup: (UserDefaults) -> Void) -> (URL, UserDefaults, String) {
+            let suiteName = suite + "." + name
+            let suiteDefaults = UserDefaults(suiteName: suiteName)!
+            suiteDefaults.removePersistentDomain(forName: suiteName)
+            suiteDefaults.set(catalog.absoluteString, forKey: "pluginCatalogURL")
+            setup(suiteDefaults)
+            return (folder.appending(path: name), suiteDefaults, suiteName)
+        }
+        /// 1.2 앱으로 매직 플러그인을 설치해 둔다
+        func installMagicWithOldApp(_ directory: URL, _ suiteDefaults: UserDefaults) async -> Bool {
+            let old = PluginManager(host: SnapshotPluginHost(appVersion: "1.2.0"), directory: directory, defaults: suiteDefaults)
+            old.startsPlugins = false
+            await old.refreshCatalog()
+            guard let magic = old.catalog.first(where: { $0.id == "magic" }) else { return false }
+            await old.install(magic)
+            return old.isInstalled("magic")
+        }
+        func upgradedManager(_ directory: URL, _ suiteDefaults: UserDefaults) -> PluginManager {
+            let manager = PluginManager(host: SnapshotPluginHost(), directory: directory, defaults: suiteDefaults)
+            manager.startsPlugins = false
+            manager.start()
+            return manager
+        }
+        func report(_ ok: Bool, _ pass: String, _ fail: String) {
+            print(ok ? "  ✓ \(pass)" : "  ✗ \(fail)")
+            if !ok { failures += 1 }
+        }
+        let newIDs = ["workspace", "proximity", "eventsounds"]
         do {
-            let folder2 = folder.appending(path: "migration")
-            let suite2 = suite + ".migration"
-            let defaults2 = UserDefaults(suiteName: suite2)!
-            defaults2.removePersistentDomain(forName: suite2)
-            defaults2.set(catalog.absoluteString, forKey: "pluginCatalogURL")
-            defaults2.set(true, forKey: "magicLayoutEnabled")
-            defer { defaults2.removePersistentDomain(forName: suite2) }
-            let migrating = PluginManager(host: SnapshotPluginHost(), directory: folder2, defaults: defaults2)
-            migrating.startsPlugins = false
-            var announced: String?
+            // (가) 0.x에서 바로 올라온 사람: 앱 배치·iPhone 근접·사운드를 모두 켜 두었다
+            let (dir, suiteDefaults, suiteName) = sandbox("migration") {
+                $0.set(true, forKey: "magicLayoutEnabled")
+                $0.set(true, forKey: "magicSoundsEnabled")
+                $0.set(try? JSONSerialization.data(withJSONObject: ["proximityEnabled": true]), forKey: "macmagic.layoutProfile")
+            }
+            defer { suiteDefaults.removePersistentDomain(forName: suiteName) }
+            let migrating = upgradedManager(dir, suiteDefaults)
+            var announced: [String] = []
             migrating.onMigrated = { announced = $0 }
             await migrating.migrateBuiltInFeatures()
-            let ok = migrating.isInstalled("magic") && defaults2.bool(forKey: "pluginMigration.magic") && announced != nil
+            let ok = newIDs.allSatisfy(migrating.isInstalled) && !migrating.isInstalled("magic")
+                && suiteDefaults.bool(forKey: "pluginMigration.magicSplit") && announced.count == 3
+            announced = []
             await migrating.migrateBuiltInFeatures()   // 두 번째는 아무것도 하지 않아야 한다
-            print(ok ? "  ✓ 0.x 매직 사용자 자동 설치: \(announced ?? "")" : "  ✗ 0.x 매직 사용자 자동 설치 실패")
-            if !ok { failures += 1 }
-            // 매직을 쓰지 않던 사용자는 설치하지 않는다
-            let folder3 = folder.appending(path: "nomagic")
-            let suite3 = suite + ".nomagic"
-            let defaults3 = UserDefaults(suiteName: suite3)!
-            defaults3.removePersistentDomain(forName: suite3)
-            defaults3.set(catalog.absoluteString, forKey: "pluginCatalogURL")
-            defer { defaults3.removePersistentDomain(forName: suite3) }
-            let plain = PluginManager(host: SnapshotPluginHost(), directory: folder3, defaults: defaults3)
-            plain.startsPlugins = false
+            report(ok && announced.isEmpty, "0.x 매직 사용자 → 새 플러그인 3개: \(migrating.installed.map(\.id))",
+                   "0.x 매직 사용자 옮기기 실패: \(migrating.installed.map(\.id)) · \(announced)")
+        }
+        do {
+            // (나) 1.2에서 매직 플러그인으로 소리만 쓰던 사람 → 이벤트 사운드만 설치하고 매직은 지운다
+            let (dir, suiteDefaults, suiteName) = sandbox("magicplugin") {
+                $0.set(true, forKey: "magicSoundsEnabled")
+                $0.set(true, forKey: "pluginMigration.magic")
+            }
+            defer { suiteDefaults.removePersistentDomain(forName: suiteName) }
+            let hadMagic = await installMagicWithOldApp(dir, suiteDefaults)
+            let migrating = upgradedManager(dir, suiteDefaults)
+            var announced: [String] = []
+            migrating.onMigrated = { announced = $0 }
+            await migrating.migrateBuiltInFeatures()
+            let ids = migrating.installed.map(\.id)
+            report(hadMagic && ids == ["eventsounds"] && announced.count == 1,
+                   "1.2 매직 플러그인 사용자 → \(ids), 매직 지움",
+                   "1.2 매직 플러그인 사용자 옮기기 실패: 설치 \(hadMagic) · \(ids) · \(announced)")
+        }
+        do {
+            // (다) 매직 플러그인을 꺼 두었던 사람 → 아무것도 설치하지 않고 매직만 지운 뒤 알린다
+            let (dir, suiteDefaults, suiteName) = sandbox("magicoff") {
+                $0.set(true, forKey: "magicLayoutEnabled")
+                $0.set(true, forKey: "pluginMigration.magic")
+            }
+            defer { suiteDefaults.removePersistentDomain(forName: suiteName) }
+            let hadMagic = await installMagicWithOldApp(dir, suiteDefaults)
+            suiteDefaults.set(true, forKey: "pluginDisabled.magic")
+            let migrating = upgradedManager(dir, suiteDefaults)
+            var retired = false
+            migrating.onMagicRetired = { retired = true }
+            await migrating.migrateBuiltInFeatures()
+            report(hadMagic && migrating.installed.isEmpty && retired,
+                   "꺼 둔 매직 플러그인 → 지우고 스토어 안내", "꺼 둔 매직 플러그인 처리 실패: \(migrating.installed.map(\.id))")
+        }
+        do {
+            // (라) 매직을 쓰지 않던 사람 → 아무것도 하지 않는다
+            let (dir, suiteDefaults, suiteName) = sandbox("nomagic") { _ in }
+            defer { suiteDefaults.removePersistentDomain(forName: suiteName) }
+            let plain = upgradedManager(dir, suiteDefaults)
+            var told = false
+            plain.onMigrated = { _ in told = true }
+            plain.onMagicRetired = { told = true }
             await plain.migrateBuiltInFeatures()
-            let skipped = !plain.isInstalled("magic")
-            print(skipped ? "  ✓ 매직을 안 쓰던 사용자는 설치하지 않음" : "  ✗ 매직을 안 쓰던 사용자에게도 설치함")
-            if !skipped { failures += 1 }
+            report(plain.installed.isEmpty && !told, "매직을 안 쓰던 사용자는 아무것도 설치하지 않음",
+                   "매직을 안 쓰던 사용자에게 설치함: \(plain.installed.map(\.id))")
         }
         print(failures == 0 ? "설치 점검 통과" : "설치 점검 실패 \(failures)개")
         return failures == 0 ? 0 : 1

@@ -19,6 +19,8 @@ struct NotchGeometry: Equatable {
     static let peekWing: CGFloat = 96
     /// 재생 중 표시(앨범 아트·이퀄라이저)가 노치 양옆으로 늘어나는 폭
     static let activityWing: CGFloat = 42
+    /// 플러그인 표시(타이머 등)가 노치 양옆으로 늘어나는 폭 (오른쪽에 "1:24:13"이 들어가게)
+    static let pluginActivityWing: CGFloat = 60
     /// 펼친 모양 아래·옆 그림자 여유
     static let shadowPadding: CGFloat = 28
 
@@ -164,6 +166,8 @@ final class NotchViewModel {
     @ObservationIgnored var requestExpand: (NotchTab?) -> Void = { _ in }
     /// 노치 창이 키보드 입력을 받게 한다 (플러그인 화면의 글 입력)
     @ObservationIgnored var requestFocus: () -> Void = {}
+    /// 노치를 펼치고 플러그인 화면을 보인다 (접힌 노치 옆 플러그인 표시를 눌렀을 때)
+    @ObservationIgnored var requestPluginPanel: (String) -> Void = { _ in }
 
     /// 플러그인 화면이 쓰는 앱 기능 (글을 쓰는 동안 열어 두기, 접기)
     @ObservationIgnored private(set) lazy var pluginContext = PluginNotchContext { [weak self] in
@@ -172,6 +176,8 @@ final class NotchViewModel {
     #if DEBUG
     /// 스냅샷·스토어 그림용 플러그인 화면 (설치된 플러그인 대신)
     @ObservationIgnored var debugPluginPanels: [PluginNotchPanel]?
+    /// 스토어 그림용 접힌 노치 옆 표시
+    @ObservationIgnored var debugLiveActivity: PluginLiveActivity?
     #endif
 
     /// 노치 위쪽 막대에 버튼을 둔 플러그인 화면들
@@ -180,6 +186,21 @@ final class NotchViewModel {
         if let debugPluginPanels { return debugPluginPanels }
         #endif
         return services.plugins.notchPanels
+    }
+
+    /// 위쪽 막대 오른쪽(핀 왼쪽)의 버튼: 설정에서 고른 플러그인 화면과 앱 바로 가기
+    var headerEntries: [HeaderEntry] {
+        var keys = services.settings.headerItems
+        #if DEBUG
+        // 스토어 그림: 고른 적 없는 임시 설정이면 그림용 플러그인 버튼을 모두 보인다
+        if let debugPluginPanels, keys.isEmpty { keys = debugPluginPanels.map { HeaderItemKey.plugin($0.id) } }
+        #endif
+        return HeaderEntry.resolve(keys, panels: pluginPanels)
+    }
+
+    /// 위쪽 막대에서 빼기 (버튼 오른쪽 클릭)
+    func removeHeaderItem(_ key: String) {
+        services.settings.headerItems.removeAll { $0 == key }
     }
 
     /// 지금 보여 주는 플러그인 화면 (플러그인을 끄면 nil이 되어 탭으로 돌아간다)
@@ -218,11 +239,24 @@ final class NotchViewModel {
             && services.media.isPlaying && services.media.track != nil
     }
 
+    /// 플러그인이 띄운 접힌 노치 옆 표시 (타이머 등). 음악보다 앞선다.
+    var pluginLiveActivity: PluginLiveActivity? {
+        #if DEBUG
+        if let debugLiveActivity { return debugLiveActivity }
+        #endif
+        return services.plugins.currentLiveActivity
+    }
+
+    /// 접힌 상태에서 노치 양옆으로 늘어나는 폭 (표시가 없으면 0)
+    var collapsedWing: CGFloat {
+        if pluginLiveActivity != nil { return NotchGeometry.pluginActivityWing }
+        return showsLiveActivity ? NotchGeometry.activityWing : 0
+    }
+
     var currentSize: CGSize {
         switch state {
         case .collapsed:
-            guard showsLiveActivity else { return geometry.collapsedSize }
-            return CGSize(width: geometry.collapsedSize.width + NotchGeometry.activityWing * 2,
+            return CGSize(width: geometry.collapsedSize.width + collapsedWing * 2,
                           height: geometry.collapsedSize.height)
         case .peek: return geometry.peekSize
         case .expanded: return geometry.expandedSize

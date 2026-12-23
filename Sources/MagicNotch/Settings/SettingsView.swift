@@ -125,7 +125,7 @@ struct SettingsView: View {
     private func builtInDetail(_ pane: SettingsPane) -> some View {
         switch pane {
         case .general: GeneralSettings(settings: services.settings)
-        case .appearance: AppearanceSettings(settings: services.settings)
+        case .appearance: AppearanceSettings(settings: services.settings, plugins: services.plugins)
         case .mediaHUD: MediaHUDSettings(settings: services.settings, media: services.media)
         case .clipboard: ClipboardSettings(settings: services.settings, clipboard: services.clipboard)
         case .plugins: PluginsSettingsView(plugins: services.plugins) { id in
@@ -195,6 +195,7 @@ private struct GeneralSettings: View {
 
 private struct AppearanceSettings: View {
     @Bindable var settings: AppSettings
+    let plugins: PluginManager
 
     var body: some View {
         Form {
@@ -236,6 +237,8 @@ private struct AppearanceSettings: View {
                 Text("Max가 가장 큰 크기입니다. 음악만 보기에서는 앨범 아트와 재생 버튼을 크게 보여 주고, 최근 복사는 클립보드 탭에서 봅니다.")
                     .font(.caption).foregroundStyle(.secondary)
             }
+
+            HeaderBarSection(settings: settings, plugins: plugins)
 
             Section {
                 Toggle("노치 없는 화면에도 표시", isOn: $settings.showOnDisplaysWithoutNotch)

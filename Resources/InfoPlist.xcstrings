@@ -202,61 +202,126 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "켠 기능에서만 씁니다: 두 번 박수로 앱 창 배치(소리 크기만 확인), 화면 녹화에 마이크 소리 넣기."
+            "value": "켠 기능에서만 씁니다: 메모 받아쓰기, 두 번 박수로 앱 창 배치(소리 크기만 확인), 화면 녹화에 마이크 소리 넣기."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Used only by features you turn on: arranging windows with a double clap (only the sound level is checked) and adding your microphone to screen recordings."
+            "value": "Used only by features you turn on: memo dictation, arranging windows with a double clap (only the sound level is checked) and adding your microphone to screen recordings."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "オンにした機能でのみ使用します: 2回の拍手でのウインドウ配置 (音量のみ確認) と、画面収録へのマイク音声の追加。"
+            "value": "オンにした機能でのみ使用します: メモの音声入力、2回の拍手でのウインドウ配置 (音量のみ確認)、画面収録へのマイク音声の追加。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅用于你打开的功能：拍两下手排列窗口（只检测音量），以及在屏幕录制中加入麦克风声音。"
+            "value": "仅用于你打开的功能：备忘听写、拍两下手排列窗口（只检测音量），以及在屏幕录制中加入麦克风声音。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "僅用於你打開的功能：拍兩下手排列視窗（只偵測音量），以及在螢幕錄影中加入麥克風聲音。"
+            "value": "僅用於你打開的功能：備忘聽寫、拍兩下手排列視窗（只偵測音量），以及在螢幕錄影中加入麥克風聲音。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo lo usan las funciones que actives: organizar ventanas con dos palmadas (solo se comprueba el volumen) y añadir el micrófono a las grabaciones de pantalla."
+            "value": "Solo lo usan las funciones que actives: dictar notas, organizar ventanas con dos palmadas (solo se comprueba el volumen) y añadir el micrófono a las grabaciones de pantalla."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilisé uniquement par les fonctions que vous activez : disposer les fenêtres d’un double clap (seul le niveau sonore est analysé) et ajouter le micro aux enregistrements de l’écran."
+            "value": "Utilisé uniquement par les fonctions que vous activez : dictée des mémos, disposer les fenêtres d’un double clap (seul le niveau sonore est analysé) et ajouter le micro aux enregistrements de l’écran."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wird nur von Funktionen genutzt, die du einschaltest: Fenster per Doppelklatschen anordnen (nur die Lautstärke wird geprüft) und Mikrofon in Bildschirmaufnahmen."
+            "value": "Wird nur von Funktionen genutzt, die du einschaltest: Notizen diktieren, Fenster per Doppelklatschen anordnen (nur die Lautstärke wird geprüft) und Mikrofon in Bildschirmaufnahmen."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usado só pelos recursos que você ativar: organizar janelas com duas palmas (só o volume é verificado) e incluir o microfone nas gravações de tela."
+            "value": "Usado só pelos recursos que você ativar: ditado de notas, organizar janelas com duas palmas (só o volume é verificado) e incluir o microfone nas gravações de tela."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Используется только включёнными функциями: расстановка окон двойным хлопком (проверяется только громкость) и звук микрофона в записи экрана."
+            "value": "Используется только включёнными функциями: диктовка заметок, расстановка окон двойным хлопком (проверяется только громкость) и звук микрофона в записи экрана."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모 받아쓰기에서 말을 글로 바꿀 때만 씁니다. 음성은 이 Mac 안에서만 처리하고 저장하지 않습니다."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used only to turn your speech into text when you dictate a memo. Speech is processed on this Mac and never saved."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモの音声入力で話した言葉を文字にするときだけ使用します。音声はこの Mac の中だけで処理し、保存しません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在备忘听写时用于把语音转为文字。语音只在这台 Mac 上处理，不会保存。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅在備忘聽寫時用於把語音轉為文字。語音只在這台 Mac 上處理，不會儲存。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se usa para convertir tu voz en texto al dictar una nota. La voz se procesa en este Mac y nunca se guarda."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisé uniquement pour transformer votre voix en texte lorsque vous dictez un mémo. La voix est traitée sur ce Mac et jamais enregistrée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird nur genutzt, um beim Diktieren einer Notiz Sprache in Text umzuwandeln. Die Sprache wird auf diesem Mac verarbeitet und nie gespeichert."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado só para transformar sua fala em texto ao ditar uma nota. A fala é processada neste Mac e nunca é salva."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используется только для превращения речи в текст при диктовке заметки. Речь обрабатывается на этом Mac и не сохраняется."
           }
         }
       }

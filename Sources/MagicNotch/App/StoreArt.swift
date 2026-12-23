@@ -24,6 +24,7 @@ enum StoreArt {
         UserDefaults.standard.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain)
 
         let host = SnapshotPluginHost()
+        host.assumesTrusted = true
         let raw = output.appending(path: "_samples")
         try? FileManager.default.createDirectory(at: raw, withIntermediateDirectories: true)
         var plugins: [String: any MagicNotchPlugin] = [:]
@@ -78,6 +79,18 @@ enum StoreArt {
         if let pane = pane("magic", "magic.sound") {
             write("magic", "2-sounds", ArtCanvas(colors: [.indigo, .blue]) { SettingsWindow(title: "Sounds", content: pane) })
         }
+        // 작업 공간 · iPhone 근접 감지 · 이벤트 사운드 (1.3부터 매직을 나눈 것)
+        write("workspace", "1-workspace", ArtCanvas(colors: [.purple, .indigo]) { WorkspaceIllustration() })
+        if let pane = pane("workspace", "workspace") {
+            write("workspace", "2-settings", ArtCanvas(colors: [.indigo, .blue]) { SettingsWindow(title: "Workspace", content: pane) })
+        }
+        write("proximity", "1-proximity", ArtCanvas(colors: [.teal, .blue]) { ProximityIllustration() })
+        if let pane = pane("proximity", "proximity") {
+            write("proximity", "2-settings", ArtCanvas(colors: [.blue, .indigo]) { SettingsWindow(title: "iPhone Proximity", content: pane) })
+        }
+        if let pane = pane("eventsounds", "eventsounds") {
+            write("eventsounds", "1-sounds", ArtCanvas(colors: [.indigo, .purple]) { SettingsWindow(title: "Event Sounds", content: pane) })
+        }
         // 압축
         if let window = sample("compress-window.png") {
             write("compress", "1-window", ArtCanvas(colors: [.blue, .indigo]) { CompressWindowArt(window: window, busy: sample("compress-window-busy.png")) })
@@ -86,21 +99,33 @@ enum StoreArt {
         if let pane = pane("compress", "compress") {
             write("compress", "3-settings", ArtCanvas(colors: [.indigo, .purple]) { SettingsWindow(title: "Compress", content: pane) })
         }
-        // 메모: 실제 노치 화면에 메모 플러그인 화면(예시 메모)을 띄운다. 임시 폴더·설정의 서비스를 쓴다.
-        if let memo = plugins["memo"] as? PluginNotchPanels, let panel = memo.notchPanels.first {
+        // 노치 안 플러그인 화면: 실제 노치 화면에 플러그인 화면(예시 값)을 띄운다. 임시 폴더·설정의 서비스를 쓴다.
+        // 위쪽 막대에는 노치 화면이 있는 플러그인 버튼을 함께 보인다 (자기 것이 맨 앞)
+        let panelOrder = ["memo", "keepawake", "stopwatch", "systemmonitor", "battery", "keyclean"]
+        let allPanels = panelOrder.compactMap { (plugins[$0] as? PluginNotchPanels)?.notchPanels.first }
+        func notchArt(_ id: String, _ name: String, colors: [Color], preset: NotchSizePreset = .medium,
+                      collapsed live: PluginLiveActivity? = nil) {
+            guard let panel = (plugins[id] as? PluginNotchPanels)?.notchPanels.first else { return }
             let (services, sandbox) = Snapshotter.makeServices()
             services.media.setSample(nil, artwork: nil, playing: false, position: 0)
-            services.settings.sizePreset = .medium
+            services.settings.sizePreset = preset
             let geometry = NotchGeometry(hasNotch: true, collapsedSize: CGSize(width: 185, height: 32), topOffset: 0,
-                                         expandedSize: NotchSizePreset.medium.expandedSize,
+                                         expandedSize: preset.expandedSize,
                                          screenFrame: CGRect(x: 0, y: 0, width: 1512, height: 982))
             let model = NotchViewModel(geometry: geometry, services: services)
-            model.state = .expanded
-            model.debugPluginPanels = memo.notchPanels
-            model.pluginPanelID = panel.id
-            // 노치 둘레만 잘라 크게 보인다
-            let stage = CGSize(width: 900, height: 330), scale: CGFloat = 1.5
-            write("memo", "1-notch", ArtCanvas(colors: [.orange, .pink]) {
+            model.debugPluginPanels = [panel] + allPanels.filter { $0.id != panel.id }
+            if let live {
+                model.debugLiveActivity = live
+                model.state = .collapsed
+            } else {
+                model.state = .expanded
+                model.pluginPanelID = panel.id
+            }
+            // 노치 둘레만 잘라 크게 보인다 (접힌 노치는 더 크게)
+            // 접힌 노치는 메뉴 막대 띠만 보인다
+            let stage = live == nil ? CGSize(width: 900, height: preset == .max ? 380 : 330) : CGSize(width: 640, height: 44)
+            let scale: CGFloat = live == nil ? (preset == .max ? 1.4 : 1.5) : 2.3
+            write(id, name, ArtCanvas(colors: colors) {
                 Desktop(size: stage) { NotchStage(model: model) }
                     .environment(\.colorScheme, .dark)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -111,9 +136,56 @@ enum StoreArt {
             try? FileManager.default.removeItem(at: sandbox)
             UserDefaults(suiteName: "app.magicnotch.snapshot")?.removePersistentDomain(forName: "app.magicnotch.snapshot")
         }
-        if let pane = pane("memo", "memo") {
-            write("memo", "2-settings", ArtCanvas(colors: [.indigo, .purple]) { SettingsWindow(title: "Memo", content: pane) })
+        func settingsArt(_ id: String, _ paneID: String, _ name: String, title: String, height: CGFloat = 800) {
+            guard let pane = pane(id, paneID) else { return }
+            write(id, name, ArtCanvas(colors: [.indigo, .purple]) { SettingsWindow(title: title, content: pane, height: height) })
         }
+
+        // 메모
+        notchArt("memo", "1-notch", colors: [.orange, .pink])
+        settingsArt("memo", "memo", "2-settings", title: "Memo", height: 760)
+        // 잠자기 방지
+        notchArt("keepawake", "1-notch", colors: [.orange, .red])
+        notchArt("keepawake", "2-live", colors: [.yellow, .orange],
+                 collapsed: PluginLiveActivity(symbol: "cup.and.heat.waves.fill", tint: .orange,
+                                               timerInterval: Date()...Date().addingTimeInterval(32 * 60 + 14), countsDown: true,
+                                               progress: 0.54, panelID: "keepawake"))
+        settingsArt("keepawake", "keepawake", "3-settings", title: "Keep Awake", height: 900)
+        // 스톱워치
+        notchArt("stopwatch", "1-notch", colors: [.red, .orange])
+        notchArt("stopwatch", "2-live", colors: [.pink, .red],
+                 collapsed: PluginLiveActivity(symbol: "brain.head.profile", tint: .red,
+                                               timerInterval: Date()...Date().addingTimeInterval(18 * 60 + 42), countsDown: true,
+                                               progress: 0.25, panelID: "stopwatch"))
+        settingsArt("stopwatch", "stopwatch", "3-settings", title: "Stopwatch")
+        // 시스템 모니터
+        notchArt("systemmonitor", "1-notch", colors: [.teal, .blue])
+        settingsArt("systemmonitor", "systemmonitor", "2-settings", title: "System Monitor", height: 580)
+        // 배터리
+        notchArt("battery", "1-notch", colors: [.green, .teal])
+        settingsArt("battery", "battery", "2-settings", title: "Battery", height: 680)
+        // 키보드 청소
+        if let overlay = sample("keyclean-overlay.png") {
+            write("keyclean", "1-cleaning", ArtCanvas(colors: [.cyan, .blue]) {
+                FakeDesktop {
+                    ZStack {
+                        SampleWindow(title: "Notes", tint: .yellow, lines: 9)
+                            .padding(.horizontal, 160).padding(.top, 60).padding(.bottom, 120)
+                        Image(nsImage: overlay).resizable().scaledToFill()
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .clipped()
+                    }
+                }
+                .frame(width: 1360, height: 840)
+            })
+        }
+        notchArt("keyclean", "2-notch", colors: [.blue, .indigo])
+        settingsArt("keyclean", "keyclean", "3-settings", title: "Keyboard Clean", height: 580)
+        // 파일 변환
+        if let window = sample("convert-window.png") {
+            write("convert", "1-window", ArtCanvas(colors: [.purple, .blue]) { ImageCard(image: window, maxWidth: 620) })
+        }
+        settingsArt("convert", "convert", "2-settings", title: "File Convert")
         try? FileManager.default.removeItem(at: raw)
         return 0
     }
@@ -438,6 +510,79 @@ private struct MagicIllustration: View {
         }
         .frame(width: 220, height: 220)
         .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 36, style: .continuous))
+    }
+}
+
+/// 박수·손 제스처 → 정해 둔 앱이 제자리에
+private struct WorkspaceIllustration: View {
+    var body: some View {
+        HStack(spacing: 50) {
+            VStack(spacing: 36) {
+                badge("hands.clap.fill", "×2")
+                badge("hand.raised.fingers.spread.fill", nil)
+            }
+            Image(systemName: "arrow.right").font(.system(size: 60, weight: .bold)).foregroundStyle(.white)
+            FakeDesktop {
+                HStack(spacing: 8) {
+                    SampleWindow(title: "Safari", tint: .blue)
+                    VStack(spacing: 8) {
+                        SampleWindow(title: "Notes", tint: .yellow, lines: 3)
+                        SampleWindow(title: "Calendar", tint: .red, lines: 3)
+                    }
+                }
+                .padding(8)
+            }
+            .frame(width: 980, height: 640)
+        }
+    }
+
+    private func badge(_ symbol: String, _ text: String?) -> some View {
+        VStack(spacing: 10) {
+            Image(systemName: symbol).font(.system(size: 76)).foregroundStyle(.white)
+            if let text { Text(verbatim: text).font(.system(size: 34, weight: .bold)).foregroundStyle(.white) }
+        }
+        .frame(width: 220, height: 220)
+        .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 36, style: .continuous))
+    }
+}
+
+/// iPhone이 가까이 오면 잠든 화면이 켜진다
+private struct ProximityIllustration: View {
+    var body: some View {
+        HStack(spacing: 50) {
+            VStack(spacing: 14) {
+                Image(systemName: "iphone.radiowaves.left.and.right").font(.system(size: 110)).foregroundStyle(.white)
+                Text(verbatim: "iPhone").font(.system(size: 30, weight: .semibold)).foregroundStyle(.white)
+            }
+            .frame(width: 260, height: 260)
+            .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 40, style: .continuous))
+            Image(systemName: "arrow.right").font(.system(size: 60, weight: .bold)).foregroundStyle(.white)
+            VStack(spacing: 24) {
+                // 잠든 화면
+                screen(asleep: true).frame(width: 420, height: 270)
+                Image(systemName: "arrow.down").font(.system(size: 36, weight: .bold)).foregroundStyle(.white)
+                // 깨어난 화면
+                screen(asleep: false).frame(width: 640, height: 410)
+            }
+        }
+    }
+
+    @ViewBuilder private func screen(asleep: Bool) -> some View {
+        if asleep {
+            RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.black)
+                .overlay(Image(systemName: "moon.zzz.fill").font(.system(size: 54)).foregroundStyle(.white.opacity(0.35)))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.black.opacity(0.5), lineWidth: 8))
+                .shadow(color: .black.opacity(0.35), radius: 24, y: 14)
+        } else {
+            FakeDesktop(menuIcons: ["battery.75percent", "switch.2"]) {
+                VStack(spacing: 6) {
+                    Text(verbatim: "9:41").font(.system(size: 96, weight: .bold, design: .rounded))
+                    Text(verbatim: "Tuesday, December 23").font(.system(size: 24, weight: .medium))
+                }
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
     }
 }
 

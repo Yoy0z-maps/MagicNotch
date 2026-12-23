@@ -60,9 +60,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.2.0</string>
+	<string>1.3.0</string>
 	<key>CFBundleVersion</key>
-	<string>6</string>
+	<string>7</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
 	<key>LSUIElement</key>
@@ -80,9 +80,11 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Yoy0z-maps. MIT License.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Used only by features you turn on: arranging windows with a double clap (only the sound level is checked) and adding your microphone to screen recordings.</string>
+	<string>Used only by features you turn on: memo dictation, arranging windows with a double clap (only the sound level is checked) and adding your microphone to screen recordings.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Used only to turn your speech into text when you dictate a memo. Speech is processed on this Mac and never saved.</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>

@@ -166,7 +166,7 @@ struct OnboardingView: View {
                 .symbolEffect(.bounce, value: model.step)
             Text("준비 끝!")
                 .font(.system(size: 28, weight: .bold))
-            Text("언제든 메뉴 막대의 마법봉 아이콘에서 설정을 열 수 있습니다.")
+            Text("메뉴 막대의 마법봉 아이콘을 누르면 노치가 열리고, 오른쪽 클릭하면 설정과 메뉴가 나옵니다.")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 8) {
