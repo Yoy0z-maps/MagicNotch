@@ -1,5 +1,7 @@
 #if DEBUG
 import AppKit
+import MagicNotchKit
+import Carbon.HIToolbox
 @preconcurrency import ScreenCaptureKit
 import CryptoKit
 import MagicNotchCore
@@ -65,6 +67,18 @@ enum Snapshotter {
             render(model, to: outputDirectory.appending(path: "\(name).png"))
         }
         noMedia()
+        // 단축키 화면: 앱 단축키 예시와, macOS 단축키(⇧⌘3)와 겹친 경우 (실제로 등록하지는 않는다)
+        let shortcutSamples: [(String, String, KeyCombo?)] = [
+            ("app.clipboard", String(localized: "클립보드 기록 열기"), KeyCombo(keyCode: kVK_ANSI_V, modifiers: cmdKey | shiftKey)),
+            ("app.notch", String(localized: "노치 열기·닫기"), nil),
+            ("app.tray", String(localized: "파일 트레이 열기"), nil),
+            ("app.pause", String(localized: "클립보드 기록 일시정지·다시 시작"), nil),
+            ("app.settings", String(localized: "설정 열기"), nil),
+        ]
+        for (id, title, combo) in shortcutSamples {
+            services.shortcuts.define(.init(id: id, title: title, group: .app, defaultCombo: combo) {})
+        }
+        services.shortcuts.set(KeyCombo(keyCode: kVK_ANSI_3, modifiers: cmdKey | shiftKey), for: "app.tray")
         for pane in SettingsPane.allCases {
             let selection = SettingsSelection()
             selection.pane = pane.rawValue

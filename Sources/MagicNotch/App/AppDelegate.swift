@@ -18,6 +18,8 @@ final class AppServices {
     let updates: UpdateController?
     /// 플러그인 (창 정렬, 메뉴 막대 정리, 작업 공간, 캡처 …)
     let plugins: PluginManager
+    /// 앱과 플러그인의 단축키 (설정 → 단축키)
+    let shortcuts: ShortcutCenter
 
     init(pluginHost: any PluginHost) {
         settings = AppSettings()
@@ -27,6 +29,7 @@ final class AppServices {
         updates = UpdateController()
         // ⌥를 누른 채 실행하면 플러그인을 불러오지 않는다 (문제가 생긴 플러그인을 끄기 위한 안전 모드)
         plugins = PluginManager(host: pluginHost, safeMode: NSEvent.modifierFlags.contains(.option))
+        shortcuts = ShortcutCenter()
     }
 
     /// 실제 키체인·데이터 폴더를 건드리지 않는 구성 (스냅샷·미리보기용). 플러그인은 불러오지 않는다.
@@ -39,6 +42,7 @@ final class AppServices {
         plugins = PluginManager(host: SnapshotPluginHost(),
                                 directory: sandboxDirectory.appending(path: "Plugins", directoryHint: .isDirectory),
                                 defaults: defaults)
+        shortcuts = ShortcutCenter(defaults: defaults, registersHotKeys: false)
     }
 }
 
@@ -72,7 +76,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var services: AppServices!
     private var screens: NotchScreenManager!
     private var statusItem: NSStatusItem?
-    private var hotKeys: [HotKey] = []
+    private var clipboardMenuItem: NSMenuItem?
+    private var pauseMenuItem: NSMenuItem?
     private var hud: HUDController!
     private var updateMenuItem: NSMenuItem?
     private var hudObserver: NSObjectProtocol?
@@ -145,6 +150,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// 마법봉 항목을 먼저 만든 뒤에 불러와야, 플러그인이 만드는 메뉴 막대 항목(화살표·구분선 등)이 마법봉 왼쪽에 놓인다
     private func startPlugins() {
+        services.plugins.onPluginStopped = { [weak self] id in self?.services.shortcuts.removeAll(pluginID: id) }
         services.plugins.onChange = { [weak self] in
             self?.rebuildPluginMenu()
             self?.syncHeaderItems()
@@ -294,11 +300,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.button?.image = MenuBarIcon.image   // 앱 아이콘과 같은 마법봉 (템플릿 이미지)
 
         let menu = NSMenu()
-        menu.addItem(withTitle: String(localized: "클립보드 열기"), action: #selector(openClipboard), keyEquivalent: "v")
-            .keyEquivalentModifierMask = [.command, .shift]
+        clipboardMenuItem = menu.addItem(withTitle: String(localized: "클립보드 열기"), action: #selector(openClipboard), keyEquivalent: "")
         menu.addItem(withTitle: String(localized: "파일 트레이 열기"), action: #selector(openTray), keyEquivalent: "")
         let pause = menu.addItem(withTitle: String(localized: "클립보드 기록 일시정지"), action: #selector(togglePause(_:)), keyEquivalent: "")
         pause.state = .off
+        pauseMenuItem = pause
         menu.addItem(.separator())
         // 플러그인 항목은 여기("설정…" 위)에 들어간다
         menu.addItem(withTitle: String(localized: "플러그인 스토어…"), action: #selector(openPluginStore), keyEquivalent: "")
@@ -390,19 +396,63 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func togglePause(_ sender: NSMenuItem) {
-        let paused = !services.clipboard.isPaused
-        services.clipboard.setPaused(paused)
-        sender.state = paused ? .on : .off
+        toggleClipboardPause()
     }
 
-    // MARK: 단축키
+    private func toggleClipboardPause() {
+        let paused = !services.clipboard.isPaused
+        services.clipboard.setPaused(paused)
+        pauseMenuItem?.state = paused ? .on : .off
+    }
+
+    // MARK: 단축키 (설정 → 단축키에서 바꾼다)
 
     private func setUpHotKeys() {
-        if let clipboardKey = HotKey(keyCode: kVK_ANSI_V, modifiers: cmdKey | shiftKey, handler: { [weak self] in
-            self?.screens.toggle(tab: .clipboard)
-        }) {
-            hotKeys.append(clipboardKey)
+        let center = services.shortcuts
+        func app(_ id: String, _ title: String, _ combo: KeyCombo?, _ action: @escaping @MainActor () -> Void) {
+            center.define(ShortcutCenter.Item(id: "app.\(id)", title: title, group: .app, defaultCombo: combo, action: action))
         }
+        app("clipboard", String(localized: "클립보드 기록 열기"), KeyCombo(keyCode: kVK_ANSI_V, modifiers: cmdKey | shiftKey)) { [weak self] in
+            self?.screens.toggle(tab: .clipboard)
+        }
+        app("notch", String(localized: "노치 열기·닫기"), nil) { [weak self] in self?.screens.toggle(tab: .home) }
+        app("tray", String(localized: "파일 트레이 열기"), nil) { [weak self] in self?.screens.toggle(tab: .tray) }
+        app("pause", String(localized: "클립보드 기록 일시정지·다시 시작"), nil) { [weak self] in
+            guard let self else { return }
+            self.toggleClipboardPause()
+            let paused = self.services.clipboard.isPaused
+            self.screens.showPeek(NotchPeek(kind: .plugin, symbol: paused ? "pause.circle.fill" : "play.circle.fill",
+                                            tint: paused ? .orange : .green,
+                                            text: paused ? String(localized: "클립보드 기록 일시정지") : String(localized: "클립보드 기록 다시 시작")))
+        }
+        app("settings", String(localized: "설정 열기"), nil) { [weak self] in self?.openSettingsWindow() }
+        center.onChange = { [weak self] in self?.updateMenuShortcuts() }
+        updateMenuShortcuts()
+        // 플러그인이 단축키를 맡긴 뒤에 한 번 확인하고, 겹치는 게 새로 생겼으면 노치에 알린다
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.noticeShortcutConflicts() }
+    }
+
+    /// 메뉴의 "클립보드 열기" 옆 단축키 표시를 지금 조합에 맞춘다
+    private func updateMenuShortcuts() {
+        guard let item = clipboardMenuItem else { return }
+        if let combo = services.shortcuts.combo(for: "app.clipboard"), KeyCombo.keyName(combo.keyCode).count == 1 {
+            item.keyEquivalent = KeyCombo.keyName(combo.keyCode).lowercased()
+            item.keyEquivalentModifierMask = combo.modifierFlags
+        } else {
+            item.keyEquivalent = ""
+        }
+    }
+
+    private func noticeShortcutConflicts() {
+        let center = services.shortcuts
+        center.refreshProblems()
+        let signature = center.conflictSignature
+        let key = "shortcutConflictNotice"
+        defer { UserDefaults.standard.set(signature, forKey: key) }
+        guard !signature.isEmpty, signature != UserDefaults.standard.string(forKey: key),
+              let conflict = center.firstConflict else { return }
+        screens.showPeek(NotchPeek(kind: .plugin, symbol: "keyboard.badge.exclamationmark", tint: .orange,
+                                   text: String(localized: "단축키가 겹칩니다: \(conflict.combo.displayString)")))
     }
 }
 
@@ -435,5 +485,25 @@ extension AppDelegate: PluginHost {
 
     func setLiveActivity(_ activity: PluginLiveActivity?, id: String) {
         services?.plugins.setLiveActivity(activity, id: id)
+    }
+
+    func registerShortcut(_ shortcut: PluginShortcut, action: @escaping @MainActor () -> Void) {
+        guard let services else { return }
+        let pluginID = String(shortcut.id.split(separator: ".", maxSplits: 1).first ?? Substring(shortcut.id))
+        services.shortcuts.define(ShortcutCenter.Item(id: shortcut.id, title: shortcut.title, group: .plugin(pluginID),
+                                                      defaultCombo: shortcut.defaultCombo, action: action))
+    }
+
+    func unregisterShortcut(id: String) {
+        services?.shortcuts.remove(id: id)
+    }
+
+    func currentShortcut(id: String) -> KeyCombo? {
+        guard let center = services?.shortcuts, center.item(id) != nil else { return nil }
+        return center.combo(for: id)
+    }
+
+    func openShortcutSettings() {
+        openSettings(paneID: SettingsPane.shortcuts.rawValue)
     }
 }

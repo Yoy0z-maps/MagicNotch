@@ -74,11 +74,25 @@ public protocol PluginHost: AnyObject {
     /// 접힌 노치 양옆에 계속 보이는 표시를 켜거나(`activity`) 끈다(`nil`). (Magic Notch 1.3.0부터)
     /// `id`는 플러그인 ID이거나 "플러그인 ID."으로 시작해야 한다. 플러그인을 끄면 앱이 지운다.
     func setLiveActivity(_ activity: PluginLiveActivity?, id: String)
+    /// 단축키를 앱에 맡긴다 (Magic Notch 1.3.0부터). 앱이 사용자가 고른 조합으로 등록하고, 누르면 `action`을 부른다.
+    /// 사용자는 설정 → 단축키에서 조합을 바꾸거나 끄며, 앱은 macOS·다른 앱의 단축키와 겹치는지 알려 준다.
+    /// 같은 `id`로 다시 부르면 바꾼다. 플러그인을 끄면 앱이 지운다.
+    func registerShortcut(_ shortcut: PluginShortcut, action: @escaping @MainActor () -> Void)
+    /// 맡긴 단축키를 내린다 (설정에서 그 기능을 끈 경우 등)
+    func unregisterShortcut(id: String)
+    /// 지금 쓰는 조합. 사용자가 껐거나 맡기지 않았으면 nil
+    func currentShortcut(id: String) -> KeyCombo?
+    /// 설정의 단축키 화면을 연다
+    func openShortcutSettings()
 }
 
 extension PluginHost {
     public func toggleNotchPanel(id: String) {}
     public func setLiveActivity(_ activity: PluginLiveActivity?, id: String) {}
+    public func registerShortcut(_ shortcut: PluginShortcut, action: @escaping @MainActor () -> Void) {}
+    public func unregisterShortcut(id: String) {}
+    public func currentShortcut(id: String) -> KeyCombo? { nil }
+    public func openShortcutSettings() { openSettings(paneID: "shortcuts") }
 }
 
 /// 접힌 노치 양옆에 계속 보이는 표시 (타이머 남은 시간, 잠자기 방지 중 등). Magic Notch 1.3.0부터.

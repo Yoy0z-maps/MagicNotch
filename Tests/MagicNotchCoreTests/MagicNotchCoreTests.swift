@@ -1,3 +1,4 @@
+import Carbon.HIToolbox
 import CryptoKit
 import Foundation
 import Testing
@@ -294,5 +295,28 @@ private func tempDirectory() -> URL {
         #expect(!entry.matches("zip screenshot"))
         // 자모가 나뉜 입력(NFD)도 찾는다
         #expect(entry.matches("압축".decomposedStringWithCanonicalMapping))
+    }
+}
+
+@Suite struct ShortcutRulesTests {
+    @Test func needsModifier() {
+        #expect(ShortcutRules.check(keyCode: kVK_ANSI_A, modifiers: 0, isFunctionKey: false) == .needsModifier)
+        #expect(ShortcutRules.check(keyCode: kVK_ANSI_A, modifiers: shiftKey, isFunctionKey: false) == .needsModifier)
+        // 기능 키는 수정키 없이도 된다
+        #expect(ShortcutRules.check(keyCode: kVK_F5, modifiers: 0, isFunctionKey: true) == .ok)
+    }
+
+    @Test func reserved() {
+        #expect(ShortcutRules.check(keyCode: kVK_ANSI_Q, modifiers: cmdKey, isFunctionKey: false) == .reserved)
+        #expect(ShortcutRules.check(keyCode: kVK_Tab, modifiers: cmdKey, isFunctionKey: false) == .reserved)
+        #expect(ShortcutRules.check(keyCode: kVK_Escape, modifiers: cmdKey | optionKey, isFunctionKey: false) == .reserved)
+        // Carbon이 덧붙이는 다른 비트(예: alphaLock)는 무시한다
+        #expect(ShortcutRules.check(keyCode: kVK_ANSI_Q, modifiers: cmdKey | alphaLock, isFunctionKey: false) == .reserved)
+    }
+
+    @Test func commonAppShortcut() {
+        #expect(ShortcutRules.check(keyCode: kVK_ANSI_C, modifiers: cmdKey, isFunctionKey: false) == .commonAppShortcut)
+        #expect(ShortcutRules.check(keyCode: kVK_ANSI_V, modifiers: cmdKey | shiftKey, isFunctionKey: false) == .ok)
+        #expect(ShortcutRules.check(keyCode: kVK_ANSI_N, modifiers: controlKey | optionKey, isFunctionKey: false) == .ok)
     }
 }

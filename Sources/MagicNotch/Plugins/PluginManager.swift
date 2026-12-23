@@ -159,6 +159,7 @@ final class PluginManager {
             if plugin.state == .running { plugin.instance?.stop() }
             plugin.state = .disabled
             clearLiveActivities(of: plugin.id)
+            onPluginStopped?(plugin.id)
         }
         onChange?()
     }
@@ -267,6 +268,7 @@ final class PluginManager {
         if let magic, magicWasRunning {
             magic.instance?.stop()
             magic.state = .disabled
+            onPluginStopped?(magic.id)
         }
         for entry in entries { await install(entry) }
         if missing.allSatisfy(isInstalled) {
@@ -306,6 +308,9 @@ final class PluginManager {
         guard let since = retiredPlugins[id] else { return false }
         return AppVersion.isVersion(appVersion, atLeast: since)
     }
+
+    /// 플러그인을 멈췄다 (끄기·지우기). 앱이 그 플러그인의 단축키를 내린다.
+    @ObservationIgnored var onPluginStopped: ((String) -> Void)?
 
     /// 예전 매직을 새 플러그인으로 옮겼다 (설치한 플러그인 이름)
     @ObservationIgnored var onMigrated: (([String]) -> Void)?
@@ -407,6 +412,7 @@ final class PluginManager {
     func uninstall(_ plugin: InstalledPlugin) {
         if plugin.state == .running { plugin.instance?.stop() }
         clearLiveActivities(of: plugin.id)
+        onPluginStopped?(plugin.id)
         plugin.instance = nil
         try? FileManager.default.removeItem(at: plugin.bundleURL)
         defaults.removeObject(forKey: Self.disabledKey(plugin.id))

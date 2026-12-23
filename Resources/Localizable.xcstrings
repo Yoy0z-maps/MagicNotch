@@ -750,6 +750,64 @@
         }
       }
     },
+    "'%@' 단축키와 겹쳐서 이 단축키는 꺼 두었습니다. 둘 중 하나를 바꾸세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kollidiert mit „%@“ und wurde deshalb deaktiviert. Ändere einen der beiden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conflicts with “%@”, so it’s turned off. Change one of them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coincide con «%@», así que se ha desactivado. Cambia uno de los dos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce raccourci entre en conflit avec « %@ » et a été désactivé. Modifiez l’un des deux."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」と重なっているため、このショートカットはオフにしました。どちらかを変更してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflita com “%@”, por isso foi desativado. Altere um dos dois."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Совпадает с «%@», поэтому это сочетание отключено. Измените одно из них."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与“%@”冲突，因此已关闭此快捷键。请更改其中一个。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "與「%@」衝突，因此已關閉此快速鍵。請更改其中一個。"
+          }
+        }
+      }
+    },
     "API 키·토큰·개인 키로 보이는 글자": {
       "localizations": {
         "de": {
@@ -2105,6 +2163,302 @@
         }
       }
     },
+    "macOS 시스템 단축키": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS-Systemkurzbefehl"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS system shortcut"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "función rápida del sistema macOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "raccourci système de macOS"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS のシステムショートカット"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "atalho do sistema macOS"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "системное сочетание macOS"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 系统快捷键"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 系統快速鍵"
+          }
+        }
+      }
+    },
+    "macOS 키보드 단축키 열기": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS-Tastaturkurzbefehle öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open macOS Keyboard Shortcuts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir funciones rápidas de teclado de macOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les raccourcis clavier de macOS"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS のキーボードショートカットを開く"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir atalhos de teclado do macOS"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть сочетания клавиш macOS"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 macOS 键盘快捷键"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開 macOS 鍵盤快速鍵"
+          }
+        }
+      }
+    },
+    "macOS가 쓰는 단축키(%@)라 고를 수 없습니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist für macOS reserviert und kann nicht verwendet werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is reserved by macOS and can’t be used."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ está reservado por macOS y no se puede usar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est réservé par macOS et ne peut pas être utilisé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ は macOS が使うショートカットのため選べません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ é reservado pelo macOS e não pode ser usado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ зарезервировано macOS, его нельзя выбрать."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 由 macOS 使用，无法选择。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 由 macOS 使用，無法選擇。"
+          }
+        }
+      }
+    },
+    "macOS의 '%@' 단축키(%@ 분류)와 겹쳐서 macOS가 먼저 받습니다. 시스템 설정 → 키보드 → 키보드 단축키… → %@에서 그 항목을 끄거나 바꾸세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kollidiert mit dem macOS-Kurzbefehl „%1$@“ (%2$@), macOS erhält ihn zuerst. Deaktiviere oder ändere ihn unter Systemeinstellungen → Tastatur → Tastaturkurzbefehle … → %3$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conflicts with the macOS shortcut “%1$@” (%2$@), so macOS gets it first. Turn it off or change it in System Settings → Keyboard → Keyboard Shortcuts… → %3$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coincide con la función rápida de macOS «%1$@» (%2$@), así que macOS la recibe primero. Desactívala o cámbiala en Ajustes del Sistema → Teclado → Funciones rápidas de teclado… → %3$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce raccourci entre en conflit avec le raccourci macOS « %1$@ » (%2$@) : macOS le reçoit en premier. Désactivez-le ou modifiez-le dans Réglages Système → Clavier → Raccourcis clavier… → %3$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS のショートカット「%1$@」（%2$@）と重なっているため、macOS が先に受け取ります。システム設定 → キーボード → キーボードショートカット… → %3$@ で、その項目をオフにするか変更してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "new",
+            "value": "macOS의 '%1$@' 단축키(%2$@ 분류)와 겹쳐서 macOS가 먼저 받습니다. 시스템 설정 → 키보드 → 키보드 단축키… → %3$@에서 그 항목을 끄거나 바꾸세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflita com o atalho do macOS “%1$@” (%2$@), por isso o macOS o recebe primeiro. Desative ou altere em Ajustes do Sistema → Teclado → Atalhos de Teclado… → %3$@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Совпадает с сочетанием macOS «%1$@» (%2$@), поэтому macOS получает его первым. Отключите или измените его в Системных настройках → Клавиатура → Сочетания клавиш… → %3$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与 macOS 快捷键“%1$@”（%2$@）冲突，macOS 会先响应。请在“系统设置”→“键盘”→“键盘快捷键…”→“%3$@”中关闭或更改该项。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "與 macOS 快速鍵「%1$@」（%2$@）衝突，macOS 會先回應。請在「系統設定」→「鍵盤」→「鍵盤快速鍵⋯」→「%3$@」中關閉或更改該項目。"
+          }
+        }
+      }
+    },
+    "macOS의 '%@' 단축키와 겹쳐서 macOS가 먼저 받습니다. 시스템 설정 → 키보드 → 키보드 단축키…에서 그 항목을 끄거나 바꾸세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kollidiert mit dem macOS-Kurzbefehl „%@“, macOS erhält ihn zuerst. Deaktiviere oder ändere ihn unter Systemeinstellungen → Tastatur → Tastaturkurzbefehle …."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conflicts with the macOS shortcut “%@”, so macOS gets it first. Turn it off or change it in System Settings → Keyboard → Keyboard Shortcuts…."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coincide con la función rápida de macOS «%@», así que macOS la recibe primero. Desactívala o cámbiala en Ajustes del Sistema → Teclado → Funciones rápidas de teclado…."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce raccourci entre en conflit avec le raccourci macOS « %@ » : macOS le reçoit en premier. Désactivez-le ou modifiez-le dans Réglages Système → Clavier → Raccourcis clavier…."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS のショートカット「%@」と重なっているため、macOS が先に受け取ります。システム設定 → キーボード → キーボードショートカット… で、その項目をオフにするか変更してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflita com o atalho do macOS “%@”, por isso o macOS o recebe primeiro. Desative ou altere em Ajustes do Sistema → Teclado → Atalhos de Teclado…."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Совпадает с сочетанием macOS «%@», поэтому macOS получает его первым. Отключите или измените его в Системных настройках → Клавиатура → Сочетания клавиш…."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与 macOS 快捷键“%@”冲突，macOS 会先响应。请在“系统设置”→“键盘”→“键盘快捷键…”中关闭或更改该项。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "與 macOS 快速鍵「%@」衝突，macOS 會先回應。請在「系統設定」→「鍵盤」→「鍵盤快速鍵⋯」中關閉或更改該項目。"
+          }
+        }
+      }
+    },
     "menu.favorite": {
       "localizations": {
         "de": {
@@ -2467,6 +2821,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "В ⋯"
+          }
+        }
+      }
+    },
+    "⌘, ⌥, ⌃ 중 하나와 함께 눌러 주세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende ⌘, ⌥ oder ⌃."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include ⌘, ⌥ or ⌃."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluye ⌘, ⌥ o ⌃."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluez ⌘, ⌥ ou ⌃."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘、⌥、⌃ のいずれかと一緒に押してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclua ⌘, ⌥ ou ⌃."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавьте ⌘, ⌥ или ⌃."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请与 ⌘、⌥ 或 ⌃ 一起按下。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請與 ⌘、⌥ 或 ⌃ 一起按下。"
           }
         }
       }
@@ -2873,6 +3285,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "黑色"
+          }
+        }
+      }
+    },
+    "겹치는 단축키가 있습니다. 아래에서 다른 조합을 고르거나, macOS 쪽 단축키를 바꾸세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Kurzbefehle kollidieren. Wähle unten eine andere Kombination oder ändere den macOS-Kurzbefehl."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some shortcuts conflict. Choose a different combination below, or change the macOS shortcut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay atajos que coinciden. Elige otra combinación abajo o cambia la función rápida de macOS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certains raccourcis entrent en conflit. Choisissez une autre combinaison ci-dessous ou modifiez le raccourci macOS."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重なっているショートカットがあります。下で別の組み合わせを選ぶか、macOS 側のショートカットを変更してください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Há atalhos em conflito. Escolha outra combinação abaixo ou altere o atalho do macOS."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Есть совпадающие сочетания. Выберите другое сочетание ниже или измените сочетание macOS."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有快捷键冲突。请在下方选择其他组合，或更改 macOS 的快捷键。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有快速鍵衝突。請在下方選擇其他組合，或更改 macOS 的快速鍵。"
           }
         }
       }
@@ -4154,6 +4624,64 @@
         }
       }
     },
+    "노치 열기·닫기": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notch öffnen oder schließen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open or Close Notch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir o cerrar la muesca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir ou fermer l’encoche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ノッチを開く/閉じる"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ou fechar o notch"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть или закрыть вырез"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开或关闭刘海"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開或關閉瀏海"
+          }
+        }
+      }
+    },
     "노치 하나에 클립보드, 음악, 파일 트레이, 창 정렬을 모았습니다. 1분 정도 직접 써 보면서 익혀 보세요.": {
       "localizations": {
         "de": {
@@ -4502,6 +5030,180 @@
         }
       }
     },
+    "눌러서 바꾸기": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Ändern klicken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click to change"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic para cambiar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez pour modifier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリックして変更"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique para alterar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите, чтобы изменить"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按以更改"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下以更改"
+          }
+        }
+      }
+    },
+    "다른 앱이 이 조합을 쓰고 있어 그 앱이 먼저 받을 수 있습니다. 그 앱의 설정에서 바꾸거나 다른 조합을 고르세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine andere App verwendet diese Kombination und erhält sie möglicherweise zuerst. Ändere sie in den Einstellungen dieser App oder wähle eine andere Kombination."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another app uses this combination and may get it first. Change it in that app’s settings, or choose a different combination."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra app usa esta combinación y puede recibirla primero. Cámbiala en los ajustes de esa app o elige otra combinación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une autre app utilise cette combinaison et peut la recevoir en premier. Modifiez-la dans les réglages de cette app ou choisissez une autre combinaison."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のアプリがこの組み合わせを使っているため、そのアプリが先に受け取ることがあります。そのアプリの設定で変更するか、別の組み合わせを選んでください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outro app usa esta combinação e pode recebê-la primeiro. Altere nos ajustes desse app ou escolha outra combinação."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другая программа использует это сочетание и может получить его первой. Измените его в настройках той программы или выберите другое сочетание."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一个 App 正在使用此组合，可能会先响应。请在该 App 的设置中更改，或选择其他组合。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一個 App 正在使用此組合，可能會先回應。請在該 App 的設定中更改，或選擇其他組合。"
+          }
+        }
+      }
+    },
+    "다른 플러그인(캡처·창 정렬 등)이 이미 쓰고 있습니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein anderes Plug-in (Aufnahme, Fensteranordnung usw.) verwendet sie bereits."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another plugin (Capture, Window Snap, etc.) already uses it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro plugin (Captura, Ajuste de ventanas, etc.) ya la usa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un autre plug-in (Capture, Ajustement des fenêtres, etc.) l’utilise déjà."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のプラグイン（キャプチャ、ウインドウ整列など）がすでに使っています。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outro plugin (Captura, Ajuste de janelas etc.) já a usa."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже используется другим плагином (Снимки, Упорядочивание окон и т. д.)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他插件（截图、窗口排列等）已在使用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他外掛（擷取、視窗排列等）已在使用。"
+          }
+        }
+      }
+    },
     "다시 시도": {
       "localizations": {
         "de": {
@@ -4730,6 +5432,238 @@
           "stringUnit": {
             "state": "translated",
             "value": "鍵盤快速鍵"
+          }
+        }
+      }
+    },
+    "단축키가 겹칩니다: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurzbefehl kollidiert: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcut conflict: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajo en conflicto: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflit de raccourci : %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカットが重なっています: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atalho em conflito: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конфликт сочетания: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷键冲突：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速鍵衝突：%@"
+          }
+        }
+      }
+    },
+    "단축키가 동작하지 않으면 다른 앱이 같은 조합을 쓰고 있을 수 있습니다. 그 앱의 설정에서 바꾸거나, 여기서 다른 조합을 고르세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn ein Kurzbefehl nicht funktioniert, verwendet möglicherweise eine andere App dieselbe Kombination. Ändere sie in den Einstellungen dieser App oder wähle hier eine andere."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If a shortcut doesn’t work, another app may be using the same combination. Change it in that app’s settings, or choose a different combination here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si un atajo no funciona, puede que otra app use la misma combinación. Cámbiala en los ajustes de esa app o elige otra combinación aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si un raccourci ne fonctionne pas, une autre app utilise peut-être la même combinaison. Modifiez-la dans les réglages de cette app ou choisissez-en une autre ici."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカットが動作しない場合は、別のアプリが同じ組み合わせを使っている可能性があります。そのアプリの設定で変更するか、ここで別の組み合わせを選んでください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se um atalho não funcionar, outro app pode estar usando a mesma combinação. Altere nos ajustes desse app ou escolha outra combinação aqui."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если сочетание не работает, его может использовать другая программа. Измените его в настройках той программы или выберите здесь другое."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果快捷键不起作用，可能是其他 App 正在使用相同的组合。请在该 App 的设置中更改，或在这里选择其他组合。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果快速鍵沒有作用，可能是其他 App 正在使用相同的組合。請在該 App 的設定中更改，或在這裡選擇其他組合。"
+          }
+        }
+      }
+    },
+    "단축키를 누른 뒤 새 조합을 누르세요. ⌫를 누르면 끄고, esc를 누르면 그대로 둡니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf einen Kurzbefehl und drücke die neue Kombination. Mit ⌫ deaktivierst du ihn, mit esc bleibt er unverändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click a shortcut, then press the new combination. Press ⌫ to turn it off, or esc to keep it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en un atajo y pulsa la nueva combinación. Pulsa ⌫ para desactivarlo o esc para dejarlo como está."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur un raccourci, puis appuyez sur la nouvelle combinaison. Appuyez sur ⌫ pour le désactiver ou sur esc pour le conserver."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカットをクリックしてから新しい組み合わせを押してください。⌫ でオフ、esc でそのままにします。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique em um atalho e pressione a nova combinação. Pressione ⌫ para desativá-lo ou esc para mantê-lo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите на сочетание, затем нажмите новое. ⌫ — отключить, esc — оставить как есть."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按快捷键，然后按下新的组合。按 ⌫ 关闭，按 esc 保持不变。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下快速鍵，然後按下新的組合。按 ⌫ 關閉，按 esc 保持不變。"
+          }
+        }
+      }
+    },
+    "단축키를 등록하지 못했습니다. 다른 조합을 골라 보세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kurzbefehl konnte nicht registriert werden. Probiere eine andere Kombination."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t register the shortcut. Try a different combination."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo registrar el atajo. Prueba otra combinación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’enregistrer le raccourci. Essayez une autre combinaison."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカットを登録できませんでした。別の組み合わせを選んでみてください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível registrar o atalho. Tente outra combinação."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось зарегистрировать сочетание. Попробуйте другое."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法注册快捷键。请尝试其他组合。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法註冊快速鍵。請嘗試其他組合。"
           }
         }
       }
@@ -5835,6 +6769,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "全部清除"
+          }
+        }
+      }
+    },
+    "모든 앱에서 그 앱의 같은 단축키 대신 이 기능이 실행됩니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In jeder App wird dies statt des eigenen Kurzbefehls der App ausgeführt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In every app, this runs instead of that app’s own shortcut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En todas las apps se ejecutará esto en lugar del atajo propio de la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans toutes les apps, cette action remplace le raccourci propre à l’app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのアプリで、そのアプリの同じショートカットの代わりにこの機能が実行されます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em todos os apps, isto será executado no lugar do atalho do próprio app."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Во всех программах вместо их собственного сочетания будет выполняться это действие."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在所有 App 中，都会执行此功能，而不是该 App 自己的相同快捷键。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在所有 App 中，都會執行此功能，而不是該 App 自己的相同快速鍵。"
           }
         }
       }
@@ -7823,6 +8815,64 @@
         }
       }
     },
+    "새 조합을 누르세요. ⌫ 끄기, esc 취소": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drücke die neue Kombination. ⌫ deaktiviert, esc bricht ab"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press the new combination. ⌫ turns it off, esc cancels"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa la nueva combinación. ⌫ la desactiva, esc cancela"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez sur la nouvelle combinaison. ⌫ désactive, esc annule"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい組み合わせを押してください。⌫ でオフ、esc でキャンセル"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione a nova combinação. ⌫ desativa, esc cancela"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите новое сочетание. ⌫ — отключить, esc — отменить"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下新的组合。⌫ 关闭，esc 取消"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下新的組合。⌫ 關閉，esc 取消"
+          }
+        }
+      }
+    },
     "새 플러그인은 앱을 업데이트하지 않아도 여기에서 바로 설치할 수 있습니다. Magic Notch 개발자가 서명한 플러그인만 설치되고, 내려받은 업데이트는 다음 실행 때 적용됩니다. 플러그인 때문에 문제가 생기면 ⌥ 키를 누른 채 Magic Notch를 실행하세요. 플러그인 없이 시작합니다.": {
       "localizations": {
         "de": {
@@ -9527,6 +10577,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "關閉「取代系統 HUD」後，螢幕中央的預設 HUD 也會出現。按住 ⌥⇧ 調整時以 1/4 格為單位變化。"
+          }
+        }
+      }
+    },
+    "시스템 단축키 바꾸기…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemkurzbefehl ändern …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change System Shortcut…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar función rápida del sistema…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier le raccourci système…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムショートカットを変更…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alterar atalho do sistema…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменить системное сочетание…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改系统快捷键…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改系統快速鍵⋯"
           }
         }
       }
@@ -12813,6 +13921,64 @@
         }
       }
     },
+    "이미 '%@'에 쓰고 있습니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird bereits für „%@“ verwendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already used for “%@”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya se usa para «%@»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà utilisé pour « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すでに「%@」に使われています。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já usado para “%@”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже используется для «%@»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用于“%@”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用於「%@」。"
+          }
+        }
+      }
+    },
     "이미지": {
       "localizations": {
         "de": {
@@ -15217,6 +16383,64 @@
         }
       }
     },
+    "처음 단축키로": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard wiederherstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Default"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar predeterminado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rétablir la valeur par défaut"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初期設定に戻す"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar padrão"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстановить по умолчанию"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复默认"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回復預設值"
+          }
+        }
+      }
+    },
     "처음 실행할 때 보인 안내": {
       "localizations": {
         "de": {
@@ -15920,6 +17144,64 @@
         }
       }
     },
+    "캡처와 창 정렬의 단축키는 각 플러그인 설정에서 켜고 끕니다.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kurzbefehle für Aufnahme und Fensteranordnung schaltest du in den Einstellungen des jeweiligen Plug-ins ein und aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture and Window Snap shortcuts are turned on and off in each plugin’s settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los atajos de Captura y Ajuste de ventanas se activan y desactivan en los ajustes de cada plugin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les raccourcis de Capture et d’Ajustement des fenêtres s’activent dans les réglages de chaque plug-in."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャプチャとウインドウ整列のショートカットは、各プラグインの設定でオン/オフします。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os atalhos de Captura e Ajuste de janelas são ativados e desativados nos ajustes de cada plugin."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сочетания для «Снимков» и «Упорядочивания окон» включаются в настройках каждого плагина."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截图和窗口排列的快捷键在各自插件的设置中开关。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "擷取和視窗排列的快速鍵在各自外掛的設定中開關。"
+          }
+        }
+      }
+    },
     "켜기": {
       "localizations": {
         "de": {
@@ -16216,6 +17498,122 @@
         }
       }
     },
+    "클립보드 기록 다시 시작": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage-Verlauf fortsetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume Clipboard History"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reanudar historial del portapapeles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre l’historique du presse-papiers"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリップボード履歴を再開"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retomar histórico da área de transferência"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возобновить историю буфера обмена"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复剪贴板历史记录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢復剪貼板歷史記錄"
+          }
+        }
+      }
+    },
+    "클립보드 기록 열기": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage-Verlauf öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Clipboard History"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir historial del portapapeles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir l’historique du presse-papiers"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリップボード履歴を開く"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir histórico da área de transferência"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть историю буфера обмена"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开剪贴板历史记录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開剪貼板歷史記錄"
+          }
+        }
+      }
+    },
     "클립보드 기록 일시정지": {
       "localizations": {
         "de": {
@@ -16270,6 +17668,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "暫停剪貼板歷史記錄"
+          }
+        }
+      }
+    },
+    "클립보드 기록 일시정지·다시 시작": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage-Verlauf pausieren oder fortsetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause or Resume Clipboard History"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar o reanudar historial del portapapeles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendre ou reprendre l’historique du presse-papiers"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリップボード履歴を一時停止/再開"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar ou retomar histórico da área de transferência"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приостановить или возобновить историю буфера обмена"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停或恢复剪贴板历史记录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暫停或恢復剪貼板歷史記錄"
           }
         }
       }
@@ -16502,6 +17958,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "金鑰儲存位置"
+          }
+        }
+      }
+    },
+    "키를 누르세요…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasten drücken …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press keys…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa las teclas…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez sur des touches…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーを押してください…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione as teclas…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите клавиши…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请按键…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請按鍵⋯"
           }
         }
       }

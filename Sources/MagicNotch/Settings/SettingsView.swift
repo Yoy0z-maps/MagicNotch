@@ -41,7 +41,7 @@ final class SettingsSelection {
 }
 
 enum SettingsPane: String, CaseIterable, Identifiable {
-    case general, appearance, mediaHUD, clipboard, plugins, about
+    case general, appearance, mediaHUD, clipboard, shortcuts, plugins, about
     var id: String { rawValue }
 
     var title: String {
@@ -50,6 +50,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .appearance: String(localized: "모양")
         case .mediaHUD: String(localized: "미디어·HUD")
         case .clipboard: String(localized: "클립보드")
+        case .shortcuts: String(localized: "단축키")
         case .plugins: String(localized: "플러그인")
         case .about: String(localized: "정보")
         }
@@ -61,6 +62,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .appearance: "paintpalette"
         case .mediaHUD: "play.square.stack"
         case .clipboard: "doc.on.clipboard"
+        case .shortcuts: "keyboard"
         case .plugins: "puzzlepiece.extension"
         case .about: "info.circle"
         }
@@ -81,7 +83,7 @@ struct SettingsView: View {
         NavigationSplitView {
             List(selection: $selection.pane) {
                 Section {
-                    ForEach([SettingsPane.general, .appearance, .mediaHUD, .clipboard]) { row($0) }
+                    ForEach([SettingsPane.general, .appearance, .mediaHUD, .clipboard, .shortcuts]) { row($0) }
                 }
                 Section("플러그인") {
                     row(.plugins)
@@ -128,6 +130,7 @@ struct SettingsView: View {
         case .appearance: AppearanceSettings(settings: services.settings, plugins: services.plugins)
         case .mediaHUD: MediaHUDSettings(settings: services.settings, media: services.media)
         case .clipboard: ClipboardSettings(settings: services.settings, clipboard: services.clipboard)
+        case .shortcuts: ShortcutsSettings(center: services.shortcuts, plugins: services.plugins)
         case .plugins: PluginsSettingsView(plugins: services.plugins) { id in
             PluginStoreWindowController.shared.show(services: services, pluginID: id)
         }

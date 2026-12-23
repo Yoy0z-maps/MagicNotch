@@ -40,6 +40,11 @@ MainActor.assumeIsolated {
         Task { exit(await ClipboardService.runScreenshotCheck()) }
         RunLoop.main.run()
     }
+    // MagicNotch --shortcut-check : 단축키 저장·검사·macOS 단축키 이름 확인 (임시 설정만 쓴다)
+    if arguments.contains("--shortcut-check") {
+        _ = NSApplication.shared
+        exit(MainActor.assumeIsolated { ShortcutCheck.run() })
+    }
     // MagicNotch --media-check : 지금 재생 중 표지 처리 확인 (도우미·재생 앱은 건드리지 않음)
     if arguments.contains("--media-check") {
         _ = NSApplication.shared
