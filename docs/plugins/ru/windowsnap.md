@@ -85,6 +85,6 @@
 
 ---
 
-Другие плагины: [Порядок в строке меню](menubartidy.md) · [Снимки](capture.md) · [Архиватор](compress.md) · [Магия](magic.md)
+Другие плагины: [Порядок в строке меню](menubartidy.md) · [Снимки](capture.md) · [Архиватор](compress.md) · [Заметки](memo.md) · [Магия](magic.md)
 
 [Все плагины](README.md) · [README Magic Notch](../../../docs/i18n/README.ru.md)

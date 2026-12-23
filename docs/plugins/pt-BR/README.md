@@ -10,6 +10,7 @@ Os plugins adicionam recursos ao Magic Notch. Instale só os que quiser pela Loj
 | [Organizar barra de menus](menubartidy.md) | Esconda atrás de uma seta os ícones da barra de menus que você pouco usa. |
 | [Captura](capture.md) | Capturas de tela, anotações e gravação de tela no estilo do CleanShot. |
 | [Compactar](compress.md) | Zips que abrem direitinho no Windows, e zips do Windows sem nomes embaralhados. |
+| [Notas](memo.md) | Anote notas rápidas pelo botão de notas do notch ou com ⌃⌥N. |
 | [Mágica](magic.md) | Organize janelas com palmas, com o iPhone ou com um gesto, e toque sons para eventos. |
 
 ## Instalar um plugin

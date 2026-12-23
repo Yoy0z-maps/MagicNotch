@@ -129,6 +129,15 @@ final class NotchScreenManager {
         target.toggle(tab: tab)
     }
 
+    /// 플러그인 화면 열기·닫기 (마우스가 있는 화면의 노치)
+    func togglePluginPanel(_ id: String) {
+        guard let target = focusedController else { return }
+        for controller in controllers.values where controller !== target {
+            controller.collapse()
+        }
+        target.togglePluginPanel(id)
+    }
+
     func showPeek(_ peek: NotchPeek) {
         focusedController?.showPeek(peek)
     }

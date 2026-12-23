@@ -1,5 +1,6 @@
 #if DEBUG
 import AppKit
+import MagicNotchCore
 import MagicNotchKit
 import SwiftUI
 
@@ -76,6 +77,17 @@ enum PluginCheck {
         await manager.refreshCatalog()
         print("목록: \(manager.catalogState) · \(manager.catalog.map { "\($0.id) \($0.version)" })")
         var failures = manager.catalog.isEmpty ? 1 : 0
+        // 앱 버전이 낮으면 그 버전에서 못 쓰는 플러그인(예: 1.2.0이 필요한 메모)은 목록에 보이지 않아야 한다
+        let newer = manager.catalog.filter { !AppVersion.isVersion("1.1.0", atLeast: $0.minimumAppVersion) }.map(\.id)
+        if !newer.isEmpty {
+            let oldFolder = folder.appending(path: "old-app")
+            let old = PluginManager(host: SnapshotPluginHost(appVersion: "1.1.0"), directory: oldFolder, defaults: defaults)
+            old.startsPlugins = false
+            await old.refreshCatalog()
+            let hidden = newer.allSatisfy { id in !old.catalog.contains { $0.id == id } }
+            print(hidden ? "  ✓ 1.1.0 앱에는 보이지 않음: \(newer)" : "  ✗ 1.1.0 앱에 보임: \(old.catalog.map(\.id))")
+            if !hidden { failures += 1 }
+        }
         // 권한 안내는 사용자가 직접 설치할 때만 (아래 설치는 자동 설치처럼 조용히 해야 한다)
         var announced: [String] = []
         manager.onInstalledByUser = { announced.append($0.id) }
@@ -123,6 +135,13 @@ enum PluginCheck {
                 && handled.map(\.lastPathComponent) == ["a.txt"] && store == "compress"
             print(ok ? "  ✓ 압축: 파일 동작 \(actions), 다음으로 열기 처리, .7z → \(store ?? "-")"
                      : "  ✗ 압축 파일 처리: \(actions) \(handled) \(store ?? "-")")
+            if !ok { failures += 1 }
+        }
+        // 메모 플러그인: 노치 위쪽 막대 버튼 (켜지 않았으므로 실제 메모 파일은 읽지 않는다)
+        if manager.isInstalled("memo") {
+            let panels = manager.notchPanels.map(\.id)
+            let ok = panels == ["memo"]
+            print(ok ? "  ✓ 메모: 노치 버튼 \(panels)" : "  ✗ 메모 노치 버튼: \(panels)")
             if !ok { failures += 1 }
         }
         // 위조한 zip은 거부해야 한다

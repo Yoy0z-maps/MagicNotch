@@ -66,6 +66,6 @@ Solo se piden para las funciones que actives: **Micrófono** (palmadas), **Bluet
 
 ---
 
-Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Ordenar barra de menús](menubartidy.md) · [Captura](capture.md) · [Comprimir](compress.md)
+Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Ordenar barra de menús](menubartidy.md) · [Captura](capture.md) · [Comprimir](compress.md) · [Notas](memo.md)
 
 [Todos los plugins](README.md) · [README de Magic Notch](../../../docs/i18n/README.es.md)

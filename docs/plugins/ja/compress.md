@@ -69,6 +69,6 @@ Mac で作った zip が Windows で文字化けする問題と、Windows から
 
 ---
 
-ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [メニューバー整理](menubartidy.md) · [キャプチャ](capture.md) · [マジック](magic.md)
+ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [メニューバー整理](menubartidy.md) · [キャプチャ](capture.md) · [メモ](memo.md) · [マジック](magic.md)
 
 [プラグインの案内トップ](README.md) · [Magic Notch README](../../../docs/i18n/README.ja.md)

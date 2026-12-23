@@ -96,8 +96,8 @@ enum ScreenshotStudio {
     }
 }
 
-/// 노치 창과 같은 크기로 화면 위 가운데에 노치 화면을 놓는다
-private struct NotchStage: View {
+/// 노치 창과 같은 크기로 화면 위 가운데에 노치 화면을 놓는다 (스토어 그림도 쓴다)
+struct NotchStage: View {
     let model: NotchViewModel
     var body: some View {
         NotchRootView(model: model)
@@ -106,7 +106,7 @@ private struct NotchStage: View {
 }
 
 /// 바탕화면 + 메뉴 막대. 노치 화면은 위 가운데에 올린다.
-private struct Desktop<Content: View>: View {
+struct Desktop<Content: View>: View {
     let size: CGSize
     @ViewBuilder var content: Content
 

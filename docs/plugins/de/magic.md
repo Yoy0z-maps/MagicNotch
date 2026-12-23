@@ -66,6 +66,6 @@ Nur für eingeschaltete Funktionen: **Mikrofon** (Klatschen), **Bluetooth** (iPh
 
 ---
 
-Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Menüleiste aufräumen](menubartidy.md) · [Aufnahme](capture.md) · [Komprimieren](compress.md)
+Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Menüleiste aufräumen](menubartidy.md) · [Aufnahme](capture.md) · [Komprimieren](compress.md) · [Notizen](memo.md)
 
 [Alle Plug-ins](README.md) · [Magic Notch README](../../../docs/i18n/README.de.md)

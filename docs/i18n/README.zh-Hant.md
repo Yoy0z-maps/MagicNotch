@@ -68,6 +68,7 @@
 | [**選單列整理**](../../docs/plugins/zh-Hant/menubartidy.md) | 把不常用的選單列圖示藏到箭頭後面。 |
 | [**擷取**](../../docs/plugins/zh-Hant/capture.md) | 像 CleanShot 一樣截圖、標註並錄製螢幕。 |
 | [**壓縮**](../../docs/plugins/zh-Hant/compress.md) | 製作在 Windows 上不亂碼的 zip，也能正確解壓縮 Windows 製作的 zip。 |
+| [**備忘錄**](../../docs/plugins/zh-Hant/memo.md) | 用瀏海中的備忘錄按鈕或 ⌃⌥N 立即記下簡短備忘。 |
 | [**魔法**](../../docs/plugins/zh-Hant/magic.md) | 用拍手、iPhone 或手勢排列視窗，並在發生事件時播放聲音。 |
 
 每篇說明都詳細介紹用法，並附有截圖、快速鍵、設定和權限。安裝、更新和疑難排解請見[外掛總覽](../../docs/plugins/zh-Hant/README.md)。
@@ -123,6 +124,7 @@ Magic Notch 每天檢查一次新版本，安裝前會先詢問你。也可以�
 
 - 不需要帳號，也不收集使用資料。所有資料都留在你的 Mac 上。
 - 剪貼簿記錄以 AES-256-GCM 加密儲存在 `~/Library/Application Support/MagicNotch/`，金鑰存放在鑰匙圈中。
+- 備忘錄外掛的備忘儲存在 `~/Library/Application Support/MagicNotch/Memo/`，只有你的帳號能讀取該檔案。備忘不加密，請不要在其中記錄密碼。
 - 可以在設定中排除特定 App，也可以在選單列中暫停記錄。
 - 網路請求僅包括：下載 Spotify 專輯封面（僅在無法讀取 macOS「正在播放」時）、每天一次在 GitHub 上檢查更新列表和外掛列表，以及下載你選擇的外掛。可在「設定」→「關於」中關閉更新檢查，在「設定」→「外掛」中關閉外掛更新。
 

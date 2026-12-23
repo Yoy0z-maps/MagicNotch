@@ -10,6 +10,7 @@
 | [菜单栏整理](menubartidy.md) | 把不常用的菜单栏图标藏到箭头后面。 |
 | [截图](capture.md) | 像 CleanShot 一样截图、标注并录制屏幕。 |
 | [压缩](compress.md) | 制作在 Windows 上不乱码的 zip，也能正确解压 Windows 制作的 zip。 |
+| [备忘录](memo.md) | 用刘海中的备忘录按钮或 ⌃⌥N 立即记下简短备忘。 |
 | [魔法](magic.md) | 用拍手、iPhone 或手势排列窗口，并在发生事件时播放声音。 |
 
 ## 安装插件

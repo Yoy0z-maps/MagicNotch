@@ -66,6 +66,6 @@ Demandées seulement pour les fonctions activées : **Micro** (claquements), **B
 
 ---
 
-Autres plug-ins: [Ajustement des fenêtres](windowsnap.md) · [Barre des menus épurée](menubartidy.md) · [Capture](capture.md) · [Compression](compress.md)
+Autres plug-ins: [Ajustement des fenêtres](windowsnap.md) · [Barre des menus épurée](menubartidy.md) · [Capture](capture.md) · [Compression](compress.md) · [Mémo](memo.md)
 
 [Tous les plug-ins](README.md) · [README de Magic Notch](../../../docs/i18n/README.fr.md)

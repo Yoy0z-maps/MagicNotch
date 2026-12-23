@@ -56,6 +56,6 @@ On macOS 27, **Accessibility** is used to read icon positions and which apps hav
 
 ---
 
-Other plugins: [Window Snap](windowsnap.md) · [Capture](capture.md) · [Compress](compress.md) · [Magic](magic.md)
+Other plugins: [Window Snap](windowsnap.md) · [Capture](capture.md) · [Compress](compress.md) · [Memo](memo.md) · [Magic](magic.md)
 
 [All plugins](README.md) · [Magic Notch README](../../../README.md)

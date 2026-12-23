@@ -68,6 +68,7 @@ Abre **Tienda de plugins…** desde el icono de la barra de menús para buscar p
 | [**Ordenar barra de menús**](../../docs/plugins/es/menubartidy.md) | Esconde tras una flecha los iconos de la barra de menús que casi no usas. |
 | [**Captura**](../../docs/plugins/es/capture.md) | Capturas, anotaciones y grabación de pantalla al estilo de CleanShot. |
 | [**Comprimir**](../../docs/plugins/es/compress.md) | Zip que se abren bien en Windows, y zip de Windows sin nombres ilegibles. |
+| [**Notas**](../../docs/plugins/es/memo.md) | Apunta notas rápidas con el botón de notas del notch o con ⌃⌥N. |
 | [**Magia**](../../docs/plugins/es/magic.md) | Coloca ventanas con una palmada, tu iPhone o un gesto, y reproduce sonidos para eventos. |
 
 Cada guía explica cómo usar el plugin, con capturas, atajos, ajustes y permisos. Instalación, actualizaciones y solución de problemas: [Todos los plugins](../../docs/plugins/es/README.md).
@@ -123,6 +124,7 @@ Los atajos de cada plugin están en su guía (ver [Plugins](#plugins)).
 
 - Sin cuenta ni analíticas. Todo se queda en tu Mac.
 - El historial del portapapeles se guarda cifrado con AES-256-GCM en `~/Library/Application Support/MagicNotch/`, y la clave se guarda en tu llavero.
+- Las notas del plugin Notas se guardan como texto en `~/Library/Application Support/MagicNotch/Memo/`, en un archivo que solo tu cuenta puede leer. No se cifran, así que no guardes contraseñas en ellas.
 - Puedes excluir apps en los ajustes y pausar el historial desde la barra de menús.
 - Peticiones de red: carátulas de Spotify (solo si no se puede leer «Ahora suena» de macOS), una comprobación diaria de la lista de actualizaciones y de plugins en GitHub, y los plugins que decidas descargar. Puedes desactivar la comprobación en Ajustes → Acerca de y las actualizaciones de plugins en Ajustes → Plugins.
 

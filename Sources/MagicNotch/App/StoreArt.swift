@@ -86,6 +86,34 @@ enum StoreArt {
         if let pane = pane("compress", "compress") {
             write("compress", "3-settings", ArtCanvas(colors: [.indigo, .purple]) { SettingsWindow(title: "Compress", content: pane) })
         }
+        // 메모: 실제 노치 화면에 메모 플러그인 화면(예시 메모)을 띄운다. 임시 폴더·설정의 서비스를 쓴다.
+        if let memo = plugins["memo"] as? PluginNotchPanels, let panel = memo.notchPanels.first {
+            let (services, sandbox) = Snapshotter.makeServices()
+            services.media.setSample(nil, artwork: nil, playing: false, position: 0)
+            services.settings.sizePreset = .medium
+            let geometry = NotchGeometry(hasNotch: true, collapsedSize: CGSize(width: 185, height: 32), topOffset: 0,
+                                         expandedSize: NotchSizePreset.medium.expandedSize,
+                                         screenFrame: CGRect(x: 0, y: 0, width: 1512, height: 982))
+            let model = NotchViewModel(geometry: geometry, services: services)
+            model.state = .expanded
+            model.debugPluginPanels = memo.notchPanels
+            model.pluginPanelID = panel.id
+            // 노치 둘레만 잘라 크게 보인다
+            let stage = CGSize(width: 900, height: 330), scale: CGFloat = 1.5
+            write("memo", "1-notch", ArtCanvas(colors: [.orange, .pink]) {
+                Desktop(size: stage) { NotchStage(model: model) }
+                    .environment(\.colorScheme, .dark)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .scaleEffect(scale)
+                    .frame(width: stage.width * scale, height: stage.height * scale)
+                    .shadow(color: .black.opacity(0.35), radius: 30, y: 18)
+            })
+            try? FileManager.default.removeItem(at: sandbox)
+            UserDefaults(suiteName: "app.magicnotch.snapshot")?.removePersistentDomain(forName: "app.magicnotch.snapshot")
+        }
+        if let pane = pane("memo", "memo") {
+            write("memo", "2-settings", ArtCanvas(colors: [.indigo, .purple]) { SettingsWindow(title: "Memo", content: pane) })
+        }
         try? FileManager.default.removeItem(at: raw)
         return 0
     }

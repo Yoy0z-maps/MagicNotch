@@ -86,6 +86,7 @@ T["en"] = dict(
     privacy=[
         "No account and no analytics. Everything stays on your Mac.",
         "Clipboard history is encrypted with AES-256-GCM in `~/Library/Application Support/MagicNotch/`, and the key is kept in your Keychain.",
+        "Notes from the Memo plugin are saved as plain text in `~/Library/Application Support/MagicNotch/Memo/`, a file only your user account can read. They aren’t encrypted, so don’t keep passwords there.",
         "You can exclude apps in Settings and pause history from the menu bar.",
         'Network requests: Spotify album artwork (only when macOS Now Playing can’t be read), a once-a-day check of the update list and the plugin list on GitHub, and plugins you choose to download. You can turn off update checks in Settings → About and plugin updates in Settings → Plugins.',
     ],
@@ -164,6 +165,7 @@ T["ko"] = dict(
     privacy=[
         "계정도, 사용 통계 수집도 없습니다. 모든 데이터는 Mac 안에만 있습니다.",
         "클립보드 기록은 `~/Library/Application Support/MagicNotch/`에 AES-256-GCM으로 암호화해 저장하고, 키는 키체인에 둡니다.",
+        "메모 플러그인의 메모는 `~/Library/Application Support/MagicNotch/Memo/`에 본인 계정만 읽을 수 있는 파일로 저장합니다. 암호화하지 않으므로 비밀번호는 적어 두지 마세요.",
         "설정에서 특정 앱을 제외하거나, 메뉴 막대에서 기록을 일시정지할 수 있습니다.",
         '네트워크 요청은 Spotify 앨범 아트 내려받기(macOS의 지금 재생 중을 읽지 못할 때만), 하루 한 번 GitHub에서 업데이트 목록과 플러그인 목록 확인, 직접 고른 플러그인 내려받기뿐입니다. 업데이트 확인은 설정 → 정보에서, 플러그인 업데이트는 설정 → 플러그인에서 끌 수 있습니다.',
     ],
@@ -242,6 +244,7 @@ T["ja"] = dict(
     privacy=[
         "アカウント登録も利用状況の収集もありません。データはすべて Mac の中にとどまります。",
         "クリップボード履歴は `~/Library/Application Support/MagicNotch/` に AES-256-GCM で暗号化して保存し、鍵はキーチェーンに保管します。",
+        "メモプラグインのメモは `~/Library/Application Support/MagicNotch/Memo/` に、あなたのアカウントだけが読めるファイルとして保存します。暗号化はしないので、パスワードは書かないでください。",
         "設定で特定のアプリを除外したり、メニューバーから履歴の記録を一時停止したりできます。",
         'ネットワーク通信は、Spotify のアートワーク取得（macOS の「再生中」を読み取れないときだけ）、1日1回 GitHub のアップデート一覧とプラグイン一覧の確認、自分で選んだプラグインのダウンロードだけです。アップデートの確認は設定 → 情報で、プラグインのアップデートは設定 → プラグインでオフにできます。',
     ],
@@ -320,6 +323,7 @@ T["zh-Hans"] = dict(
     privacy=[
         "无需账户，不收集使用数据。所有数据都留在你的 Mac 上。",
         "剪贴板历史以 AES-256-GCM 加密保存在 `~/Library/Application Support/MagicNotch/`，密钥保存在钥匙串中。",
+        "备忘录插件的备忘保存在 `~/Library/Application Support/MagicNotch/Memo/`，只有你的账户能读取该文件。备忘不加密，请不要在其中记录密码。",
         "可以在设置中排除特定应用，也可以在菜单栏中暂停记录。",
         '网络请求仅包括：下载 Spotify 专辑封面（仅在无法读取 macOS“正在播放”时）、每天一次在 GitHub 上检查更新列表和插件列表，以及下载你选择的插件。可在“设置”→“关于”中关闭更新检查，在“设置”→“插件”中关闭插件更新。',
     ],
@@ -398,6 +402,7 @@ T["zh-Hant"] = dict(
     privacy=[
         "不需要帳號，也不收集使用資料。所有資料都留在你的 Mac 上。",
         "剪貼簿記錄以 AES-256-GCM 加密儲存在 `~/Library/Application Support/MagicNotch/`，金鑰存放在鑰匙圈中。",
+        "備忘錄外掛的備忘儲存在 `~/Library/Application Support/MagicNotch/Memo/`，只有你的帳號能讀取該檔案。備忘不加密，請不要在其中記錄密碼。",
         "可以在設定中排除特定 App，也可以在選單列中暫停記錄。",
         '網路請求僅包括：下載 Spotify 專輯封面（僅在無法讀取 macOS「正在播放」時）、每天一次在 GitHub 上檢查更新列表和外掛列表，以及下載你選擇的外掛。可在「設定」→「關於」中關閉更新檢查，在「設定」→「外掛」中關閉外掛更新。',
     ],
@@ -476,6 +481,7 @@ T["es"] = dict(
     privacy=[
         "Sin cuenta ni analíticas. Todo se queda en tu Mac.",
         "El historial del portapapeles se guarda cifrado con AES-256-GCM en `~/Library/Application Support/MagicNotch/`, y la clave se guarda en tu llavero.",
+        "Las notas del plugin Notas se guardan como texto en `~/Library/Application Support/MagicNotch/Memo/`, en un archivo que solo tu cuenta puede leer. No se cifran, así que no guardes contraseñas en ellas.",
         "Puedes excluir apps en los ajustes y pausar el historial desde la barra de menús.",
         'Peticiones de red: carátulas de Spotify (solo si no se puede leer «Ahora suena» de macOS), una comprobación diaria de la lista de actualizaciones y de plugins en GitHub, y los plugins que decidas descargar. Puedes desactivar la comprobación en Ajustes → Acerca de y las actualizaciones de plugins en Ajustes → Plugins.',
     ],
@@ -554,6 +560,7 @@ T["fr"] = dict(
     privacy=[
         "Pas de compte, pas de statistiques d’usage. Tout reste sur votre Mac.",
         "L’historique du presse-papiers est chiffré en AES-256-GCM dans `~/Library/Application Support/MagicNotch/`, et la clé est conservée dans votre trousseau.",
+        "Les mémos du plug-in Mémo sont enregistrés en texte dans `~/Library/Application Support/MagicNotch/Memo/`, dans un fichier lisible uniquement par votre compte. Ils ne sont pas chiffrés : n’y notez pas de mots de passe.",
         "Vous pouvez exclure des apps dans les réglages et mettre l’historique en pause depuis la barre des menus.",
         'Requêtes réseau : pochettes Spotify (seulement si « À l’écoute » de macOS est illisible), une vérification quotidienne de la liste des mises à jour et de la liste des plug-ins sur GitHub, et les plug-ins que vous choisissez de télécharger. Désactivez la vérification dans Réglages → À propos et les mises à jour des plug-ins dans Réglages → Plug-ins.',
     ],
@@ -632,6 +639,7 @@ T["de"] = dict(
     privacy=[
         "Kein Konto, keine Analysen. Alles bleibt auf deinem Mac.",
         "Der Zwischenablage-Verlauf wird mit AES-256-GCM verschlüsselt in `~/Library/Application Support/MagicNotch/` gespeichert, der Schlüssel liegt in deinem Schlüsselbund.",
+        "Notizen des Notizen-Plug-ins werden als Text in `~/Library/Application Support/MagicNotch/Memo/` gespeichert, in einer Datei, die nur dein Benutzerkonto lesen kann. Sie sind nicht verschlüsselt – notiere dort keine Passwörter.",
         "Du kannst in den Einstellungen Apps ausschließen und den Verlauf über die Menüleiste pausieren.",
         'Netzwerkanfragen: Spotify-Cover (nur, wenn „Aktuelle Wiedergabe“ von macOS nicht lesbar ist), eine tägliche Prüfung der Update-Liste und der Plug-in-Liste auf GitHub sowie Plug-ins, die du herunterlädst. Die Update-Prüfung lässt sich unter Einstellungen → Info, Plug-in-Updates unter Einstellungen → Plug-ins ausschalten.',
     ],
@@ -710,6 +718,7 @@ T["pt-BR"] = dict(
     privacy=[
         "Sem conta e sem coleta de dados de uso. Tudo fica no seu Mac.",
         "O histórico da área de transferência é salvo criptografado com AES-256-GCM em `~/Library/Application Support/MagicNotch/`, e a chave fica nas suas Chaves.",
+        "As notas do plugin Notas ficam salvas como texto em `~/Library/Application Support/MagicNotch/Memo/`, num arquivo que só a sua conta pode ler. Elas não são criptografadas, então não guarde senhas nelas.",
         "Você pode excluir apps nos ajustes e pausar o histórico pela barra de menus.",
         'Solicitações de rede: capas do Spotify (só se não for possível ler o “Reproduzindo” do macOS), uma verificação diária da lista de atualizações e da lista de plugins no GitHub, e os plugins que você escolher baixar. Desative a verificação em Ajustes → Sobre e as atualizações de plugins em Ajustes → Plugins.',
     ],
@@ -788,6 +797,7 @@ T["ru"] = dict(
     privacy=[
         "Без учётной записи и без сбора статистики. Всё остаётся на вашем Mac.",
         "История буфера обмена хранится в `~/Library/Application Support/MagicNotch/` в зашифрованном виде (AES-256-GCM), а ключ — в связке ключей.",
+        "Заметки плагина «Заметки» хранятся текстом в `~/Library/Application Support/MagicNotch/Memo/`, в файле, который может читать только ваша учётная запись. Они не шифруются, поэтому не храните в них пароли.",
         "В настройках можно исключить приложения, а запись истории — приостановить из строки меню.",
         'Сетевые запросы: обложки Spotify (только если не удаётся прочитать «Исполняется» macOS), ежедневная проверка списка обновлений и списка плагинов на GitHub и загрузка плагинов, которые вы выбрали. Проверку обновлений можно выключить в Настройках → О программе, обновления плагинов — в Настройках → Плагины.',
     ],

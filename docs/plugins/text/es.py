@@ -117,4 +117,20 @@ plugins = dict(
             "Los ajustes de Magic Notch 0.x y de la app MacMagic se conservan.",
         ],
     ),
+    memo=dict(
+        one='Apunta notas rápidas con el botón de notas del notch o con ⌃⌥N.',
+        steps=[
+            'Abre el notch y haz clic en el botón de notas a la izquierda del pin, en la barra superior. También puedes pulsar `⌃⌥N` desde cualquier sitio.',
+            'Escribe una nota y pulsa Retorno. Se guarda arriba de la lista. Mientras escribes, el notch no se cierra aunque el puntero salga.',
+            'Pasa el puntero por una nota para copiarla, editarla o eliminarla. También puedes editarla con doble clic o desde el menú contextual.',
+        ],
+        perms='Ninguno.',
+        notes=[
+            'Las notas se guardan solo en este Mac, en `~/Library/Application Support/MagicNotch/Memo/memos.json`, y nunca se envían a ningún sitio. Solo tu cuenta de usuario puede leer el archivo.',
+            'Al eliminar una nota, aparece **Deshacer** abajo durante unos segundos. **Ajustes → Notas → Eliminar todo** no se puede deshacer.',
+            '**Ajustes → Notas → Exportar como archivo de texto** guarda todas las notas con su fecha en un archivo de texto.',
+            'Lo que estabas escribiendo se conserva al cerrar el notch. Pulsa Esc para cerrarlo.',
+            'Requiere Magic Notch 1.2.0 o posterior. Actualiza desde el icono de la barra de menús → **Buscar actualizaciones…**.',
+        ],
+    ),
 )

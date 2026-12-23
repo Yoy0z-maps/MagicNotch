@@ -68,6 +68,7 @@ Die Bildschirmfotos zeigen Beispieldaten.
 | [**Menüleiste aufräumen**](../../docs/plugins/de/menubartidy.md) | Versteckt selten genutzte Menüleistensymbole hinter einem Pfeil. |
 | [**Aufnahme**](../../docs/plugins/de/capture.md) | Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot. |
 | [**Komprimieren**](../../docs/plugins/de/compress.md) | Zips, die unter Windows sauber aufgehen, und Windows-Zips ohne Zeichensalat. |
+| [**Notizen**](../../docs/plugins/de/memo.md) | Schnelle Notizen über die Notiztaste in der Notch oder mit ⌃⌥N. |
 | [**Magie**](../../docs/plugins/de/magic.md) | Fenster per Klatschen, iPhone oder Handgeste anordnen und Töne für Ereignisse abspielen. |
 
 Jede Anleitung erklärt die Bedienung mit Bildschirmfotos, Tastenkürzeln, Einstellungen und Berechtigungen. Installation, Updates und Fehlerbehebung: [Alle Plug-ins](../../docs/plugins/de/README.md).
@@ -123,6 +124,7 @@ Die Kurzbefehle der Plug-ins stehen in der jeweiligen Anleitung (siehe [Plug-ins
 
 - Kein Konto, keine Analysen. Alles bleibt auf deinem Mac.
 - Der Zwischenablage-Verlauf wird mit AES-256-GCM verschlüsselt in `~/Library/Application Support/MagicNotch/` gespeichert, der Schlüssel liegt in deinem Schlüsselbund.
+- Notizen des Notizen-Plug-ins werden als Text in `~/Library/Application Support/MagicNotch/Memo/` gespeichert, in einer Datei, die nur dein Benutzerkonto lesen kann. Sie sind nicht verschlüsselt – notiere dort keine Passwörter.
 - Du kannst in den Einstellungen Apps ausschließen und den Verlauf über die Menüleiste pausieren.
 - Netzwerkanfragen: Spotify-Cover (nur, wenn „Aktuelle Wiedergabe“ von macOS nicht lesbar ist), eine tägliche Prüfung der Update-Liste und der Plug-in-Liste auf GitHub sowie Plug-ins, die du herunterlädst. Die Update-Prüfung lässt sich unter Einstellungen → Info, Plug-in-Updates unter Einstellungen → Plug-ins ausschalten.
 

@@ -10,6 +10,7 @@
 | [選單列整理](menubartidy.md) | 把不常用的選單列圖示藏到箭頭後面。 |
 | [擷取](capture.md) | 像 CleanShot 一樣截圖、標註並錄製螢幕。 |
 | [壓縮](compress.md) | 製作在 Windows 上不亂碼的 zip，也能正確解壓縮 Windows 製作的 zip。 |
+| [備忘錄](memo.md) | 用瀏海中的備忘錄按鈕或 ⌃⌥N 立即記下簡短備忘。 |
 | [魔法](magic.md) | 用拍手、iPhone 或手勢排列視窗，並在發生事件時播放聲音。 |
 
 ## 安裝外掛

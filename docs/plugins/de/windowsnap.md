@@ -85,6 +85,6 @@ Unter **Einstellungen → Fensteranordnung**. Unten stehen die Standardwerte.
 
 ---
 
-Weitere Plug-ins: [Menüleiste aufräumen](menubartidy.md) · [Aufnahme](capture.md) · [Komprimieren](compress.md) · [Magie](magic.md)
+Weitere Plug-ins: [Menüleiste aufräumen](menubartidy.md) · [Aufnahme](capture.md) · [Komprimieren](compress.md) · [Notizen](memo.md) · [Magie](magic.md)
 
 [Alle Plug-ins](README.md) · [Magic Notch README](../../../docs/i18n/README.de.md)

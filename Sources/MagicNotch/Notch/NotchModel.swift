@@ -1,5 +1,6 @@
 import AppKit
 import MagicNotchCore
+import MagicNotchKit
 import Observation
 import SwiftUI
 
@@ -148,6 +149,8 @@ final class NotchViewModel {
     var keepOpen = false
     /// 단축키로 열었는지 (마우스가 밖에 있어도 접지 않음)
     var openedByKeyboard = false
+    /// 탭 대신 보여 주는 플러그인 화면 (노치 위쪽 막대의 플러그인 버튼)
+    var pluginPanelID: String?
 
     let clipboardState = ClipboardPanelState()
     let services: AppServices
@@ -155,6 +158,49 @@ final class NotchViewModel {
     /// 컨트롤러가 채워 넣는 동작들
     @ObservationIgnored var requestCollapse: () -> Void = {}
     @ObservationIgnored var requestExpand: (NotchTab?) -> Void = { _ in }
+    /// 노치 창이 키보드 입력을 받게 한다 (플러그인 화면의 글 입력)
+    @ObservationIgnored var requestFocus: () -> Void = {}
+
+    /// 플러그인 화면이 쓰는 앱 기능 (글을 쓰는 동안 열어 두기, 접기)
+    @ObservationIgnored private(set) lazy var pluginContext = PluginNotchContext { [weak self] in
+        self?.requestCollapse()
+    }
+    #if DEBUG
+    /// 스냅샷·스토어 그림용 플러그인 화면 (설치된 플러그인 대신)
+    @ObservationIgnored var debugPluginPanels: [PluginNotchPanel]?
+    #endif
+
+    /// 노치 위쪽 막대에 버튼을 둔 플러그인 화면들
+    var pluginPanels: [PluginNotchPanel] {
+        #if DEBUG
+        if let debugPluginPanels { return debugPluginPanels }
+        #endif
+        return services.plugins.notchPanels
+    }
+
+    /// 지금 보여 주는 플러그인 화면 (플러그인을 끄면 nil이 되어 탭으로 돌아간다)
+    var activePluginPanel: PluginNotchPanel? {
+        guard let pluginPanelID else { return nil }
+        return pluginPanels.first { $0.id == pluginPanelID }
+    }
+
+    /// 탭 버튼을 눌렀을 때
+    func showTab(_ tab: NotchTab) {
+        pluginPanelID = nil
+        pluginContext.keepsOpen = false
+        self.tab = tab
+    }
+
+    /// 플러그인 버튼을 눌렀을 때: 그 화면을 보이거나, 이미 보이면 탭으로 돌아간다
+    func togglePluginPanel(_ id: String) {
+        if pluginPanelID == id {
+            pluginPanelID = nil
+            pluginContext.keepsOpen = false
+        } else {
+            pluginPanelID = id
+            requestFocus()
+        }
+    }
 
     init(geometry: NotchGeometry, services: AppServices) {
         self.geometry = geometry

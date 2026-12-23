@@ -9,7 +9,8 @@ LANGS = [("en", "English"), ("ko", "한국어"), ("ja", "日本語"), ("zh-Hans"
          ("es", "Español"), ("fr", "Français"), ("de", "Deutsch"), ("pt-BR", "Português"), ("ru", "Русский")]
 README_PATH = {code: ("README.md" if code == "en" else f"docs/i18n/README.{code}.md") for code, _ in LANGS}
 # 플러그인 ID → 번들 폴더 (스토어 목록과 같은 순서)
-PLUGINS = {"windowsnap": "WindowSnap", "menubartidy": "MenuBarTidy", "capture": "Capture", "compress": "Compress", "magic": "Magic"}
+PLUGINS = {"windowsnap": "WindowSnap", "menubartidy": "MenuBarTidy", "capture": "Capture", "compress": "Compress",
+           "memo": "Memo", "magic": "Magic"}
 
 
 @cache

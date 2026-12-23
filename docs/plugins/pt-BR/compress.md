@@ -69,6 +69,6 @@ Nenhuma.
 
 ---
 
-Outros plugins: [Ajuste de janelas](windowsnap.md) · [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Mágica](magic.md)
+Outros plugins: [Ajuste de janelas](windowsnap.md) · [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Notas](memo.md) · [Mágica](magic.md)
 
 [Todos os plugins](README.md) · [README do Magic Notch](../../../docs/i18n/README.pt-BR.md)

@@ -85,6 +85,6 @@
 
 ---
 
-다른 플러그인: [메뉴 막대 정리](menubartidy.md) · [캡처](capture.md) · [압축](compress.md) · [매직](magic.md)
+다른 플러그인: [메뉴 막대 정리](menubartidy.md) · [캡처](capture.md) · [압축](compress.md) · [메모](memo.md) · [매직](magic.md)
 
 [플러그인 전체 안내](README.md) · [Magic Notch README](../../../docs/i18n/README.ko.md)

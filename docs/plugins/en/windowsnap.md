@@ -85,6 +85,6 @@ Open **Settings → Window Snap**. Defaults are shown below.
 
 ---
 
-Other plugins: [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Compress](compress.md) · [Magic](magic.md)
+Other plugins: [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Compress](compress.md) · [Memo](memo.md) · [Magic](magic.md)
 
 [All plugins](README.md) · [Magic Notch README](../../../README.md)

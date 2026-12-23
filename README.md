@@ -68,6 +68,7 @@ Open **Plugin Store…** from the menu bar icon to search plugins, read about th
 | [**Menu Bar Tidy**](docs/plugins/en/menubartidy.md) | Hide the menu bar icons you rarely use behind an arrow. |
 | [**Capture**](docs/plugins/en/capture.md) | Screenshots, markup and screen recording, in the style of CleanShot. |
 | [**Compress**](docs/plugins/en/compress.md) | Zips that open cleanly on Windows, and Windows zips without garbled names. |
+| [**Memo**](docs/plugins/en/memo.md) | Jot down quick notes from the memo button in the notch or with ⌃⌥N. |
 | [**Magic**](docs/plugins/en/magic.md) | Arrange windows with a clap, your iPhone or a hand gesture, and play sounds for events. |
 
 Each guide explains how to use the plugin, with screenshots, shortcuts, settings and permissions. Installing, updates and troubleshooting: [All plugins](docs/plugins/en/README.md).
@@ -123,6 +124,7 @@ Plugin shortcuts are in each plugin's guide (see [Plugins](#plugins)).
 
 - No account and no analytics. Everything stays on your Mac.
 - Clipboard history is encrypted with AES-256-GCM in `~/Library/Application Support/MagicNotch/`, and the key is kept in your Keychain.
+- Notes from the Memo plugin are saved as plain text in `~/Library/Application Support/MagicNotch/Memo/`, a file only your user account can read. They aren’t encrypted, so don’t keep passwords there.
 - You can exclude apps in Settings and pause history from the menu bar.
 - Network requests: Spotify album artwork (only when macOS Now Playing can’t be read), a once-a-day check of the update list and the plugin list on GitHub, and plugins you choose to download. You can turn off update checks in Settings → About and plugin updates in Settings → Plugins.
 

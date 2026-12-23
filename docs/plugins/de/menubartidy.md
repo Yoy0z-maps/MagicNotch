@@ -56,6 +56,6 @@ Unter macOS 27 wird **Bedienungshilfen** genutzt, um die Position der Symbole zu
 
 ---
 
-Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Aufnahme](capture.md) · [Komprimieren](compress.md) · [Magie](magic.md)
+Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Aufnahme](capture.md) · [Komprimieren](compress.md) · [Notizen](memo.md) · [Magie](magic.md)
 
 [Alle Plug-ins](README.md) · [Magic Notch README](../../../docs/i18n/README.de.md)

@@ -56,6 +56,6 @@ macOS 27 では、アイコンの位置とメニューバーにアイコンが�
 
 ---
 
-ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [キャプチャ](capture.md) · [圧縮](compress.md) · [マジック](magic.md)
+ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [キャプチャ](capture.md) · [圧縮](compress.md) · [メモ](memo.md) · [マジック](magic.md)
 
 [プラグインの案内トップ](README.md) · [Magic Notch README](../../../docs/i18n/README.ja.md)

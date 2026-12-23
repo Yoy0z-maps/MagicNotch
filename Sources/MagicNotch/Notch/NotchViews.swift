@@ -212,10 +212,15 @@ struct ExpandedNotchView: View {
             NotchHeaderBar(model: model)
                 .frame(height: model.geometry.headerHeight)
             Group {
-                switch model.tab {
-                case .home: HomeView(model: model)
-                case .clipboard: ClipboardView(model: model)
-                case .tray: FileTrayView(model: model)
+                if let panel = model.activePluginPanel {
+                    panel.content(model.pluginContext)
+                        .id(panel.id)
+                } else {
+                    switch model.tab {
+                    case .home: HomeView(model: model)
+                    case .clipboard: ClipboardView(model: model)
+                    case .tray: FileTrayView(model: model)
+                    }
                 }
             }
             .padding(.horizontal, 18)
@@ -236,8 +241,9 @@ struct NotchHeaderBar: View {
         HStack(spacing: 6) {
             HStack(spacing: 2) {
                 ForEach(NotchTab.allCases) { tab in
-                    TabButton(tab: tab, isSelected: model.tab == tab, showsTitle: showsTabTitles) {
-                        model.tab = tab
+                    TabButton(tab: tab, isSelected: model.tab == tab && model.activePluginPanel == nil,
+                              showsTitle: showsTabTitles) {
+                        model.showTab(tab)
                         NotchEvents.didShow(tab)
                     }
                 }
@@ -250,6 +256,13 @@ struct NotchHeaderBar: View {
 
             if let peek = model.peek {
                 HeaderPeek(peek: peek).transition(.opacity)
+            }
+            // 플러그인 버튼 (메모 등): 핀 왼쪽
+            ForEach(model.pluginPanels) { panel in
+                HeaderIconButton(symbol: panel.symbol, help: panel.title,
+                                 isSelected: model.activePluginPanel?.id == panel.id) {
+                    model.togglePluginPanel(panel.id)
+                }
             }
             HeaderIconButton(symbol: model.keepOpen ? "pin.fill" : "pin", help: String(localized: "열어 두기")) {
                 model.keepOpen.toggle()
@@ -295,17 +308,21 @@ private struct TabButton: View {
 struct HeaderIconButton: View {
     let symbol: String
     let help: String
+    /// 그 화면을 보여 주는 중 (플러그인 버튼)
+    var isSelected = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.75))
+                .foregroundStyle(isSelected ? .white : .white.opacity(0.75))
                 .frame(width: 26, height: 22)
+                .background(isSelected ? Color.white.opacity(0.16) : Color.clear, in: Capsule())
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .help(help)
+        .accessibilityLabel(help)
     }
 }

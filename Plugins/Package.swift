@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "Magic", type: .dynamic, targets: ["Magic"]),
         .library(name: "Capture", type: .dynamic, targets: ["Capture"]),
         .library(name: "Compress", type: .dynamic, targets: ["Compress"]),
+        .library(name: "Memo", type: .dynamic, targets: ["Memo"]),
     ],
     dependencies: [
         .package(path: "../Kit"),
@@ -43,5 +44,10 @@ let package = Package(
         .target(name: "Compress", dependencies: [kit, "ArchiveCore"], path: "Sources/Compress", swiftSettings: v5),
         .testTarget(name: "ArchiveCoreTests", dependencies: ["ArchiveCore"], path: "Tests/ArchiveCoreTests", swiftSettings: v5),
         .testTarget(name: "CompressTests", dependencies: ["Compress", "ArchiveCore"], path: "Tests/CompressTests", swiftSettings: v5),
+
+        // 메모: 노치 위쪽 막대의 메모 버튼(⌃⌥N)으로 짧은 메모 (앱 1.2.0의 노치 화면 API)
+        .target(name: "MemoCore", path: "Sources/MemoCore", swiftSettings: v5),
+        .target(name: "Memo", dependencies: [kit, "MemoCore"], path: "Sources/Memo", swiftSettings: v5),
+        .testTarget(name: "MemoCoreTests", dependencies: ["MemoCore"], path: "Tests/MemoCoreTests", swiftSettings: v5),
     ]
 )

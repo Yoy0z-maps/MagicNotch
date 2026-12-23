@@ -117,4 +117,20 @@ plugins = dict(
             "Les réglages de Magic Notch 0.x et de l’app MacMagic sont conservés.",
         ],
     ),
+    memo=dict(
+        one='Notez de courts mémos avec le bouton Mémo de l’encoche ou avec ⌃⌥N.',
+        steps=[
+            'Ouvrez l’encoche et cliquez sur le bouton Mémo à gauche de l’épingle, dans la barre du haut. Vous pouvez aussi appuyer sur `⌃⌥N` depuis n’importe où.',
+            'Saisissez un mémo et appuyez sur Retour. Il s’ajoute en haut de la liste. Pendant la saisie, l’encoche reste ouverte même si le pointeur s’en éloigne.',
+            'Survolez un mémo pour le copier, le modifier ou le supprimer. Un double-clic ou le menu contextuel permettent aussi de le modifier.',
+        ],
+        perms='Aucune.',
+        notes=[
+            'Les mémos sont enregistrés uniquement sur ce Mac, dans `~/Library/Application Support/MagicNotch/Memo/memos.json`, et ne sont jamais envoyés ailleurs. Seul votre compte peut lire ce fichier.',
+            'Après la suppression d’un mémo, **Annuler** s’affiche en bas pendant quelques secondes. **Réglages → Mémo → Tout supprimer** est définitif.',
+            '**Réglages → Mémo → Exporter en fichier texte** enregistre tous les mémos avec leur date dans un fichier texte.',
+            'Ce que vous étiez en train d’écrire est conservé quand l’encoche se ferme. Appuyez sur Échap pour la fermer.',
+            'Nécessite Magic Notch 1.2.0 ou ultérieur. Mettez à jour depuis l’icône de la barre des menus → **Rechercher des mises à jour…**.',
+        ],
+    ),
 )

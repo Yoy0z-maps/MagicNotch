@@ -10,6 +10,7 @@ Plugins add features to Magic Notch. Install only the ones you want from the Plu
 | [Menu Bar Tidy](menubartidy.md) | Hide the menu bar icons you rarely use behind an arrow. |
 | [Capture](capture.md) | Screenshots, markup and screen recording, in the style of CleanShot. |
 | [Compress](compress.md) | Zips that open cleanly on Windows, and Windows zips without garbled names. |
+| [Memo](memo.md) | Jot down quick notes from the memo button in the notch or with ⌃⌥N. |
 | [Magic](magic.md) | Arrange windows with a clap, your iPhone or a hand gesture, and play sounds for events. |
 
 ## Installing a plugin

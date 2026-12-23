@@ -85,6 +85,6 @@ Abra **Ajustes → Ajuste de janelas**. Os valores padrão estão abaixo.
 
 ---
 
-Outros plugins: [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Compactar](compress.md) · [Mágica](magic.md)
+Outros plugins: [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Compactar](compress.md) · [Notas](memo.md) · [Mágica](magic.md)
 
 [Todos os plugins](README.md) · [README do Magic Notch](../../../docs/i18n/README.pt-BR.md)

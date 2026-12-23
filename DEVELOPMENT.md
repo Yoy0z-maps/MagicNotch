@@ -224,7 +224,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 
 | 위치 | 내용 |
 |---|---|
-| `Kit/` | `MagicNotchKit` 동적 라이브러리 (library evolution). `MagicNotchPlugin` 프로토콜, `PluginHost`(노치 피크, 파일 트레이, 설정 열기, 이벤트 등), `PluginSettingsPane`, 전역 단축키 `HotKey`. 앱 번들의 `Contents/Frameworks/libMagicNotchKit.dylib`로 들어갑니다. |
+| `Kit/` | `MagicNotchKit` 동적 라이브러리 (library evolution). `MagicNotchPlugin` 프로토콜, `PluginHost`(노치 피크, 파일 트레이, 설정 열기, 노치 화면 열기, 이벤트 등), `PluginSettingsPane`, 노치 화면(`PluginNotchPanels`), 전역 단축키 `HotKey`. 앱 번들의 `Contents/Frameworks/libMagicNotchKit.dylib`로 들어갑니다. |
 | `Plugins/` | 플러그인 SwiftPM 패키지. `WindowSnap`, `MenuBarTidy`, `Capture`, `Compress`, `Magic`과 테스트용 코어(`WindowSnapCore`, `CaptureCore`, `ArchiveCore`) |
 | `Plugins/Bundles/<이름>/` | 각 플러그인의 `Info.plist`, 문구 카탈로그, 스토어 소개(`Store/store.json`)와 스크린샷(`Store/*.jpg`) |
 | `plugins.sh` | 플러그인 빌드·번들·서명·카탈로그 |
@@ -262,6 +262,20 @@ xcrun notarytool store-credentials "MagicNotch" \
 
 - `PluginFileOpening`: `openableFileExtensions`, `openFiles(_:)` — Finder의 "다음으로 열기"로 들어온 파일을 받습니다. 새 형식을 받으려면 앱 `Info.plist`의 `CFBundleDocumentTypes`에도 UTI가 있어야 합니다.
 - `PluginFileActions`: `fileActions(for:)` — 파일 트레이에서 오른쪽 클릭했을 때 메뉴에 넣을 동작.
+
+**노치에 화면을 두는 플러그인** (`MagicNotchKit`, 앱 1.2.0부터. API 버전은 그대로 1)
+
+- `PluginNotchPanels`: `notchPanels` — 노치 위쪽 막대의 핀 왼쪽에 버튼(`PluginNotchPanel`: id, 이름, SF Symbol)을 두고, 누르면 탭 내용 대신 플러그인 화면을 보여 줍니다. 다시 누르거나 탭을 누르면 돌아갑니다. 마우스를 올려 새로 펼칠 때는 탭으로 시작합니다.
+- 화면은 `PluginNotchContext`를 받습니다. `keepsOpen = true`인 동안은 마우스가 나가도 접지 않고(글 입력 중), `collapse()`로 접습니다. 노치가 접히면 앱이 `keepsOpen`을 false로 되돌립니다.
+- `PluginHost.toggleNotchPanel(id:)`: 마우스가 있는 화면의 노치를 펼쳐 그 화면을 열고 키 입력을 받게 합니다(단축키용). 이미 열려 있으면 접습니다.
+- 플러그인 화면을 보여 주는 동안 노치는 클립보드 단축키(화살표, ⌘1~9 등)를 쓰지 않습니다. Esc는 노치를 접습니다.
+- 이 API를 쓰는 플러그인은 `MNPluginMinimumAppVersion`을 1.2.0 이상으로 둡니다. (예전 앱의 Kit에는 이 기호가 없습니다)
+
+**메모 플러그인 (`Memo`, `MemoCore`)**
+
+- 노치 화면(`MemoPanelView`): 위 입력 칸(Return 저장), 아래 목록(마우스를 올리면 복사·고치기·지우기, 두 번 클릭해 고치기, 지운 뒤 5초 동안 되돌리기). 글을 쓰는 중(입력 칸이 비어 있지 않거나 고치는 중)이면 `keepsOpen`.
+- 저장(`MemoStore`): `~/Library/Application Support/MagicNotch/Memo/memos.json` (폴더 0700, 파일 0600, 원자적 쓰기). 읽지 못한 파일은 덮어쓰지 않고 `memos.json.broken-<시각>`으로 옮겨 둡니다. 파일은 `start()`에서 읽으므로 켜지 않는 점검·그림 그리기에서는 실제 메모를 읽지 않습니다. 스토어 그림은 `useSamples`(파일에 쓰지 않음)를 씁니다.
+- 단축키 ⌃⌥N(`memo.hotKeyEnabled`), 저장하면 노치 닫기(`memo.closeAfterSaving`), 텍스트 파일로 내보내기, 모두 지우기.
 
 **압축 플러그인 (`Compress`, `ArchiveCore`)**
 

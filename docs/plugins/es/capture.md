@@ -90,6 +90,6 @@ Captura un área, una ventana o toda la pantalla, anótala al momento o graba un
 
 ---
 
-Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Ordenar barra de menús](menubartidy.md) · [Comprimir](compress.md) · [Magia](magic.md)
+Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Ordenar barra de menús](menubartidy.md) · [Comprimir](compress.md) · [Notas](memo.md) · [Magia](magic.md)
 
 [Todos los plugins](README.md) · [README de Magic Notch](../../../docs/i18n/README.es.md)

@@ -45,7 +45,14 @@ final class AppServices {
 /// 스냅샷용: 아무것도 하지 않는 플러그인 호스트
 @MainActor
 final class SnapshotPluginHost: PluginHost {
-    var appVersion: String { "1.0.0" }
+    /// 기본은 이 빌드의 버전. 예전 앱처럼 굴어 보려면 버전을 준다.
+    let appVersion: String
+
+    init(appVersion: String? = nil) {
+        self.appVersion = appVersion
+            ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
+    }
+
     func showPeek(symbol: String, tint: Color, text: String) {}
     var isAccessibilityTrusted: Bool { false }
     func requestAccessibility() {}
@@ -378,5 +385,9 @@ extension AppDelegate: PluginHost {
 
     func openSettings(paneID: String?) {
         SettingsWindowController.shared.show(services: services, paneID: paneID)
+    }
+
+    func toggleNotchPanel(id: String) {
+        screens?.togglePluginPanel(id)
     }
 }

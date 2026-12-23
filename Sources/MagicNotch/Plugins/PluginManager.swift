@@ -405,6 +405,11 @@ final class PluginManager {
         return catalog.first { $0.fileExtensions?.contains(ext) == true }
     }
 
+    /// 켜져 있는 플러그인이 노치 위쪽 막대(핀 왼쪽)에 두는 화면
+    var notchPanels: [PluginNotchPanel] {
+        installed.filter(\.isRunning).flatMap { ($0.instance as? PluginNotchPanels)?.notchPanels ?? [] }
+    }
+
     /// 켜져 있는 플러그인이 이 파일들에 더하는 동작 (파일 트레이 오른쪽 클릭 메뉴)
     func fileActions(for urls: [URL]) -> [PluginFileAction] {
         installed.filter(\.isRunning).flatMap { ($0.instance as? PluginFileActions)?.fileActions(for: urls) ?? [] }

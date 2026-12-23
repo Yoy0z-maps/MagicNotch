@@ -10,6 +10,7 @@ Les plug-ins ajoutent des fonctions à Magic Notch. Installez seulement ceux qui
 | [Barre des menus épurée](menubartidy.md) | Cachez derrière une flèche les icônes de la barre des menus que vous utilisez peu. |
 | [Capture](capture.md) | Captures d’écran, annotations et enregistrement de l’écran, façon CleanShot. |
 | [Compression](compress.md) | Des zip qui s’ouvrent proprement sous Windows, et des zip Windows sans noms illisibles. |
+| [Mémo](memo.md) | Notez de courts mémos avec le bouton Mémo de l’encoche ou avec ⌃⌥N. |
 | [Magie](magic.md) | Placez les fenêtres d’un claquement de mains, avec votre iPhone ou d’un geste, et jouez des sons lors d’événements. |
 
 ## Installer un plug-in

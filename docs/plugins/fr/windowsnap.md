@@ -85,6 +85,6 @@ Ouvrez **Réglages → Ajustement des fenêtres**. Les valeurs par défaut sont 
 
 ---
 
-Autres plug-ins: [Barre des menus épurée](menubartidy.md) · [Capture](capture.md) · [Compression](compress.md) · [Magie](magic.md)
+Autres plug-ins: [Barre des menus épurée](menubartidy.md) · [Capture](capture.md) · [Compression](compress.md) · [Mémo](memo.md) · [Magie](magic.md)
 
 [Tous les plug-ins](README.md) · [README de Magic Notch](../../../docs/i18n/README.fr.md)

@@ -69,6 +69,6 @@
 
 ---
 
-其他插件：[窗口排列](windowsnap.md) · [菜单栏整理](menubartidy.md) · [截图](capture.md) · [魔法](magic.md)
+其他插件：[窗口排列](windowsnap.md) · [菜单栏整理](menubartidy.md) · [截图](capture.md) · [备忘录](memo.md) · [魔法](magic.md)
 
 [插件总览](README.md) · [Magic Notch README](../../../docs/i18n/README.zh-Hans.md)

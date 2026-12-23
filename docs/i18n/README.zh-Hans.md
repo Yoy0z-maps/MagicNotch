@@ -68,6 +68,7 @@
 | [**菜单栏整理**](../../docs/plugins/zh-Hans/menubartidy.md) | 把不常用的菜单栏图标藏到箭头后面。 |
 | [**截图**](../../docs/plugins/zh-Hans/capture.md) | 像 CleanShot 一样截图、标注并录制屏幕。 |
 | [**压缩**](../../docs/plugins/zh-Hans/compress.md) | 制作在 Windows 上不乱码的 zip，也能正确解压 Windows 制作的 zip。 |
+| [**备忘录**](../../docs/plugins/zh-Hans/memo.md) | 用刘海中的备忘录按钮或 ⌃⌥N 立即记下简短备忘。 |
 | [**魔法**](../../docs/plugins/zh-Hans/magic.md) | 用拍手、iPhone 或手势排列窗口，并在发生事件时播放声音。 |
 
 每篇说明都详细介绍用法，并附有截图、快捷键、设置和权限。安装、更新和故障排除请见[插件总览](../../docs/plugins/zh-Hans/README.md)。
@@ -123,6 +124,7 @@ Magic Notch 每天检查一次新版本，安装前会先征求你的同意。�
 
 - 无需账户，不收集使用数据。所有数据都留在你的 Mac 上。
 - 剪贴板历史以 AES-256-GCM 加密保存在 `~/Library/Application Support/MagicNotch/`，密钥保存在钥匙串中。
+- 备忘录插件的备忘保存在 `~/Library/Application Support/MagicNotch/Memo/`，只有你的账户能读取该文件。备忘不加密，请不要在其中记录密码。
 - 可以在设置中排除特定应用，也可以在菜单栏中暂停记录。
 - 网络请求仅包括：下载 Spotify 专辑封面（仅在无法读取 macOS“正在播放”时）、每天一次在 GitHub 上检查更新列表和插件列表，以及下载你选择的插件。可在“设置”→“关于”中关闭更新检查，在“设置”→“插件”中关闭插件更新。
 

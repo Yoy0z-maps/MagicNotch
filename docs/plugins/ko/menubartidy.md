@@ -56,6 +56,6 @@ macOS 27에서는 아이콘 위치와 메뉴 막대에 아이콘이 있는 앱�
 
 ---
 
-다른 플러그인: [창 정렬](windowsnap.md) · [캡처](capture.md) · [압축](compress.md) · [매직](magic.md)
+다른 플러그인: [창 정렬](windowsnap.md) · [캡처](capture.md) · [압축](compress.md) · [메모](memo.md) · [매직](magic.md)
 
 [플러그인 전체 안내](README.md) · [Magic Notch README](../../../docs/i18n/README.ko.md)

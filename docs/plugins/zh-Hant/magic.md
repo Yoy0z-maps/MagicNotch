@@ -66,6 +66,6 @@
 
 ---
 
-其他外掛：[視窗排列](windowsnap.md) · [選單列整理](menubartidy.md) · [擷取](capture.md) · [壓縮](compress.md)
+其他外掛：[視窗排列](windowsnap.md) · [選單列整理](menubartidy.md) · [擷取](capture.md) · [壓縮](compress.md) · [備忘錄](memo.md)
 
 [外掛總覽](README.md) · [Magic Notch README](../../../docs/i18n/README.zh-Hant.md)

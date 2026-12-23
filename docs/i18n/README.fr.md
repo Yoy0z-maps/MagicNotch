@@ -68,6 +68,7 @@ Ouvrez **Boutique de plug-ins…** depuis l’icône de la barre des menus pour 
 | [**Barre des menus épurée**](../../docs/plugins/fr/menubartidy.md) | Cachez derrière une flèche les icônes de la barre des menus que vous utilisez peu. |
 | [**Capture**](../../docs/plugins/fr/capture.md) | Captures d’écran, annotations et enregistrement de l’écran, façon CleanShot. |
 | [**Compression**](../../docs/plugins/fr/compress.md) | Des zip qui s’ouvrent proprement sous Windows, et des zip Windows sans noms illisibles. |
+| [**Mémo**](../../docs/plugins/fr/memo.md) | Notez de courts mémos avec le bouton Mémo de l’encoche ou avec ⌃⌥N. |
 | [**Magie**](../../docs/plugins/fr/magic.md) | Placez les fenêtres d’un claquement de mains, avec votre iPhone ou d’un geste, et jouez des sons lors d’événements. |
 
 Chaque guide explique comment utiliser le plug-in, avec captures, raccourcis, réglages et autorisations. Installation, mises à jour et dépannage : [Tous les plug-ins](../../docs/plugins/fr/README.md).
@@ -123,6 +124,7 @@ Les raccourcis de chaque plug-in figurent dans son guide (voir [Plug-ins](#plug-
 
 - Pas de compte, pas de statistiques d’usage. Tout reste sur votre Mac.
 - L’historique du presse-papiers est chiffré en AES-256-GCM dans `~/Library/Application Support/MagicNotch/`, et la clé est conservée dans votre trousseau.
+- Les mémos du plug-in Mémo sont enregistrés en texte dans `~/Library/Application Support/MagicNotch/Memo/`, dans un fichier lisible uniquement par votre compte. Ils ne sont pas chiffrés : n’y notez pas de mots de passe.
 - Vous pouvez exclure des apps dans les réglages et mettre l’historique en pause depuis la barre des menus.
 - Requêtes réseau : pochettes Spotify (seulement si « À l’écoute » de macOS est illisible), une vérification quotidienne de la liste des mises à jour et de la liste des plug-ins sur GitHub, et les plug-ins que vous choisissez de télécharger. Désactivez la vérification dans Réglages → À propos et les mises à jour des plug-ins dans Réglages → Plug-ins.
 

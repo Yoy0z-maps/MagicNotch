@@ -15,7 +15,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-ALL=(WindowSnap MenuBarTidy Magic Capture Compress)
+ALL=(WindowSnap MenuBarTidy Magic Capture Compress Memo)
 MODE="build"
 case "${1:-}" in
     install|release|dev-catalog) MODE="$1"; shift ;;
@@ -176,7 +176,7 @@ PY
 import json, sys
 from pathlib import Path
 entries = [json.loads(p.read_text()) for p in sorted(Path(sys.argv[1]).glob("*.json"))]
-order = ["windowsnap", "menubartidy", "capture", "compress", "magic"]
+order = ["windowsnap", "menubartidy", "capture", "compress", "memo", "magic"]
 entries.sort(key=lambda e: (order.index(e["id"]) if e["id"] in order else 99, e["id"]))
 Path(sys.argv[2]).write_text(json.dumps({"formatVersion": 1, "plugins": entries}, ensure_ascii=False, indent=2) + "\n")
 print(f"  catalog.json: {len(entries)}개")

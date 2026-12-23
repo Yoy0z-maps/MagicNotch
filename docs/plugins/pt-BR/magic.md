@@ -66,6 +66,6 @@ Pedidas só para os recursos que você ativar: **Microfone** (palmas), **Bluetoo
 
 ---
 
-Outros plugins: [Ajuste de janelas](windowsnap.md) · [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Compactar](compress.md)
+Outros plugins: [Ajuste de janelas](windowsnap.md) · [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Compactar](compress.md) · [Notas](memo.md)
 
 [Todos os plugins](README.md) · [README do Magic Notch](../../../docs/i18n/README.pt-BR.md)

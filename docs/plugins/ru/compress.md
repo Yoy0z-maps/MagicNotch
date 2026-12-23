@@ -69,6 +69,6 @@
 
 ---
 
-Другие плагины: [Упорядочивание окон](windowsnap.md) · [Порядок в строке меню](menubartidy.md) · [Снимки](capture.md) · [Магия](magic.md)
+Другие плагины: [Упорядочивание окон](windowsnap.md) · [Порядок в строке меню](menubartidy.md) · [Снимки](capture.md) · [Заметки](memo.md) · [Магия](magic.md)
 
 [Все плагины](README.md) · [README Magic Notch](../../../docs/i18n/README.ru.md)

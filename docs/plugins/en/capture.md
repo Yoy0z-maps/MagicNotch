@@ -90,6 +90,6 @@ Open **Settings → Capture**. Defaults are shown below.
 
 ---
 
-Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Compress](compress.md) · [Magic](magic.md)
+Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Compress](compress.md) · [Memo](memo.md) · [Magic](magic.md)
 
 [All plugins](README.md) · [Magic Notch README](../../../README.md)

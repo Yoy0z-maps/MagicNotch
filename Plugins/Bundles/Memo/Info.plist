@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.memo</string>
+	<key>CFBundleName</key>
+	<string>Memo</string>
+	<key>CFBundleDisplayName</key>
+	<string>메모</string>
+	<key>CFBundleExecutable</key>
+	<string>Memo</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>MemoPlugin</string>
+	<key>MNPluginID</key>
+	<string>memo</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.2.0</string>
+	<key>MNPluginSymbol</key>
+	<string>note.text</string>
+	<key>MNPluginSummary</key>
+	<string>노치의 메모 버튼이나 ⌃⌥N으로 짧은 메모를 바로 적고, 복사하고, 고칩니다.</string>
+	<key>MNPluginPermissions</key>
+	<array/>
+	<key>MNPluginTryIt</key>
+	<string>노치를 펼쳐 핀 왼쪽의 메모 버튼을 누르고 메모를 하나 적어 보세요</string>
+	<key>MNPluginTryItEvent</key>
+	<string>memo.added</string>
+</dict>
+</plist>

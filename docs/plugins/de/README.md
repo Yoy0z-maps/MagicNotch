@@ -10,6 +10,7 @@ Plug-ins erweitern Magic Notch um Funktionen. Installiere nur die, die du brauch
 | [Menüleiste aufräumen](menubartidy.md) | Versteckt selten genutzte Menüleistensymbole hinter einem Pfeil. |
 | [Aufnahme](capture.md) | Bildschirmfotos, Markierungen und Bildschirmaufnahmen im Stil von CleanShot. |
 | [Komprimieren](compress.md) | Zips, die unter Windows sauber aufgehen, und Windows-Zips ohne Zeichensalat. |
+| [Notizen](memo.md) | Schnelle Notizen über die Notiztaste in der Notch oder mit ⌃⌥N. |
 | [Magie](magic.md) | Fenster per Klatschen, iPhone oder Handgeste anordnen und Töne für Ereignisse abspielen. |
 
 ## Ein Plug-in installieren

@@ -68,6 +68,7 @@ Abra **Loja de plugins…** no ícone da barra de menus para buscar plugins, ler
 | [**Organizar barra de menus**](../../docs/plugins/pt-BR/menubartidy.md) | Esconda atrás de uma seta os ícones da barra de menus que você pouco usa. |
 | [**Captura**](../../docs/plugins/pt-BR/capture.md) | Capturas de tela, anotações e gravação de tela no estilo do CleanShot. |
 | [**Compactar**](../../docs/plugins/pt-BR/compress.md) | Zips que abrem direitinho no Windows, e zips do Windows sem nomes embaralhados. |
+| [**Notas**](../../docs/plugins/pt-BR/memo.md) | Anote notas rápidas pelo botão de notas do notch ou com ⌃⌥N. |
 | [**Mágica**](../../docs/plugins/pt-BR/magic.md) | Organize janelas com palmas, com o iPhone ou com um gesto, e toque sons para eventos. |
 
 Cada guia explica como usar o plugin, com capturas, atalhos, ajustes e permissões. Instalação, atualizações e solução de problemas: [Todos os plugins](../../docs/plugins/pt-BR/README.md).
@@ -123,6 +124,7 @@ Os atalhos de cada plugin estão no guia dele (veja [Plugins](#plugins)).
 
 - Sem conta e sem coleta de dados de uso. Tudo fica no seu Mac.
 - O histórico da área de transferência é salvo criptografado com AES-256-GCM em `~/Library/Application Support/MagicNotch/`, e a chave fica nas suas Chaves.
+- As notas do plugin Notas ficam salvas como texto em `~/Library/Application Support/MagicNotch/Memo/`, num arquivo que só a sua conta pode ler. Elas não são criptografadas, então não guarde senhas nelas.
 - Você pode excluir apps nos ajustes e pausar o histórico pela barra de menus.
 - Solicitações de rede: capas do Spotify (só se não for possível ler o “Reproduzindo” do macOS), uma verificação diária da lista de atualizações e da lista de plugins no GitHub, e os plugins que você escolher baixar. Desative a verificação em Ajustes → Sobre e as atualizações de plugins em Ajustes → Plugins.
 

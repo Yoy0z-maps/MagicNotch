@@ -68,6 +68,13 @@ public protocol PluginHost: AnyObject {
     func setNeedsMenuUpdate()
     /// 설정 창을 연다. `paneID`가 있으면 그 화면으로
     func openSettings(paneID: String?)
+    /// 노치를 펼쳐 플러그인 화면(`PluginNotchPanel.id`)을 보여 주고 입력을 받을 수 있게 한다.
+    /// 이미 그 화면이 펼쳐져 있으면 접는다. (Magic Notch 1.2.0부터)
+    func toggleNotchPanel(id: String)
+}
+
+extension PluginHost {
+    public func toggleNotchPanel(id: String) {}
 }
 
 /// 플러그인이 앱에 알리는 일 (환영 화면의 "직접 해 보기" 확인 등)
@@ -112,4 +119,45 @@ public struct PluginFileAction: Identifiable {
 public protocol PluginFileActions: AnyObject {
     /// 이 파일들에 쓸 수 있는 동작 (없으면 빈 배열)
     func fileActions(for urls: [URL]) -> [PluginFileAction]
+}
+
+// MARK: 노치 화면
+
+/// 노치 위쪽 막대(핀 왼쪽)의 버튼과, 누르면 노치 안에 보일 플러그인 화면 (Magic Notch 1.2.0부터)
+public struct PluginNotchPanel: Identifiable {
+    public let id: String
+    /// 버튼에 마우스를 올리면 보이는 이름
+    public let title: String
+    public let symbol: String
+    public let content: @MainActor (PluginNotchContext) -> AnyView
+
+    public init(id: String, title: String, symbol: String,
+                content: @escaping @MainActor (PluginNotchContext) -> AnyView) {
+        self.id = id
+        self.title = title
+        self.symbol = symbol
+        self.content = content
+    }
+}
+
+/// 노치 화면이 쓰는 앱 기능. 노치(디스플레이)마다 하나씩 있다.
+@MainActor
+public final class PluginNotchContext {
+    /// true인 동안은 마우스가 노치 밖으로 나가도 접지 않는다 (글을 쓰는 중 등).
+    /// 노치가 접히면 앱이 false로 되돌린다.
+    public var keepsOpen = false
+    private let collapseHandler: @MainActor () -> Void
+
+    public init(collapse: @escaping @MainActor () -> Void) {
+        collapseHandler = collapse
+    }
+
+    /// 노치를 접는다
+    public func collapse() { collapseHandler() }
+}
+
+/// 노치 위쪽 막대에 버튼을 두는 플러그인. 켜져 있을 때만 보인다.
+@MainActor
+public protocol PluginNotchPanels: AnyObject {
+    var notchPanels: [PluginNotchPanel] { get }
 }

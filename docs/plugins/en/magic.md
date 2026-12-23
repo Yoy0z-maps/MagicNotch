@@ -66,6 +66,6 @@ Asked only for the features you turn on: **Microphone** (clap), **Bluetooth** (i
 
 ---
 
-Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Compress](compress.md)
+Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Compress](compress.md) · [Memo](memo.md)
 
 [All plugins](README.md) · [Magic Notch README](../../../README.md)

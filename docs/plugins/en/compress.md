@@ -69,6 +69,6 @@ None.
 
 ---
 
-Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Magic](magic.md)
+Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Memo](memo.md) · [Magic](magic.md)
 
 [All plugins](README.md) · [Magic Notch README](../../../README.md)

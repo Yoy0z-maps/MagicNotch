@@ -10,6 +10,7 @@ Los plugins añaden funciones a Magic Notch. Instala solo los que quieras desde 
 | [Ordenar barra de menús](menubartidy.md) | Esconde tras una flecha los iconos de la barra de menús que casi no usas. |
 | [Captura](capture.md) | Capturas, anotaciones y grabación de pantalla al estilo de CleanShot. |
 | [Comprimir](compress.md) | Zip que se abren bien en Windows, y zip de Windows sin nombres ilegibles. |
+| [Notas](memo.md) | Apunta notas rápidas con el botón de notas del notch o con ⌃⌥N. |
 | [Magia](magic.md) | Coloca ventanas con una palmada, tu iPhone o un gesto, y reproduce sonidos para eventos. |
 
 ## Instalar un plugin

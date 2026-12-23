@@ -117,4 +117,20 @@ plugins = dict(
             "Settings from Magic Notch 0.x and from the MacMagic app carry over.",
         ],
     ),
+    memo=dict(
+        one='Jot down quick notes from the memo button in the notch or with ⌃⌥N.',
+        steps=[
+            'Open the notch and click the memo button left of the pin in the top bar. You can also press `⌃⌥N` from anywhere.',
+            "Type a note and press Return. It's saved at the top of the list. While you type, the notch stays open even if the pointer leaves it.",
+            'Hover over a note to copy, edit or delete it. You can also double-click it or use the right-click menu to edit.',
+        ],
+        perms='None.',
+        notes=[
+            'Notes are stored only on this Mac, in `~/Library/Application Support/MagicNotch/Memo/memos.json`, and are never sent anywhere. Only your user account can read the file.',
+            "After you delete a note, **Undo** appears at the bottom for a few seconds. **Settings → Memo → Delete All** can't be undone.",
+            '**Settings → Memo → Export as Text File** saves all notes with their dates to a text file.',
+            'What you were typing stays there when the notch closes. Press Esc to close the notch.',
+            'Requires Magic Notch 1.2.0 or later. Update from the menu bar icon → **Check for Updates…**.',
+        ],
+    ),
 )

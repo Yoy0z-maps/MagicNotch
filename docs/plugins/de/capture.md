@@ -90,6 +90,6 @@ Unter **Einstellungen → Aufnahme**. Unten stehen die Standardwerte.
 
 ---
 
-Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Menüleiste aufräumen](menubartidy.md) · [Komprimieren](compress.md) · [Magie](magic.md)
+Weitere Plug-ins: [Fensteranordnung](windowsnap.md) · [Menüleiste aufräumen](menubartidy.md) · [Komprimieren](compress.md) · [Notizen](memo.md) · [Magie](magic.md)
 
 [Alle Plug-ins](README.md) · [Magic Notch README](../../../docs/i18n/README.de.md)

@@ -72,6 +72,7 @@ final class NotchWindowController {
 
         model.requestCollapse = { [weak self] in self?.collapse() }
         model.requestExpand = { [weak self] tab in self?.expand(tab: tab) }
+        model.requestFocus = { [weak self] in self?.panel.makeKeyAndOrderFront(nil) }
 
         fitWindow()
         panel.orderFrontRegardless()
@@ -216,6 +217,7 @@ final class NotchWindowController {
 
     private var shouldStayOpen: Bool {
         model.keepOpen || model.openedByKeyboard || model.isDropTargeted || model.clipboardState.editingTagsFor != nil
+            || (model.pluginPanelID != nil && model.pluginContext.keepsOpen)
     }
 
     private func scheduleExpand(delay: TimeInterval) {
@@ -256,10 +258,12 @@ final class NotchWindowController {
         cancelExpand()
         cancelCollapse()
         peekWork?.cancel()
-        if let tab { model.tab = tab }
+        if let tab { model.showTab(tab) }
         if byKeyboard { model.openedByKeyboard = true }
         let wasExpanded = model.state == .expanded
         if model.state != .expanded {
+            // 마우스를 올려 새로 펼칠 때는 탭으로 시작한다 (플러그인 화면은 버튼·단축키로 연다)
+            if tab == nil, !byKeyboard { model.pluginPanelID = nil }
             notchLog.debug("expand (keyboard: \(byKeyboard))")
             // 창을 먼저 키운 뒤 모양을 애니메이션
             setPanelFrame(model.geometry.windowFrame)
@@ -285,6 +289,7 @@ final class NotchWindowController {
         guard model.state != .collapsed else { return }
         model.openedByKeyboard = false
         model.keepOpen = false
+        model.pluginContext.keepsOpen = false
         model.clipboardState.editingTagsFor = nil
         model.clipboardState.selectedIndex = 0
         panel.relinquishKey()
@@ -298,11 +303,22 @@ final class NotchWindowController {
     }
 
     func toggle(tab: NotchTab) {
-        if model.state == .expanded, model.tab == tab {
+        if model.state == .expanded, model.tab == tab, model.pluginPanelID == nil {
             collapse()
         } else {
             expand(tab: tab, byKeyboard: true)
         }
+    }
+
+    /// 플러그인 화면 열기·닫기 (플러그인의 단축키 등)
+    func togglePluginPanel(_ id: String) {
+        if model.state == .expanded, model.pluginPanelID == id {
+            collapse()
+            return
+        }
+        expand(byKeyboard: true)
+        model.pluginPanelID = id
+        panel.makeKeyAndOrderFront(nil)
     }
 
     /// 노치 양옆에 잠깐 띄운다. 펼쳐져 있으면 위쪽 막대에 작게 띄운다.
@@ -350,14 +366,15 @@ final class NotchWindowController {
         if event.keyCode == 53 { // esc
             if state.editingTagsFor != nil {
                 state.editingTagsFor = nil
-            } else if model.tab == .clipboard, !state.query.isEmpty {
+            } else if model.pluginPanelID == nil, model.tab == .clipboard, !state.query.isEmpty {
                 state.query = ""
             } else {
                 collapse()
             }
             return true
         }
-        guard model.tab == .clipboard, state.editingTagsFor == nil else { return false }
+        // 플러그인 화면(메모 등)을 보여 주는 동안은 클립보드 단축키를 쓰지 않는다 (글 입력)
+        guard model.pluginPanelID == nil, model.tab == .clipboard, state.editingTagsFor == nil else { return false }
 
         let results = model.services.clipboard.results(query: state.query, filter: state.filter)
         let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)

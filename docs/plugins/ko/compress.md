@@ -69,6 +69,6 @@ Mac에서 만든 zip이 Windows에서 깨지거나, Windows에서 받은 zip의 
 
 ---
 
-다른 플러그인: [창 정렬](windowsnap.md) · [메뉴 막대 정리](menubartidy.md) · [캡처](capture.md) · [매직](magic.md)
+다른 플러그인: [창 정렬](windowsnap.md) · [메뉴 막대 정리](menubartidy.md) · [캡처](capture.md) · [메모](memo.md) · [매직](magic.md)
 
 [플러그인 전체 안내](README.md) · [Magic Notch README](../../../docs/i18n/README.ko.md)
