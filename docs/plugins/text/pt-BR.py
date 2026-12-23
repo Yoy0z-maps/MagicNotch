@@ -17,7 +17,7 @@ INDEX = dict(
     install=[
         "Clique na varinha mágica da barra de menus e escolha **Loja de plugins…**.",
         "Escolha um plugin ou busque pelo nome ou pelo que você quer fazer (por exemplo, “zip” ou “captura”). Cada plugin tem uma descrição e capturas.",
-        "Clique em **Instalar extensão**. O plugin é ativado na hora. Alguns pedem uma permissão no primeiro uso.",
+        "Clique em **Instalar extensão**. O plugin é ativado na hora. Se ele precisar de Acessibilidade ou Gravação de tela, uma janela de permissões abre logo após a instalação: clique em **Permitir…** e o macOS pergunta ou abre a seção certa dos Ajustes do Sistema. As outras permissões, como microfone ou câmera, o macOS pede na primeira vez que você usar o recurso.",
     ],
     manage="Para desativar um plugin, abrir os ajustes dele ou removê-lo, use a Loja de plugins ou **Ajustes → Plugins**. Os ajustes de cada plugin aparecem na barra lateral de Ajustes com o nome dele.",
     h_updates="Atualizações",

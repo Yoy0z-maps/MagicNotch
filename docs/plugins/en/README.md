@@ -16,7 +16,7 @@ Plugins add features to Magic Notch. Install only the ones you want from the Plu
 
 1. Click the magic wand icon in the menu bar and choose **Plugin Store…**.
 2. Pick a plugin, or search by name or by what you want to do (for example “zip” or “screenshot”). Each plugin has a description and screenshots.
-3. Click **Install Extension**. The plugin turns on right away. Some plugins ask for a permission the first time you use them.
+3. Click **Install Extension**. The plugin turns on right away. If it needs Accessibility or Screen Recording, a permissions window opens right after installing: click **Allow…** and macOS either asks you or opens the matching page in System Settings. Other permissions, like the microphone or camera, are asked by macOS the first time you use that feature.
 
 To turn a plugin off, open its settings or remove it, use the Plugin Store or **Settings → Plugins**. Plugin settings appear in the Settings sidebar under the plugin's name.
 

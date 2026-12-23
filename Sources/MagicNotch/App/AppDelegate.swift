@@ -131,6 +131,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// 마법봉 항목을 먼저 만든 뒤에 불러와야, 플러그인이 만드는 메뉴 막대 항목(화살표·구분선 등)이 마법봉 왼쪽에 놓인다
     private func startPlugins() {
         services.plugins.onChange = { [weak self] in self?.rebuildPluginMenu() }
+        // 플러그인을 직접 설치하면 그 플러그인에 필요한 권한(손쉬운 사용·화면 기록)을 바로 안내한다
+        services.plugins.onInstalledByUser = { info in
+            PluginPermissionWindowController.shared.showIfNeeded(name: info.name, symbol: info.symbol, declared: info.permissions)
+        }
         services.plugins.start()
         rebuildPluginMenu()
         if let crashed = services.plugins.crashedPluginName {

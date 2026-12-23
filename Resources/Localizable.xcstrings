@@ -7,6 +7,122 @@
     "#%@": {
       "shouldTranslate": false
     },
+    "%@ 권한": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Permissions"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の権限"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 权限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 權限"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permisos de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisations de %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechtigungen für %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissões do %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешения для %@"
+          }
+        }
+      }
+    },
+    "%@ 권한은 그 기능을 처음 쓸 때 macOS가 물어봅니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS asks for %@ access the first time you use those features."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の権限は、その機能を初めて使うときに macOS が確認します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 权限会在你第一次使用相应功能时由 macOS 询问。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 權限會在你第一次使用相應功能時由 macOS 詢問。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS pedirá acceso a %@ la primera vez que uses esas funciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS demandera ces autorisations la première fois que vous utiliserez ces fonctions : %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach diesen Berechtigungen fragt macOS, wenn du die Funktion zum ersten Mal nutzt: %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS pede acesso a %@ na primeira vez que você usar esses recursos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эти разрешения macOS запросит, когда вы впервые воспользуетесь функцией: %@."
+          }
+        }
+      }
+    },
     "%@ 기능을 플러그인으로 옮겼습니다": {
       "localizations": {
         "de": {
@@ -119,6 +235,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "剩餘 %@"
+          }
+        }
+      }
+    },
+    "%@ 설치됨": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Installed"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ をインストールしました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已安装 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已安裝 %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ instalado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ installé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ installiert"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ instalado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ установлен"
           }
         }
       }
@@ -3332,6 +3506,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "拖到其他 App · 按兩下打開"
+          }
+        }
+      }
+    },
+    "나중에": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あとで"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "稍后"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "稍後"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más tarde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus tard"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Später"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais tarde"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позже"
           }
         }
       }
@@ -13290,6 +13522,64 @@
         }
       }
     },
+    "제대로 동작하려면 아래 권한을 허용해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow the permissions below so it works properly."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正しく動作させるには、以下の権限を許可してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请允许以下权限，以便它正常工作。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請允許以下權限，以便它正常運作。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concede los permisos de abajo para que funcione correctamente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accordez les autorisations ci-dessous pour qu’il fonctionne correctement."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube die folgenden Berechtigungen, damit alles richtig funktioniert."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conceda as permissões abaixo para que funcione corretamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предоставьте разрешения ниже, чтобы всё работало как надо."
+          }
+        }
+      }
+    },
     "제외한 앱": {
       "localizations": {
         "de": {
@@ -13814,6 +14104,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "視窗排列"
+          }
+        }
+      }
+    },
+    "창 정렬, 메뉴 막대 아이콘 숨기기, 자동 스크롤처럼 다른 앱을 다루는 기능에 씁니다. 이 권한으로 화면 내용을 저장하거나 보내지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used by features that work with other apps, like window snapping, hiding menu bar icons and auto-scrolling. Nothing on your screen is saved or sent with it."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウインドウの整列、メニューバーアイコンの非表示、自動スクロールなど、ほかのアプリを操作する機能に使います。この権限で画面の内容を保存したり送信したりすることはありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于窗口排列、隐藏菜单栏图标、自动滚动等需要操作其他应用的功能。不会借此保存或发送屏幕内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於視窗排列、隱藏選單列圖像、自動捲動等需要操作其他 App 的功能。不會藉此儲存或傳送螢幕內容。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo usan las funciones que trabajan con otras apps, como ajustar ventanas, ocultar iconos de la barra de menús o el desplazamiento automático. No se guarda ni se envía nada de tu pantalla con él."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisé par les fonctions qui agissent sur d’autres apps, comme l’alignement des fenêtres, le masquage des icônes de la barre des menus ou le défilement automatique. Rien de votre écran n’est enregistré ni envoyé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird für Funktionen gebraucht, die mit anderen Apps arbeiten, etwa Fenster anordnen, Menüleistensymbole ausblenden oder automatisch scrollen. Dabei wird nichts von deinem Bildschirm gespeichert oder gesendet."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado por recursos que lidam com outros apps, como organizar janelas, ocultar ícones da barra de menus e rolar automaticamente. Nada da sua tela é salvo ou enviado com ele."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужно функциям, которые работают с другими приложениями: расстановке окон, скрытию значков в строке меню и автопрокрутке. Содержимое экрана при этом не сохраняется и не отправляется."
           }
         }
       }
@@ -16921,6 +17269,64 @@
         }
       }
     },
+    "필요한 권한을 모두 허용했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All required permissions are allowed."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "必要な権限はすべて許可されています。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已允许所有需要的权限。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已允許所有需要的權限。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los permisos necesarios están concedidos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les autorisations nécessaires sont accordées."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle nötigen Berechtigungen sind erteilt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas as permissões necessárias foram concedidas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все нужные разрешения предоставлены."
+          }
+        }
+      }
+    },
     "필요한 기능만 골라 설치하세요. 새 플러그인이 나오면 앱을 업데이트하지 않아도 설정 → 플러그인에서 바로 설치할 수 있습니다.": {
       "localizations": {
         "de": {
@@ -17275,6 +17681,122 @@
         }
       }
     },
+    "허용…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允許⋯"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlauben …"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить…"
+          }
+        }
+      }
+    },
+    "허용됨": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可済み"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已允许"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已允許"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubt"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitido"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешено"
+          }
+        }
+      }
+    },
     "홈": {
       "localizations": {
         "de": {
@@ -17449,6 +17971,64 @@
         }
       }
     },
+    "화면 기록을 허용하면 macOS가 Magic Notch를 다시 열지 물어봅니다. 다시 열어야 적용됩니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After you allow Screen Recording, macOS offers to reopen Magic Notch. It takes effect once Magic Notch reopens."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面収録を許可すると、macOS が Magic Notch を開き直すか確認します。開き直すと反映されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许屏幕录制后，macOS 会询问是否重新打开 Magic Notch。重新打开后才会生效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允許螢幕錄影後，macOS 會詢問是否重新打開 Magic Notch。重新打開後才會生效。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando permitas Grabación de pantalla, macOS te ofrecerá volver a abrir Magic Notch. El cambio se aplica al volver a abrirlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après avoir autorisé l’Enregistrement de l’écran, macOS propose de rouvrir Magic Notch. Le réglage s’applique une fois l’app rouverte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du die Bildschirmaufnahme erlaubst, bietet macOS an, Magic Notch neu zu öffnen. Erst danach wirkt die Änderung."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois de permitir a Gravação de tela, o macOS oferece reabrir o Magic Notch. A mudança vale depois de reabrir."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После разрешения записи экрана macOS предложит перезапустить Magic Notch. Изменение вступит в силу после перезапуска."
+          }
+        }
+      }
+    },
     "화면 맨 위 가운데 노치에 마우스를 올리거나 클릭해 보세요. 노치가 없는 화면에서는 위쪽 가운데의 아일랜드가 같은 일을 합니다.": {
       "localizations": {
         "de": {
@@ -17503,6 +18083,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "將指標移到螢幕頂部中央的瀏海上，或按一下它。在沒有瀏海的顯示器上，頂部中央的動態島有同樣作用。"
+          }
+        }
+      }
+    },
+    "화면을 캡처하고 녹화하는 데 씁니다. 찍은 화면은 Mac 안에만 저장됩니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used to capture and record your screen. Captures are saved only on your Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面のキャプチャと収録に使います。撮った画面は Mac の中にだけ保存されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于截取和录制屏幕。截图只保存在你的 Mac 上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於擷取和錄製螢幕。截圖只儲存在你的 Mac 上。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para capturar y grabar la pantalla. Las capturas solo se guardan en tu Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sert à capturer et à enregistrer l’écran. Les captures restent uniquement sur votre Mac."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird zum Aufnehmen des Bildschirms verwendet. Aufnahmen werden nur auf deinem Mac gespeichert."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado para capturar e gravar a tela. As capturas ficam salvas só no seu Mac."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужно для снимков и записи экрана. Снимки сохраняются только на вашем Mac."
           }
         }
       }

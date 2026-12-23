@@ -16,7 +16,7 @@ Los plugins añaden funciones a Magic Notch. Instala solo los que quieras desde 
 
 1. Haz clic en la varita mágica de la barra de menús y elige **Tienda de plugins…**.
 2. Elige un plugin o busca por nombre o por lo que quieres hacer (por ejemplo, “zip” o “captura”). Cada plugin tiene una descripción y capturas.
-3. Haz clic en **Instalar extensión**. El plugin se activa al momento. Algunos piden un permiso la primera vez que los usas.
+3. Haz clic en **Instalar extensión**. El plugin se activa al momento. Si necesita Accesibilidad o Grabación de pantalla, justo después de instalarlo se abre una ventana de permisos: haz clic en **Permitir…** y macOS te lo preguntará o abrirá la sección correspondiente de Ajustes del Sistema. Los demás permisos, como el micrófono o la cámara, los pide macOS la primera vez que uses esa función.
 
 Para desactivar un plugin, abrir sus ajustes o quitarlo, usa la Tienda de plugins o **Ajustes → Plugins**. Los ajustes de cada plugin aparecen en la barra lateral de Ajustes con su nombre.
 

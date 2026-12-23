@@ -80,6 +80,16 @@ enum Snapshotter {
                        to: outputDirectory.appending(path: "onboarding-\(step.rawValue)-\(step).png"))
             onboarding.stop()
         }
+        // 플러그인 설치 직후 권한 안내 (아직 허용 안 함 / 하나 허용함)
+        for (suffix, granted) in [("none", Set<PluginSetupPermission>()), ("partial", [PluginSetupPermission.accessibility])] {
+            let model = PluginPermissionModel(name: "Capture", symbol: "camera.viewfinder",
+                                              permissions: [.accessibility, .screenRecording], later: ["microphone", "camera"])
+            model.debugGranted = granted
+            // 화면 밖 창은 어두운 모드의 창 배경을 그리지 못하므로 밝은 모드로 그린다
+            renderView(PluginPermissionView(model: model) {}.background(Color.white).environment(\.colorScheme, .light),
+                       size: CGSize(width: 440, height: 380),
+                       to: outputDirectory.appending(path: "plugin-permissions-\(suffix).png"))
+        }
         print("snapshots → \(outputDirectory.path)")
     }
 

@@ -17,7 +17,7 @@ INDEX = dict(
     install=[
         "Klicke in der Menüleiste auf den Zauberstab und wähle **Plug-in-Store …**.",
         "Wähle ein Plug-in oder suche nach Namen oder nach dem, was du tun möchtest (zum Beispiel „zip“ oder „Bildschirmfoto“). Jedes Plug-in hat eine Beschreibung und Bildschirmfotos.",
-        "Klicke auf **Erweiterung installieren**. Das Plug-in ist sofort aktiv. Manche fragen beim ersten Benutzen nach einer Berechtigung.",
+        "Klicke auf **Erweiterung installieren**. Das Plug-in ist sofort aktiv. Braucht es Bedienungshilfen oder Bildschirmaufnahme, öffnet sich direkt nach der Installation ein Fenster mit den Berechtigungen: Klicke auf **Erlauben …**, dann fragt macOS nach oder öffnet die passende Stelle in den Systemeinstellungen. Nach anderen Berechtigungen wie Mikrofon oder Kamera fragt macOS, wenn du die Funktion zum ersten Mal nutzt.",
     ],
     manage="Um ein Plug-in auszuschalten, seine Einstellungen zu öffnen oder es zu entfernen, nutze den Plug-in-Store oder **Einstellungen → Plug-ins**. Die Einstellungen jedes Plug-ins erscheinen unter seinem Namen in der Seitenleiste der Einstellungen.",
     h_updates="Updates",

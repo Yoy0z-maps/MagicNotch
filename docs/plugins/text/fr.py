@@ -17,7 +17,7 @@ INDEX = dict(
     install=[
         "Cliquez sur la baguette magique dans la barre des menus et choisissez **Boutique de plug-ins…**.",
         "Choisissez un plug-in, ou cherchez par nom ou par ce que vous voulez faire (par exemple « zip » ou « capture »). Chaque plug-in a une description et des captures.",
-        "Cliquez sur **Installer l’extension**. Le plug-in s’active aussitôt. Certains demandent une autorisation à la première utilisation.",
+        "Cliquez sur **Installer l’extension**. Le plug-in s’active aussitôt. S’il a besoin de l’Accessibilité ou de l’Enregistrement de l’écran, une fenêtre d’autorisations s’ouvre juste après l’installation : cliquez sur **Autoriser…** et macOS vous le demande ou ouvre la section correspondante des Réglages Système. Les autres autorisations, comme le micro ou la caméra, sont demandées par macOS à la première utilisation de la fonction.",
     ],
     manage="Pour désactiver un plug-in, ouvrir ses réglages ou le retirer, utilisez la Boutique de plug-ins ou **Réglages → Plug-ins**. Les réglages de chaque plug-in apparaissent dans la barre latérale des Réglages, sous son nom.",
     h_updates="Mises à jour",

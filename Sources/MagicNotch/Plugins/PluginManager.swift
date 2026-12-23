@@ -77,6 +77,8 @@ final class PluginManager {
 
     /// 메뉴·설정 화면을 다시 만들 때
     @ObservationIgnored var onChange: (() -> Void)?
+    /// 사용자가 직접 설치·업데이트한 뒤 (권한 안내 창을 띄울 곳에 알린다)
+    @ObservationIgnored var onInstalledByUser: ((InstalledPlugin.Info) -> Void)?
     /// 지난 실행 때 불러오다 앱이 멈춘 플러그인 (꺼 두었다)
     @ObservationIgnored private(set) var crashedPluginName: String?
 
@@ -241,7 +243,9 @@ final class PluginManager {
 
     func isInstalled(_ id: String) -> Bool { installed.contains { $0.id == id } }
 
-    func install(_ entry: PluginCatalog.Entry) async {
+    /// - Parameter askForPermissions: 사용자가 직접 누른 설치·업데이트면 true. 끝난 뒤 필요한 권한을 안내한다.
+    ///   (자동 업데이트와 0.x 매직 자동 설치는 조용히 한다)
+    func install(_ entry: PluginCatalog.Entry, askForPermissions: Bool = false) async {
         guard !busy.contains(entry.id) else { return }
         busy.insert(entry.id)
         installErrors[entry.id] = nil
@@ -262,6 +266,9 @@ final class PluginManager {
             try PluginPackageVerifier.verify(data, entry: entry, publicKeyBase64: publicKey)
             let unpacked = try await unpack(data)
             try finishInstall(bundleAt: unpacked, expectedID: entry.id)
+            if askForPermissions, let info = installed.first(where: { $0.id == entry.id })?.info {
+                onInstalledByUser?(info)
+            }
         } catch {
             installErrors[entry.id] = Self.message(for: error)
             NSLog("Magic Notch: 플러그인 \(entry.id) 설치 실패 — \(error)")

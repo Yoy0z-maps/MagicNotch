@@ -16,7 +16,7 @@ Plug-ins erweitern Magic Notch um Funktionen. Installiere nur die, die du brauch
 
 1. Klicke in der Menüleiste auf den Zauberstab und wähle **Plug-in-Store …**.
 2. Wähle ein Plug-in oder suche nach Namen oder nach dem, was du tun möchtest (zum Beispiel „zip“ oder „Bildschirmfoto“). Jedes Plug-in hat eine Beschreibung und Bildschirmfotos.
-3. Klicke auf **Erweiterung installieren**. Das Plug-in ist sofort aktiv. Manche fragen beim ersten Benutzen nach einer Berechtigung.
+3. Klicke auf **Erweiterung installieren**. Das Plug-in ist sofort aktiv. Braucht es Bedienungshilfen oder Bildschirmaufnahme, öffnet sich direkt nach der Installation ein Fenster mit den Berechtigungen: Klicke auf **Erlauben …**, dann fragt macOS nach oder öffnet die passende Stelle in den Systemeinstellungen. Nach anderen Berechtigungen wie Mikrofon oder Kamera fragt macOS, wenn du die Funktion zum ersten Mal nutzt.
 
 Um ein Plug-in auszuschalten, seine Einstellungen zu öffnen oder es zu entfernen, nutze den Plug-in-Store oder **Einstellungen → Plug-ins**. Die Einstellungen jedes Plug-ins erscheinen unter seinem Namen in der Seitenleiste der Einstellungen.
 

@@ -330,7 +330,7 @@ struct PluginDetailView: View {
                 Text("설치하는 중…").foregroundStyle(.secondary)
             } else if let installed = item.installed {
                 if let update = plugins.availableUpdate(for: installed) {
-                    Button("\(update.version)(으)로 업데이트") { Task { await plugins.install(update) } }
+                    Button("\(update.version)(으)로 업데이트") { Task { await plugins.install(update, askForPermissions: true) } }
                         .buttonStyle(.borderedProminent)
                 }
                 Toggle(isOn: Binding(
@@ -348,7 +348,7 @@ struct PluginDetailView: View {
             } else if let entry = item.entry {
                 // 목록에는 이 앱 버전과 맞는 플러그인만 들어 있다
                 Button {
-                    Task { await plugins.install(entry) }
+                    Task { await plugins.install(entry, askForPermissions: true) }
                 } label: {
                     Label("확장 프로그램 설치", systemImage: "arrow.down.circle.fill")
                         .padding(.horizontal, 6)

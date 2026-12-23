@@ -180,7 +180,7 @@ private struct InstalledPluginRow: View {
                         if plugins.busy.contains(plugin.id) {
                             ProgressView().controlSize(.small)
                         } else {
-                            Button("\(update.version)(으)로 업데이트") { Task { await plugins.install(update) } }
+                            Button("\(update.version)(으)로 업데이트") { Task { await plugins.install(update, askForPermissions: true) } }
                         }
                     }
                     Button("제거", action: onRemove)
@@ -245,7 +245,7 @@ private struct CatalogRow: View {
             if plugins.busy.contains(entry.id) {
                 ProgressView().controlSize(.small)
             } else {
-                Button("설치") { Task { await plugins.install(entry) } }
+                Button("설치") { Task { await plugins.install(entry, askForPermissions: true) } }
             }
         }
         .padding(.vertical, 2)

@@ -422,7 +422,7 @@ private struct OnboardingPluginList: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.green)
             } else {
-                Button("설치") { Task { await plugins.install(entry) } }
+                Button("설치") { Task { await plugins.install(entry, askForPermissions: true) } }
             }
         }
     }

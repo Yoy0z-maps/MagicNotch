@@ -76,6 +76,9 @@ enum PluginCheck {
         await manager.refreshCatalog()
         print("목록: \(manager.catalogState) · \(manager.catalog.map { "\($0.id) \($0.version)" })")
         var failures = manager.catalog.isEmpty ? 1 : 0
+        // 권한 안내는 사용자가 직접 설치할 때만 (아래 설치는 자동 설치처럼 조용히 해야 한다)
+        var announced: [String] = []
+        manager.onInstalledByUser = { announced.append($0.id) }
         for entry in manager.catalog {
             await manager.install(entry)
             if let error = manager.installErrors[entry.id] {
@@ -86,6 +89,21 @@ enum PluginCheck {
             } else {
                 print("  ✗ \(entry.id): 설치 목록에 없음"); failures += 1
             }
+        }
+        if announced.isEmpty {
+            print("  ✓ 조용한 설치에서는 권한 안내 없음")
+        } else {
+            print("  ✗ 조용한 설치인데 권한 안내: \(announced)"); failures += 1
+        }
+        if let entry = manager.catalog.first(where: { $0.id == "capture" }) ?? manager.catalog.first {
+            await manager.install(entry, askForPermissions: true)
+            let info = manager.installed.first { $0.id == entry.id }?.info
+            let asked = info.map { PluginSetupPermission.setup(from: $0.permissions).map(\.rawValue) } ?? []
+            let later = info.map { PluginSetupPermission.later(from: $0.permissions) } ?? []
+            let ok = announced == [entry.id]
+            print(ok ? "  ✓ 직접 설치 → 권한 안내: \(entry.id) · 바로 묻기 \(asked) · 쓸 때 macOS가 묻기 \(later)"
+                     : "  ✗ 직접 설치인데 권한 안내 없음: \(announced)")
+            if !ok { failures += 1 }
         }
         // 스토어 소개가 목록에 들어 있는지
         for entry in manager.catalog {
