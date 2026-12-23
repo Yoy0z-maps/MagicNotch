@@ -229,11 +229,14 @@ struct ExpandedNotchView: View {
 struct NotchHeaderBar: View {
     @Bindable var model: NotchViewModel
 
+    /// Small에서는 노치 왼쪽 자리가 좁아서 탭 이름을 빼고 아이콘만 보인다
+    private var showsTabTitles: Bool { model.services.settings.sizePreset != .small }
+
     var body: some View {
         HStack(spacing: 6) {
             HStack(spacing: 2) {
                 ForEach(NotchTab.allCases) { tab in
-                    TabButton(tab: tab, isSelected: model.tab == tab) {
+                    TabButton(tab: tab, isSelected: model.tab == tab, showsTitle: showsTabTitles) {
                         model.tab = tab
                         NotchEvents.didShow(tab)
                     }
@@ -264,13 +267,15 @@ struct NotchHeaderBar: View {
 private struct TabButton: View {
     let tab: NotchTab
     let isSelected: Bool
+    /// 고른 탭에 이름을 함께 보일지 (Small에서는 아이콘만)
+    var showsTitle = true
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: 5) {
                 Image(systemName: tab.symbol)
-                if isSelected {
+                if isSelected, showsTitle {
                     Text(tab.title).lineLimit(1)
                 }
             }
@@ -283,6 +288,7 @@ private struct TabButton: View {
         }
         .buttonStyle(.plain)
         .help(tab.title)
+        .accessibilityLabel(tab.title)
     }
 }
 
