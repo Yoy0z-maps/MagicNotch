@@ -523,6 +523,64 @@
         }
       }
     },
+    "노치 화면 오른쪽에서 앱 조건을 바로 더하고 빼거나, 조건을 눌러 실행 중일 때와 앞에 있을 때만을 바꿀 수 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the right side of the notch screen, add or remove app triggers, or click a trigger to switch between While running and Only in front."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ノッチの画面の右側でアプリの条件をすぐ追加・削除でき、条件をクリックすると「起動中」と「最前面のときだけ」を切り替えられます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在刘海界面右侧可直接添加或移除应用条件，点按条件可在“运行时”和“仅在最前面时”之间切换。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在瀏海畫面右側可直接加入或移除 App 條件，按一下條件可在「執行時」和「僅在最前面時」之間切換。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la parte derecha del notch puedes añadir o quitar condiciones de apps, o hacer clic en una para alternar entre Mientras está abierta y Solo en primer plano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur la droite de l’encoche, ajoutez ou retirez des déclencheurs d’apps, ou cliquez sur un déclencheur pour passer de Quand elle est ouverte à Seulement au premier plan."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechts in der Notch kannst du App-Auslöser hinzufügen oder entfernen und durch Klicken zwischen „Während sie läuft“ und „Nur im Vordergrund“ wechseln."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No lado direito do notch, adicione ou remova condições de apps, ou clique em uma para alternar entre Enquanto aberto e Só em primeiro plano."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Справа в вырезе можно добавлять и убирать условия по приложениям, а нажатием переключать «Пока запущено» и «Только на переднем плане»."
+          }
+        }
+      }
+    },
     "노치를 펼치고 위쪽 막대의 커피 잔 버튼을 누릅니다. 메뉴 막대의 마법봉을 오른쪽 클릭해 켤 수도 있습니다.": {
       "localizations": {
         "en": {
@@ -693,6 +751,180 @@
           "stringUnit": {
             "state": "translated",
             "value": "Нажмите, чтобы не засыпать, пока не выключите"
+          }
+        }
+      }
+    },
+    "누르면 실행 중일 때와 앞에 있을 때만을 바꿉니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click to switch between While running and Only in front"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリックで「起動中」と「最前面のときだけ」を切り替えます"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按可在“运行时”和“仅在最前面时”之间切换"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下可在「執行時」和「僅在最前面時」之間切換"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic para alternar entre Mientras está abierta y Solo en primer plano"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez pour passer de Quand elle est ouverte à Seulement au premier plan"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke, um zwischen „Während sie läuft“ und „Nur im Vordergrund“ zu wechseln"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clique para alternar entre Enquanto aberto e Só em primeiro plano"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите, чтобы переключить «Пока запущено» и «Только на переднем плане»"
+          }
+        }
+      }
+    },
+    "늘리기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Increase"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "増やす"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "增加"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "增加"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Augmenter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erhöhen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увеличить"
+          }
+        }
+      }
+    },
+    "더할 수 있는 실행 중인 앱이 없습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No other running apps to add"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加できる起動中のアプリはありません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有可添加的正在运行的应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有可加入的正在執行的 App"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay más apps abiertas para añadir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune autre app ouverte à ajouter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine weiteren laufenden Apps"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há outros apps abertos para adicionar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет других запущенных приложений"
           }
         }
       }
@@ -1683,6 +1915,122 @@
         }
       }
     },
+    "앱을 추가하면 그 앱이 켜져 있는 동안 Mac이 잠들지 않습니다. 예: 발표 중인 Keynote, 회의 중인 Zoom.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add an app and your Mac stays awake while it’s open. For example, Keynote during a talk or Zoom during a meeting."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを追加すると、そのアプリが開いている間は Mac がスリープしません。例：発表中の Keynote、会議中の Zoom。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加应用后，该应用打开期间 Mac 不会睡眠。例如：演讲时的 Keynote、开会时的 Zoom。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入 App 後，該 App 開啟期間 Mac 不會睡眠。例如：簡報時的 Keynote、開會時的 Zoom。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade una app y tu Mac no entrará en reposo mientras esté abierta. Por ejemplo, Keynote durante una presentación o Zoom durante una reunión."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez une app et votre Mac ne se mettra pas en veille tant qu’elle est ouverte. Par exemple, Keynote pendant une présentation ou Zoom pendant une réunion."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge eine App hinzu, dann bleibt dein Mac wach, solange sie geöffnet ist. Zum Beispiel Keynote bei einem Vortrag oder Zoom in einem Meeting."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione um app e o Mac não entra em repouso enquanto ele estiver aberto. Por exemplo, o Keynote numa apresentação ou o Zoom numa reunião."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавьте приложение, и Mac не будет засыпать, пока оно открыто. Например, Keynote во время доклада или Zoom во время встречи."
+          }
+        }
+      }
+    },
+    "완료": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
+          }
+        }
+      }
+    },
     "잠자기 방지": {
       "localizations": {
         "en": {
@@ -2027,6 +2375,180 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показывать рядом со свёрнутым вырезом"
+          }
+        }
+      }
+    },
+    "줄이기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decrease"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "減らす"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "减少"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "減少"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diminuer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verringern"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diminuir"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уменьшить"
+          }
+        }
+      }
+    },
+    "지금 이 앱 때문에 잠들지 않습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app is keeping your Mac awake now"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリのため今スリープしていません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此应用正在阻止睡眠"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 App 正在防止睡眠"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta app está evitando el reposo ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette app empêche la veille en ce moment"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese App hält deinen Mac gerade wach"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este app está impedindo o repouso agora"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас Mac не засыпает из-за этого приложения"
+          }
+        }
+      }
+    },
+    "추가할 앱 고르기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Apps to Add"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加するアプリを選択"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择要添加的应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇要加入的 App"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige apps para añadir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir les apps à ajouter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps zum Hinzufügen wählen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha apps para adicionar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите приложения"
           }
         }
       }
@@ -2433,6 +2955,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Если включить «Экран может гаснуть», экран гаснет как обычно, а не засыпает только Mac (загрузки, музыка и т. п.). Если закрыть крышку или выбрать «Сон», Mac всё равно уснёт."
+          }
+        }
+      }
+    },
+    "화면은 평소처럼 꺼지고 Mac만 잠들지 않습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The display turns off as usual; only your Mac stays awake"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面は通常どおりオフになり、Mac だけがスリープしません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示器照常关闭，只是 Mac 不睡眠"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示器照常關閉，只是 Mac 不睡眠"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pantalla se apaga como siempre; solo el Mac se mantiene activo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’écran s’éteint comme d’habitude ; seul le Mac reste éveillé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Bildschirm geht wie gewohnt aus, nur dein Mac bleibt wach"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tela desliga como sempre; só o Mac fica ativo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экран гаснет как обычно, не засыпает только Mac"
           }
         }
       }

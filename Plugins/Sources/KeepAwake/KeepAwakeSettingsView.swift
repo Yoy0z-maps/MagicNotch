@@ -83,7 +83,8 @@ struct KeepAwakeSettingsView: View {
             Section(L("사용법")) {
                 Label(L("노치를 펼치고 위쪽 막대의 커피 잔 버튼을 누릅니다. 메뉴 막대의 마법봉을 오른쪽 클릭해 켤 수도 있습니다."), systemImage: "1.circle")
                 Label(L("큰 버튼은 기본 시간으로 켜고 끕니다. 아래 시간을 누르면 그 시간 동안 켜집니다."), systemImage: "2.circle")
-                Label(L("시간이 지나거나 끄면 Mac이 다시 평소대로 잠듭니다."), systemImage: "3.circle")
+                Label(L("노치 화면 오른쪽에서 앱 조건을 바로 더하고 빼거나, 조건을 눌러 실행 중일 때와 앞에 있을 때만을 바꿀 수 있습니다."), systemImage: "3.circle")
+                Label(L("시간이 지나거나 끄면 Mac이 다시 평소대로 잠듭니다."), systemImage: "4.circle")
             }
         }
         .formStyle(.grouped)
@@ -120,12 +121,13 @@ struct KeepAwakeSettingsView: View {
 /// 번들 ID로 찾은 앱 아이콘
 struct AppIcon: View {
     let bundleID: String
+    var size: CGFloat = 20
 
     var body: some View {
         if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) {
-            Image(nsImage: NSWorkspace.shared.icon(forFile: url.path)).resizable().frame(width: 20, height: 20)
+            Image(nsImage: NSWorkspace.shared.icon(forFile: url.path)).resizable().frame(width: size, height: size)
         } else {
-            Image(systemName: "app.dashed").frame(width: 20, height: 20).foregroundStyle(.secondary)
+            Image(systemName: "app.dashed").frame(width: size, height: size).foregroundStyle(.secondary)
         }
     }
 }

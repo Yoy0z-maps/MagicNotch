@@ -349,6 +349,64 @@
         }
       }
     },
+    "값 칸에 마우스를 올리고 핀을 누르면 그 값이 접힌 노치 옆에 보입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hover over a tile and click the pin to show that value beside the collapsed notch."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "値の枠にポインタを置いてピンをクリックすると、その値が閉じたノッチの横に表示されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将指针移到数值卡片上并点按图钉，该数值就会显示在收起的刘海旁。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將指標移到數值卡片上並按一下圖釘，該數值就會顯示在收起的瀏海旁。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasa el puntero sobre una tarjeta y haz clic en la chincheta para ver ese valor junto al notch contraído."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Survolez une tuile et cliquez sur l’épingle pour afficher cette valeur à côté de l’encoche refermée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewege den Zeiger über eine Kachel und klicke auf die Nadel, um den Wert neben der eingeklappten Notch zu zeigen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passe o ponteiro sobre um bloco e clique no alfinete para ver esse valor ao lado do notch recolhido."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наведите указатель на плитку и нажмите булавку, чтобы показывать это значение рядом со свёрнутым вырезом."
+          }
+        }
+      }
+    },
     "내려받기 속도": {
       "localizations": {
         "en": {
@@ -1393,6 +1451,64 @@
         }
       }
     },
+    "접힌 노치 옆에 보이기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show beside the collapsed notch"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閉じたノッチの横に表示"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在收起的刘海旁显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在收起的瀏海旁顯示"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar junto al notch contraído"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher à côté de l’encoche refermée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neben der eingeklappten Notch zeigen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar ao lado do notch recolhido"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывать рядом со свёрнутым вырезом"
+          }
+        }
+      }
+    },
     "접힌 노치 옆에 표시": {
       "localizations": {
         "en": {
@@ -1447,6 +1563,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показывать рядом со свёрнутым вырезом"
+          }
+        }
+      }
+    },
+    "접힌 노치 옆에서 빼기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from beside the collapsed notch"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閉じたノッチの横から外す"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从收起的刘海旁移除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從收起的瀏海旁移除"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar de junto al notch contraído"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer d’à côté de l’encoche refermée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht mehr neben der Notch zeigen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover do lado do notch recolhido"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не показывать рядом со свёрнутым вырезом"
           }
         }
       }

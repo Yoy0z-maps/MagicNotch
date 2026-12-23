@@ -108,8 +108,8 @@ struct KeyCleanSettingsView: View {
                     }
                 }
                 Picker(L("끝내기 버튼을 누르고 있는 시간"), selection: $settings.holdSeconds) {
-                    ForEach([0.5, 1.0, 1.5, 2.0, 3.0], id: \.self) { seconds in
-                        Text(verbatim: L("\(seconds.formatted(.number.precision(.fractionLength(0...1))))초")).tag(seconds)
+                    ForEach(KeyCleanSettings.holdChoices, id: \.self) { seconds in
+                        Text(verbatim: keyCleanHoldTitle(seconds)).tag(seconds)
                     }
                 }
             } header: {

@@ -135,6 +135,7 @@ struct MonitorSettingsView: View {
                 Label(L("노치를 펼치고 위쪽 막대의 계기판 버튼을 누릅니다."), systemImage: "1.circle")
                 Label(L("CPU·GPU·메모리·네트워크는 최근 1분 그래프와 함께 보입니다."), systemImage: "2.circle")
                 Label(L("디스크 여유 공간, 읽기·쓰기 속도, 스왑, 메모리 압박도 함께 봅니다."), systemImage: "3.circle")
+                Label(L("값 칸에 마우스를 올리고 핀을 누르면 그 값이 접힌 노치 옆에 보입니다."), systemImage: "4.circle")
             }
         }
         .formStyle(.grouped)

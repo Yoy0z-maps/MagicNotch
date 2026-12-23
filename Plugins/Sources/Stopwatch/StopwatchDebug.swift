@@ -6,6 +6,10 @@ extension StopwatchPlugin {
     @objc func debugRenderSamples(_ folder: NSURL) {
         model.debugSample()
         settings.mode = .pomodoro
+        // 크기 점검에서 다른 모드를 그릴 때: MN_DEBUG_MODE=stopwatch|pomodoro|timer
+        if let raw = ProcessInfo.processInfo.environment["MN_DEBUG_MODE"], let mode = StopwatchMode(rawValue: raw) {
+            settings.mode = mode
+        }
     }
 }
 #endif

@@ -21,6 +21,7 @@ final class KeyCleanSettings {
     }
 
     static let autoStopChoices = [0, 30, 60, 120, 300]
+    static let holdChoices: [Double] = [0.5, 1.0, 1.5, 2.0, 3.0]
     /// 직접 끝내도록 두어도 이 시간이 지나면 끝낸다 (끝내기 버튼을 못 찾는 경우 대비)
     static let safetyLimit: TimeInterval = 15 * 60
 }

@@ -2,24 +2,29 @@ import SwiftUI
 import SystemMonitorCore
 
 /// 노치 안의 시스템 모니터 화면
+/// 위: 값과 그래프 (높이를 가득 쓴다. 핀을 누르면 그 값을 접힌 노치 옆에 보인다) / 아래: 디스크·메모리, CPU를 많이 쓰는 앱
 struct MonitorPanelView: View {
     let model: MonitorModel
 
     var body: some View {
+        @Bindable var settings = model.settings
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Tile(title: "CPU", symbol: "cpu", value: percent(model.cpu.last), detail: coresText,
-                     history: model.cpu, maxValue: 1, tint: level(model.cpu.last ?? 0))
+                     history: model.cpu, maxValue: 1, tint: level(model.cpu.last ?? 0),
+                     live: .cpu, liveMode: $settings.liveMode)
                 Tile(title: "GPU", symbol: "square.stack.3d.up", value: model.hasGPU ? percent(model.gpu.last) : "–",
                      detail: nil, history: model.gpu, maxValue: 1, tint: .purple)
                 Tile(title: L("메모리"), symbol: "memorychip", value: percent(model.memory.last),
                      detail: "\(MonitorMath.bytesText(model.memoryUsed)) / \(MonitorMath.bytesText(model.memoryTotal))",
-                     history: model.memory, maxValue: 1, tint: pressureTint)
+                     history: model.memory, maxValue: 1, tint: pressureTint,
+                     live: .memory, liveMode: $settings.liveMode)
                 Tile(title: L("네트워크"), symbol: "arrow.up.arrow.down", value: "↓ " + MonitorMath.rateText(model.networkIn.last ?? 0),
                      detail: "↑ " + MonitorMath.rateText(model.networkOut.last ?? 0),
-                     history: model.networkIn, maxValue: max(model.networkIn.maxValue, 50_000), tint: .blue)
+                     history: model.networkIn, maxValue: max(model.networkIn.maxValue, 50_000), tint: .blue,
+                     live: .network, liveMode: $settings.liveMode)
             }
-            .frame(height: 96)
+            .frame(minHeight: 80, maxHeight: .infinity)
 
             HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 5) {
@@ -50,7 +55,9 @@ struct MonitorPanelView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onAppear { model.panelAppeared() }
         .onDisappear { model.panelDisappeared() }
     }
@@ -105,13 +112,35 @@ private struct Tile: View {
     let history: History
     let maxValue: Double
     let tint: Color
+    /// 접힌 노치 옆에 보일 수 있는 값이면 그 종류와 지금 설정
+    var live: MonitorLiveMode? = nil
+    var liveMode: Binding<MonitorLiveMode>? = nil
+    @State private var hovering = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Label(title, systemImage: symbol)
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.5))
-                .lineLimit(1)
+            HStack(spacing: 4) {
+                Label(title, systemImage: symbol)
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.5))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+                    .layoutPriority(1)
+                Spacer(minLength: 0)
+                if let live, let liveMode, hovering || liveMode.wrappedValue == live {
+                    let pinned = liveMode.wrappedValue == live
+                    Button { liveMode.wrappedValue = pinned ? .off : live } label: {
+                        Image(systemName: pinned ? "pin.fill" : "pin")
+                            .font(.system(size: 9, weight: .semibold))
+                            .foregroundStyle(pinned ? tint : .white.opacity(0.35))
+                            .frame(width: 14, height: 14)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .help(pinned ? L("접힌 노치 옆에서 빼기") : L("접힌 노치 옆에 보이기"))
+                    .accessibilityLabel(pinned ? L("접힌 노치 옆에서 빼기") : L("접힌 노치 옆에 보이기"))
+                }
+            }
             Text(verbatim: value)
                 .font(.system(size: 17, weight: .semibold).monospacedDigit())
                 .foregroundStyle(.white)
@@ -128,6 +157,7 @@ private struct Tile: View {
         .padding(9)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .onHover { hovering = $0 }
     }
 }
 
