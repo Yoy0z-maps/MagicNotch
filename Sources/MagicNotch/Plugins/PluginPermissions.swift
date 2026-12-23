@@ -38,7 +38,9 @@ enum PluginSetupPermission: String, CaseIterable, Identifiable {
     /// macOS 요청 창을 띄운다. 이미 한 번 물어본 권한이면 macOS가 창을 띄우지 않으므로 시스템 설정의 해당 항목을 연다.
     @MainActor func request() {
         switch self {
-        case .accessibility: PasteSimulator.requestTrust()
+        case .accessibility:
+            PasteSimulator.requestTrustOrOpenSettings()
+            return
         case .screenRecording: _ = CGRequestScreenCaptureAccess()
         }
         // 요청 창이 뜨면 Magic Notch가 비활성이 된다. 1초 뒤에도 활성 상태면 창이 안 뜬 것이다.

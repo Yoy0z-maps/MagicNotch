@@ -65,7 +65,10 @@ final class MenuBarTidyPlugin: NSObject, MagicNotchPlugin {
         hider.onNotice = { [weak host] symbol, tint, text in
             host?.showPeek(symbol: symbol, tint: Color(nsColor: tint), text: text)
         }
-        hider.onNeedsAccessibility = { [weak host] in host?.requestAccessibility() }
+        hider.onNeedsAccessibility = { [weak host] in
+            host?.requestAccessibility()      // 노치에 "손쉬운 사용 권한 필요"
+            AccessibilityRequest.request()    // 요청 창, 안 뜨면 시스템 설정
+        }
         hider.isAccessibilityTrusted = { [weak host] in host?.isAccessibilityTrusted ?? AXIsProcessTrusted() }
     }
 
@@ -137,7 +140,14 @@ struct MenuBarSettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .task { await reload() }
+        .task {
+            await reload()
+            // 권한을 허용하면 이 화면을 다시 열지 않아도 목록이 나오도록 1초마다 확인한다
+            while !trusted, !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(1))
+                if host.isAccessibilityTrusted { await reload() }
+            }
+        }
     }
 
     /// 숨길 앱 목록 (macOS 27)
@@ -149,10 +159,12 @@ struct MenuBarSettingsView: View {
                     Text(L("앱 목록을 보려면 손쉬운 사용 권한이 필요합니다"))
                     Spacer()
                     Button(L("권한 허용")) {
-                        host.requestAccessibility()
+                        AccessibilityRequest.request()
                     }
                 }
                 .font(.callout)
+                Text(L("시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 Magic Notch를 켜 주세요. 이미 켜져 있는데도 이 안내가 보이면, 목록에서 Magic Notch를 지운 뒤(−) 다시 켜 주세요."))
+                    .font(.caption).foregroundStyle(.secondary)
             }
             let rows = listedApps
             // 권한이 없으면 목록을 읽지 못한 것이라 "앱이 없다"고 말하지 않는다

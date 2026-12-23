@@ -60,7 +60,7 @@ public protocol PluginHost: AnyObject {
     func showPeek(symbol: String, tint: Color, text: String)
     /// 손쉬운 사용 권한이 있는지
     var isAccessibilityTrusted: Bool { get }
-    /// 손쉬운 사용 권한을 요청한다 (시스템 안내 창은 한 번만, 그 뒤로는 노치 알림)
+    /// 손쉬운 사용 권한을 요청한다. macOS 요청 창이 뜨지 않으면 시스템 설정의 손쉬운 사용을 연다 (1.3.0부터. 그 전에는 노치 알림만)
     func requestAccessibility()
     /// 파일 트레이에 파일을 담는다
     func addToFileTray(_ urls: [URL])

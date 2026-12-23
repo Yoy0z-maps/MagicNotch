@@ -23,6 +23,29 @@ enum PasteSimulator {
         }
     }
 
+    /// 사용자가 권한을 달라고 눌렀을 때: macOS 요청 창을 띄우고, 창이 뜨지 않으면 시스템 설정의 손쉬운 사용을 연다.
+    /// macOS는 이 요청 창을 앱마다 처음 한 번만 띄운다. 그 뒤로는 아무 일도 일어나지 않아서
+    /// 사용자가 어디서 허용해야 하는지 알 수 없었다.
+    @MainActor static func requestTrustOrOpenSettings() {
+        guard !isTrusted else { return }
+        // 연달아 눌러도 시스템 설정을 여러 번 열지 않는다
+        if let last = lastRequest, Date().timeIntervalSince(last) < 2 { return }
+        lastRequest = Date()
+        requestTrust()
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(900))
+            if !isTrusted, !isPromptVisible { openAccessibilitySettings() }
+        }
+    }
+
+    @MainActor private static var lastRequest: Date?
+
+    /// macOS의 손쉬운 사용 요청 창이 화면에 떠 있는지 (창 주인 이름만 본다. 화면 기록 권한이 필요 없다)
+    static var isPromptVisible: Bool {
+        let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+        return windows.contains { ($0[kCGWindowOwnerName as String] as? String)?.localizedCaseInsensitiveContains("universalAccessAuthWarn") == true }
+    }
+
     static func sendCommandV() {
         let source = CGEventSource(stateID: .combinedSessionState)
         let keyCode = CGKeyCode(kVK_ANSI_V)

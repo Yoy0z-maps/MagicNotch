@@ -1103,6 +1103,64 @@
         }
       }
     },
+    "시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 Magic Notch를 켜 주세요. 이미 켜져 있는데도 이 안내가 보이면, 목록에서 Magic Notch를 지운 뒤(−) 다시 켜 주세요.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviere Magic Notch unter Systemeinstellungen → Datenschutz & Sicherheit → Bedienungshilfen. Wenn es schon aktiv ist und dieser Hinweis trotzdem erscheint, entferne Magic Notch aus der Liste (−) und aktiviere es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on Magic Notch in System Settings → Privacy & Security → Accessibility. If it’s already on and you still see this, remove Magic Notch from the list (−) and turn it on again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa Magic Notch en Ajustes del Sistema → Privacidad y seguridad → Accesibilidad. Si ya está activado y sigues viendo este aviso, quita Magic Notch de la lista (−) y vuelve a activarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez Magic Notch dans Réglages Système → Confidentialité et sécurité → Accessibilité. S’il est déjà activé et que ce message s’affiche encore, retirez Magic Notch de la liste (−), puis réactivez-le."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム設定 → プライバシーとセキュリティ → アクセシビリティで Magic Notch をオンにしてください。すでにオンなのにこの案内が出る場合は、リストから Magic Notch を削除（−）してから、もう一度オンにしてください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative o Magic Notch em Ajustes do Sistema → Privacidade e Segurança → Acessibilidade. Se ele já estiver ativado e este aviso continuar aparecendo, remova o Magic Notch da lista (−) e ative-o novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включите Magic Notch в разделе «Системные настройки» → «Конфиденциальность и безопасность» → «Универсальный доступ». Если он уже включён, а это сообщение всё равно видно, удалите Magic Notch из списка (−) и включите снова."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“系统设置”→“隐私与安全性”→“辅助功能”中打开 Magic Notch。如果已经打开却仍看到此提示，请从列表中移除 Magic Notch（−）后再重新打开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在「系統設定」→「隱私權與安全性」→「輔助使用」中開啟 Magic Notch。如果已經開啟卻仍看到此提示，請從列表中移除 Magic Notch（−）後再重新開啟。"
+          }
+        }
+      }
+    },
     "실행 중 아님": {
       "localizations": {
         "de": {
