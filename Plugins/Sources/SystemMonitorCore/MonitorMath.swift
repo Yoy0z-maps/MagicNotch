@@ -24,9 +24,19 @@ public struct CPUTicks: Equatable, Sendable {
 }
 
 public enum MonitorMath {
-    /// 32비트 카운터가 한 바퀴 돌았을 수 있는 증가량
-    public static func counterDelta(old: UInt64, new: UInt64, width: UInt64 = 1 << 32) -> UInt64 {
-        new >= old ? new - old : (width - old) + new
+    /// 32비트 카운터의 증가량. 줄었으면 한 바퀴 돈 것으로 보되, 너무 크게 나오면
+    /// (장치를 뺐다 꽂아 0부터 다시 센 경우) 0으로 한다.
+    public static func counterDelta(old: UInt32, new: UInt32) -> UInt64 {
+        let delta = new &- old
+        return new >= old || delta < 1 << 31 ? UInt64(delta) : 0
+    }
+
+    /// 네트워크 장치마다 따로 센 카운터의 증가량 합. 그사이 생기거나 사라진 장치는 건너뛴다.
+    /// (합계끼리 비교하면 장치를 뺄 때 값이 크게 줄어 계산이 깨진다)
+    public static func counterDelta(old: [String: UInt32], new: [String: UInt32]) -> UInt64 {
+        new.reduce(0) { sum, item in
+            old[item.key].map { sum + counterDelta(old: $0, new: item.value) } ?? sum
+        }
     }
 
     /// 초당 바이트

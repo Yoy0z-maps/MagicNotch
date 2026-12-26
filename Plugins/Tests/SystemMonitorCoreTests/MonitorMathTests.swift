@@ -15,7 +15,13 @@ import Testing
 
     @Test func counterWrap() {
         #expect(MonitorMath.counterDelta(old: 100, new: 300) == 200)
-        #expect(MonitorMath.counterDelta(old: (1 << 32) - 100, new: 50) == 150)
+        #expect(MonitorMath.counterDelta(old: UInt32.max - 99, new: 50) == 150)
+        // 장치를 다시 꽂아 0부터 세면 4GB를 받은 것으로 보지 않는다
+        #expect(MonitorMath.counterDelta(old: 1_000_000, new: 10) == 0)
+        // 두 장치를 합쳐 4GB를 넘게 쓴 뒤 하나를 빼도 남은 장치만 센다
+        #expect(MonitorMath.counterDelta(old: ["en0": 3_000_000_000, "en5": 2_000_000_000], new: ["en0": 3_000_000_500]) == 500)
+        #expect(MonitorMath.counterDelta(old: ["en0": 10], new: ["en0": 15, "en7": 4_000_000_000]) == 5)
+        #expect(MonitorMath.counterDelta(old: [:], new: ["en0": 15]) == 0)
     }
 
     @Test func rates() {

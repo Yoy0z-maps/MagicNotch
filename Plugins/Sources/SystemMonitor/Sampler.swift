@@ -14,8 +14,8 @@ struct RawSample {
     var memoryPressure: Int
     var swapUsed: UInt64
     var gpuUtilization: Double?
-    var networkIn: UInt64
-    var networkOut: UInt64
+    var networkIn: [String: UInt32]
+    var networkOut: [String: UInt32]
     var diskRead: UInt64
     var diskWrite: UInt64
     var diskFree: UInt64
@@ -125,19 +125,19 @@ enum Sampler {
 
     // MARK: 네트워크
 
-    /// 물리 인터페이스(en*)의 받은·보낸 바이트. VPN(utun)은 같은 데이터를 두 번 세지 않게 뺀다.
-    static func network() -> (received: UInt64, sent: UInt64) {
+    /// 물리 인터페이스(en*)마다 받은·보낸 바이트 (32비트라 4GB마다 0으로 돌아간다). VPN(utun)은 같은 데이터를 두 번 세지 않게 뺀다.
+    static func network() -> (received: [String: UInt32], sent: [String: UInt32]) {
         var first: UnsafeMutablePointer<ifaddrs>?
-        guard getifaddrs(&first) == 0, let first else { return (0, 0) }
+        guard getifaddrs(&first) == 0, let first else { return ([:], [:]) }
         defer { freeifaddrs(first) }
-        var received: UInt64 = 0, sent: UInt64 = 0
+        var received: [String: UInt32] = [:], sent: [String: UInt32] = [:]
         for pointer in sequence(first: first, next: { $0.pointee.ifa_next }) {
             let entry = pointer.pointee
             guard let address = entry.ifa_addr, address.pointee.sa_family == UInt8(AF_LINK),
-                  String(cString: entry.ifa_name).hasPrefix("en"),
+                  case let name = String(cString: entry.ifa_name), name.hasPrefix("en"),
                   let data = entry.ifa_data?.assumingMemoryBound(to: if_data.self).pointee else { continue }
-            received += UInt64(data.ifi_ibytes)
-            sent += UInt64(data.ifi_obytes)
+            received[name] = data.ifi_ibytes
+            sent[name] = data.ifi_obytes
         }
         return (received, sent)
     }
