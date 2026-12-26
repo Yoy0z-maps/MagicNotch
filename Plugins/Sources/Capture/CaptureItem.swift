@@ -107,6 +107,30 @@ enum CaptureFiles {
         return url
     }()
 
+    /// 녹화하는 동안 쓰는 파일. 저장하거나 미리보기로 넘기면 비므로, 남아 있으면 마치지 못한 녹화다.
+    static let recordingFolder: URL = {
+        let url = FileManager.default.temporaryDirectory.appending(path: "MagicNotchCaptureRecording", directoryHint: .isDirectory)
+        try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        return url
+    }()
+
+    static func unfinishedRecordings() -> [URL] {
+        (try? FileManager.default.contentsOfDirectory(at: recordingFolder, includingPropertiesForKeys: nil))?
+            .filter { $0.pathExtension == "mp4" } ?? []
+    }
+
+    /// 저장 폴더로 옮긴다. 옮기지 못하면 그 자리에 두어 다음에 다시 해 본다.
+    @discardableResult
+    static func save(_ url: URL, to folder: URL) -> Bool {
+        do {
+            try prepare(folder: folder)
+            try FileManager.default.moveItem(at: url, to: uniqueURL(in: folder, name: url.lastPathComponent))
+            return true
+        } catch {
+            return false
+        }
+    }
+
     static func clearTemporary() {
         let fm = FileManager.default
         for url in (try? fm.contentsOfDirectory(at: temporaryFolder, includingPropertiesForKeys: nil)) ?? [] {

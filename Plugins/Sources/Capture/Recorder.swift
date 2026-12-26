@@ -12,18 +12,19 @@ final class Recorder: NSObject {
     private(set) var state: State = .idle { didSet { onStateChange?() } }
     var onStateChange: (() -> Void)?
     var onError: ((String) -> Void)?
-    /// 녹화를 마치면 파일(MP4)과 녹화한 화면
+    /// 녹화를 마치면 파일(MP4, `CaptureFiles.recordingFolder` 안)과 녹화한 화면
     var onFinish: ((URL, NSScreen) -> Void)?
 
     private let settings: CaptureSettings
     private var stream: SCStream?
     private var recordingOutput: SCRecordingOutput?
-    private var outputURL: URL?
+    private var file: RecordingFile?
+    private var finishTask: Task<Void, Never>?
+    private var discarding = false
     private var screen: NSScreen?
     private var startDate: Date?
     private var statusItem: NSStatusItem?
     private var timer: Timer?
-    private var finishContinuation: CheckedContinuation<Bool, Never>?
     private var cancelled = false
     private let sink = StreamSink()
 
@@ -43,6 +44,7 @@ final class Recorder: NSObject {
         guard state == .idle else { return }
         self.screen = screen
         cancelled = false
+        discarding = false
         let area = (rect ?? CGRect(origin: .zero, size: screen.frame.size)).integral
         Task {
             if settings.recordMicrophone, !(await Self.requestAccess(.audio)) {
@@ -103,7 +105,7 @@ final class Recorder: NSObject {
             config.channelCount = 2
             config.captureMicrophone = settings.recordMicrophone && AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
 
-            let url = CaptureFiles.uniqueURL(in: CaptureFiles.temporaryFolder, name: CaptureFiles.recordingName(ext: "mp4"))
+            let url = CaptureFiles.uniqueURL(in: CaptureFiles.recordingFolder, name: CaptureFiles.recordingName(ext: "mp4"))
             let outputConfig = SCRecordingOutputConfiguration()
             outputConfig.outputURL = url
             outputConfig.outputFileType = .mp4
@@ -111,7 +113,10 @@ final class Recorder: NSObject {
             if #available(macOS 27.0, *) {
                 outputConfig.mixesAudioWithMicrophone = true
             }
-            let output = SCRecordingOutput(configuration: outputConfig, delegate: self)
+            let file = RecordingFile(url: url) { [weak self] in
+                Task { @MainActor in self?.onError?(L("녹화 파일을 쓰지 못했습니다")) }
+            }
+            let output = SCRecordingOutput(configuration: outputConfig, delegate: file)
 
             let stream = SCStream(filter: filter, configuration: config, delegate: self)
             // 녹화 출력만 있어도 되지만, 받는 곳이 없다는 기록이 쌓이지 않도록 빈 출력을 단다
@@ -120,10 +125,16 @@ final class Recorder: NSObject {
             if config.captureMicrophone { try stream.addStreamOutput(sink, type: .microphone, sampleHandlerQueue: sink.queue) }
             try stream.addRecordingOutput(output)
             try await stream.startCapture()
+            if cancelled {
+                // 준비하는 동안 플러그인을 껐다
+                try? await stream.stopCapture()
+                try? FileManager.default.removeItem(at: url)
+                return cleanUp()
+            }
 
             self.stream = stream
             recordingOutput = output
-            outputURL = url
+            self.file = file
             startDate = Date()
             state = .recording
             showStatusItem()
@@ -144,11 +155,28 @@ final class Recorder: NSObject {
         case .countdown:
             cancel()
         case .recording:
-            state = .finishing
-            Task { await finish(keep: true) }
+            beginFinishing(keep: true)
         default:
             break
         }
+    }
+
+    /// 플러그인을 끄거나 앱을 끝낼 때: 준비 중이면 그만두고, 녹화 중이면 여기까지를 파일로 마무리한다.
+    /// 마무리할 것이 있으면 끝날 때까지 기다릴 수 있는 작업을 돌려준다.
+    @discardableResult
+    func shutDown() -> Task<Void, Never>? {
+        cancelled = true
+        if state == .countdown { cancel() }
+        if state == .recording { beginFinishing(keep: true) }
+        return finishTask
+    }
+
+    /// 앱이 끝나기 직전에 메인 스레드에서 기다린다. 파일이 마무리되었거나 마무리할 것이 없으면 true
+    func waitForFile(timeout: TimeInterval) -> Bool {
+        guard let file else { return true }
+        let done = file.wait(timeout: timeout)
+        if discarding { try? FileManager.default.removeItem(at: file.url) }
+        return done
     }
 
     /// 녹화를 버린다
@@ -158,27 +186,33 @@ final class Recorder: NSObject {
             cancelled = true
             countdownWindow?.orderOut(nil)
         case .recording:
-            state = .finishing
-            Task { await finish(keep: false) }
+            beginFinishing(keep: false)
         default:
             break
         }
     }
 
-    private func finish(keep: Bool) async {
-        let finished: Bool = await withCheckedContinuation { continuation in
-            finishContinuation = continuation
-            Task {
-                try? await stream?.stopCapture()
-                // 녹화 출력이 끝났다고 알리지 않아도 5초 뒤에는 넘어간다
-                try? await Task.sleep(for: .seconds(5))
-                resumeFinish(false)
-            }
+    private func beginFinishing(keep: Bool) {
+        guard let stream, let file else { return }
+        state = .finishing
+        discarding = !keep
+        // 앱을 끝낼 때는 메인 스레드가 기다리고 있으므로 다른 스레드에서 멈춘다
+        Task.detached {
+            try? await stream.stopCapture()
+            // 녹화 출력이 끝났다고 알리지 않아도 5초 뒤에는 넘어간다
+            try? await Task.sleep(for: .seconds(5))
+            file.complete(false)
         }
-        let url = outputURL
+        finishTask = Task {
+            let finished = await file.result()
+            finish(file.url, finished: finished, keep: keep)
+            finishTask = nil
+        }
+    }
+
+    private func finish(_ url: URL, finished: Bool, keep: Bool) {
         let screen = screen
         cleanUp()
-        guard let url else { return }
         if keep, finished || FileManager.default.fileExists(atPath: url.path), let screen {
             onFinish?(url, screen)
         } else {
@@ -186,15 +220,10 @@ final class Recorder: NSObject {
         }
     }
 
-    private func resumeFinish(_ value: Bool) {
-        finishContinuation?.resume(returning: value)
-        finishContinuation = nil
-    }
-
     private func cleanUp() {
         stream = nil
         recordingOutput = nil
-        outputURL = nil
+        file = nil
         timer?.invalidate()
         timer = nil
         if let statusItem { NSStatusBar.system.removeStatusItem(statusItem) }
@@ -270,24 +299,54 @@ final class Recorder: NSObject {
     }
 }
 
-extension Recorder: SCStreamDelegate, SCRecordingOutputDelegate {
+extension Recorder: SCStreamDelegate {
     nonisolated func stream(_ stream: SCStream, didStopWithError error: any Error) {
         Task { @MainActor in
             guard self.state == .recording else { return }
-            self.state = .finishing
-            await self.finish(keep: true)
+            self.beginFinishing(keep: true)
+        }
+    }
+}
+
+/// 녹화 파일 하나가 다 쓰였는지. 메인 스레드가 막혀 있어도(앱 종료 중) 알 수 있게 메인 액터 밖에서 받는다.
+final class RecordingFile: NSObject, SCRecordingOutputDelegate, @unchecked Sendable {
+    let url: URL
+    private let onFailure: @Sendable () -> Void
+    private let group = DispatchGroup()
+    private let lock = NSLock()
+    private var finished: Bool?
+
+    init(url: URL, onFailure: @escaping @Sendable () -> Void) {
+        self.url = url
+        self.onFailure = onFailure
+        group.enter()
+    }
+
+    /// 처음 알린 결과만 쓴다
+    func complete(_ value: Bool) {
+        lock.lock(); defer { lock.unlock() }
+        guard finished == nil else { return }
+        finished = value
+        group.leave()
+    }
+
+    func wait(timeout: TimeInterval) -> Bool {
+        group.wait(timeout: .now() + timeout) == .success
+    }
+
+    func result() async -> Bool {
+        await withCheckedContinuation { continuation in
+            group.notify(queue: .global()) { [self] in
+                continuation.resume(returning: lock.withLock { finished ?? false })
+            }
         }
     }
 
-    nonisolated func recordingOutputDidFinishRecording(_ recordingOutput: SCRecordingOutput) {
-        Task { @MainActor in self.resumeFinish(true) }
-    }
+    func recordingOutputDidFinishRecording(_ recordingOutput: SCRecordingOutput) { complete(true) }
 
-    nonisolated func recordingOutput(_ recordingOutput: SCRecordingOutput, didFailWithError error: any Error) {
-        Task { @MainActor in
-            self.onError?(L("녹화 파일을 쓰지 못했습니다"))
-            self.resumeFinish(false)
-        }
+    func recordingOutput(_ recordingOutput: SCRecordingOutput, didFailWithError error: any Error) {
+        onFailure()
+        complete(false)
     }
 }
 

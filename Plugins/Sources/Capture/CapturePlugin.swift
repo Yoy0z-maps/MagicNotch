@@ -1,4 +1,5 @@
 import AppKit
+@preconcurrency import AVFoundation
 import Carbon.HIToolbox
 import MagicNotchKit
 @preconcurrency import ScreenCaptureKit
@@ -63,6 +64,10 @@ final class CapturePlugin: NSObject, MagicNotchPlugin {
     private var overlay: SelectionOverlay?
     private var scrollSession: ScrollCaptureSession?
     private var busy = false
+    private var isStarted = false
+    /// 마친 녹화를 GIF로 바꾸거나 넘기는 중인 수
+    private var delivering = 0
+    private var terminationObserver: (any NSObjectProtocol)?
 
     init(host: any PluginHost) {
         self.host = host
@@ -81,17 +86,63 @@ final class CapturePlugin: NSObject, MagicNotchPlugin {
         }
     }
 
+    deinit {
+        if let terminationObserver { NotificationCenter.default.removeObserver(terminationObserver) }
+    }
+
     func start() {
+        isStarted = true
         CaptureFiles.clearTemporary()
+        recoverRecordings()
         registerShortcuts()
+        if terminationObserver == nil {
+            terminationObserver = NotificationCenter.default.addObserver(
+                forName: NSApplication.willTerminateNotification, object: nil, queue: nil
+            ) { [weak self] _ in
+                MainActor.assumeIsolated { self?.saveRecordingBeforeExit() }
+            }
+        }
     }
 
     func stop() {
+        isStarted = false
         shortcuts.unregisterAll()
-        recorder.cancel()
+        // 녹화 중이면 여기까지를 저장한다. 플러그인을 지우는 중이어도 끝날 때까지 살아 있게 붙든다.
+        if let saving = recorder.shutDown() {
+            Task { [self] in
+                await saving.value
+                withExtendedLifetime(self) {}
+            }
+        }
         scrollSession?.cancel()
         scrollSession = nil
         output.stop()
+    }
+
+    /// 앱이 끝나기 직전: 녹화 파일이 마무리되기를 (길어도 몇 초) 기다렸다가 저장 폴더로 옮긴다.
+    /// 시간 안에 끝나지 않으면 그대로 두고 다음에 켤 때 `recoverRecordings()`가 살린다.
+    private func saveRecordingBeforeExit() {
+        recorder.shutDown()
+        guard recorder.waitForFile(timeout: 8) else { return }
+        for url in CaptureFiles.unfinishedRecordings() { CaptureFiles.save(url, to: settings.saveFolder) }
+    }
+
+    /// 지난번에 저장하지 못하고 끝난 녹화를 저장 폴더로 옮긴다. 재생할 수 없는 파일은 지운다.
+    private func recoverRecordings() {
+        guard !recorder.isActive, delivering == 0 else { return }
+        let urls = CaptureFiles.unfinishedRecordings()
+        guard !urls.isEmpty else { return }
+        Task {
+            var saved = 0
+            for url in urls {
+                if (try? await AVURLAsset(url: url).load(.isPlayable)) == true {
+                    if CaptureFiles.save(url, to: settings.saveFolder) { saved += 1 }
+                } else {
+                    try? FileManager.default.removeItem(at: url)
+                }
+            }
+            if saved > 0 { host.showPeek(symbol: "record.circle", tint: .red, text: L("녹화를 저장했습니다")) }
+        }
     }
 
     private func registerShortcuts() {
@@ -261,14 +312,30 @@ final class CapturePlugin: NSObject, MagicNotchPlugin {
     }
 
     private func finishRecording(_ url: URL, screen: NSScreen) async {
+        delivering += 1
+        defer { delivering -= 1 }
         var file = url
-        if settings.recordingFormat == .gif {
+        if isStarted, settings.recordingFormat == .gif {
             host.showPeek(symbol: "photo.stack", tint: .purple, text: L("GIF로 바꾸는 중…"))
-            let gif = url.deletingPathExtension().appendingPathExtension("gif")
+            // 다 만들 때까지 원본은 녹화 폴더에 남겨 둔다 (도중에 앱을 끝내면 원본을 저장한다)
+            let gif = CaptureFiles.uniqueURL(in: CaptureFiles.temporaryFolder,
+                                             name: url.deletingPathExtension().lastPathComponent + ".gif")
             if await VideoTools.makeGIF(from: url, to: gif, fps: min(settings.recordingFPS, 15), maxWidth: 1280) {
                 try? FileManager.default.removeItem(at: url)
                 file = gif
             }
+        }
+        guard isStarted else {
+            // 플러그인을 껐다: 미리보기 없이 저장만 한다
+            let saved = CaptureFiles.save(file, to: settings.saveFolder)
+            host.showPeek(symbol: saved ? "record.circle" : "exclamationmark.triangle.fill", tint: saved ? .red : .orange,
+                          text: saved ? L("녹화를 저장했습니다") : L("저장 폴더에 쓸 수 없습니다"))
+            return
+        }
+        if !settings.autoSave {
+            // 자동 저장을 꺼 두었으면 다른 캡처처럼 임시 폴더에 두고 미리보기에서 고르게 한다
+            let temporary = CaptureFiles.uniqueURL(in: CaptureFiles.temporaryFolder, name: file.lastPathComponent)
+            if (try? FileManager.default.moveItem(at: file, to: temporary)) != nil { file = temporary }
         }
         await output.deliver(video: file, on: screen)
     }
