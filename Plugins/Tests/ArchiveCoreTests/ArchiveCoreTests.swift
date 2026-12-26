@@ -119,6 +119,36 @@ private func run(_ tool: String, _ arguments: [String], in directory: URL? = nil
         #expect(NameRepair.repaired("Résumé.docx", preferredLanguages: ["en"]) == nil)
         #expect(NameRepair.repaired(original, preferredLanguages: ["ko"]) == nil)
     }
+
+    @Test(arguments: ["ko-KR", "ja-JP", "zh-Hans-CN", "zh-Hant-TW", "en-US", "fr-FR"])
+    func keepsRealNames(language: String) {
+        let names = [
+            "Amélie.jpg", "São Paulo.jpg", "Señor.txt", "Ångström.txt", "Zoë & Chloë.png", "Müller Straße.pdf",
+            "L’École.pdf", "“Été” 2024.txt", "«Où ça?».txt", "¿Qué pasó?.mov", "créée.txt", "CAFÉÉ.txt", "éèêàçù.txt",
+            "ÀÉÎÕÜ.txt", "François Noël – Résumé.docx", "Ação e Reação.mp3", "coração.txt", "Españolísimo.txt",
+            "Nike™ 100€ – 20°C.png", "“Café…”.pdf", "crème brûlée.txt", "Pâté à l’ancienne.txt", "Smørrebrød Æble Øl.txt",
+            "τεστ.txt", "──── 2024 ────.txt", "••• memo.txt", "naïveté.txt", "Þór Ægir.txt", "π ≈ 3.14.txt", "José—María.txt",
+        ]
+        for name in names {
+            #expect(NameRepair.repaired(name, preferredLanguages: [language]) == nil, "\(name)")
+        }
+    }
+
+    @Test func stillRepairsCommonGarbledNames() {
+        func check(_ names: [String], _ encoding: ZipNameEncoding, _ language: String) {
+            for name in names {
+                for wrong in [String.Encoding.macOSRoman, ZipNameEncoding.western.stringEncoding] {
+                    let bytes = encoding == .utf8 ? Data(name.utf8) : encoding.encode(name)!
+                    let garbled = String(data: bytes, encoding: wrong)!
+                    #expect(NameRepair.repaired(garbled, preferredLanguages: [language]) == name, "\(name) ← \(garbled)")
+                }
+            }
+        }
+        check(["보고서.hwp", "사진 모음", "새 폴더", "한국 여행 2024.jpg", "문서.txt", "자료.zip", "파일.pdf"], .korean, "ko-KR")
+        check(["テスト.txt", "写真.jpg", "日本語の資料.pdf", "メモ.txt"], .japanese, "ja-JP")
+        check(["新建文件夹", "照片.jpg"], .simplifiedChinese, "zh-Hans-CN")
+        check(["Café.txt", "한글.txt", "写真.jpg", "Привет.txt"], .utf8, "en-US")
+    }
 }
 
 @Suite struct ZipWriterTests {

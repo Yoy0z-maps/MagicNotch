@@ -156,6 +156,8 @@ public enum ZipNameEncoding: String, CaseIterable, Codable, Sendable {
 ///   (다른 도구는 CP437로 읽어 "║╕░φ"처럼 만들기도 한다.)
 ///   그 글자를 다시 그 인코딩의 바이트로 바꾸면 원래 바이트가 나오므로, 올바른 인코딩으로 다시 읽는다.
 /// - 자모가 나뉜 한글(NFD)은 합친다(NFC).
+/// - "Amélie"의 é처럼 진짜 이름의 글자도 우연히 한자·한글 바이트로 읽히므로, 깨졌다는 뚜렷한 흔적이 있을 때만 바꾼다.
+///   (한 글자짜리 "글.txt"처럼 흔적이 짧으면 고치지 않는다. 멀쩡한 이름을 망가뜨리는 것보다 낫다)
 public enum NameRepair {
     public static func repaired(_ name: String, preferredLanguages: [String]) -> String? {
         let misreadAs: [String.Encoding] = [.macOSRoman, ZipNameEncoding.western.stringEncoding]
@@ -164,15 +166,64 @@ public enum NameRepair {
                   bytes.contains(where: { $0 >= 0x80 }) else { continue }
             let encoding = ZipNameEncoding.detect(names: [bytes], preferredLanguages: preferredLanguages)
             if encoding == .utf8, let fixed = String(data: bytes, encoding: .utf8) {
+                guard looksGarbled(name) || hasUTF8LeadMark(name) else { continue }
                 return fixed.precomposedStringWithCanonicalMapping
             }
             if encoding != .western, let fixed = encoding.decode(bytes),
-               (encoding.plausibility(of: [bytes]) ?? -1) >= 1 {
+               (encoding.plausibility(of: [bytes]) ?? -1) >= 1,
+               looksGarbled(name) || hasKanaWord(fixed, from: name) || absorbsMark(name, fixed) {
                 return fixed.precomposedStringWithCanonicalMapping
             }
         }
         // Swift의 String ==는 NFC와 NFD를 같다고 보므로 유니코드 스칼라로 비교한다
         let composed = name.precomposedStringWithCanonicalMapping
         return composed.unicodeScalars.elementsEqual(name.unicodeScalars) ? nil : composed
+    }
+
+    /// 진짜 이름에서도 흔히 글자 옆에 붙는 문장 부호와 기호
+    private static let commonMarks = Set("“”‘’«»–—…·•°©®™¿¡ªº\u{A0}".unicodeScalars)
+
+    /// ASCII가 아닌 글자가 사람이 쓴 이름에서는 나오지 않을 모양으로 이어지는지.
+    /// 깨진 한글·한자는 글자마다 2~3개씩 이어져 "∫∏∞Ìº≠"처럼 길게 붙고 기호나 대소문자가 뒤섞인다.
+    static func looksGarbled(_ name: String) -> Bool {
+        let scalars = name.precomposedStringWithCanonicalMapping.unicodeScalars
+        // 그리스 문자 이름(CP437에 일부가 있다)은 그대로 둔다
+        if scalars.allSatisfy({ $0.value < 0x80 || (0x0370...0x03FF).contains($0.value) }) { return false }
+        return scalars.split { $0.value < 0x80 }.contains { run in
+            guard run.count >= 3, Set(run).count > 1 else { return false }   // "────" 같은 꾸밈은 제외
+            let letters = run.allSatisfy(isLatinLetter)
+            if letters {
+                // "éèê"는 그대로, "éÊê"처럼 소문자 뒤에 대문자가 오면 깨진 것
+                return zip(run, run.dropFirst()).contains { $0.properties.isLowercase && $1.properties.isUppercase }
+            }
+            return run.count >= 4 || run.contains { !isLatinLetter($0) && !commonMarks.contains($0) }
+        }
+    }
+
+    /// "Caf√©", "Caf├⌐"처럼 UTF-8의 첫 바이트(0xC3)가 기호로 보이는 경우
+    private static func hasUTF8LeadMark(_ name: String) -> Bool {
+        let scalars = Array(name.unicodeScalars)
+        return zip(scalars, scalars.dropFirst()).contains { ($0 == "√" || $0 == "├") && $1.value >= 0x80 }
+    }
+
+    /// 일본어 가타카나는 둘째 바이트가 영문자라 "ÉeÉXÉg"(テスト)처럼 떨어져 보인다.
+    /// 되돌렸을 때 가나가 세 글자 이상(깨진 글자가 넷 이상 붙어 있으면 두 글자 이상) 이어지면 우연이 아니다.
+    private static func hasKanaWord(_ fixed: String, from name: String) -> Bool {
+        let longRun = name.unicodeScalars.split { $0.value < 0x80 }.contains { $0.count >= 4 }
+        return fixed.unicodeScalars.split { !(0x3041...0x30FF).contains($0.value) }
+            .contains { $0.count >= (longRun ? 2 : 3) && Set($0).count > 1 }
+    }
+
+    /// "é ê^"(写真)처럼 이름에 쓰지 않는 기호가 깨진 글자 바로 뒤에 붙어 있고, 되돌리면 글자 안으로 사라지는 경우
+    private static func absorbsMark(_ name: String, _ fixed: String) -> Bool {
+        let scalars = Array(name.unicodeScalars)
+        return ["^", "\\", "|", "`"].contains { (mark: Unicode.Scalar) in
+            !fixed.unicodeScalars.contains(mark)
+                && zip(scalars, scalars.dropFirst()).contains { $0.value >= 0x80 && $1 == mark }
+        }
+    }
+
+    private static func isLatinLetter(_ s: Unicode.Scalar) -> Bool {
+        (0x00C0...0x024F).contains(s.value) && s.value != 0xD7 && s.value != 0xF7
     }
 }
