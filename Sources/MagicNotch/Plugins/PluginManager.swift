@@ -38,6 +38,8 @@ final class InstalledPlugin: @MainActor Identifiable {
     var info: Info
     var state: State
     @ObservationIgnored var instance: (any MagicNotchPlugin)?
+    /// `instance`를 켜 두었는지. 업데이트를 받아 `needsRestart`가 되어도 예전 코드는 계속 켜져 있다.
+    var isActive = false
 
     init(bundleURL: URL, info: Info, state: State) {
         self.bundleURL = bundleURL
@@ -45,7 +47,13 @@ final class InstalledPlugin: @MainActor Identifiable {
         self.state = state
     }
 
-    var isRunning: Bool { state == .running }
+    /// 메뉴·설정·노치 화면을 보일지. 다시 시작을 기다리는 동안에도 켜져 있는 예전 코드를 계속 쓴다.
+    var isRunning: Bool { state == .running || (state == .needsRestart && isActive) }
+
+    func deactivate() {
+        if isActive { instance?.stop() }
+        isActive = false
+    }
 }
 
 /// 플러그인 찾기·설치·불러오기·켜고 끄기
@@ -91,6 +99,8 @@ final class PluginManager {
     @ObservationIgnored private var loadedBuilds: [String: Int] = [:]
     /// 개발용 점검(--plugin-install-check)에서는 불러오기만 하고 켜지 않는다
     @ObservationIgnored var startsPlugins = true
+    /// 테스트용: 번들 대신 이 함수가 만든 플러그인을 쓴다
+    @ObservationIgnored var instanceLoader: ((InstalledPlugin) -> any MagicNotchPlugin)?
 
     private static let loadingMarkerKey = "pluginLoadingMarker"
     private static let lastCatalogCheckKey = "pluginLastCatalogCheck"
@@ -156,7 +166,7 @@ final class PluginManager {
             plugin.state = .running
             load(plugin)
         } else {
-            if plugin.state == .running { plugin.instance?.stop() }
+            plugin.deactivate()
             plugin.state = .disabled
             clearLiveActivities(of: plugin.id)
             onPluginStopped?(plugin.id)
@@ -166,9 +176,7 @@ final class PluginManager {
 
     /// 앱을 끝낼 때: 켜져 있는 플러그인을 정리한다 (키 입력 막기, 잠자기 방지 등을 확실히 푼다)
     func stopAll() {
-        for plugin in installed where plugin.state == .running {
-            plugin.instance?.stop()
-        }
+        for plugin in installed { plugin.deactivate() }
     }
 
     // MARK: 접힌 노치 옆 표시
@@ -195,8 +203,19 @@ final class PluginManager {
 
     private func load(_ plugin: InstalledPlugin) {
         if let instance = plugin.instance {
-            instance.start()
-            plugin.state = .running
+            if !plugin.isActive { instance.start() }
+            plugin.isActive = true
+            // 꺼 둔 동안 새 버전을 받았으면 켜지는 건 아직 예전 코드다
+            plugin.state = loadedBuilds[plugin.id] == plugin.info.build ? .running : .needsRestart
+            return
+        }
+        if loadedBuilds[plugin.id] != nil {
+            // 이번 실행에서 지웠다가 다시 설치: 예전 코드가 아직 불려 있다
+            plugin.state = .needsRestart
+            return
+        }
+        if let instanceLoader {
+            activate(plugin, instanceLoader(plugin))
             return
         }
         if let problem = Self.compatibilityProblem(plugin.info, appVersion: host.appVersion) {
@@ -225,10 +244,14 @@ final class PluginManager {
             plugin.state = .failed(String(localized: "플러그인 형식이 올바르지 않습니다"))
             return
         }
-        let instance = type.init(host: host)
+        activate(plugin, type.init(host: host))
+    }
+
+    private func activate(_ plugin: InstalledPlugin, _ instance: any MagicNotchPlugin) {
         plugin.instance = instance
         loadedBuilds[plugin.id] = plugin.info.build
         if startsPlugins { instance.start() }
+        plugin.isActive = true
         plugin.state = .running
     }
 
@@ -264,9 +287,9 @@ final class PluginManager {
         guard entries.count == missing.count else { return }  // 목록을 못 받았다: 다음 실행 때 다시 해 본다
 
         // 매직이 켜져 있으면 먼저 멈춘다 (박수·소리가 두 번 나거나 마이크를 둘이 잡지 않게)
-        let magicWasRunning = magic?.state == .running
+        let magicWasRunning = magic?.isRunning == true
         if let magic, magicWasRunning {
-            magic.instance?.stop()
+            magic.deactivate()
             magic.state = .disabled
             onPluginStopped?(magic.id)
         }
@@ -278,10 +301,7 @@ final class PluginManager {
             onMigrated?(entries.map { $0.localizedName(preferred: Locale.preferredLanguages) })
         } else {
             for id in missing { if let plugin = installed.first(where: { $0.id == id }) { uninstall(plugin) } }
-            if let magic, magicWasRunning {
-                magic.instance?.start()
-                magic.state = .running
-            }
+            if let magic, magicWasRunning { load(magic) }
         }
     }
 
@@ -358,8 +378,8 @@ final class PluginManager {
             try PluginPackageVerifier.verify(data, entry: entry, publicKeyBase64: publicKey)
             let unpacked = try await unpack(data)
             try finishInstall(bundleAt: unpacked, expectedID: entry.id)
-            if askForPermissions, let info = installed.first(where: { $0.id == entry.id })?.info {
-                onInstalledByUser?(info)
+            if askForPermissions, let plugin = installed.first(where: { $0.id == entry.id }), plugin.state != .disabled {
+                onInstalledByUser?(plugin.info)
             }
         } catch {
             installErrors[entry.id] = Self.message(for: error)
@@ -367,7 +387,7 @@ final class PluginManager {
         }
     }
 
-    /// 압축을 풀어 둔 번들을 확인하고 Plugins 폴더로 옮긴 뒤 켠다
+    /// 압축을 풀어 둔 번들을 확인하고 Plugins 폴더로 옮긴 뒤 켠다 (꺼 둔 플러그인의 업데이트는 꺼 둔 채로)
     private func finishInstall(bundleAt source: URL, expectedID: String) throws {
         guard let info = Self.readInfo(at: source), info.id == expectedID else { throw InstallError.badBundle }
         if let problem = Self.compatibilityProblem(info, appVersion: host.appVersion) { throw InstallError.incompatible(problem) }
@@ -385,32 +405,35 @@ final class PluginManager {
         if let old = existing?.bundleURL, old != destination {
             try? FileManager.default.removeItem(at: old)
         }
-        defaults.set(false, forKey: Self.disabledKey(info.id))
+        didInstall(info, at: destination)
+    }
 
+    /// 새 번들을 제자리에 둔 뒤 목록에 반영한다
+    func didInstall(_ info: InstalledPlugin.Info, at destination: URL) {
+        let existing = installed.first { $0.id == info.id }
         if let existing {
             existing.info = info
             existing.bundleURL = destination
-            if loadedBuilds[info.id] != nil {
+            // 꺼 둔 플러그인(불러오다 앱이 멈춰서 꺼진 것 포함)은 업데이트해도 켜지 않는다
+            if defaults.bool(forKey: Self.disabledKey(info.id)) {
+                existing.state = .disabled
+            } else if loadedBuilds[info.id] != nil {
                 existing.state = .needsRestart
             } else {
                 existing.state = .running
                 load(existing)
             }
         } else {
+            defaults.set(false, forKey: Self.disabledKey(info.id))
             let plugin = InstalledPlugin(bundleURL: destination, info: info, state: .running)
             installed.append(plugin)
             installed.sort { $0.info.name.localizedStandardCompare($1.info.name) == .orderedAscending }
-            if loadedBuilds[info.id] != nil {
-                // 이번 실행에서 지웠다가 다시 설치: 예전 코드가 아직 불려 있다
-                plugin.state = .needsRestart
-            } else {
-                load(plugin)
-            }
+            load(plugin)
         }
     }
 
     func uninstall(_ plugin: InstalledPlugin) {
-        if plugin.state == .running { plugin.instance?.stop() }
+        plugin.deactivate()
         clearLiveActivities(of: plugin.id)
         onPluginStopped?(plugin.id)
         plugin.instance = nil

@@ -45,5 +45,11 @@ let package = Package(
             path: "Tests/MagicNotchCoreTests",
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
+        .testTarget(
+            name: "MagicNotchTests",
+            dependencies: ["MagicNotch", .product(name: "MagicNotchKit", package: "Kit")],
+            path: "Tests/MagicNotchTests",
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
     ]
 )
