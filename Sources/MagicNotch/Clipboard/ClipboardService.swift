@@ -134,6 +134,10 @@ final class ClipboardService {
                 let moved = try repository.quarantineAll()
                 history = ClipboardHistory(limit: settings.historyLimit)
                 notice = String(localized: "이전 히스토리를 이 Mac의 키로 열 수 없어 \(moved.lastPathComponent) 폴더로 옮겨 두고 새로 시작했습니다.")
+            } catch RepositoryError.corrupted {
+                let moved = try repository.quarantineAll(prefix: "damaged")
+                history = ClipboardHistory(limit: settings.historyLimit)
+                notice = String(localized: "이전 히스토리 파일이 손상되어 읽을 수 없습니다. 지우지 않고 \(moved.lastPathComponent) 폴더로 옮겨 두고 새로 시작했습니다.")
             }
             tags = repository.loadTags()
             recognizedText = repository.loadRecognizedText()

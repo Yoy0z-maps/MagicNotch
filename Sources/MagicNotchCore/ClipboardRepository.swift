@@ -3,6 +3,8 @@ import Foundation
 public enum RepositoryError: Error, Equatable {
     /// 파일은 있는데 현재 키로 열 수 없음 (다른 Mac에서 옮겨왔거나 키가 지워짐)
     case locked
+    /// 파일은 있는데 본 파일도 백업도 읽을 수 없음 (손상됨)
+    case corrupted
 }
 
 /// ~/Library/Application Support/MagicNotch/ 아래 파일들을 읽고 쓴다.
@@ -47,10 +49,13 @@ public final class ClipboardRepository: @unchecked Sendable {
         var items: [ClipboardItem]
     }
 
-    /// 본 파일이 깨졌으면 백업에서 읽는다. 둘 다 현재 키로 못 열면 `.locked`.
+    /// 본 파일이 깨졌으면 백업에서 읽는다. 둘 다 현재 키로 못 열면 `.locked`,
+    /// 파일이 있는데 하나도 못 읽으면 `.corrupted`. 빈 배열은 저장한 적이 없을 때뿐이다
+    /// (빈 배열을 받은 쪽이 남은 페이로드를 지우므로 손상과 구분해야 한다).
     public func loadHistory() throws -> [ClipboardItem] {
         lock.lock(); defer { lock.unlock() }
         var sawLockedFile = false
+        var sawDamagedFile = false
         for url in [historyURL, backupURL] where fileManager.fileExists(atPath: url.path) {
             do {
                 let file: HistoryFile = try readEncrypted(url, context: "clipboard_history")
@@ -58,10 +63,11 @@ public final class ClipboardRepository: @unchecked Sendable {
             } catch EncryptionError.authenticationFailed {
                 sawLockedFile = true
             } catch {
-                continue
+                sawDamagedFile = true
             }
         }
         if sawLockedFile { throw RepositoryError.locked }
+        if sawDamagedFile { throw RepositoryError.corrupted }
         return []
     }
 
@@ -124,13 +130,13 @@ public final class ClipboardRepository: @unchecked Sendable {
 
     // MARK: 잠긴 파일 격리
 
-    /// 현재 키로 열 수 없는 파일들을 `locked-<시각>/` 폴더로 옮겨 보존하고 새로 시작한다.
+    /// 현재 키로 열 수 없거나 손상된 파일들을 `<prefix>-<시각>/` 폴더로 옮겨 보존하고 새로 시작한다.
     /// 키를 되찾으면(키체인 복원 등) 다시 옮겨와서 열 수 있다.
     @discardableResult
-    public func quarantineAll() throws -> URL {
+    public func quarantineAll(prefix: String = "locked") throws -> URL {
         lock.lock(); defer { lock.unlock() }
         let stamp = ISO8601DateFormatter().string(from: Date()).replacingOccurrences(of: ":", with: "-")
-        let target = directory.appending(path: "locked-\(stamp)", directoryHint: .isDirectory)
+        let target = directory.appending(path: "\(prefix)-\(stamp)", directoryHint: .isDirectory)
         try fileManager.createDirectory(at: target, withIntermediateDirectories: true)
         for url in [historyURL, backupURL, tagsURL, recognizedTextURL, payloadsDirectory]
         where fileManager.fileExists(atPath: url.path) {

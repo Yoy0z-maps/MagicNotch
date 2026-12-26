@@ -88,6 +88,26 @@ private func tempDirectory() -> URL {
         #expect(try repo.loadHistory() == [item])
     }
 
+    @Test func unreadableFilesAreReportedAndKept() throws {
+        let dir = tempDirectory()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let repo = try ClipboardRepository(directory: dir, encryptor: Encryptor(key: SymmetricKey(size: .bits256)))
+        #expect(try repo.loadHistory().isEmpty)   // 저장한 적이 없으면 그냥 빈 히스토리
+
+        let item = makeItem("keep me")
+        try repo.savePayload(ClipboardPayload(representations: []), for: item.id)
+        try repo.saveHistory([item])
+        try repo.saveHistory([item])
+        try Data().write(to: repo.historyURL)
+        try Data("garbage".utf8).write(to: repo.backupURL)
+        #expect(throws: RepositoryError.corrupted) { try repo.loadHistory() }
+
+        let moved = try repo.quarantineAll(prefix: "damaged")
+        #expect(moved.lastPathComponent.hasPrefix("damaged-"))
+        #expect(FileManager.default.fileExists(atPath: moved.appending(path: "clipboard_payloads/\(item.id.uuidString).bin").path))
+        #expect(try repo.loadHistory().isEmpty)
+    }
+
     @Test func otherKeyMeansLocked() throws {
         let dir = tempDirectory()
         defer { try? FileManager.default.removeItem(at: dir) }

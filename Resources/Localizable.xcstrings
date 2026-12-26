@@ -14391,6 +14391,64 @@
         }
       }
     },
+    "이전 히스토리 파일이 손상되어 읽을 수 없습니다. 지우지 않고 %@ 폴더로 옮겨 두고 새로 시작했습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The previous history files are damaged and couldn’t be read. They were kept in the %@ folder, and a new history was started."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以前の履歴ファイルが破損していて読み込めません。削除せずに %@ フォルダに移し、新しく始めました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "之前的历史记录文件已损坏，无法读取。文件未被删除，已移到“%@”文件夹并重新开始。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "之前的歷史記錄檔案已損壞，無法讀取。檔案未被刪除，已移到「%@」資料夾並重新開始。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los archivos del historial anterior están dañados y no se pudieron leer. Se conservaron en la carpeta %@ y se empezó un historial nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fichiers de l’historique précédent sont endommagés et illisibles. Ils ont été conservés dans le dossier %@ et un nouvel historique a été créé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die bisherigen Verlaufsdateien sind beschädigt und konnten nicht gelesen werden. Sie wurden im Ordner „%@“ aufbewahrt und ein neuer Verlauf begonnen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os arquivos do histórico anterior estão danificados e não puderam ser lidos. Eles foram mantidos na pasta %@ e um novo histórico foi iniciado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы предыдущей истории повреждены, и их не удалось прочитать. Они сохранены в папке «%@», начата новая история."
+          }
+        }
+      }
+    },
     "이전 히스토리를 이 Mac의 키로 열 수 없어 %@ 폴더로 옮겨 두고 새로 시작했습니다.": {
       "localizations": {
         "de": {
