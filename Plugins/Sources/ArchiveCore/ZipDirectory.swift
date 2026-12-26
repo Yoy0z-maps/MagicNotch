@@ -36,7 +36,10 @@ public struct ZipDirectory: Sendable {
     }
 
     public var isEncrypted: Bool { entries.contains { $0.isEncrypted } }
-    public var totalUncompressedSize: UInt64 { entries.reduce(0) { $0 + $1.uncompressedSize } }
+    public var totalUncompressedSize: UInt64 { entries.reduce(0) { sum, entry in
+        let (total, overflow) = sum.addingReportingOverflow(entry.uncompressedSize)
+        return overflow ? .max : total
+    } }
 
     public init(url: URL) throws {
         let handle = try FileHandle(forReadingFrom: url)
@@ -48,7 +51,7 @@ public struct ZipDirectory: Sendable {
         let tailLength = min(fileSize, 22 + 65_535)
         try handle.seek(toOffset: fileSize - tailLength)
         let tail = try handle.read(upToCount: Int(tailLength)) ?? Data()
-        guard let eocd = Self.lastIndex(of: [0x50, 0x4B, 0x05, 0x06], in: tail) else { throw Failure.notZip }
+        guard let eocd = Self.endRecordIndex(in: tail) else { throw Failure.notZip }
         var count = UInt64(tail.u16(eocd + 10))
         var cdSize = UInt64(tail.u32(eocd + 12))
         var cdOffset = UInt64(tail.u32(eocd + 16))
@@ -57,6 +60,7 @@ public struct ZipDirectory: Sendable {
         if count == 0xFFFF || cdSize == 0xFFFF_FFFF || cdOffset == 0xFFFF_FFFF, eocd >= 20,
            tail.u32(eocd - 20) == 0x0706_4B50 {
             let zip64Offset = tail.u64(eocd - 20 + 8)
+            guard zip64Offset <= fileSize, fileSize - zip64Offset >= 56 else { throw Failure.truncated }
             try handle.seek(toOffset: zip64Offset)
             let record = try handle.read(upToCount: 56) ?? Data()
             guard record.count >= 56, record.u32(0) == 0x0606_4B50 else { throw Failure.truncated }
@@ -64,7 +68,7 @@ public struct ZipDirectory: Sendable {
             cdSize = record.u64(40)
             cdOffset = record.u64(48)
         }
-        guard cdOffset + cdSize <= fileSize else { throw Failure.truncated }
+        guard cdSize <= fileSize, cdOffset <= fileSize - cdSize else { throw Failure.truncated }
         try handle.seek(toOffset: cdOffset)
         let cd = try handle.read(upToCount: Int(cdSize)) ?? Data()
         guard UInt64(cd.count) == cdSize else { throw Failure.truncated }
@@ -109,12 +113,12 @@ public struct ZipDirectory: Sendable {
         self.entries = entries
     }
 
-    private static func lastIndex(of pattern: [UInt8], in data: Data) -> Int? {
-        guard data.count >= pattern.count else { return nil }
+    /// 뒤에서부터 찾은 EOCD 위치. 레코드(22바이트)가 다 들어 있는 것만 인정한다.
+    private static func endRecordIndex(in data: Data) -> Int? {
         let bytes = [UInt8](data)
-        var i = bytes.count - pattern.count
+        var i = bytes.count - 22
         while i >= 0 {
-            if bytes[i] == pattern[0], bytes[i + 1] == pattern[1], bytes[i + 2] == pattern[2], bytes[i + 3] == pattern[3] {
+            if bytes[i] == 0x50, bytes[i + 1] == 0x4B, bytes[i + 2] == 0x05, bytes[i + 3] == 0x06 {
                 return i
             }
             i -= 1

@@ -254,6 +254,46 @@ private func run(_ tool: String, _ arguments: [String], in directory: URL? = nil
         #expect(FileManager.default.fileExists(atPath: out.appending(path: "1분기 실적.txt").path))
     }
 
+    /// 손상된 zip은 앱을 끝내지 않고 오류로 알린다
+    @Test func damagedZipsThrow() throws {
+        let root = try makeTempDir()
+        func open(_ data: Data) throws -> ZipDirectory {
+            let url = root.appending(path: "damaged.zip")
+            try data.write(to: url)
+            return try ZipDirectory(url: url)
+        }
+        // 끝 레코드 표시만 있고 뒤가 잘린 파일
+        #expect(throws: ZipDirectory.Failure.notZip) { try open(Data(count: 40) + Data([0x50, 0x4B, 0x05, 0x06, 0, 0])) }
+
+        // ZIP64: 터무니없는 위치·크기
+        func zip64(recordOffset: UInt64, size: UInt64, offset: UInt64) -> Data {
+            var data = Data()
+            data.append32(0x0606_4B50); data.append64(44); data.append32(0); data.append64(0)
+            data.append64(1); data.append64(1); data.append64(size); data.append64(offset)
+            data.append32(0x0706_4B50); data.append32(0); data.append64(recordOffset); data.append32(1)
+            data.append32(0x0605_4B50); data.append32(0); data.append16(0xFFFF); data.append16(0xFFFF)
+            data.append32(0xFFFF_FFFF); data.append32(0xFFFF_FFFF); data.append16(0)
+            return data
+        }
+        #expect(throws: ZipDirectory.Failure.truncated) { try open(zip64(recordOffset: 0, size: .max, offset: 100)) }
+        #expect(throws: ZipDirectory.Failure.truncated) { try open(zip64(recordOffset: 0, size: 10, offset: .max)) }
+        #expect(throws: ZipDirectory.Failure.truncated) { try open(zip64(recordOffset: .max, size: 0, offset: 0)) }
+
+        // 정상 zip을 아무 데서나 자르거나 한 바이트씩 바꿔도 크래시가 없어야 한다
+        let source = root.appending(path: "a.txt"), zip = root.appending(path: "a.zip")
+        try Data("hello".utf8).write(to: source)
+        try ZipWriter(options: ZipWriter.Options()).write(sources: [source], to: zip)
+        let good = try Data(contentsOf: zip)
+        for length in 0..<good.count { _ = try? open(good.prefix(length)) }
+        for index in good.indices {
+            var bad = good
+            bad[index] = 0xFF
+            _ = try? open(bad)
+        }
+        // 뒤에 가짜 끝 표시가 붙어도 진짜를 찾는다
+        #expect(try open(good + Data([0x50, 0x4B, 0x05, 0x06])).entries.count == 1)
+    }
+
     @Test func dosTime() {
         var c = DateComponents()
         c.year = 2026; c.month = 12; c.day = 22; c.hour = 13; c.minute = 45; c.second = 30
@@ -278,5 +318,34 @@ private func run(_ tool: String, _ arguments: [String], in directory: URL? = nil
         #expect(try String(contentsOf: unpacked, encoding: .utf8) == text)
         let size = try FileManager.default.attributesOfItem(atPath: packed.path)[.size] as! Int
         #expect(size < 10_000)
+    }
+
+    /// 스트림을 이어 붙이거나 0으로 채운 xz도 끝까지 푼다 (예전에는 첫 스트림 뒤에서 끝나지 않았다)
+    @Test(.timeLimit(.minutes(1))) func xzMultipleStreamsAndPadding() throws {
+        let root = try makeTempDir()
+        func pack(_ data: Data, _ name: String) throws -> Data {
+            let input = root.appending(path: name), output = root.appending(path: name + ".xz")
+            try data.write(to: input)
+            try StreamCodec.process(input, to: output, algorithm: COMPRESSION_LZMA, encode: true)
+            return try Data(contentsOf: output)
+        }
+        func unpack(_ data: Data) throws -> Data {
+            let input = root.appending(path: "in.xz"), output = root.appending(path: "out")
+            try data.write(to: input)
+            try StreamCodec.process(input, to: output, algorithm: COMPRESSION_LZMA, encode: false)
+            return try Data(contentsOf: output)
+        }
+        // 읽는 단위(1MB)를 넘고 잘 줄지 않는 데이터
+        var generator = SystemRandomNumberGenerator()
+        let large = Data((0..<1_500_000).map { _ in UInt8.random(in: 0...255, using: &generator) })
+        let first = try pack(large, "first"), second = try pack(Data("second".utf8), "second")
+        let padding = Data(count: 4)
+
+        #expect(try unpack(first + second) == large + Data("second".utf8))
+        #expect(try unpack(second + padding) == Data("second".utf8))
+        #expect(try unpack(second + padding + first + padding) == Data("second".utf8) + large)
+        #expect(throws: (any Error).self) { try unpack(first.prefix(first.count / 2)) }
+        #expect(throws: (any Error).self) { try unpack(second + Data("garbage!".utf8)) }
+        #expect(throws: (any Error).self) { try unpack(Data()) }
     }
 }
