@@ -346,3 +346,13 @@ private func tempDirectory() -> URL {
         #expect(ShortcutRules.check(keyCode: kVK_ANSI_N, modifiers: controlKey | optionKey, isFunctionKey: false) == .ok)
     }
 }
+
+@Suite struct TunnelAddressTests {
+    @Test func onlyInternetIPv6CountsAsVPN() {
+        #expect(!TunnelAddress.isGlobalIPv6(firstByte: 0xFE))   // fe80:: macOS 시스템 터널
+        #expect(!TunnelAddress.isGlobalIPv6(firstByte: 0xFD))   // fd28:: Xcode ↔ iPhone 터널
+        #expect(!TunnelAddress.isGlobalIPv6(firstByte: 0xFC))
+        #expect(TunnelAddress.isGlobalIPv6(firstByte: 0x20))    // 2001::
+        #expect(TunnelAddress.isGlobalIPv6(firstByte: 0x2A))    // 2a00::
+    }
+}

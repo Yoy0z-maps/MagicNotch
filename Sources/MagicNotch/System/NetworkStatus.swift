@@ -1,4 +1,5 @@
 import Foundation
+import MagicNotchCore
 import Network
 import Observation
 
@@ -74,8 +75,9 @@ final class NetworkStatusService {
         return .other
     }
 
-    /// 터널 인터페이스(utun·ipsec·ppp 등)에 IPv4 주소나 링크 로컬이 아닌 IPv6 주소가 있으면 VPN으로 본다.
+    /// 터널 인터페이스(utun·ipsec·ppp 등)에 IPv4 주소나 인터넷용 IPv6 주소가 있으면 VPN으로 본다.
     /// macOS는 VPN이 없어도 시스템용 utun을 여러 개 띄우지만, 그건 링크 로컬 IPv6만 갖는다.
+    /// Xcode가 iPhone·iPad와 연결하는 터널은 사설 IPv6(fd…)를 가지므로 그것도 뺀다.
     nonisolated static func detectVPN() -> Bool {
         var list: UnsafeMutablePointer<ifaddrs>?
         guard getifaddrs(&list) == 0 else { return false }
@@ -90,11 +92,10 @@ final class NetworkStatusService {
             case AF_INET:
                 return true
             case AF_INET6:
-                let isLinkLocal = address.withMemoryRebound(to: sockaddr_in6.self, capacity: 1) { pointer in
-                    let bytes = pointer.pointee.sin6_addr.__u6_addr.__u6_addr8
-                    return bytes.0 == 0xFE && (bytes.1 & 0xC0) == 0x80
+                let isGlobal = address.withMemoryRebound(to: sockaddr_in6.self, capacity: 1) { pointer in
+                    TunnelAddress.isGlobalIPv6(firstByte: pointer.pointee.sin6_addr.__u6_addr.__u6_addr8.0)
                 }
-                if !isLinkLocal { return true }
+                if isGlobal { return true }
             default:
                 continue
             }
