@@ -20,6 +20,13 @@ final class ConvertJob: Identifiable {
     var state: State = .waiting
     var progress: Double = 0
 
+    var isFinished: Bool {
+        switch state {
+        case .done, .failed: true
+        case .waiting, .running: false
+        }
+    }
+
     init(input: URL, target: ConvertTarget) {
         self.input = input
         self.target = target
@@ -33,6 +40,8 @@ final class ConvertService {
     let settings: ConvertSettings
     private(set) var jobs: [ConvertJob] = []
     private(set) var isWorking = false
+    /// 마지막으로 넣을 때 한 번에 바꿀 수 있는 수를 넘어 뺀 파일 수 (창과 노치에서 알린다)
+    private(set) var excluded = 0
 
     /// 한 묶음이 끝났을 때 (만든 파일들, 실패 수)
     @ObservationIgnored var onBatchFinished: (([URL], Int) -> Void)?
@@ -47,7 +56,8 @@ final class ConvertService {
     }
 
     /// 사진·동영상을 바꾼다. `target`이 없으면 설정의 기본 형식(사진은 JPG, 동영상은 MP4)으로.
-    /// 바꿀 수 없는 파일은 건너뛰고, 건너뛴 수를 돌려준다.
+    /// 한 번에 `ConvertFormats.batchLimit`개까지. 넘는 파일은 빼고 `excluded`에 남긴다.
+    /// 바꿀 수 없는 파일은 건너뛰고, 건너뛴 수(뺀 파일 포함)를 돌려준다.
     @discardableResult
     func convert(_ urls: [URL], to target: ConvertTarget? = nil) -> Int {
         var skipped = 0
@@ -58,6 +68,11 @@ final class ConvertService {
                 ?? (kind == .image ? settings.imageTarget : settings.videoTarget)
             added.append(ConvertJob(input: url, target: chosen))
         }
+        let pending = jobs.filter { $0.state == .waiting || $0.state == .running }.count
+        let accepted = ConvertFormats.accepted(added.count, pending: pending)
+        excluded = added.count - accepted
+        skipped += excluded
+        added = Array(added.prefix(accepted))
         guard !added.isEmpty else { return skipped }
         if settings.destination == .ask, !isWorking {
             let panel = NSOpenPanel()
@@ -71,17 +86,19 @@ final class ConvertService {
             chosenFolder = folder
         }
         jobs.insert(contentsOf: added.reversed(), at: 0)
-        if jobs.count > 50 { jobs.removeLast(jobs.count - 50) }
+        // 목록이 길어지면 끝난 것만 오래된 순서로 지운다 (기다리는 파일을 지우면 말없이 빠진다)
+        while jobs.count > 50, let index = jobs.lastIndex(where: \.isFinished) { jobs.remove(at: index) }
         startWorkerIfNeeded()
         return skipped
     }
 
+    var excludedMessage: String {
+        L("한 번에 \(ConvertFormats.batchLimit)개까지 변환할 수 있어 \(excluded)개는 뺐습니다")
+    }
+
     func clearFinished() {
-        jobs.removeAll { job in
-            if case .done = job.state { return true }
-            if case .failed = job.state { return true }
-            return false
-        }
+        jobs.removeAll(where: \.isFinished)
+        excluded = 0
     }
 
     func cancelAll() {

@@ -45,10 +45,15 @@ struct ConvertView: View {
                     .font(.headline)
                 Text(L("HEIC·WebP·AVIF·RAW 사진, 아이폰 MOV 동영상 등"))
                     .font(.caption).foregroundStyle(.secondary)
+                if service.excluded > 0 {
+                    Text(verbatim: service.excludedMessage).font(.caption).foregroundStyle(.orange)
+                } else {
+                    Text(L("한 번에 \(ConvertFormats.batchLimit)개까지")).font(.caption).foregroundStyle(.secondary)
+                }
                 Button(L("파일 고르기…"), action: choose).controlSize(.small)
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 150)
+            .frame(height: 168)
             .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .fill(targeted ? Color.accentColor.opacity(0.12) : Color.secondary.opacity(0.08)))
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)

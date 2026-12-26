@@ -12,6 +12,13 @@ import Testing
         #expect(ConvertFormats.targets(for: .video) == [.mp4, .gif])
     }
 
+    @Test func batchLimit() {
+        #expect(ConvertFormats.accepted(3, pending: 0) == 3)
+        #expect(ConvertFormats.accepted(80, pending: 0) == 10)
+        #expect(ConvertFormats.accepted(5, pending: 8) == 2)
+        #expect(ConvertFormats.accepted(1, pending: 10) == 0)
+    }
+
     @Test func outputNames() {
         let folder = URL(filePath: "/tmp/out", directoryHint: .isDirectory)
         let input = URL(filePath: "/tmp/in/IMG_0001.HEIC")

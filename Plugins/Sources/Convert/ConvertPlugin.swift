@@ -50,7 +50,9 @@ final class ConvertPlugin: NSObject, MagicNotchPlugin, PluginFileActions {
     /// 파일 트레이 등에서 바꾸기. 동영상은 오래 걸리니 노치에 시작을 알린다.
     private func convert(_ urls: [URL], to target: ConvertTarget) {
         let skipped = service.convert(urls, to: target)
-        if target.kind == .video, skipped < urls.count {
+        if service.excluded > 0 {
+            host?.showPeek(symbol: "exclamationmark.triangle.fill", tint: .orange, text: service.excludedMessage)
+        } else if target.kind == .video, skipped < urls.count {
             host?.showPeek(symbol: "film", tint: .blue, text: L("\(target.title)로 바꾸는 중…"))
         }
     }

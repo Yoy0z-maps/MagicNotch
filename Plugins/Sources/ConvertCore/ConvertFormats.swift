@@ -27,6 +27,14 @@ public enum MediaKind: Sendable {
 }
 
 public enum ConvertFormats {
+    /// 한 번에 바꿀 수 있는 파일 수
+    public static let batchLimit = 10
+
+    /// 기다리거나 바꾸는 중인 파일이 `pending`개일 때 `count`개 가운데 더 받을 수 있는 수
+    public static func accepted(_ count: Int, pending: Int) -> Int {
+        min(count, max(0, batchLimit - pending))
+    }
+
     /// macOS가 읽을 수 있는 사진 (HEIC, WebP, AVIF, JPEG XL, RAW 등)
     public static let imageExtensions: Set<String> = [
         "heic", "heif", "hif", "webp", "avif", "jxl", "png", "jpg", "jpeg", "jpe", "tif", "tiff", "bmp", "gif",
