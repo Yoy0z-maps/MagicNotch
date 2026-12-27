@@ -43,7 +43,7 @@ final class KeepAwakeSettings {
             "keepawake.triggersEnabled": true,
             "keepawake.triggersNeedPower": false,
             "keepawake.batteryFloor": 10,
-            "keepawake.liveMode": KeepAwakeLiveMode.timed.rawValue,
+            "keepawake.liveMode": KeepAwakeLiveMode.always.rawValue,
         ])
         defaultMinutes = defaults.integer(forKey: "keepawake.defaultMinutes")
         allowDisplaySleep = defaults.bool(forKey: "keepawake.allowDisplaySleep")
@@ -51,7 +51,7 @@ final class KeepAwakeSettings {
         triggers = defaults.data(forKey: "keepawake.triggers").flatMap { try? JSONDecoder().decode([AppTrigger].self, from: $0) } ?? []
         triggersNeedPower = defaults.bool(forKey: "keepawake.triggersNeedPower")
         batteryFloor = defaults.integer(forKey: "keepawake.batteryFloor")
-        liveMode = KeepAwakeLiveMode(rawValue: defaults.string(forKey: "keepawake.liveMode") ?? "") ?? .timed
+        liveMode = KeepAwakeLiveMode(rawValue: defaults.string(forKey: "keepawake.liveMode") ?? "") ?? .always
     }
 
     private func save(_ value: Any, _ key: String) {

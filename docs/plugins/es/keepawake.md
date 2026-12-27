@@ -59,7 +59,7 @@ Evita que el Mac entre en reposo: nada de pantallas apagadas durante descargas l
 | Usar condiciones de apps | Activado |
 | Condiciones de apps solo con corriente | Desactivado |
 | Desactivar con batería al | 10% |
-| Mostrar junto al notch contraído | Solo con tiempo límite (tiempo restante) |
+| Mostrar junto al notch contraído | Siempre mientras esté activado |
 
 ## Permisos
 

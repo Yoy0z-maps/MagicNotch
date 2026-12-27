@@ -59,7 +59,7 @@ Open **Settings → Keep Awake**. Defaults are shown below.
 | Use App Triggers | On |
 | App triggers only when plugged in | Off |
 | Turn off at battery level | 10% |
-| Show beside the collapsed notch | Only with a time limit (time left) |
+| Show beside the collapsed notch | Always while on |
 
 ## Permissions
 

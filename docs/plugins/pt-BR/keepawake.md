@@ -59,7 +59,7 @@ Abra **Ajustes → Sem repouso**. Os valores padrão estão abaixo.
 | Usar condições de apps | Ativado |
 | Condições de apps só na tomada | Desativado |
 | Desativar com bateria em | 10% |
-| Mostrar ao lado do notch recolhido | Só com tempo definido (tempo restante) |
+| Mostrar ao lado do notch recolhido | Sempre enquanto ativado |
 
 ## Permissões
 

@@ -59,7 +59,7 @@ Unter **Einstellungen → Wachhalten**. Unten stehen die Standardwerte.
 | App-Auslöser verwenden | Ein |
 | App-Auslöser nur am Netzteil | Aus |
 | Ausschalten bei Akkustand | 10% |
-| Neben der eingeklappten Notch zeigen | Nur mit Zeitlimit (verbleibende Zeit) |
+| Neben der eingeklappten Notch zeigen | Immer, solange an |
 
 ## Berechtigungen
 

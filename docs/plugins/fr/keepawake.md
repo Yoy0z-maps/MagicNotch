@@ -59,7 +59,7 @@ Ouvrez **Réglages → Anti-veille**. Les valeurs par défaut sont indiquées ci
 | Utiliser les déclencheurs d’apps | Activé |
 | Déclencheurs d’apps seulement sur secteur | Désactivé |
 | Désactiver à ce niveau de batterie | 10% |
-| Afficher à côté de l’encoche refermée | Seulement avec une durée (temps restant) |
+| Afficher à côté de l’encoche refermée | Toujours quand activé |
 
 ## Autorisations
 
