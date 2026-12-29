@@ -92,6 +92,6 @@
 
 ---
 
-다른 플러그인: [창 정렬](windowsnap.md) · [메뉴 막대 정리](menubartidy.md) · [압축](compress.md) · [메모](memo.md) · [잠자기 방지](keepawake.md) · [스톱워치](stopwatch.md) · [시스템 모니터](systemmonitor.md) · [배터리](battery.md) · [파일 변환](convert.md) · [키보드 청소](keyclean.md) · [작업 공간](workspace.md) · [iPhone 근접 감지](proximity.md) · [이벤트 사운드](eventsounds.md)
+다른 플러그인: [창 정렬](windowsnap.md) · [메뉴 막대 정리](menubartidy.md) · [압축](compress.md) · [메모](memo.md) · [잠자기 방지](keepawake.md) · [스톱워치](stopwatch.md) · [시스템 모니터](systemmonitor.md) · [메뉴 막대 친구](buddy.md) · [배터리](battery.md) · [파일 변환](convert.md) · [키보드 청소](keyclean.md) · [작업 공간](workspace.md) · [iPhone 근접 감지](proximity.md) · [이벤트 사운드](eventsounds.md)
 
 [플러그인 전체 안내](README.md) · [Magic Notch README](../../../docs/i18n/README.ko.md)

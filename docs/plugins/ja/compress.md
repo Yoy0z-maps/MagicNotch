@@ -77,6 +77,6 @@ Mac で作った zip が Windows で文字化けする問題と、Windows から
 
 ---
 
-ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [メニューバー整理](menubartidy.md) · [キャプチャ](capture.md) · [メモ](memo.md) · [スリープ防止](keepawake.md) · [ストップウォッチ](stopwatch.md) · [システムモニタ](systemmonitor.md) · [バッテリー](battery.md) · [ファイル変換](convert.md) · [キーボード掃除](keyclean.md) · [ワークスペース](workspace.md) · [iPhone 近接検知](proximity.md) · [イベントサウンド](eventsounds.md)
+ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [メニューバー整理](menubartidy.md) · [キャプチャ](capture.md) · [メモ](memo.md) · [スリープ防止](keepawake.md) · [ストップウォッチ](stopwatch.md) · [システムモニタ](systemmonitor.md) · [メニューバーの相棒](buddy.md) · [バッテリー](battery.md) · [ファイル変換](convert.md) · [キーボード掃除](keyclean.md) · [ワークスペース](workspace.md) · [iPhone 近接検知](proximity.md) · [イベントサウンド](eventsounds.md)
 
 [プラグインの案内トップ](README.md) · [Magic Notch README](../../../docs/i18n/README.ja.md)

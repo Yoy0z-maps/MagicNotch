@@ -92,6 +92,6 @@
 
 ---
 
-Другие плагины: [Упорядочивание окон](windowsnap.md) · [Порядок в строке меню](menubartidy.md) · [Архиватор](compress.md) · [Заметки](memo.md) · [Без сна](keepawake.md) · [Секундомер](stopwatch.md) · [Системный монитор](systemmonitor.md) · [Аккумулятор](battery.md) · [Конвертер файлов](convert.md) · [Очистка клавиатуры](keyclean.md) · [Рабочее пространство](workspace.md) · [Близость iPhone](proximity.md) · [Звуки событий](eventsounds.md)
+Другие плагины: [Упорядочивание окон](windowsnap.md) · [Порядок в строке меню](menubartidy.md) · [Архиватор](compress.md) · [Заметки](memo.md) · [Без сна](keepawake.md) · [Секундомер](stopwatch.md) · [Системный монитор](systemmonitor.md) · [Друг в строке меню](buddy.md) · [Аккумулятор](battery.md) · [Конвертер файлов](convert.md) · [Очистка клавиатуры](keyclean.md) · [Рабочее пространство](workspace.md) · [Близость iPhone](proximity.md) · [Звуки событий](eventsounds.md)
 
 [Все плагины](README.md) · [README Magic Notch](../../../docs/i18n/README.ru.md)

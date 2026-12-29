@@ -14,6 +14,7 @@ Plugins add features to Magic Notch. Install only the ones you want from the Plu
 | [Keep Awake](keepawake.md) | Keeps your Mac awake until you turn it off, for a set time, or while chosen apps are running. |
 | [Stopwatch](stopwatch.md) | A stopwatch, Pomodoro timer and countdown timer in the notch. |
 | [System Monitor](systemmonitor.md) | See CPU, GPU, memory, network and disk usage, plus the apps using the most CPU, in the notch. |
+| [Menu Bar Buddy](buddy.md) | A cute character or a sparkling wand in the menu bar that speeds up as your CPU gets busier. |
 | [Battery](battery.md) | See your battery in detail, and get a heads-up when it reaches the charge you want. |
 | [File Convert](convert.md) | Turns Mac photos and videos like HEIC, WebP and MOV into JPG, PNG, MP4 or GIF that open anywhere. |
 | [Keyboard Clean](keyclean.md) | Blocks every key press while you wipe your keyboard, so nothing happens whatever you press. |

@@ -84,6 +84,10 @@ public protocol PluginHost: AnyObject {
     func currentShortcut(id: String) -> KeyCombo?
     /// 설정의 단축키 화면을 연다
     func openShortcutSettings()
+    /// 메뉴 막대의 마법봉 자리에 보일 그림을 바꾼다. `nil`이면 원래 마법봉으로 돌아간다. (Magic Notch 1.4.0부터)
+    /// 움직이는 그림은 프레임마다 다시 부른다. 높이는 18pt 이하, 너비는 그림에 맞춰진다. 클릭 동작은 그대로다.
+    /// `id`는 플러그인 ID이거나 "플러그인 ID."으로 시작해야 한다. 플러그인을 끄면 앱이 되돌린다.
+    func setMenuBarIcon(_ image: NSImage?, id: String)
 }
 
 extension PluginHost {
@@ -93,6 +97,7 @@ extension PluginHost {
     public func unregisterShortcut(id: String) {}
     public func currentShortcut(id: String) -> KeyCombo? { nil }
     public func openShortcutSettings() { openSettings(paneID: "shortcuts") }
+    public func setMenuBarIcon(_ image: NSImage?, id: String) {}
 }
 
 /// 접힌 노치 양옆에 계속 보이는 표시 (타이머 남은 시간, 잠자기 방지 중 등). Magic Notch 1.3.0부터.

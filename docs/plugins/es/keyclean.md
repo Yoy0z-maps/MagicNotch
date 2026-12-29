@@ -69,6 +69,6 @@ Bloquea todas las teclas mientras limpias el teclado: sin letras sueltas ni ataj
 
 ---
 
-Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Ordenar barra de menús](menubartidy.md) · [Captura](capture.md) · [Comprimir](compress.md) · [Notas](memo.md) · [Sin reposo](keepawake.md) · [Cronómetro](stopwatch.md) · [Monitor del sistema](systemmonitor.md) · [Batería](battery.md) · [Convertir archivos](convert.md) · [Espacio de trabajo](workspace.md) · [Proximidad del iPhone](proximity.md) · [Sonidos de eventos](eventsounds.md)
+Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Ordenar barra de menús](menubartidy.md) · [Captura](capture.md) · [Comprimir](compress.md) · [Notas](memo.md) · [Sin reposo](keepawake.md) · [Cronómetro](stopwatch.md) · [Monitor del sistema](systemmonitor.md) · [Compañero de la barra de menús](buddy.md) · [Batería](battery.md) · [Convertir archivos](convert.md) · [Espacio de trabajo](workspace.md) · [Proximidad del iPhone](proximity.md) · [Sonidos de eventos](eventsounds.md)
 
 [Todos los plugins](README.md) · [README de Magic Notch](../../../docs/i18n/README.es.md)

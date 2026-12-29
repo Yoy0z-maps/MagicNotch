@@ -72,6 +72,7 @@ Open **Plugin Store…** by right-clicking the menu bar icon to search plugins, 
 | [**Keep Awake**](docs/plugins/en/keepawake.md) | Keeps your Mac awake until you turn it off, for a set time, or while chosen apps are running. |
 | [**Stopwatch**](docs/plugins/en/stopwatch.md) | A stopwatch, Pomodoro timer and countdown timer in the notch. |
 | [**System Monitor**](docs/plugins/en/systemmonitor.md) | See CPU, GPU, memory, network and disk usage, plus the apps using the most CPU, in the notch. |
+| [**Menu Bar Buddy**](docs/plugins/en/buddy.md) | A cute character or a sparkling wand in the menu bar that speeds up as your CPU gets busier. |
 | [**Battery**](docs/plugins/en/battery.md) | See your battery in detail, and get a heads-up when it reaches the charge you want. |
 | [**File Convert**](docs/plugins/en/convert.md) | Turns Mac photos and videos like HEIC, WebP and MOV into JPG, PNG, MP4 or GIF that open anywhere. |
 | [**Keyboard Clean**](docs/plugins/en/keyclean.md) | Blocks every key press while you wipe your keyboard, so nothing happens whatever you press. |
@@ -98,7 +99,7 @@ Magic Notch checks for a new version once a day and asks before installing it. Y
 
 - macOS 26 Tahoe or later
 - A Mac with Apple silicon. It's made for MacBooks with a notch; other displays get the Dynamic Island style.
-- Available in English, Korean, Japanese, Simplified and Traditional Chinese, Spanish, French, German, Portuguese (Brazil) and Russian. It follows your Mac’s language.
+- Available in English, Korean, Japanese, Simplified and Traditional Chinese, Spanish, French, German, Portuguese (Brazil) and Russian. It follows your Mac’s language, or you can pick one in Settings → General.
 
 ## Permissions
 

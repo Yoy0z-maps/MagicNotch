@@ -171,6 +171,15 @@ enum StoreArt {
         // 시스템 모니터
         notchArt("systemmonitor", "1-notch", colors: [.teal, .blue])
         settingsArt("systemmonitor", "systemmonitor", "2-settings", title: "System Monitor", height: 580)
+        // 메뉴 막대 친구
+        write("buddy", "1-characters", ArtCanvas(colors: [.indigo, .purple]) { BuddyIllustration(image: sample, rows: [
+            [("wand", 3), ("cat", 1), ("dog", 2), ("guineaPig", 1), ("fish", 1)],
+            [("rabbit", 1), ("dragon", 3), ("rocket", 2), ("ufo", 2), ("ghost", 2)],
+        ]) })
+        write("buddy", "2-effects", ArtCanvas(colors: [.orange, .pink]) { BuddyIllustration(image: sample, rows: ["wand", "cat", "rocket"].map { name in
+            (0..<4).map { (name, $0) }
+        }, header: ["5%", "30%", "60%", "90%"]) })
+        settingsArt("buddy", "buddy", "3-settings", title: "Menu Bar Buddy", height: 640)
         // 배터리
         notchArt("battery", "1-notch", colors: [.green, .teal])
         settingsArt("battery", "battery", "2-settings", title: "Battery", height: 680)
@@ -215,6 +224,41 @@ private struct ArtCanvas<Content: View>: View {
         }
         .frame(width: StoreArt.size.width, height: StoreArt.size.height)
         .environment(\.colorScheme, .light)
+    }
+}
+
+/// 메뉴 막대 친구: 단계별 캐릭터 그림(플러그인이 그린 buddy-<캐릭터>-<단계>.png)을 표처럼 늘어놓는다
+private struct BuddyIllustration: View {
+    let image: (String) -> NSImage?
+    let rows: [[(name: String, tier: Int)]]
+    var header: [String] = []
+
+    var body: some View {
+        VStack(spacing: 28) {
+            if !header.isEmpty {
+                HStack(spacing: 28) {
+                    ForEach(header, id: \.self) { text in
+                        Text(verbatim: "CPU " + text).font(.system(size: 30, weight: .semibold)).monospacedDigit()
+                            .foregroundStyle(.white).frame(width: 250)
+                    }
+                }
+            }
+            ForEach(rows.indices, id: \.self) { row in
+                HStack(spacing: 28) {
+                    ForEach(rows[row].indices, id: \.self) { column in
+                        let cell = rows[row][column]
+                        Group {
+                            if let picture = image("buddy-\(cell.name)-\(cell.tier).png") {
+                                Image(nsImage: picture).resizable().interpolation(.high).scaledToFit()
+                            }
+                        }
+                        .frame(width: 200, height: 130)
+                        .frame(width: 250, height: 200)
+                        .background(Color(white: 0.12), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                    }
+                }
+            }
+        }
     }
 }
 

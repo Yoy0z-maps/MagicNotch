@@ -212,6 +212,20 @@ plugins = dict(
             "Rien n’est enregistré ni envoyé.",
         ],
     ),
+    buddy=dict(
+        one="Un personnage mignon ou une baguette étincelante dans la barre des menus, qui accélère quand le CPU travaille.",
+        steps=[
+            "Faites un clic droit sur la baguette dans la barre des menus et choisissez un personnage dans **Compagnon de barre des menus**. Si vous gardez la baguette, c’est elle qui reçoit les effets.",
+            "Plus le CPU travaille, plus le personnage va vite, avec des effets plus forts au-delà de 20 %, 45 % et 75 %.",
+            "Pour voir la baguette et un personnage, choisissez **À côté de la baguette** sous **Afficher** dans les réglages.",
+        ],
+        perms="Aucune.",
+        notes=[
+            "Le CPU est mesuré toutes les 2 secondes ; mesure et animation s’arrêtent quand l’écran est en veille.",
+            "Si Réduire les animations est activé dans Réglages Système, il reste immobile et seul le niveau d’effet change.",
+            "Désactivez ou supprimez le plugin pour retrouver la baguette d’origine.",
+        ],
+    ),
     battery=dict(
         one="Consultez votre batterie en détail et soyez prévenu quand elle atteint la charge voulue.",
         steps=[

@@ -14,6 +14,7 @@ Plug-ins erweitern Magic Notch um Funktionen. Installiere nur die, die du brauch
 | [Wachhalten](keepawake.md) | Hält deinen Mac wach – bis zum Ausschalten, für eine gewählte Zeit oder solange bestimmte Apps laufen. |
 | [Stoppuhr](stopwatch.md) | Stoppuhr, Pomodoro und Timer in der Notch. |
 | [Systemmonitor](systemmonitor.md) | Zeigt in der Notch die Auslastung von CPU, GPU, Speicher, Netzwerk und Festplatte sowie die Apps mit der höchsten CPU-Last. |
+| [Menüleisten-Buddy](buddy.md) | Eine niedliche Figur oder ein funkelnder Zauberstab in der Menüleiste, der mit der CPU-Last schneller wird. |
 | [Batterie](battery.md) | Zeigt den Akku im Detail und meldet sich, wenn er die gewünschte Ladung erreicht. |
 | [Dateien umwandeln](convert.md) | Wandelt Mac-Fotos und -Videos wie HEIC, WebP und MOV in JPG, PNG, MP4 oder GIF um, die sich überall öffnen lassen. |
 | [Tastatur reinigen](keyclean.md) | Blockiert alle Tasten, während du die Tastatur abwischst – egal, was du drückst, es passiert nichts. |

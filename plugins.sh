@@ -5,7 +5,7 @@
 #   ./plugins.sh release [이름…]       Developer ID 서명·공증 → dist/plugins/<ID>-<버전>.zip과 catalog.json
 #   ./plugins.sh dev-catalog [이름…]   build/plugins/에 file:// 주소를 쓴 시험용 catalog.json을 만든다
 #                                      (defaults write app.magicnotch.MagicNotch pluginCatalogURL file:///…/catalog.json)
-#   이름: WindowSnap MenuBarTidy Magic Capture Compress Memo KeepAwake Stopwatch SystemMonitor Battery Convert KeyClean EventSounds Workspace Proximity (생략하면 모두)
+#   이름: WindowSnap MenuBarTidy Magic Capture Compress Memo KeepAwake Stopwatch SystemMonitor Buddy Battery Convert KeyClean EventSounds Workspace Proximity (생략하면 모두)
 #
 # 플러그인 하나 = Plugins/Package.swift의 동적 라이브러리 제품 하나 + Plugins/Bundles/<이름>/
 #   (Info.plist, Localizable.xcstrings, InfoPlist.xcstrings)
@@ -15,7 +15,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-ALL=(WindowSnap MenuBarTidy Magic Capture Compress Memo KeepAwake Stopwatch SystemMonitor Battery Convert KeyClean EventSounds Workspace Proximity)
+ALL=(WindowSnap MenuBarTidy Magic Capture Compress Memo KeepAwake Stopwatch SystemMonitor Buddy Battery Convert KeyClean EventSounds Workspace Proximity)
 MODE="build"
 case "${1:-}" in
     install|release|dev-catalog) MODE="$1"; shift ;;
@@ -214,7 +214,7 @@ if live.exists() and live.stat().st_size:
         kept += 1
         print(f"  예전 앱용으로 남김: {old['id']} {old['version']} (앱 {old['minimumAppVersion']}+)")
 # magic은 앱 1.0~1.2용 (1.3부터는 eventsounds·workspace·proximity로 나뉘었고 앱이 목록에서 숨긴다)
-order = ["windowsnap", "menubartidy", "capture", "compress", "memo", "keepawake", "stopwatch", "systemmonitor", "battery", "convert", "keyclean", "workspace", "proximity", "eventsounds", "magic"]
+order = ["windowsnap", "menubartidy", "capture", "compress", "memo", "keepawake", "stopwatch", "systemmonitor", "buddy", "battery", "convert", "keyclean", "workspace", "proximity", "eventsounds", "magic"]
 entries.sort(key=lambda e: (order.index(e["id"]) if e["id"] in order else 99, e["id"], ver(e["version"])))
 Path(sys.argv[2]).write_text(json.dumps({"formatVersion": 1, "plugins": entries}, ensure_ascii=False, indent=2) + "\n")
 print(f"  catalog.json: {len(entries)}개")

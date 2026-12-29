@@ -54,6 +54,20 @@ enum PluginCheck {
                     print("  ✗ 단축키: 켰을 때 \(ids) (기대 \(expected)개), 끈 뒤 남음 \(left.sorted())"); failures += 1
                 }
             }
+            // 메뉴 막대 친구: 켜면 마법봉 자리 그림이 움직이고, 끄면 되돌린다
+            if info.id == "buddy" {
+                plugin.start()
+                let first = host.menuBarIcons[info.id]
+                RunLoop.main.run(until: Date().addingTimeInterval(0.7))
+                let second = host.menuBarIcons[info.id]
+                plugin.stop()
+                RunLoop.main.run(until: Date().addingTimeInterval(0.3))
+                if first != nil, second != nil, first !== second, host.menuBarIcons[info.id] == nil {
+                    print("  ✓ 켜면 마법봉 자리 그림이 움직이고, 끄면 마법봉으로 되돌림")
+                } else {
+                    print("  ✗ 마법봉 자리 그림: 처음 \(first != nil), 바뀜 \(first !== second), 끈 뒤 남음 \(host.menuBarIcons[info.id] != nil)"); failures += 1
+                }
+            }
             let panes = plugin.settingsPanes
             print("  ✓ 불러옴 · 설정 화면 \(panes.map { "\($0.id)(\($0.title))" }.joined(separator: ", "))")
             print("  메뉴 \(plugin.menuItems().map { item in item.title + (item.submenu.map { " [\($0.items.filter { !$0.isSeparatorItem }.count)]" } ?? "") })")

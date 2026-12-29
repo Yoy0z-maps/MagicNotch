@@ -212,6 +212,20 @@ plugins = dict(
             "No guarda ni envía nada.",
         ],
     ),
+    buddy=dict(
+        one="Un personaje simpático o una varita con destellos en la barra de menús que se acelera cuanto más trabaja la CPU.",
+        steps=[
+            "Haz clic derecho en la varita de la barra de menús y elige un personaje en **Compañero de la barra de menús**. Si dejas la varita, los efectos aparecen en ella.",
+            "Cuanto más trabaja la CPU, más rápido se mueve el personaje, con efectos mayores al pasar del 20 %, 45 % y 75 %.",
+            "Para ver la varita y un personaje a la vez, elige **Junto a la varita** en **Mostrar**, en los ajustes.",
+        ],
+        perms="Ninguno.",
+        notes=[
+            "Mide la CPU cada 2 segundos y se detiene mientras la pantalla está en reposo.",
+            "Con Reducir movimiento activado en Ajustes del Sistema, se queda quieto y solo cambia el nivel de los efectos.",
+            "Si desactivas o eliminas el plugin, vuelve la varita original.",
+        ],
+    ),
     battery=dict(
         one="Consulta la batería en detalle y recibe un aviso cuando llegue a la carga que quieres.",
         steps=[

@@ -14,6 +14,7 @@ Les plug-ins ajoutent des fonctions à Magic Notch. Installez seulement ceux qui
 | [Anti-veille](keepawake.md) | Garde votre Mac éveillé jusqu’à ce que vous l’arrêtiez, pendant une durée choisie ou tant que certaines apps sont ouvertes. |
 | [Chronomètre](stopwatch.md) | Un chronomètre, un minuteur Pomodoro et un compte à rebours dans l’encoche. |
 | [Moniteur système](systemmonitor.md) | Voyez dans l’encoche l’utilisation du CPU, du GPU, de la mémoire, du réseau et du disque, et les apps les plus gourmandes. |
+| [Compagnon de barre des menus](buddy.md) | Un personnage mignon ou une baguette étincelante dans la barre des menus, qui accélère quand le CPU travaille. |
 | [Batterie](battery.md) | Consultez votre batterie en détail et soyez prévenu quand elle atteint la charge voulue. |
 | [Convertir des fichiers](convert.md) | Convertit les photos et vidéos du Mac comme HEIC, WebP et MOV en JPG, PNG, MP4 ou GIF lisibles partout. |
 | [Nettoyage du clavier](keyclean.md) | Bloque toutes les touches pendant que vous nettoyez le clavier, pour que rien ne se passe quoi que vous tapiez. |

@@ -29,7 +29,7 @@ enum Sampler {
         let (networkIn, networkOut) = network()
         let (diskRead, diskWrite) = diskIO()
         let (diskFree, diskTotal) = diskSpace()
-        return RawSample(time: Date(), cpu: cpuTotal(), cores: cpuCores(),
+        return RawSample(time: Date(), cpu: .now(), cores: cpuCores(),
                          memoryUsed: memoryUsed, memoryTotal: memoryTotal,
                          memoryPressure: sysctlInt("kern.memorystatus_vm_pressure_level") ?? 1,
                          swapUsed: swapUsed(), gpuUtilization: gpu(),
@@ -38,19 +38,6 @@ enum Sampler {
     }
 
     // MARK: CPU
-
-    static func cpuTotal() -> CPUTicks {
-        var info = host_cpu_load_info()
-        var count = mach_msg_type_number_t(MemoryLayout<host_cpu_load_info_data_t>.size / MemoryLayout<integer_t>.size)
-        let result = withUnsafeMutablePointer(to: &info) {
-            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
-                host_statistics(mach_host_self(), HOST_CPU_LOAD_INFO, $0, &count)
-            }
-        }
-        guard result == KERN_SUCCESS else { return CPUTicks(user: 0, system: 0, idle: 0, nice: 0) }
-        return CPUTicks(user: UInt64(info.cpu_ticks.0), system: UInt64(info.cpu_ticks.1),
-                        idle: UInt64(info.cpu_ticks.2), nice: UInt64(info.cpu_ticks.3))
-    }
 
     static func cpuCores() -> [CPUTicks] {
         var cpuInfo: processor_info_array_t?

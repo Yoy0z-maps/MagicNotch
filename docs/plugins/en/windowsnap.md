@@ -87,6 +87,6 @@ Open **Settings → Window Snap**. Defaults are shown below.
 
 ---
 
-Other plugins: [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Compress](compress.md) · [Memo](memo.md) · [Keep Awake](keepawake.md) · [Stopwatch](stopwatch.md) · [System Monitor](systemmonitor.md) · [Battery](battery.md) · [File Convert](convert.md) · [Keyboard Clean](keyclean.md) · [Workspace](workspace.md) · [iPhone Proximity](proximity.md) · [Event Sounds](eventsounds.md)
+Other plugins: [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Compress](compress.md) · [Memo](memo.md) · [Keep Awake](keepawake.md) · [Stopwatch](stopwatch.md) · [System Monitor](systemmonitor.md) · [Menu Bar Buddy](buddy.md) · [Battery](battery.md) · [File Convert](convert.md) · [Keyboard Clean](keyclean.md) · [Workspace](workspace.md) · [iPhone Proximity](proximity.md) · [Event Sounds](eventsounds.md)
 
 [All plugins](README.md) · [Magic Notch README](../../../README.md)

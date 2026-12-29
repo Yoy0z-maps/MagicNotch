@@ -212,6 +212,20 @@ plugins = dict(
             "Nada é salvo nem enviado.",
         ],
     ),
+    buddy=dict(
+        one="Um personagem fofo ou uma varinha cintilante na barra de menus que acelera conforme a CPU trabalha.",
+        steps=[
+            "Clique com o botão direito na varinha da barra de menus e escolha um personagem em **Companheiro da barra de menus**. Se mantiver a varinha, os efeitos aparecem nela.",
+            "Quanto mais a CPU trabalha, mais rápido o personagem se move, com efeitos maiores acima de 20%, 45% e 75%.",
+            "Para ver a varinha e um personagem juntos, escolha **Ao lado da varinha** em **Mostrar**, nos ajustes.",
+        ],
+        perms="Nenhuma.",
+        notes=[
+            "A CPU é medida a cada 2 segundos, e tudo para enquanto a tela está em repouso.",
+            "Com Reduzir Movimento ativado nos Ajustes do Sistema, ele fica parado e só o nível dos efeitos muda.",
+            "Ao desativar ou remover o plugin, a varinha original volta.",
+        ],
+    ),
     battery=dict(
         one="Veja a bateria em detalhes e receba um aviso quando ela chegar à carga que você quer.",
         steps=[

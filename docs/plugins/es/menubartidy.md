@@ -64,6 +64,6 @@ En macOS 27 se usa **Accesibilidad** para leer la posición de los iconos y qué
 
 ---
 
-Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Captura](capture.md) · [Comprimir](compress.md) · [Notas](memo.md) · [Sin reposo](keepawake.md) · [Cronómetro](stopwatch.md) · [Monitor del sistema](systemmonitor.md) · [Batería](battery.md) · [Convertir archivos](convert.md) · [Limpiar teclado](keyclean.md) · [Espacio de trabajo](workspace.md) · [Proximidad del iPhone](proximity.md) · [Sonidos de eventos](eventsounds.md)
+Otros plugins: [Ajuste de ventanas](windowsnap.md) · [Captura](capture.md) · [Comprimir](compress.md) · [Notas](memo.md) · [Sin reposo](keepawake.md) · [Cronómetro](stopwatch.md) · [Monitor del sistema](systemmonitor.md) · [Compañero de la barra de menús](buddy.md) · [Batería](battery.md) · [Convertir archivos](convert.md) · [Limpiar teclado](keyclean.md) · [Espacio de trabajo](workspace.md) · [Proximidad del iPhone](proximity.md) · [Sonidos de eventos](eventsounds.md)
 
 [Todos los plugins](README.md) · [README de Magic Notch](../../../docs/i18n/README.es.md)

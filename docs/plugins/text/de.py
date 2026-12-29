@@ -212,6 +212,20 @@ plugins = dict(
             "Es wird nichts gespeichert oder gesendet.",
         ],
     ),
+    buddy=dict(
+        one="Eine niedliche Figur oder ein funkelnder Zauberstab in der Menüleiste, der mit der CPU-Last schneller wird.",
+        steps=[
+            "Klicke mit der rechten Maustaste auf den Zauberstab in der Menüleiste und wähle unter **Menüleisten-Buddy** eine Figur. Behältst du den Zauberstab, bekommt er die Effekte.",
+            "Je höher die CPU-Last, desto schneller die Figur – mit stärkeren Effekten ab 20 %, 45 % und 75 %.",
+            "Um Zauberstab und Figur zusammen zu sehen, wähle in den Einstellungen unter **Anzeigen** die Option **Neben dem Zauberstab**.",
+        ],
+        perms="Keine.",
+        notes=[
+            "Die CPU wird alle 2 Sekunden gemessen; bei ausgeschaltetem Bildschirm ruhen Messung und Animation.",
+            "Ist „Bewegung reduzieren“ in den Systemeinstellungen aktiv, bleibt die Figur stehen und nur die Effektstufe ändert sich.",
+            "Schaltest du das Plug-in aus oder entfernst es, kehrt der ursprüngliche Zauberstab zurück.",
+        ],
+    ),
     battery=dict(
         one="Zeigt den Akku im Detail und meldet sich, wenn er die gewünschte Ladung erreicht.",
         steps=[

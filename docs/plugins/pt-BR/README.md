@@ -14,6 +14,7 @@ Os plugins adicionam recursos ao Magic Notch. Instale só os que quiser pela Loj
 | [Sem repouso](keepawake.md) | Mantém o Mac acordado até você desligar, por um tempo definido ou enquanto apps escolhidos estiverem abertos. |
 | [Cronômetro](stopwatch.md) | Cronômetro, Pomodoro e timer no notch. |
 | [Monitor do sistema](systemmonitor.md) | Veja no notch o uso de CPU, GPU, memória, rede e disco, e os apps que mais usam CPU. |
+| [Companheiro da barra de menus](buddy.md) | Um personagem fofo ou uma varinha cintilante na barra de menus que acelera conforme a CPU trabalha. |
 | [Bateria](battery.md) | Veja a bateria em detalhes e receba um aviso quando ela chegar à carga que você quer. |
 | [Converter arquivos](convert.md) | Converte fotos e vídeos do Mac como HEIC, WebP e MOV em JPG, PNG, MP4 ou GIF que abrem em qualquer lugar. |
 | [Limpar teclado](keyclean.md) | Bloqueia todas as teclas enquanto você limpa o teclado, para que nada aconteça, aperte o que apertar. |

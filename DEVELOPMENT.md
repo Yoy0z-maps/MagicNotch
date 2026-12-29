@@ -25,7 +25,7 @@ macOS 권한(손쉬운 사용·화면 기록·자동화)은 서명 인증서에 
 
 ### 지역화 (10개 언어)
 
-앱 화면은 영어, 한국어, 일본어, 중국어(간체·번체), 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어로 나오고, Mac의 언어 설정을 따릅니다. 지원하지 않는 언어에서는 영어가 나옵니다(`CFBundleDevelopmentRegion = en`).
+앱 화면은 영어, 한국어, 일본어, 중국어(간체·번체), 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어로 나오고, Mac의 언어 설정을 따릅니다. 설정 → 일반 → 언어에서 고르면 macOS의 앱별 언어(`AppleLanguages`)에 저장하고 다시 시작할 때 적용하므로 플러그인과 업데이트 창도 함께 바뀝니다(`AppLanguage`). 지원하지 않는 언어에서는 영어가 나옵니다(`CFBundleDevelopmentRegion = en`).
 
 | 파일 | 내용 |
 |---|---|
@@ -247,7 +247,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 | 위치 | 내용 |
 |---|---|
 | `Kit/` | `MagicNotchKit` 동적 라이브러리 (library evolution). `MagicNotchPlugin` 프로토콜, `PluginHost`(노치 피크, 파일 트레이, 설정 열기, 노치 화면 열기, 단축키 맡기기, 이벤트 등), `PluginSettingsPane`, 노치 화면(`PluginNotchPanels`), 전역 단축키 `HotKey`·`KeyCombo`. 앱 번들의 `Contents/Frameworks/libMagicNotchKit.dylib`로 들어갑니다. |
-| `Plugins/` | 플러그인 SwiftPM 패키지. `WindowSnap`, `MenuBarTidy`, `Capture`, `Compress`, `Memo`, `KeepAwake`, `Stopwatch`, `SystemMonitor`, `Battery`, `Convert`, `KeyClean`, `Magic`과 테스트용 코어(`WindowSnapCore`, `CaptureCore`, `ArchiveCore`, `MemoCore`, `KeepAwakeCore`, `StopwatchCore`, `SystemMonitorCore`, `BatteryCore`, `ConvertCore`), 읽기 전용 SMC 도우미(`SMCRead`, C) |
+| `Plugins/` | 플러그인 SwiftPM 패키지. `WindowSnap`, `MenuBarTidy`, `Capture`, `Compress`, `Memo`, `KeepAwake`, `Stopwatch`, `SystemMonitor`, `Buddy`, `Battery`, `Convert`, `KeyClean`, `Magic`과 테스트용 코어(`WindowSnapCore`, `CaptureCore`, `ArchiveCore`, `MemoCore`, `KeepAwakeCore`, `StopwatchCore`, `SystemMonitorCore`, `BuddyCore`, `BatteryCore`, `ConvertCore`), 읽기 전용 SMC 도우미(`SMCRead`, C) |
 | `Plugins/Bundles/<이름>/` | 각 플러그인의 `Info.plist`, 문구 카탈로그, 스토어 소개(`Store/store.json`)와 스크린샷(`Store/*.jpg`) |
 | `plugins.sh` | 플러그인 빌드·번들·서명·카탈로그 |
 | `Sources/MagicNotch/Plugins/` | `PluginManager`(불러오기, 설치, 업데이트, 안전 모드), 설정 → 플러그인 화면 |
@@ -304,6 +304,11 @@ xcrun notarytool store-credentials "MagicNotch" \
 - 여러 단축키를 잇달아 맡겨도 `ShortcutCenter`는 다음 실행 루프에서 한 번만 다시 등록합니다.
 - 기본 구현이 있어서 예전 앱(1.2 이하)에서는 아무 일도 하지 않습니다. 이 API를 쓰는 플러그인은 `MNPluginMinimumAppVersion`을 1.3.0 이상으로 둡니다.
 
+**메뉴 막대 그림 바꾸기** (`MagicNotchKit`, 앱 1.4.0부터)
+
+- `PluginHost.setMenuBarIcon(_:id:)`: 마법봉 자리에 보일 `NSImage`(높이 18pt 이하)를 주고, `nil`로 되돌립니다. 움직이는 그림은 프레임마다 다시 부릅니다. 너비는 그림에 맞춰지고 클릭 동작은 그대로입니다. 플러그인을 끄면 앱이 되돌립니다.
+- 이 API를 쓰는 플러그인은 `MNPluginMinimumAppVersion`을 1.4.0 이상으로 둡니다.
+
 **접힌 노치 옆 표시** (`MagicNotchKit`, 앱 1.3.0부터)
 
 - `PluginHost.setLiveActivity(_:id:)`: `PluginLiveActivity`(SF Symbol, 색, 짧은 글, `timerInterval`과 `countsDown`, 진행 고리 `progress`, 누르면 열 `panelID`)를 켜고, `nil`로 끕니다. `id`는 플러그인 ID이거나 "<플러그인 ID>."으로 시작해야 하고, 플러그인을 끄면 앱이 지웁니다.
@@ -330,6 +335,14 @@ xcrun notarytool store-credentials "MagicNotch" \
 
 - CPU `host_processor_info`, 메모리·스왑 `host_statistics64`·`vm.swapusage`, 메모리 압박 `kern.memorystatus_vm_pressure_level`, GPU `IOAccelerator`의 `PerformanceStatistics`, 디스크 `IOBlockStorageDriver` 통계, 네트워크 `getifaddrs`, 앱 목록 `proc_listallpids` + `proc_pid_rusage`.
 - 노치 화면을 보고 있을 때만 잽니다. 접힌 노치 옆 표시를 켜면 2초마다 잽니다.
+
+**메뉴 막대 친구 (`Buddy`, `BuddyCore`)**
+
+- CPU 사용률(`CPUTicks.now()`, `SystemMonitorCore`)을 2초마다 재서 메뉴 막대 그림의 속도(초당 5~25장)와 이펙트 단계(20%·45%·75%)를 바꿉니다. 속도와 단계 계산은 `BuddyCore`의 `BuddyPace`·`BuddyTier`라 테스트합니다.
+- 캐릭터는 이미지 파일 없이 `BuddyCharacter`에서 벡터로 그립니다. 그림은 위치(`phase` 0..<1)와 단계만으로 정해지며, 한 바퀴(10장)가 끊김 없이 이어져야 하므로 `wave`·`flow`의 `turns`는 정수로 둡니다. 새 캐릭터는 case, 이름, 그리는 함수를 더하면 설정과 메뉴에 저절로 나옵니다.
+- "이펙트에 색 입히기"를 켜면 템플릿 이미지가 아니므로, 그릴 때마다 `labelColor`로 메뉴 막대 밝기에 맞는 몸 색을 고릅니다(`cacheMode = .never`).
+- 화면이 꺼지면 멈추고, 시스템의 "동작 줄이기"가 켜져 있으면 움직이지 않고 단계만 바꿉니다.
+- 점검: `--plugin-check`가 켜고 꺼 보며 마법봉 자리 그림이 움직이고 되돌아오는지 확인합니다.
 
 **배터리 (`Battery`, `BatteryCore`, `SMCRead`)**
 
@@ -371,7 +384,7 @@ xcrun notarytool store-credentials "MagicNotch" \
 
 ```
 Kit/                         MagicNotchKit (앱·플러그인 공용 동적 라이브러리)
-Plugins/                     플러그인 패키지 (WindowSnap, MenuBarTidy, Capture, Compress, Memo, KeepAwake, Stopwatch, SystemMonitor, Battery, Convert, KeyClean, Magic)
+Plugins/                     플러그인 패키지 (WindowSnap, MenuBarTidy, Capture, Compress, Memo, KeepAwake, Stopwatch, SystemMonitor, Buddy, Battery, Convert, KeyClean, Magic)
 Helpers/MediaRemote/         지금 재생 중 도우미 라이브러리 (Objective-C, build.sh가 빌드해 앱 번들에 넣음)
 Sources/
   MagicNotchCore/            UI와 무관한 로직 (테스트 대상)

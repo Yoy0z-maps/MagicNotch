@@ -68,6 +68,6 @@ It asks only for what the features you turn on need: **Microphone** (clap), **Ca
 
 ---
 
-Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Compress](compress.md) · [Memo](memo.md) · [Keep Awake](keepawake.md) · [Stopwatch](stopwatch.md) · [System Monitor](systemmonitor.md) · [Battery](battery.md) · [File Convert](convert.md) · [Keyboard Clean](keyclean.md) · [iPhone Proximity](proximity.md) · [Event Sounds](eventsounds.md)
+Other plugins: [Window Snap](windowsnap.md) · [Menu Bar Tidy](menubartidy.md) · [Capture](capture.md) · [Compress](compress.md) · [Memo](memo.md) · [Keep Awake](keepawake.md) · [Stopwatch](stopwatch.md) · [System Monitor](systemmonitor.md) · [Menu Bar Buddy](buddy.md) · [Battery](battery.md) · [File Convert](convert.md) · [Keyboard Clean](keyclean.md) · [iPhone Proximity](proximity.md) · [Event Sounds](eventsounds.md)
 
 [All plugins](README.md) · [Magic Notch README](../../../README.md)

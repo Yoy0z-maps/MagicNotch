@@ -75,6 +75,6 @@
 
 ---
 
-其他外掛：[視窗排列](windowsnap.md) · [選單列整理](menubartidy.md) · [擷取](capture.md) · [壓縮](compress.md) · [備忘錄](memo.md) · [防睡眠](keepawake.md) · [系統監視器](systemmonitor.md) · [電池](battery.md) · [檔案轉換](convert.md) · [鍵盤清潔](keyclean.md) · [工作區](workspace.md) · [iPhone 接近偵測](proximity.md) · [事件提示音](eventsounds.md)
+其他外掛：[視窗排列](windowsnap.md) · [選單列整理](menubartidy.md) · [擷取](capture.md) · [壓縮](compress.md) · [備忘錄](memo.md) · [防睡眠](keepawake.md) · [系統監視器](systemmonitor.md) · [選單列夥伴](buddy.md) · [電池](battery.md) · [檔案轉換](convert.md) · [鍵盤清潔](keyclean.md) · [工作區](workspace.md) · [iPhone 接近偵測](proximity.md) · [事件提示音](eventsounds.md)
 
 [外掛總覽](README.md) · [Magic Notch README](../../../docs/i18n/README.zh-Hant.md)

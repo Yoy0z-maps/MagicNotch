@@ -75,6 +75,6 @@ Nenhuma.
 
 ---
 
-Outros plugins: [Ajuste de janelas](windowsnap.md) · [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Compactar](compress.md) · [Notas](memo.md) · [Sem repouso](keepawake.md) · [Monitor do sistema](systemmonitor.md) · [Bateria](battery.md) · [Converter arquivos](convert.md) · [Limpar teclado](keyclean.md) · [Espaço de trabalho](workspace.md) · [Proximidade do iPhone](proximity.md) · [Sons de eventos](eventsounds.md)
+Outros plugins: [Ajuste de janelas](windowsnap.md) · [Organizar barra de menus](menubartidy.md) · [Captura](capture.md) · [Compactar](compress.md) · [Notas](memo.md) · [Sem repouso](keepawake.md) · [Monitor do sistema](systemmonitor.md) · [Companheiro da barra de menus](buddy.md) · [Bateria](battery.md) · [Converter arquivos](convert.md) · [Limpar teclado](keyclean.md) · [Espaço de trabalho](workspace.md) · [Proximidade do iPhone](proximity.md) · [Sons de eventos](eventsounds.md)
 
 [Todos os plugins](README.md) · [README do Magic Notch](../../../docs/i18n/README.pt-BR.md)

@@ -74,6 +74,6 @@ Mac がスリープしないようにします。長いダウンロードやプ�
 
 ---
 
-ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [メニューバー整理](menubartidy.md) · [キャプチャ](capture.md) · [圧縮](compress.md) · [メモ](memo.md) · [ストップウォッチ](stopwatch.md) · [システムモニタ](systemmonitor.md) · [バッテリー](battery.md) · [ファイル変換](convert.md) · [キーボード掃除](keyclean.md) · [ワークスペース](workspace.md) · [iPhone 近接検知](proximity.md) · [イベントサウンド](eventsounds.md)
+ほかのプラグイン：[ウインドウ整列](windowsnap.md) · [メニューバー整理](menubartidy.md) · [キャプチャ](capture.md) · [圧縮](compress.md) · [メモ](memo.md) · [ストップウォッチ](stopwatch.md) · [システムモニタ](systemmonitor.md) · [メニューバーの相棒](buddy.md) · [バッテリー](battery.md) · [ファイル変換](convert.md) · [キーボード掃除](keyclean.md) · [ワークスペース](workspace.md) · [iPhone 近接検知](proximity.md) · [イベントサウンド](eventsounds.md)
 
 [プラグインの案内トップ](README.md) · [Magic Notch README](../../../docs/i18n/README.ja.md)

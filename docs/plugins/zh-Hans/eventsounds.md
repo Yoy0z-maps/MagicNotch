@@ -59,6 +59,6 @@
 
 ---
 
-其他插件：[窗口排列](windowsnap.md) · [菜单栏整理](menubartidy.md) · [截图](capture.md) · [压缩](compress.md) · [备忘录](memo.md) · [防睡眠](keepawake.md) · [秒表](stopwatch.md) · [系统监视器](systemmonitor.md) · [电池](battery.md) · [文件转换](convert.md) · [键盘清洁](keyclean.md) · [工作区](workspace.md) · [iPhone 接近检测](proximity.md)
+其他插件：[窗口排列](windowsnap.md) · [菜单栏整理](menubartidy.md) · [截图](capture.md) · [压缩](compress.md) · [备忘录](memo.md) · [防睡眠](keepawake.md) · [秒表](stopwatch.md) · [系统监视器](systemmonitor.md) · [菜单栏伙伴](buddy.md) · [电池](battery.md) · [文件转换](convert.md) · [键盘清洁](keyclean.md) · [工作区](workspace.md) · [iPhone 接近检测](proximity.md)
 
 [插件总览](README.md) · [Magic Notch README](../../../docs/i18n/README.zh-Hans.md)

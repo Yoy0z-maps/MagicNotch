@@ -11,6 +11,7 @@ README_PATH = {code: ("README.md" if code == "en" else f"docs/i18n/README.{code}
 # 플러그인 ID → 번들 폴더 (스토어 목록과 같은 순서)
 PLUGINS = {"windowsnap": "WindowSnap", "menubartidy": "MenuBarTidy", "capture": "Capture", "compress": "Compress",
            "memo": "Memo", "keepawake": "KeepAwake", "stopwatch": "Stopwatch", "systemmonitor": "SystemMonitor",
+           "buddy": "Buddy",
            "battery": "Battery", "convert": "Convert", "keyclean": "KeyClean", "workspace": "Workspace",
            "proximity": "Proximity", "eventsounds": "EventSounds"}
 # 1.3에서 나뉘어 스토어에서 빠진 플러그인 → 대신하는 플러그인 (예전 안내 문서 자리에 옮겨 간 곳을 알린다)

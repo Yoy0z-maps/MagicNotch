@@ -1,0 +1,121 @@
+{
+  "author": "Magic Notch",
+  "homepage": "https://github.com/Yoy0z-maps/MagicNotch",
+  "categories": [
+    "system",
+    "fun"
+  ],
+  "keywords": [
+    "runcat",
+    "menu bar",
+    "cpu",
+    "usage",
+    "character",
+    "animation",
+    "cat",
+    "dog",
+    "guinea pig",
+    "fish",
+    "rabbit",
+    "dragon",
+    "rocket",
+    "ufo",
+    "ghost",
+    "pet",
+    "wand",
+    "메뉴 막대",
+    "사용량",
+    "캐릭터",
+    "고양이",
+    "강아지",
+    "기니피그",
+    "물고기",
+    "토끼",
+    "용",
+    "로켓",
+    "유령",
+    "마법봉",
+    "メニューバー",
+    "キャラクター",
+    "使用率",
+    "ネコ",
+    "菜单栏",
+    "角色",
+    "猫",
+    "選單列",
+    "貓",
+    "barra de menús",
+    "personaje",
+    "gato",
+    "barre des menus",
+    "personnage",
+    "chat",
+    "Menüleiste",
+    "Figur",
+    "Katze",
+    "barra de menus",
+    "personagem",
+    "строка меню",
+    "персонаж",
+    "кошка"
+  ],
+  "description": {
+    "ko": "CPU를 얼마나 쓰는지 메뉴 막대의 캐릭터가 움직이는 속도로 보여 줍니다.\n\n- **마법봉 이펙트:** 원래 있던 마법봉도 바쁠수록 흔들리며 반짝이를 쏟아 냅니다\n- **캐릭터 9종:** 고양이, 강아지, 기니피그, 물고기, 토끼, 용, 로켓, UFO, 유령\n- **이펙트 4단계:** 속도선, 먼지, 땀방울을 지나 75%를 넘으면 불꽃까지\n- **마법봉 대신, 또는 옆에:** 마법봉 자리에 보이거나 따로 하나 더 둘 수 있습니다\n- **숫자도 함께:** 원하면 CPU 사용률을 옆에 보입니다\n- 권한이 필요 없고, 잰 값은 저장하거나 보내지 않습니다\n- Magic Notch 1.4.0 이상이 필요합니다",
+    "en": "See how hard your CPU is working by how fast your menu bar character moves.\n\n- **Wand effects:** The familiar wand sways and showers sparkles as things get busy\n- **Nine characters:** Cat, dog, guinea pig, fish, rabbit, dragon, rocket, UFO and ghost\n- **Four effect levels:** From speed lines, dust and sweat drops to flames past 75%\n- **Replace the wand or sit beside it:** Use the wand’s spot, or add a separate icon\n- **Numbers too:** Optionally show the CPU percentage next to it\n- No permissions needed, and nothing is saved or sent anywhere\n- Requires Magic Notch 1.4.0 or later",
+    "ja": "CPU の忙しさを、メニューバーのキャラクターの動く速さで表します。\n\n- **魔法の杖のエフェクト:** おなじみの杖も、忙しくなるほど揺れてきらめきをまき散らします\n- **キャラクター9種類:** ネコ、イヌ、モルモット、サカナ、ウサギ、ドラゴン、ロケット、UFO、おばけ\n- **4段階のエフェクト:** スピード線、土ぼこり、汗から、75% を超えると炎まで\n- **杖の代わりにも、横にも:** 杖の場所に表示するか、別のアイコンとして追加できます\n- **数字も一緒に:** CPU 使用率を横に表示できます\n- 権限は不要で、計測値は保存も送信もしません\n- Magic Notch 1.4.0 以降が必要です",
+    "zh-Hans": "用菜单栏角色的动作快慢，告诉你 CPU 有多忙。\n\n- **魔法棒效果：**原来的魔法棒也会随着繁忙程度摇摆并洒出星光\n- **9 种角色：**猫、小狗、豚鼠、小鱼、兔子、龙、火箭、UFO 和幽灵\n- **4 级效果：**从速度线、尘土、汗珠，到超过 75% 时的火焰\n- **代替魔法棒或放在旁边：**可占用魔法棒的位置，也可另加一个图标\n- **也能显示数字：**可在旁边显示 CPU 使用率\n- 无需任何权限，测量值不会保存或发送\n- 需要 Magic Notch 1.4.0 或更高版本",
+    "zh-Hant": "用選單列角色的動作快慢，告訴你 CPU 有多忙。\n\n- **魔法棒效果：**原來的魔法棒也會隨著忙碌程度搖擺並灑出星光\n- **9 種角色：**貓、小狗、天竺鼠、小魚、兔子、龍、火箭、UFO 和幽靈\n- **4 級效果：**從速度線、塵土、汗珠，到超過 75% 時的火焰\n- **取代魔法棒或放在旁邊：**可佔用魔法棒的位置，也可另加一個圖像\n- **也能顯示數字：**可在旁邊顯示 CPU 使用率\n- 無需任何權限，測量值不會儲存或傳送\n- 需要 Magic Notch 1.4.0 或以上版本",
+    "es": "Descubre cuánto trabaja la CPU por la velocidad de tu personaje en la barra de menús.\n\n- **Efectos de varita:** La varita de siempre se balancea y suelta destellos cuando hay trabajo\n- **Nueve personajes:** Gato, perro, cobaya, pez, conejo, dragón, cohete, ovni y fantasma\n- **Cuatro niveles de efectos:** De líneas de velocidad, polvo y gotas de sudor a llamas por encima del 75 %\n- **En lugar de la varita o a su lado:** Usa su sitio o añade un icono aparte\n- **También con números:** Muestra si quieres el porcentaje de CPU al lado\n- No necesita permisos y no guarda ni envía nada\n- Requiere Magic Notch 1.4.0 o posterior",
+    "fr": "La vitesse de votre personnage dans la barre des menus montre à quel point le CPU travaille.\n\n- **Effets de baguette :** La baguette habituelle se balance et sème des étincelles quand le Mac s’active\n- **Neuf personnages :** Chat, chien, cochon d’Inde, poisson, lapin, dragon, fusée, ovni et fantôme\n- **Quatre niveaux d’effets :** Des traits de vitesse, de la poussière et des gouttes de sueur aux flammes au-delà de 75 %\n- **À la place de la baguette ou à côté :** Utilisez son emplacement ou ajoutez une icône séparée\n- **Les chiffres aussi :** Affichez si vous le souhaitez le pourcentage du CPU\n- Aucune autorisation requise, rien n’est enregistré ni envoyé\n- Nécessite Magic Notch 1.4.0 ou ultérieur",
+    "de": "Wie schnell sich deine Figur in der Menüleiste bewegt, zeigt, wie ausgelastet die CPU ist.\n\n- **Zauberstab-Effekte:** Auch der gewohnte Zauberstab schwingt und versprüht Funken, wenn viel los ist\n- **Neun Figuren:** Katze, Hund, Meerschweinchen, Fisch, Hase, Drache, Rakete, UFO und Gespenst\n- **Vier Effektstufen:** Von Tempolinien, Staub und Schweißtropfen bis zu Flammen über 75 %\n- **Anstelle des Zauberstabs oder daneben:** Nutze seinen Platz oder ein eigenes Symbol\n- **Auch mit Zahl:** Zeige auf Wunsch die CPU-Auslastung in Prozent daneben\n- Keine Berechtigungen nötig, es wird nichts gespeichert oder gesendet\n- Erfordert Magic Notch 1.4.0 oder neuer",
+    "pt-BR": "Veja o quanto a CPU está trabalhando pela velocidade do seu personagem na barra de menus.\n\n- **Efeitos da varinha:** A varinha de sempre balança e solta brilhos quando o Mac fica ocupado\n- **Nove personagens:** Gato, cachorro, porquinho-da-índia, peixe, coelho, dragão, foguete, OVNI e fantasma\n- **Quatro níveis de efeitos:** De linhas de velocidade, poeira e gotas de suor a chamas acima de 75%\n- **No lugar da varinha ou ao lado:** Use o espaço dela ou adicione um ícone separado\n- **Com números também:** Mostre a porcentagem da CPU ao lado, se quiser\n- Não precisa de permissões e nada é salvo nem enviado\n- Requer o Magic Notch 1.4.0 ou posterior",
+    "ru": "Скорость персонажа в строке меню показывает, насколько загружен процессор.\n\n- **Эффекты палочки:** Привычная палочка тоже покачивается и рассыпает искры, когда Mac занят\n- **Девять персонажей:** Кошка, собака, морская свинка, рыбка, кролик, дракон, ракета, НЛО и привидение\n- **Четыре уровня эффектов:** От линий скорости, пыли и капель пота до пламени после 75 %\n- **Вместо палочки или рядом:** Займите её место или добавьте отдельный значок\n- **И цифры:** При желании рядом виден процент загрузки ЦП\n- Разрешения не нужны, ничего не сохраняется и не отправляется\n- Требуется Magic Notch 1.4.0 или новее"
+  },
+  "screenshots": [
+    {
+      "file": "1-characters.jpg",
+      "caption": {
+        "ko": "마법봉과 캐릭터 9종",
+        "en": "The wand and nine characters",
+        "ja": "魔法の杖と9種類のキャラクター",
+        "zh-Hans": "魔法棒和 9 种角色",
+        "zh-Hant": "魔法棒和 9 種角色",
+        "es": "La varita y nueve personajes",
+        "fr": "La baguette et neuf personnages",
+        "de": "Der Zauberstab und neun Figuren",
+        "pt-BR": "A varinha e nove personagens",
+        "ru": "Палочка и девять персонажей"
+      }
+    },
+    {
+      "file": "2-effects.jpg",
+      "caption": {
+        "ko": "바쁠수록 화려해지는 이펙트",
+        "en": "Effects that grow with the load",
+        "ja": "忙しいほど派手になるエフェクト",
+        "zh-Hans": "越忙越华丽的效果",
+        "zh-Hant": "越忙越華麗的效果",
+        "es": "Efectos que crecen con la carga",
+        "fr": "Des effets qui suivent la charge",
+        "de": "Effekte, die mit der Last wachsen",
+        "pt-BR": "Efeitos que crescem com a carga",
+        "ru": "Эффекты растут вместе с нагрузкой"
+      }
+    },
+    {
+      "file": "3-settings.jpg",
+      "caption": {
+        "ko": "캐릭터 고르기와 이펙트 미리 보기",
+        "en": "Pick a character and preview its effects",
+        "ja": "キャラクター選びとエフェクトのプレビュー",
+        "zh-Hans": "选择角色并预览效果",
+        "zh-Hant": "選擇角色並預覽效果",
+        "es": "Elige un personaje y prueba sus efectos",
+        "fr": "Choix du personnage et aperçu des effets",
+        "de": "Figur wählen und Effekte ansehen",
+        "pt-BR": "Escolha um personagem e veja os efeitos",
+        "ru": "Выбор персонажа и предпросмотр эффектов"
+      }
+    }
+  ]
+}

@@ -72,6 +72,7 @@
 | [**防睡眠**](../../docs/plugins/zh-Hant/keepawake.md) | 在你關閉前、設定的時間內或所選 App 執行時，讓 Mac 不進入睡眠。 |
 | [**碼錶**](../../docs/plugins/zh-Hant/stopwatch.md) | 在瀏海中使用碼錶、番茄鐘和計時器。 |
 | [**系統監視器**](../../docs/plugins/zh-Hant/systemmonitor.md) | 在瀏海中查看 CPU、GPU、記憶體、網路和磁碟的使用情況，以及佔用 CPU 最多的 App。 |
+| [**選單列夥伴**](../../docs/plugins/zh-Hant/buddy.md) | 在選單列顯示可愛角色和魔法棒效果，CPU 越忙動作越快。 |
 | [**電池**](../../docs/plugins/zh-Hant/battery.md) | 詳細查看電池狀態，充到設定電量時提醒你。 |
 | [**檔案轉換**](../../docs/plugins/zh-Hant/convert.md) | 把 HEIC、WebP、MOV 等 Mac 照片和影片轉換為到處都能打開的 JPG、PNG、MP4 或 GIF。 |
 | [**鍵盤清潔**](../../docs/plugins/zh-Hant/keyclean.md) | 擦鍵盤時封鎖所有按鍵，無論按什麼都不會有反應。 |
@@ -98,7 +99,7 @@ Magic Notch 每天檢查一次新版本，安裝前會先詢問你。也可以�
 
 - macOS 26 Tahoe 或以上版本
 - 搭載 Apple 晶片的 Mac。專為有瀏海的 MacBook 設計，其他顯示器上會顯示為動態島樣式。
-- 支援英文、韓文、日文、簡體中文、繁體中文、西班牙文、法文、德文、葡萄牙文（巴西）和俄文，依循 Mac 的語言設定。
+- 支援英文、韓文、日文、簡體中文、繁體中文、西班牙文、法文、德文、葡萄牙文（巴西）和俄文，依循 Mac 的語言設定，也可在設定 → 一般中選擇。
 
 ## 權限
 

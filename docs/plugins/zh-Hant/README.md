@@ -14,6 +14,7 @@
 | [防睡眠](keepawake.md) | 在你關閉前、設定的時間內或所選 App 執行時，讓 Mac 不進入睡眠。 |
 | [碼錶](stopwatch.md) | 在瀏海中使用碼錶、番茄鐘和計時器。 |
 | [系統監視器](systemmonitor.md) | 在瀏海中查看 CPU、GPU、記憶體、網路和磁碟的使用情況，以及佔用 CPU 最多的 App。 |
+| [選單列夥伴](buddy.md) | 在選單列顯示可愛角色和魔法棒效果，CPU 越忙動作越快。 |
 | [電池](battery.md) | 詳細查看電池狀態，充到設定電量時提醒你。 |
 | [檔案轉換](convert.md) | 把 HEIC、WebP、MOV 等 Mac 照片和影片轉換為到處都能打開的 JPG、PNG、MP4 或 GIF。 |
 | [鍵盤清潔](keyclean.md) | 擦鍵盤時封鎖所有按鍵，無論按什麼都不會有反應。 |

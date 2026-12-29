@@ -212,6 +212,20 @@ plugins = dict(
             "Nothing is saved or sent anywhere.",
         ],
     ),
+    buddy=dict(
+        one="A cute character or a sparkling wand in the menu bar that speeds up as your CPU gets busier.",
+        steps=[
+            "Right-click the wand in the menu bar and pick a character under **Menu Bar Buddy**. Keep the wand and the wand itself gets the effects.",
+            "The busier the CPU, the faster the character moves, with bigger effects past 20%, 45% and 75%.",
+            "To see both the wand and a character, choose **Next to the wand** under **Show** in the settings.",
+        ],
+        perms="None.",
+        notes=[
+            "It measures the CPU every 2 seconds, and stops measuring and moving while the display is asleep.",
+            "With Reduce Motion on in System Settings, it stays still and only the effect level changes.",
+            "Turn off or remove the plugin and the original wand comes back.",
+        ],
+    ),
     battery=dict(
         one="See your battery in detail, and get a heads-up when it reaches the charge you want.",
         steps=[

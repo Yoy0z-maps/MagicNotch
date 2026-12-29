@@ -74,6 +74,9 @@ final class SnapshotPluginHost: PluginHost {
     func registerShortcut(_ shortcut: PluginShortcut, action: @escaping @MainActor () -> Void) { shortcuts[shortcut.id] = shortcut }
     func unregisterShortcut(id: String) { shortcuts[id] = nil }
     func currentShortcut(id: String) -> KeyCombo? { shortcuts[id]?.defaultCombo }
+    /// 플러그인이 마법봉 자리에 보인 그림 (점검용)
+    private(set) var menuBarIcons: [String: NSImage] = [:]
+    func setMenuBarIcon(_ image: NSImage?, id: String) { menuBarIcons[id] = image }
 }
 
 @MainActor
@@ -91,6 +94,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsMenuItem: NSMenuItem?
     /// 마법봉을 오른쪽 클릭하면 보이는 메뉴 (왼쪽 클릭은 노치를 펼친다)
     private var statusMenu: NSMenu?
+    /// 플러그인이 마법봉 자리에 보이는 그림 (가장 나중에 켠 것이 보인다)
+    private var menuBarIcons: [(id: String, image: NSImage)] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -155,7 +160,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// 마법봉 항목을 먼저 만든 뒤에 불러와야, 플러그인이 만드는 메뉴 막대 항목(화살표·구분선 등)이 마법봉 왼쪽에 놓인다
     private func startPlugins() {
-        services.plugins.onPluginStopped = { [weak self] id in self?.services.shortcuts.removeAll(pluginID: id) }
+        services.plugins.onPluginStopped = { [weak self] id in
+            guard let self else { return }
+            services.shortcuts.removeAll(pluginID: id)
+            menuBarIcons.removeAll { $0.id == id || $0.id.hasPrefix(id + ".") }
+            showMenuBarIcon()
+        }
         services.plugins.onChange = { [weak self] in
             self?.rebuildPluginMenu()
             self?.syncHeaderItems()
@@ -331,8 +341,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.button?.action = #selector(statusItemClicked(_:))
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
         item.button?.toolTip = String(localized: "클릭: 노치 열기 · 오른쪽 클릭: 메뉴")
+        item.button?.setAccessibilityLabel("Magic Notch")
         statusMenu = menu
         statusItem = item
+    }
+
+    /// 플러그인이 준 그림이 있으면 그것을, 없으면 마법봉을 보인다. 움직이는 그림이면 1초에 여러 번 불린다.
+    private func showMenuBarIcon() {
+        guard let statusItem else { return }
+        let icon = menuBarIcons.last?.image
+        // 너비가 바뀔 때만 다시 놓는다 (옆 아이콘이 흔들리지 않게)
+        let length = icon.map { max($0.size.width + 6, NSStatusBar.system.thickness) } ?? NSStatusItem.squareLength
+        if statusItem.length != length { statusItem.length = length }
+        statusItem.button?.image = icon ?? MenuBarIcon.image
     }
 
     @objc private func statusItemClicked(_ sender: Any?) {
@@ -515,5 +536,20 @@ extension AppDelegate: PluginHost {
 
     func openShortcutSettings() {
         openSettings(paneID: SettingsPane.shortcuts.rawValue)
+    }
+
+    func setMenuBarIcon(_ image: NSImage?, id: String) {
+        if let image {
+            if let index = menuBarIcons.firstIndex(where: { $0.id == id }) {
+                menuBarIcons[index].image = image
+                // 다른 플러그인 그림에 가려져 있으면 다시 그릴 필요가 없다
+                guard index == menuBarIcons.count - 1 else { return }
+            } else {
+                menuBarIcons.append((id, image))
+            }
+        } else {
+            menuBarIcons.removeAll { $0.id == id }
+        }
+        showMenuBarIcon()
     }
 }

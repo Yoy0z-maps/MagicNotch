@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.magicnotch.plugin.buddy</string>
+	<key>CFBundleName</key>
+	<string>Buddy</string>
+	<key>CFBundleDisplayName</key>
+	<string>메뉴 막대 친구</string>
+	<key>CFBundleExecutable</key>
+	<string>Buddy</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSPrincipalClass</key>
+	<string>BuddyPlugin</string>
+	<key>MNPluginID</key>
+	<string>buddy</string>
+	<key>MNPluginAPIVersion</key>
+	<integer>1</integer>
+	<key>MNPluginMinimumAppVersion</key>
+	<string>1.4.0</string>
+	<key>MNPluginSymbol</key>
+	<string>hare</string>
+	<key>MNPluginSummary</key>
+	<string>CPU 사용량에 따라 빨라지는 귀여운 캐릭터와 마법봉 이펙트를 메뉴 막대에서 봅니다.</string>
+	<key>MNPluginPermissions</key>
+	<array/>
+	<key>MNPluginTryIt</key>
+	<string>마법봉을 오른쪽 클릭하고 메뉴 막대 친구에서 캐릭터를 골라 보세요</string>
+	<key>MNPluginTryItEvent</key>
+	<string>buddy.changed</string>
+</dict>
+</plist>

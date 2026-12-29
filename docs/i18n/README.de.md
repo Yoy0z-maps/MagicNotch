@@ -72,6 +72,7 @@ Die Bildschirmfotos zeigen Beispieldaten.
 | [**Wachhalten**](../../docs/plugins/de/keepawake.md) | Hält deinen Mac wach – bis zum Ausschalten, für eine gewählte Zeit oder solange bestimmte Apps laufen. |
 | [**Stoppuhr**](../../docs/plugins/de/stopwatch.md) | Stoppuhr, Pomodoro und Timer in der Notch. |
 | [**Systemmonitor**](../../docs/plugins/de/systemmonitor.md) | Zeigt in der Notch die Auslastung von CPU, GPU, Speicher, Netzwerk und Festplatte sowie die Apps mit der höchsten CPU-Last. |
+| [**Menüleisten-Buddy**](../../docs/plugins/de/buddy.md) | Eine niedliche Figur oder ein funkelnder Zauberstab in der Menüleiste, der mit der CPU-Last schneller wird. |
 | [**Batterie**](../../docs/plugins/de/battery.md) | Zeigt den Akku im Detail und meldet sich, wenn er die gewünschte Ladung erreicht. |
 | [**Dateien umwandeln**](../../docs/plugins/de/convert.md) | Wandelt Mac-Fotos und -Videos wie HEIC, WebP und MOV in JPG, PNG, MP4 oder GIF um, die sich überall öffnen lassen. |
 | [**Tastatur reinigen**](../../docs/plugins/de/keyclean.md) | Blockiert alle Tasten, während du die Tastatur abwischst – egal, was du drückst, es passiert nichts. |
@@ -98,7 +99,7 @@ Magic Notch sucht einmal täglich nach einer neuen Version und fragt vor der Ins
 
 - macOS 26 Tahoe oder neuer
 - Ein Mac mit Apple Chip. Gemacht für MacBooks mit Notch; auf anderen Displays erscheint der Dynamic-Island-Stil.
-- Verfügbar auf Englisch, Koreanisch, Japanisch, vereinfachtem und traditionellem Chinesisch, Spanisch, Französisch, Deutsch, Portugiesisch (Brasilien) und Russisch – passend zur Sprache deines Mac.
+- Verfügbar auf Englisch, Koreanisch, Japanisch, vereinfachtem und traditionellem Chinesisch, Spanisch, Französisch, Deutsch, Portugiesisch (Brasilien) und Russisch – passend zur Sprache deines Mac oder wählbar unter Einstellungen → Allgemein.
 
 ## Berechtigungen
 

@@ -72,6 +72,7 @@
 | [**防睡眠**](../../docs/plugins/zh-Hans/keepawake.md) | 在你关闭前、设定的时间内或所选 App 运行时，让 Mac 不进入睡眠。 |
 | [**秒表**](../../docs/plugins/zh-Hans/stopwatch.md) | 在刘海中使用秒表、番茄钟和计时器。 |
 | [**系统监视器**](../../docs/plugins/zh-Hans/systemmonitor.md) | 在刘海中查看 CPU、GPU、内存、网络和磁盘的使用情况，以及占用 CPU 最多的 App。 |
+| [**菜单栏伙伴**](../../docs/plugins/zh-Hans/buddy.md) | 在菜单栏显示可爱角色和魔法棒效果，CPU 越忙动作越快。 |
 | [**电池**](../../docs/plugins/zh-Hans/battery.md) | 详细查看电池状态，充到设定电量时提醒你。 |
 | [**文件转换**](../../docs/plugins/zh-Hans/convert.md) | 把 HEIC、WebP、MOV 等 Mac 照片和视频转换为到处都能打开的 JPG、PNG、MP4 或 GIF。 |
 | [**键盘清洁**](../../docs/plugins/zh-Hans/keyclean.md) | 擦键盘时屏蔽所有按键，无论按什么都不会有反应。 |
@@ -98,7 +99,7 @@ Magic Notch 每天检查一次新版本，安装前会先征求你的同意。�
 
 - macOS 26 Tahoe 或更高版本
 - 搭载 Apple 芯片的 Mac。专为带刘海的 MacBook 设计，其他显示器上会显示为灵动岛样式。
-- 支持英语、韩语、日语、简体中文、繁体中文、西班牙语、法语、德语、葡萄牙语（巴西）和俄语，跟随 Mac 的语言设置。
+- 支持英语、韩语、日语、简体中文、繁体中文、西班牙语、法语、德语、葡萄牙语（巴西）和俄语，跟随 Mac 的语言设置，也可在设置 → 通用中选择。
 
 ## 权限
 

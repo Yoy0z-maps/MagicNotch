@@ -21,6 +21,7 @@ let package = Package(
         .library(name: "KeyClean", type: .dynamic, targets: ["KeyClean"]),
         .library(name: "Convert", type: .dynamic, targets: ["Convert"]),
         .library(name: "SystemMonitor", type: .dynamic, targets: ["SystemMonitor"]),
+        .library(name: "Buddy", type: .dynamic, targets: ["Buddy"]),
         .library(name: "Battery", type: .dynamic, targets: ["Battery"]),
         .library(name: "EventSounds", type: .dynamic, targets: ["EventSounds"]),
         .library(name: "Workspace", type: .dynamic, targets: ["Workspace"]),
@@ -93,6 +94,11 @@ let package = Package(
         .target(name: "SystemMonitor", dependencies: [kit, "SystemMonitorCore"], path: "Sources/SystemMonitor", swiftSettings: v5,
                 linkerSettings: [.linkedFramework("IOKit")]),
         .testTarget(name: "SystemMonitorCoreTests", dependencies: ["SystemMonitorCore"], path: "Tests/SystemMonitorCoreTests", swiftSettings: v5),
+
+        // 메뉴 막대 친구 (RunCat 방식): CPU 사용량에 따라 빨라지는 메뉴 막대 캐릭터와 마법봉 이펙트 (앱 1.4.0의 메뉴 막대 그림 API)
+        .target(name: "BuddyCore", path: "Sources/BuddyCore", swiftSettings: v5),
+        .target(name: "Buddy", dependencies: [kit, "BuddyCore", "SystemMonitorCore"], path: "Sources/Buddy", swiftSettings: v5),
+        .testTarget(name: "BuddyCoreTests", dependencies: ["BuddyCore"], path: "Tests/BuddyCoreTests", swiftSettings: v5),
 
         // 배터리: 상태·알림·충전 한도 보기 (충전은 바꾸지 않는다)
         .target(name: "BatteryCore", path: "Sources/BatteryCore", swiftSettings: v5),

@@ -72,6 +72,7 @@ Ouvrez **Boutique de plug-ins…** d’un clic droit sur l’icône de la barre 
 | [**Anti-veille**](../../docs/plugins/fr/keepawake.md) | Garde votre Mac éveillé jusqu’à ce que vous l’arrêtiez, pendant une durée choisie ou tant que certaines apps sont ouvertes. |
 | [**Chronomètre**](../../docs/plugins/fr/stopwatch.md) | Un chronomètre, un minuteur Pomodoro et un compte à rebours dans l’encoche. |
 | [**Moniteur système**](../../docs/plugins/fr/systemmonitor.md) | Voyez dans l’encoche l’utilisation du CPU, du GPU, de la mémoire, du réseau et du disque, et les apps les plus gourmandes. |
+| [**Compagnon de barre des menus**](../../docs/plugins/fr/buddy.md) | Un personnage mignon ou une baguette étincelante dans la barre des menus, qui accélère quand le CPU travaille. |
 | [**Batterie**](../../docs/plugins/fr/battery.md) | Consultez votre batterie en détail et soyez prévenu quand elle atteint la charge voulue. |
 | [**Convertir des fichiers**](../../docs/plugins/fr/convert.md) | Convertit les photos et vidéos du Mac comme HEIC, WebP et MOV en JPG, PNG, MP4 ou GIF lisibles partout. |
 | [**Nettoyage du clavier**](../../docs/plugins/fr/keyclean.md) | Bloque toutes les touches pendant que vous nettoyez le clavier, pour que rien ne se passe quoi que vous tapiez. |
@@ -98,7 +99,7 @@ Magic Notch recherche une nouvelle version une fois par jour et vous demande ava
 
 - macOS 26 Tahoe ou ultérieur
 - Un Mac avec puce Apple. Conçue pour les MacBook à encoche ; sur les autres écrans, elle prend le style Dynamic Island.
-- Disponible en anglais, coréen, japonais, chinois simplifié et traditionnel, espagnol, français, allemand, portugais (Brésil) et russe ; l’app suit la langue de votre Mac.
+- Disponible en anglais, coréen, japonais, chinois simplifié et traditionnel, espagnol, français, allemand, portugais (Brésil) et russe ; l’app suit la langue de votre Mac, ou celle choisie dans Réglages → Général.
 
 ## Autorisations
 

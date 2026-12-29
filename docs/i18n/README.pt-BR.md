@@ -72,6 +72,7 @@ Abra **Loja de plugins…** clicando com o botão direito no ícone da barra de 
 | [**Sem repouso**](../../docs/plugins/pt-BR/keepawake.md) | Mantém o Mac acordado até você desligar, por um tempo definido ou enquanto apps escolhidos estiverem abertos. |
 | [**Cronômetro**](../../docs/plugins/pt-BR/stopwatch.md) | Cronômetro, Pomodoro e timer no notch. |
 | [**Monitor do sistema**](../../docs/plugins/pt-BR/systemmonitor.md) | Veja no notch o uso de CPU, GPU, memória, rede e disco, e os apps que mais usam CPU. |
+| [**Companheiro da barra de menus**](../../docs/plugins/pt-BR/buddy.md) | Um personagem fofo ou uma varinha cintilante na barra de menus que acelera conforme a CPU trabalha. |
 | [**Bateria**](../../docs/plugins/pt-BR/battery.md) | Veja a bateria em detalhes e receba um aviso quando ela chegar à carga que você quer. |
 | [**Converter arquivos**](../../docs/plugins/pt-BR/convert.md) | Converte fotos e vídeos do Mac como HEIC, WebP e MOV em JPG, PNG, MP4 ou GIF que abrem em qualquer lugar. |
 | [**Limpar teclado**](../../docs/plugins/pt-BR/keyclean.md) | Bloqueia todas as teclas enquanto você limpa o teclado, para que nada aconteça, aperte o que apertar. |
@@ -98,7 +99,7 @@ O Magic Notch procura uma nova versão uma vez por dia e pergunta antes de insta
 
 - macOS 26 Tahoe ou posterior
 - Um Mac com Apple silicon. Feito para MacBooks com notch; em outras telas, aparece no estilo Dynamic Island.
-- Disponível em inglês, coreano, japonês, chinês simplificado e tradicional, espanhol, francês, alemão, português (Brasil) e russo; segue o idioma do seu Mac.
+- Disponível em inglês, coreano, japonês, chinês simplificado e tradicional, espanhol, francês, alemão, português (Brasil) e russo; segue o idioma do seu Mac, ou escolha outro em Ajustes → Geral.
 
 ## Permissões
 
