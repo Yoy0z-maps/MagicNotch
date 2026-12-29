@@ -66,7 +66,7 @@ T["en"] = dict(
     req=[
         "macOS 26 Tahoe or later",
         "A Mac with Apple silicon. It's made for MacBooks with a notch; other displays get the Dynamic Island style.",
-        "Available in English, Korean, Japanese, Simplified and Traditional Chinese, Spanish, French, German, Portuguese (Brazil) and Russian. It follows your Mac’s language.",
+        "Available in English, Korean, Japanese, Simplified and Traditional Chinese, Spanish, French, German, Portuguese (Brazil) and Russian. It follows your Mac’s language, or you can pick one in Settings → General.",
     ],
     h_perm="Permissions",
     perm_intro='macOS asks for each permission the first time you use a feature that needs it. Only plugins you install ask for Screen Recording, Microphone, Camera or Bluetooth.',
@@ -148,7 +148,7 @@ T["ko"] = dict(
     req=[
         "macOS 26 Tahoe 이상",
         "Apple Silicon Mac. 노치가 있는 맥북에 맞춰 만들었고, 다른 화면에서는 다이내믹 아일랜드 모양으로 나옵니다.",
-        "영어, 한국어, 일본어, 중국어(간체·번체), 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어를 지원하며, Mac의 언어 설정을 따릅니다.",
+        "영어, 한국어, 일본어, 중국어(간체·번체), 스페인어, 프랑스어, 독일어, 포르투갈어(브라질), 러시아어를 지원하며, Mac의 언어 설정을 따릅니다. 설정 → 일반에서 따로 고를 수도 있습니다.",
     ],
     h_perm="권한",
     perm_intro='각 권한은 그 권한이 필요한 기능을 처음 쓸 때 macOS가 묻습니다. 화면 기록, 마이크, 카메라, 블루투스는 설치한 플러그인만 요청합니다.',
@@ -230,7 +230,7 @@ T["ja"] = dict(
     req=[
         "macOS 26 Tahoe 以降",
         "Apple シリコン搭載の Mac。ノッチのある MacBook 向けに作られていますが、ほかのディスプレイでは Dynamic Island 風に表示されます。",
-        "英語、韓国語、日本語、中国語（簡体字・繁体字）、スペイン語、フランス語、ドイツ語、ポルトガル語（ブラジル）、ロシア語に対応し、Mac の言語設定に従います。",
+        "英語、韓国語、日本語、中国語（簡体字・繁体字）、スペイン語、フランス語、ドイツ語、ポルトガル語（ブラジル）、ロシア語に対応し、Mac の言語設定に従います。設定 → 一般で選ぶこともできます。",
     ],
     h_perm="アクセス権",
     perm_intro='各許可は、それが必要な機能を初めて使うときに macOS が確認します。画面収録・マイク・カメラ・Bluetooth は、インストールしたプラグインだけが要求します。',
@@ -312,7 +312,7 @@ T["zh-Hans"] = dict(
     req=[
         "macOS 26 Tahoe 或更高版本",
         "搭载 Apple 芯片的 Mac。专为带刘海的 MacBook 设计，其他显示器上会显示为灵动岛样式。",
-        "支持英语、韩语、日语、简体中文、繁体中文、西班牙语、法语、德语、葡萄牙语（巴西）和俄语，跟随 Mac 的语言设置。",
+        "支持英语、韩语、日语、简体中文、繁体中文、西班牙语、法语、德语、葡萄牙语（巴西）和俄语，跟随 Mac 的语言设置，也可在设置 → 通用中选择。",
     ],
     h_perm="权限",
     perm_intro='第一次使用需要某项权限的功能时，macOS 会询问。屏幕录制、麦克风、摄像头和蓝牙只会由你安装的插件请求。',
@@ -394,7 +394,7 @@ T["zh-Hant"] = dict(
     req=[
         "macOS 26 Tahoe 或以上版本",
         "搭載 Apple 晶片的 Mac。專為有瀏海的 MacBook 設計，其他顯示器上會顯示為動態島樣式。",
-        "支援英文、韓文、日文、簡體中文、繁體中文、西班牙文、法文、德文、葡萄牙文（巴西）和俄文，依循 Mac 的語言設定。",
+        "支援英文、韓文、日文、簡體中文、繁體中文、西班牙文、法文、德文、葡萄牙文（巴西）和俄文，依循 Mac 的語言設定，也可在設定 → 一般中選擇。",
     ],
     h_perm="權限",
     perm_intro='第一次使用需要某項權限的功能時，macOS 會詢問。螢幕錄影、麥克風、相機和藍牙只會由你安裝的外掛要求。',
@@ -476,7 +476,7 @@ T["es"] = dict(
     req=[
         "macOS 26 Tahoe o posterior",
         "Un Mac con Apple silicon. Está pensada para MacBook con notch; en otras pantallas se usa el estilo Dynamic Island.",
-        "Disponible en inglés, coreano, japonés, chino simplificado y tradicional, español, francés, alemán, portugués (Brasil) y ruso; usa el idioma de tu Mac.",
+        "Disponible en inglés, coreano, japonés, chino simplificado y tradicional, español, francés, alemán, portugués (Brasil) y ruso; usa el idioma de tu Mac, o elige otro en Ajustes → General.",
     ],
     h_perm="Permisos",
     perm_intro='macOS pide cada permiso la primera vez que usas una función que lo necesita. Solo los plugins que instales piden Grabación de pantalla, Micrófono, Cámara o Bluetooth.',
@@ -558,7 +558,7 @@ T["fr"] = dict(
     req=[
         "macOS 26 Tahoe ou ultérieur",
         "Un Mac avec puce Apple. Conçue pour les MacBook à encoche ; sur les autres écrans, elle prend le style Dynamic Island.",
-        "Disponible en anglais, coréen, japonais, chinois simplifié et traditionnel, espagnol, français, allemand, portugais (Brésil) et russe ; l’app suit la langue de votre Mac.",
+        "Disponible en anglais, coréen, japonais, chinois simplifié et traditionnel, espagnol, français, allemand, portugais (Brésil) et russe ; l’app suit la langue de votre Mac, ou celle choisie dans Réglages → Général.",
     ],
     h_perm="Autorisations",
     perm_intro='macOS demande chaque autorisation la première fois que vous utilisez une fonction qui en a besoin. Seuls les plug-ins installés demandent l’Enregistrement de l’écran, le Micro, la Caméra ou le Bluetooth.',
@@ -640,7 +640,7 @@ T["de"] = dict(
     req=[
         "macOS 26 Tahoe oder neuer",
         "Ein Mac mit Apple Chip. Gemacht für MacBooks mit Notch; auf anderen Displays erscheint der Dynamic-Island-Stil.",
-        "Verfügbar auf Englisch, Koreanisch, Japanisch, vereinfachtem und traditionellem Chinesisch, Spanisch, Französisch, Deutsch, Portugiesisch (Brasilien) und Russisch – passend zur Sprache deines Mac.",
+        "Verfügbar auf Englisch, Koreanisch, Japanisch, vereinfachtem und traditionellem Chinesisch, Spanisch, Französisch, Deutsch, Portugiesisch (Brasilien) und Russisch – passend zur Sprache deines Mac oder wählbar unter Einstellungen → Allgemein.",
     ],
     h_perm="Berechtigungen",
     perm_intro='macOS fragt nach jeder Berechtigung, sobald du eine Funktion zum ersten Mal nutzt, die sie braucht. Bildschirmaufnahme, Mikrofon, Kamera und Bluetooth fragen nur installierte Plug-ins an.',
@@ -722,7 +722,7 @@ T["pt-BR"] = dict(
     req=[
         "macOS 26 Tahoe ou posterior",
         "Um Mac com Apple silicon. Feito para MacBooks com notch; em outras telas, aparece no estilo Dynamic Island.",
-        "Disponível em inglês, coreano, japonês, chinês simplificado e tradicional, espanhol, francês, alemão, português (Brasil) e russo; segue o idioma do seu Mac.",
+        "Disponível em inglês, coreano, japonês, chinês simplificado e tradicional, espanhol, francês, alemão, português (Brasil) e russo; segue o idioma do seu Mac, ou escolha outro em Ajustes → Geral.",
     ],
     h_perm="Permissões",
     perm_intro='O macOS pede cada permissão na primeira vez que você usa um recurso que precisa dela. Só os plugins instalados pedem Gravação de tela, Microfone, Câmera ou Bluetooth.',
@@ -804,7 +804,7 @@ T["ru"] = dict(
     req=[
         "macOS 26 Tahoe или новее",
         "Mac с Apple silicon. Создано для MacBook с вырезом; на других мониторах используется стиль Dynamic Island.",
-        "Доступно на английском, корейском, японском, упрощённом и традиционном китайском, испанском, французском, немецком, португальском (Бразилия) и русском — язык выбирается по настройкам Mac.",
+        "Доступно на английском, корейском, японском, упрощённом и традиционном китайском, испанском, французском, немецком, португальском (Бразилия) и русском — язык выбирается по настройкам Mac или в разделе «Настройки» → «Основные».",
     ],
     h_perm="Разрешения",
     perm_intro='macOS запрашивает каждое разрешение, когда вы впервые используете функцию, которой оно нужно. Запись экрана, микрофон, камеру и Bluetooth запрашивают только установленные плагины.',

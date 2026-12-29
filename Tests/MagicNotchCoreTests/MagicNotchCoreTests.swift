@@ -376,3 +376,33 @@ private func tempDirectory() -> URL {
         #expect(TunnelAddress.isGlobalIPv6(firstByte: 0x2A))    // 2a00::
     }
 }
+
+@Suite struct AppLanguageTests {
+    @Test(arguments: [("ko-KR", "ko"), ("zh-Hant-TW", "zh-Hant"), ("zh-Hans-KR", "zh-Hans"), ("pt-BR", "pt-BR")])
+    func readsStoredChoice(stored: String, expected: String) {
+        #expect(AppLanguage.choice(stored: [stored, "en-US"]) == expected)
+    }
+
+    @Test func noStoredValueFollowsMac() {
+        #expect(AppLanguage.choice(stored: nil) == nil)
+        #expect(AppLanguage.choice(stored: []) == nil)
+    }
+
+    @Test func choosingKeepsMacLanguagesBehind() {
+        let system = ["en-KR", "ko-KR", "zh-Hans-KR"]
+        #expect(AppLanguage.order(choosing: "ko", system: system) == ["ko-KR", "en-KR", "zh-Hans-KR"])
+        #expect(AppLanguage.order(choosing: "ja", system: system) == ["ja", "en-KR", "ko-KR", "zh-Hans-KR"])
+    }
+
+    @Test func everyChoiceResolvesToItself() {
+        for (code, _) in AppLanguage.all {
+            let order = AppLanguage.order(choosing: code, system: ["en-KR", "ko-KR"])
+            #expect(AppLanguage.resolved(order) == code)
+            #expect(AppLanguage.choice(stored: order) == code)
+        }
+    }
+
+    @Test func unsupportedLanguageFallsBackToEnglish() {
+        #expect(AppLanguage.resolved(["it-IT"]) == "en")
+    }
+}

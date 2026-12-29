@@ -131,7 +131,7 @@ struct SettingsView: View {
     @ViewBuilder
     private func builtInDetail(_ pane: SettingsPane) -> some View {
         switch pane {
-        case .general: GeneralSettings(settings: services.settings)
+        case .general: GeneralSettings(settings: services.settings, plugins: services.plugins)
         case .appearance: AppearanceSettings(settings: services.settings, plugins: services.plugins)
         case .mediaHUD: MediaHUDSettings(settings: services.settings, media: services.media)
         case .clipboard: ClipboardSettings(settings: services.settings, clipboard: services.clipboard)
@@ -148,6 +148,7 @@ struct SettingsView: View {
 
 private struct GeneralSettings: View {
     @Bindable var settings: AppSettings
+    let plugins: PluginManager
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     @State private var launchError: String?
 
@@ -168,6 +169,8 @@ private struct GeneralSettings: View {
                     Text(launchError).font(.caption).foregroundStyle(.red)
                 }
             }
+
+            LanguageSection(relaunch: plugins.relaunch)
 
             Section("노치") {
                 Toggle("마우스를 올리면 펼치기", isOn: $settings.hoverToExpand)
@@ -196,6 +199,59 @@ private struct GeneralSettings: View {
             }
         }
         .formStyle(.grouped)
+    }
+}
+
+/// 앱 화면 언어. 다시 시작해야 바뀌므로 지금 화면과 다르면 다시 시작 버튼을 보인다.
+private struct LanguageSection: View {
+    let relaunch: () -> Void
+    @State private var choice = AppLanguage.choice(stored: Self.stored)
+
+    var body: some View {
+        Section {
+            Picker(selection: $choice) {
+                Text("Mac 언어 따르기").tag(String?.none)
+                Divider()
+                ForEach(AppLanguage.all, id: \.code) { language in
+                    Text(verbatim: language.name).tag(Optional(language.code))
+                }
+            } label: {
+                // 모르는 언어로 바뀌어 있어도 찾을 수 있게 지구본을 붙인다
+                Label("언어", systemImage: "globe")
+            }
+            .onChange(of: choice) { _, code in
+                if let code {
+                    UserDefaults.standard.set(AppLanguage.order(choosing: code, system: Self.system), forKey: AppLanguage.defaultsKey)
+                } else {
+                    UserDefaults.standard.removeObject(forKey: AppLanguage.defaultsKey)
+                }
+            }
+            if needsRestart {
+                HStack {
+                    Label("Magic Notch를 다시 시작하면 언어가 바뀝니다.", systemImage: "arrow.clockwise.circle.fill")
+                        .foregroundStyle(.blue)
+                    Spacer()
+                    Button("지금 다시 시작", action: relaunch)
+                }
+            }
+        }
+    }
+
+    private var needsRestart: Bool {
+        let order = choice.map { AppLanguage.order(choosing: $0, system: Self.system) } ?? Self.system
+        return AppLanguage.resolved(order) != Bundle.main.preferredLocalizations.first
+    }
+
+    /// 앱에 따로 저장된 언어 (UserDefaults로 읽으면 Mac 전체 설정까지 섞여 나온다)
+    private static var stored: [String]? {
+        CFPreferencesCopyValue(AppLanguage.defaultsKey as CFString, kCFPreferencesCurrentApplication,
+                               kCFPreferencesCurrentUser, kCFPreferencesAnyHost) as? [String]
+    }
+
+    /// Mac 전체의 언어 순서
+    private static var system: [String] {
+        CFPreferencesCopyValue(AppLanguage.defaultsKey as CFString, kCFPreferencesAnyApplication,
+                               kCFPreferencesCurrentUser, kCFPreferencesAnyHost) as? [String] ?? []
     }
 }
 
