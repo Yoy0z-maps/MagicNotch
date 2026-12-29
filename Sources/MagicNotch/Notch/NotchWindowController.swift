@@ -256,9 +256,11 @@ final class NotchWindowController {
 
     // MARK: 상태 전환
 
+    /// 피크·접힌 노치 옆 표시가 옆으로 늘어날 때만 쓰는 반동 있는 스프링
     static let spring = Animation.spring(response: 0.42, dampingFraction: 0.78)
-    /// 펼칠 때는 반동이 없어야 한다. 목표 크기를 넘었다가 돌아오는 동안 노치 윗변이 화면 끝에서 잠깐 떨어진다.
-    static let expandSpring = Animation.spring(response: 0.36, dampingFraction: 1)
+    /// 펼칠 때와 줄어들 때는 반동이 없어야 한다. 목표 크기를 넘었다가 돌아오는 동안, 펼칠 때는 노치 윗변이
+    /// 화면 끝에서 잠깐 떨어지고, 줄어들 때는 하드웨어 노치보다 작아졌다가 다시 커진다.
+    static let steadySpring = Animation.spring(response: 0.36, dampingFraction: 1)
 
     func expand(tab: NotchTab? = nil, byKeyboard: Bool = false) {
         cancelExpand()
@@ -277,7 +279,7 @@ final class NotchWindowController {
             model.expandedContentMounted = true
             setPanelFrame(model.geometry.windowFrame)
             shrinkWork?.cancel()
-            withAnimation(Self.expandSpring) {
+            withAnimation(Self.steadySpring) {
                 model.state = .expanded
                 model.peek = nil
             }
@@ -303,7 +305,7 @@ final class NotchWindowController {
         model.clipboardState.selectedIndex = 0
         panel.relinquishKey()
         notchLog.debug("collapse")
-        withAnimation(Self.spring) {
+        withAnimation(Self.steadySpring) {
             model.state = .collapsed
             model.peek = nil
         }
@@ -374,7 +376,7 @@ final class NotchWindowController {
             guard let self else { return }
             switch self.model.state {
             case .peek:
-                withAnimation(Self.spring) {
+                withAnimation(Self.steadySpring) {
                     self.model.state = .collapsed
                     self.model.peek = nil
                 }

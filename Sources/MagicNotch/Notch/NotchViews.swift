@@ -68,7 +68,9 @@ struct NotchRootView: View {
         .frame(width: size.width, height: size.height)
         .clipShape(shape)
         .shadow(color: .black.opacity(expanded ? (isGlass ? 0.25 : 0.45) : 0), radius: 16, y: 8)
-        .animation(NotchWindowController.spring, value: model.collapsedWing)
+        // 옆 표시가 사라져 노치 크기로 돌아갈 때는 반동 없이 (노치보다 작아지지 않게)
+        .animation(model.collapsedWing == 0 ? NotchWindowController.steadySpring : NotchWindowController.spring,
+                   value: model.collapsedWing)
         .overlay {
             if model.isDropTargeted {
                 shape.stroke(Color.accentColor.opacity(0.9), lineWidth: 2)
