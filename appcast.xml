@@ -7,6 +7,76 @@
     <description>Magic Notch updates</description>
     <language>en</language>
     <item>
+      <title>1.4.0</title>
+      <pubDate>Tue, 29 Dec 2026 00:29:42 GMT</pubDate>
+      <sparkle:version>9</sparkle:version>
+      <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/Yoy0z-maps/MagicNotch/releases</sparkle:fullReleaseNotesLink>
+      <description xml:lang="en"><![CDATA[<h3>Magic Notch 1.4.0</h3>
+<ul>
+  <li><b>Language:</b> choose the app’s language in Settings → General. Plugins switch too.</li>
+  <li><b>New plugin, Menu Bar Buddy:</b> a cat, dog, guinea pig, fish and more in the menu bar that speed up as your CPU gets busier. The magic wand gets effects too. Install it from the Plugin Store.</li>
+  <li>The notch briefly became smaller than the real notch as it closed.</li>
+</ul>]]></description>
+      <description xml:lang="de"><![CDATA[<h3>Magic Notch 1.4.0</h3>
+<ul>
+  <li><b>Sprache:</b> Wähle die Sprache der App unter Einstellungen → Allgemein. Plugins wechseln mit.</li>
+  <li><b>Neues Plugin, Menüleisten-Buddy:</b> Katze, Hund, Meerschweinchen, Fisch und mehr werden in der Menüleiste schneller, je mehr die CPU arbeitet. Auch der Zauberstab bekommt Effekte. Installiere es über den Plug-in-Store.</li>
+  <li>Die Notch wurde beim Schließen kurz kleiner als die echte Notch.</li>
+</ul>]]></description>
+      <description xml:lang="es"><![CDATA[<h3>Magic Notch 1.4.0</h3>
+<ul>
+  <li><b>Idioma:</b> elige el idioma de la app en Ajustes → General. Los plugins también cambian.</li>
+  <li><b>Nuevo plugin, Compañero de la barra de menús:</b> un gato, un perro, una cobaya, un pez y más que se aceleran cuanto más trabaja la CPU. La varita mágica también tiene efectos. Instálalo desde la tienda de plugins.</li>
+  <li>El notch se hacía por un instante más pequeño que el real al cerrarse.</li>
+</ul>]]></description>
+      <description xml:lang="fr"><![CDATA[<h3>Magic Notch 1.4.0</h3>
+<ul>
+  <li><b>Langue :</b> choisissez la langue de l’app dans Réglages → Général. Les plug-ins changent aussi.</li>
+  <li><b>Nouveau plug-in, Compagnon de barre des menus :</b> un chat, un chien, un cochon d’Inde, un poisson et d’autres accélèrent quand le CPU travaille. La baguette magique a aussi ses effets. Installez-le depuis la boutique de plug-ins.</li>
+  <li>L’encoche devenait brièvement plus petite que la vraie en se refermant.</li>
+</ul>]]></description>
+      <description xml:lang="ja"><![CDATA[<h3>Magic Notch 1.4.0</h3>
+<ul>
+  <li><b>言語:</b> 設定 → 一般でアプリの言語を選べます。プラグインの言語も変わります。</li>
+  <li><b>新しいプラグイン「メニューバーの相棒」:</b> ネコ、イヌ、モルモット、サカナなどが、CPU が忙しいほどメニューバーで速く動きます。魔法の杖にもエフェクトが付きます。プラグインストアからインストールできます。</li>
+  <li>ノッチが閉じるとき、実際のノッチより一瞬小さくなる問題を修正</li>
+</ul>]]></description>
+      <description xml:lang="ko"><![CDATA[<h3>Magic Notch 1.4.0</h3>
+<ul>
+  <li><b>언어:</b> 설정 → 일반에서 앱 언어를 고를 수 있습니다. 플러그인도 함께 바뀝니다.</li>
+  <li><b>새 플러그인, 메뉴 막대 친구:</b> 고양이, 강아지, 기니피그, 물고기 등이 CPU가 바쁠수록 메뉴 막대에서 빨리 움직입니다. 마법봉에도 이펙트가 생깁니다. 플러그인 스토어에서 설치하세요.</li>
+  <li>노치가 닫힐 때 실제 노치보다 잠깐 작아지던 문제</li>
+</ul>]]></description>
+      <description xml:lang="pt-BR"><![CDATA[<h3>Magic Notch 1.4.0</h3>
+<ul>
+  <li><b>Idioma:</b> escolha o idioma do app em Ajustes → Geral. Os plugins também mudam.</li>
+  <li><b>Novo plugin, Companheiro da barra de menus:</b> gato, cachorro, porquinho-da-índia, peixe e outros aceleram conforme a CPU trabalha. A varinha mágica também ganha efeitos. Instale pela loja de plugins.</li>
+  <li>O notch ficava por um instante menor que o real ao fechar.</li>
+</ul>]]></description>
+      <description xml:lang="ru"><![CDATA[<h3>Magic Notch 1.4.0</h3>
+<ul>
+  <li><b>Язык:</b> выберите язык приложения в разделе «Настройки» → «Основные». Плагины тоже переключатся.</li>
+  <li><b>Новый плагин «Друг в строке меню»:</b> кошка, собака, морская свинка, рыбка и другие двигаются тем быстрее, чем сильнее загружен ЦП. У волшебной палочки тоже появились эффекты. Установите его из магазина плагинов.</li>
+  <li>При закрытии вырез на мгновение становился меньше настоящего.</li>
+</ul>]]></description>
+      <description xml:lang="zh-Hans"><![CDATA[<h3>Magic Notch 1.4.0</h3>
+<ul>
+  <li><b>语言：</b>可在设置 → 通用中选择 App 的语言，插件也会随之更改。</li>
+  <li><b>新插件“菜单栏伙伴”：</b>猫、小狗、豚鼠、小鱼等角色会随着 CPU 繁忙程度在菜单栏中加速。魔法棒也有了效果。请从插件商店安装。</li>
+  <li>修复刘海收起时短暂小于实际刘海的问题</li>
+</ul>]]></description>
+      <description xml:lang="zh-Hant"><![CDATA[<h3>Magic Notch 1.4.0</h3>
+<ul>
+  <li><b>語言：</b>可在設定 → 一般中選擇 App 的語言，外掛也會隨之更改。</li>
+  <li><b>新外掛「選單列夥伴」：</b>貓、小狗、天竺鼠、小魚等角色會隨著 CPU 忙碌程度在選單列中加速。魔法棒也有了效果。請從外掛商店安裝。</li>
+  <li>修正瀏海收起時短暫小於實際瀏海的問題</li>
+</ul>]]></description>
+      <enclosure url="https://github.com/Yoy0z-maps/MagicNotch/releases/download/v1.4.0/MagicNotch-1.4.0.dmg" length="6115919" type="application/octet-stream"
+                 sparkle:edSignature="yXO8blgvIBqVvVMWB8uKt7/Vmt1riF9rdEkg9mWb48lESOzdHmdX0b8rYbOYtOQQO7hBhcUCMk803Mhqow5pBA=="/>
+    </item>
+    <item>
       <title>1.3.1</title>
       <pubDate>Sat, 26 Dec 2026 07:49:58 GMT</pubDate>
       <sparkle:version>8</sparkle:version>
