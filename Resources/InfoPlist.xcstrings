@@ -137,61 +137,61 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "켠 기능에서만 씁니다: 손 제스처로 앱 창 배치(영상은 저장하지 않음), 화면 녹화에 웹캠 화면 넣기."
+            "value": "화면 녹화에 웹캠 화면을 넣도록 켰을 때만 씁니다."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Used only by features you turn on: arranging windows with a hand gesture (no video is saved) and showing your webcam in screen recordings."
+            "value": "Used only when you turn on showing your webcam in screen recordings."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "オンにした機能でのみ使用します: 手のジェスチャーでのウインドウ配置 (映像は保存しません) と、画面収録への Web カメラ映像の追加。"
+            "value": "画面収録に Web カメラの映像を入れる設定をオンにしたときだけ使用します。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅用于你打开的功能：用手势排列窗口（不存储视频），以及在屏幕录制中显示摄像头画面。"
+            "value": "仅在你打开“在屏幕录制中显示摄像头画面”时使用。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "僅用於你打開的功能：用手勢排列視窗（不儲存影片），以及在螢幕錄影中顯示網路攝影機畫面。"
+            "value": "僅在你打開「在螢幕錄影中顯示網路攝影機畫面」時使用。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo lo usan las funciones que actives: organizar ventanas con un gesto de la mano (no se guarda vídeo) y mostrar la cámara web en las grabaciones de pantalla."
+            "value": "Solo se usa si activas mostrar la cámara web en las grabaciones de pantalla."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilisé uniquement par les fonctions que vous activez : disposer les fenêtres d’un geste de la main (aucune vidéo n’est enregistrée) et afficher la webcam dans les enregistrements de l’écran."
+            "value": "Utilisée uniquement si vous activez l’affichage de la webcam dans les enregistrements de l’écran."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wird nur von Funktionen genutzt, die du einschaltest: Fenster per Handgeste anordnen (es wird kein Video gespeichert) und Webcam in Bildschirmaufnahmen."
+            "value": "Wird nur genutzt, wenn du die Webcam in Bildschirmaufnahmen einschaltest."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usado só pelos recursos que você ativar: organizar janelas com um gesto (nenhum vídeo é salvo) e mostrar a webcam nas gravações de tela."
+            "value": "Usada só quando você ativa a webcam nas gravações de tela."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Используется только включёнными функциями: расстановка окон жестом руки (видео не сохраняется) и веб-камера в записи экрана."
+            "value": "Используется, только если вы включили показ веб-камеры в записи экрана."
           }
         }
       }

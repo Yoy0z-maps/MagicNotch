@@ -2,7 +2,7 @@
 
 # Workspace
 
-**Open a set of apps at once and put each on its screen and spot, with a double clap, a hand gesture or the menu.**
+**Open a set of apps at once and put each on its screen and spot, with a double clap or the menu.**
 
 > Install by right-clicking the menu bar icon → **Plugin Store…** → **Workspace** → **Install Extension**.
 
@@ -10,11 +10,10 @@ Open the apps you work with all at once and put each in its place.
 
 - **App set:** choose the apps and where each goes (left half, full screen and more, on any display)
 - **Double clap:** the microphone listens for two claps (adjustable sensitivity, ⌃⌥⌘M to turn listening on or off)
-- **Hand gesture:** bring your hands together in front of the camera, then spread them (no video is saved)
 - **Menu:** right-click the wand → Open Workspace Now
 - **With iPhone Proximity:** it opens when your iPhone comes near
 - Snapping a single window to a screen edge is what the Window Snap plugin does
-- Asks for microphone, camera or Automation only for the features you turn on
+- Asks for microphone or Automation only for the features you turn on
 
 ## Screenshots
 
@@ -32,7 +31,7 @@ Open the apps you work with all at once and put each in its place.
 
 1. In **Settings → Workspace**, under **App Placement**, choose the apps to open and where each goes (display and position: left half, full screen and so on). Safari and Notes are there as an example to start with.
 2. Click **Test Now** to check that the apps land in place. The first time, allow **Automation** and **Accessibility** when macOS asks.
-3. Under **Triggers**, choose how to open it: clapping twice (microphone) or bringing both hands together and apart in front of the camera (camera). You can also right-click the wand in the menu bar → **Open Workspace Now**.
+3. Under **Triggers**, choose whether clapping twice (microphone) opens it. You can also right-click the wand in the menu bar → **Open Workspace Now**.
 4. To open it when your iPhone comes near, also install the [iPhone Proximity](proximity.md) plugin.
 
 ## Shortcuts
@@ -53,17 +52,15 @@ Open **Settings → Workspace**. Defaults are shown below.
 | Setting | Default |
 |---|---|
 | Triggers › Open the workspace with a double clap | On |
-| Triggers › Camera: open the workspace by bringing your hands together, then apart | Off |
 
 ## Permissions
 
-It asks only for what the features you turn on need: **Microphone** (clap), **Camera** (hand gesture), **Automation** and **Accessibility** (opening apps and moving their windows).
+It asks only for what the features you turn on need: **Microphone** (clap), **Automation** and **Accessibility** (opening apps and moving their windows).
 
 ## Good to know
 
 - Snapping one window to a screen edge or resizing it with a shortcut is the [Window Snap](windowsnap.md) plugin. Workspace opens several apps at once and puts them in place.
 - Clap detection only checks loudness. Nothing is recorded or saved. If it misses claps or reacts to other sounds, change the sensitivity.
-- While the hand gesture is on, the camera stays on (green light). Hand positions are analyzed only on this Mac.
 - App placement and clap settings from the old Magic plugin, Magic Notch 0.x and the MacMagic app carry over.
 
 ---

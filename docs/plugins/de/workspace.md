@@ -2,7 +2,7 @@
 
 # Arbeitsbereich
 
-**Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen, einer Handgeste oder dem Menü.**
+**Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen oder dem Menü.**
 
 > Installieren per Rechtsklick auf das Symbol in der Menüleiste → **Plug-in-Store …** → **Arbeitsbereich** → **Erweiterung installieren**.
 
@@ -10,11 +10,10 @@
 
 - **App-Gruppe:** lege fest, welche Apps sich öffnen und wohin jede kommt (linke Hälfte, Vollbild und mehr, auf jedem Bildschirm)
 - **Zweimal klatschen:** das Mikrofon erkennt zwei Klatscher (Empfindlichkeit einstellbar, ⌃⌥⌘M schaltet das Zuhören ein oder aus)
-- **Handgeste:** Hände vor der Kamera zusammenführen und dann auseinanderziehen (kein Video wird gespeichert)
 - **Menü:** Rechtsklick auf den Zauberstab → Arbeitsbereich jetzt öffnen
 - **Mit iPhone-Nähe:** öffnet sich, wenn dein iPhone in die Nähe kommt
 - Ein einzelnes Fenster an den Bildschirmrand legen – das macht das Plug-in Fensteranordnung
-- Fragt nur für eingeschaltete Funktionen nach Mikrofon, Kamera oder Automation
+- Fragt nur für eingeschaltete Funktionen nach Mikrofon oder Automation
 
 ## Bildschirmfotos
 
@@ -32,7 +31,7 @@
 
 1. Lege unter **Einstellungen → Arbeitsbereich** bei **App-Platzierung** fest, welche Apps sich öffnen und wohin jede kommt (Bildschirm und Position: linke Hälfte, Vollbild usw.). Zum Start sind Safari und Notizen als Beispiel eingetragen.
 2. Klicke auf **Jetzt testen**, um zu prüfen, ob die Apps an ihrem Platz landen. Erlaube beim ersten Mal **Automation** und **Bedienungshilfen**, wenn macOS fragt.
-3. Wähle unter **Auslöser**, wie er sich öffnet: zweimal klatschen (Mikrofon) oder die Hände vor der Kamera zusammenführen und auseinanderziehen (Kamera). Du kannst auch mit der rechten Maustaste auf den Zauberstab in der Menüleiste klicken → **Arbeitsbereich jetzt öffnen**.
+3. Wähle unter **Auslöser**, ob er sich durch zweimal Klatschen (Mikrofon) öffnet. Du kannst auch mit der rechten Maustaste auf den Zauberstab in der Menüleiste klicken → **Arbeitsbereich jetzt öffnen**.
 4. Damit er sich öffnet, wenn dein iPhone in die Nähe kommt, installiere zusätzlich das Plug-in [iPhone-Nähe](proximity.md).
 
 ## Tastenkürzel
@@ -53,17 +52,15 @@ Unter **Einstellungen → Arbeitsbereich**. Unten stehen die Standardwerte.
 | Einstellung | Standard |
 |---|---|
 | Auslöser › Arbeitsbereich mit zweimal Klatschen öffnen | Ein |
-| Auslöser › Kamera: Arbeitsbereich öffnen, indem du die Hände zusammenführst und auseinanderziehst | Aus |
 
 ## Berechtigungen
 
-Es fragt nur nach dem, was die eingeschalteten Funktionen brauchen: **Mikrofon** (Klatschen), **Kamera** (Handgeste), **Automation** und **Bedienungshilfen** (Apps öffnen und ihre Fenster verschieben).
+Es fragt nur nach dem, was die eingeschalteten Funktionen brauchen: **Mikrofon** (Klatschen), **Automation** und **Bedienungshilfen** (Apps öffnen und ihre Fenster verschieben).
 
 ## Gut zu wissen
 
 - Ein einzelnes Fenster an einen Bildschirmrand legen oder per Kurzbefehl anpassen – das macht das Plug-in [Fensteranordnung](windowsnap.md). Arbeitsbereich öffnet mehrere Apps auf einmal und platziert sie.
 - Die Klatscherkennung misst nur die Lautstärke. Es wird nichts aufgenommen oder gespeichert. Verpasst sie Klatscher oder reagiert sie auf andere Geräusche, ändere die Empfindlichkeit.
-- Solange die Handgeste aktiv ist, bleibt die Kamera an (grünes Licht). Die Handposition wird nur auf diesem Mac ausgewertet.
 - App-Platzierung und Klatsch-Einstellungen aus dem alten Plug-in Magie, aus Magic Notch 0.x und aus der App MacMagic bleiben erhalten.
 
 ---

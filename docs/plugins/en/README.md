@@ -18,7 +18,7 @@ Plugins add features to Magic Notch. Install only the ones you want from the Plu
 | [Battery](battery.md) | See your battery in detail, and get a heads-up when it reaches the charge you want. |
 | [File Convert](convert.md) | Turns Mac photos and videos like HEIC, WebP and MOV into JPG, PNG, MP4 or GIF that open anywhere. |
 | [Keyboard Clean](keyclean.md) | Blocks every key press while you wipe your keyboard, so nothing happens whatever you press. |
-| [Workspace](workspace.md) | Open a set of apps at once and put each on its screen and spot, with a double clap, a hand gesture or the menu. |
+| [Workspace](workspace.md) | Open a set of apps at once and put each on its screen and spot, with a double clap or the menu. |
 | [iPhone Proximity](proximity.md) | When your registered iPhone comes near, the sleeping screen wakes and your workspace opens. |
 | [Event Sounds](eventsounds.md) | Plays the sound you pick for the charger, battery, Thunderbolt/USB devices, sleep and more. |
 

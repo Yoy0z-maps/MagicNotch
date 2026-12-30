@@ -47,7 +47,7 @@ let package = Package(
         // 이벤트 사운드: 충전기·배터리·Thunderbolt/USB·잠자기 때 소리 (예전 매직의 사운드)
         .target(name: "EventSounds", dependencies: [kit], path: "Sources/EventSounds", swiftSettings: v5,
                 linkerSettings: [.linkedFramework("IOKit")]),
-        // 작업 공간: 박수·손 제스처·단축키로 앱 묶음을 열고 정해 둔 자리에 (예전 매직의 앱 배치)
+        // 작업 공간: 박수·단축키로 앱 묶음을 열고 정해 둔 자리에 (예전 매직의 앱 배치)
         .target(name: "Workspace", dependencies: [kit], path: "Sources/Workspace", swiftSettings: v5),
         // iPhone 근접 감지: 등록한 iPhone이 가까이 오면 화면 깨우기·작업 공간 열기 (예전 매직의 근접 감지)
         .target(name: "ProximityCore", path: "Sources/ProximityCore", swiftSettings: v5),

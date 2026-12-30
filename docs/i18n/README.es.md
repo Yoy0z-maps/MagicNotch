@@ -76,7 +76,7 @@ Abre **Tienda de plugins…** con clic derecho en el icono de la barra de menús
 | [**Batería**](../../docs/plugins/es/battery.md) | Consulta la batería en detalle y recibe un aviso cuando llegue a la carga que quieres. |
 | [**Convertir archivos**](../../docs/plugins/es/convert.md) | Convierte fotos y vídeos del Mac como HEIC, WebP y MOV a JPG, PNG, MP4 o GIF que se abren en cualquier parte. |
 | [**Limpiar teclado**](../../docs/plugins/es/keyclean.md) | Bloquea todas las teclas mientras limpias el teclado, para que no pase nada pulses lo que pulses. |
-| [**Espacio de trabajo**](../../docs/plugins/es/workspace.md) | Abre de una vez un grupo de apps y coloca cada una en su pantalla y lugar, con dos palmadas, un gesto con la mano o el menú. |
+| [**Espacio de trabajo**](../../docs/plugins/es/workspace.md) | Abre de una vez un grupo de apps y coloca cada una en su pantalla y lugar, con dos palmadas o el menú. |
 | [**Proximidad del iPhone**](../../docs/plugins/es/proximity.md) | Cuando tu iPhone registrado se acerca, activa la pantalla en reposo y abre tu espacio de trabajo. |
 | [**Sonidos de eventos**](../../docs/plugins/es/eventsounds.md) | Reproduce el sonido que elijas con el cargador, la batería, dispositivos Thunderbolt/USB, el reposo y más. |
 
@@ -112,7 +112,7 @@ macOS pide cada permiso la primera vez que usas una función que lo necesita. So
 | Grabación de pantalla | Captura |
 | Micrófono | Micrófono en grabaciones de pantalla (Captura), detección de palmadas (Espacio de trabajo), dictado (Notas) |
 | Reconocimiento de voz | Dictado (Notas) |
-| Cámara | Cámara web en grabaciones de pantalla (Captura), gesto de la mano (Espacio de trabajo) |
+| Cámara | Cámara web en grabaciones de pantalla (Captura) |
 | Bluetooth | Proximidad del iPhone |
 
 Sin Accesibilidad, al elegir un elemento del portapapeles solo se copia, y lo pegas tú.

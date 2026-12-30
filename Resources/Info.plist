@@ -74,7 +74,7 @@
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Used to wake the screen and arrange app windows when your registered iPhone comes nearby.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Used only by features you turn on: arranging windows with a hand gesture (no video is saved) and showing your webcam in screen recordings.</string>
+	<string>Used only when you turn on showing your webcam in screen recordings.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>

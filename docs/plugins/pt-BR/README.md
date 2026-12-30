@@ -18,7 +18,7 @@ Os plugins adicionam recursos ao Magic Notch. Instale só os que quiser pela Loj
 | [Bateria](battery.md) | Veja a bateria em detalhes e receba um aviso quando ela chegar à carga que você quer. |
 | [Converter arquivos](convert.md) | Converte fotos e vídeos do Mac como HEIC, WebP e MOV em JPG, PNG, MP4 ou GIF que abrem em qualquer lugar. |
 | [Limpar teclado](keyclean.md) | Bloqueia todas as teclas enquanto você limpa o teclado, para que nada aconteça, aperte o que apertar. |
-| [Espaço de trabalho](workspace.md) | Abra de uma vez um grupo de apps e coloque cada um na sua tela e lugar, com duas palmas, um gesto com a mão ou o menu. |
+| [Espaço de trabalho](workspace.md) | Abra de uma vez um grupo de apps e coloque cada um na sua tela e lugar, com duas palmas ou o menu. |
 | [Proximidade do iPhone](proximity.md) | Quando o iPhone registrado chega perto, a tela em repouso acorda e seu espaço de trabalho abre. |
 | [Sons de eventos](eventsounds.md) | Toca o som que você escolher para carregador, bateria, dispositivos Thunderbolt/USB, repouso e mais. |
 

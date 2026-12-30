@@ -72,61 +72,61 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "박수 두 번, 손 제스처, ⌃⌥⌘M·메뉴로 정해 둔 앱들을 한 번에 열고 정해 둔 화면·자리에 놓습니다."
+            "value": "박수 두 번, ⌃⌥⌘M·메뉴로 정해 둔 앱들을 한 번에 열고 정해 둔 화면·자리에 놓습니다."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open a set of apps at once and put each one on its screen and spot, with a double clap, a hand gesture, or the menu."
+            "value": "Open a set of apps at once and put each one on its screen and spot, with a double clap or the menu."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "2回の拍手、ハンドジェスチャ、メニューで、決めておいたアプリをまとめて開き、決めた画面と位置に置きます。"
+            "value": "2回の拍手やメニューで、決めておいたアプリをまとめて開き、決めた画面と位置に置きます。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "拍两下手、手势或菜单，一次打开设定的一组 App，并放到指定的屏幕和位置。"
+            "value": "拍两下手或用菜单，一次打开设定的一组 App，并放到指定的屏幕和位置。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "拍兩下手、手勢或選單，一次打開設定的一組 App，並放到指定的螢幕和位置。"
+            "value": "拍兩下手或用選單，一次打開設定的一組 App，並放到指定的螢幕和位置。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre de una vez un grupo de apps y coloca cada una en su pantalla y lugar, con dos palmadas, un gesto con la mano o el menú."
+            "value": "Abre de una vez un grupo de apps y coloca cada una en su pantalla y lugar, con dos palmadas o el menú."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez d’un coup un groupe d’apps et placez chacune sur son écran et à sa place, avec deux claps, un geste de la main ou le menu."
+            "value": "Ouvrez d’un coup un groupe d’apps et placez chacune sur son écran et à sa place, avec deux claps ou le menu."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen, einer Handgeste oder dem Menü."
+            "value": "Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen oder dem Menü."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abra de uma vez um grupo de apps e coloque cada um na sua tela e lugar, com duas palmas, um gesto com a mão ou o menu."
+            "value": "Abra de uma vez um grupo de apps e coloque cada um na sua tela e lugar, com duas palmas ou o menu."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открывает сразу набор приложений и ставит каждое на свой экран и место — двумя хлопками, жестом руки или через меню."
+            "value": "Открывает сразу набор приложений и ставит каждое на свой экран и место — двумя хлопками или через меню."
           }
         }
       }

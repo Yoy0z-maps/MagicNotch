@@ -76,7 +76,7 @@
 | [**電池**](../../docs/plugins/zh-Hant/battery.md) | 詳細查看電池狀態，充到設定電量時提醒你。 |
 | [**檔案轉換**](../../docs/plugins/zh-Hant/convert.md) | 把 HEIC、WebP、MOV 等 Mac 照片和影片轉換為到處都能打開的 JPG、PNG、MP4 或 GIF。 |
 | [**鍵盤清潔**](../../docs/plugins/zh-Hant/keyclean.md) | 擦鍵盤時封鎖所有按鍵，無論按什麼都不會有反應。 |
-| [**工作區**](../../docs/plugins/zh-Hant/workspace.md) | 拍兩下手、手勢或選單，一次打開設定的一組 App，並放到指定的螢幕和位置。 |
+| [**工作區**](../../docs/plugins/zh-Hant/workspace.md) | 拍兩下手或用選單，一次打開設定的一組 App，並放到指定的螢幕和位置。 |
 | [**iPhone 接近偵測**](../../docs/plugins/zh-Hant/proximity.md) | 已登記的 iPhone 靠近時喚醒休眠的螢幕，並打開工作區。 |
 | [**事件提示音**](../../docs/plugins/zh-Hant/eventsounds.md) | 在充電器、電池、Thunderbolt/USB 裝置、睡眠等情況下播放你選擇的聲音。 |
 
@@ -112,7 +112,7 @@ Magic Notch 每天檢查一次新版本，安裝前會先詢問你。也可以�
 | 螢幕錄影 | 擷取 |
 | 麥克風 | 螢幕錄影中的麥克風（擷取）、拍手偵測（工作區）、聽寫（備忘錄） |
 | 語音辨識 | 聽寫（備忘錄） |
-| 相機 | 螢幕錄影中的網路攝影機（擷取）、手勢（工作區） |
+| 相機 | 螢幕錄影中的網路攝影機（擷取） |
 | 藍牙 | iPhone 接近偵測 |
 
 沒有輔助使用權限時，選擇剪貼簿項目只會拷貝，不會自動貼上。

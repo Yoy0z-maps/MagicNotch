@@ -103,19 +103,18 @@ plugins = dict(
         ],
     ),
     workspace=dict(
-        one="Abra de uma vez um grupo de apps e coloque cada um na sua tela e lugar, com duas palmas, um gesto com a mão ou o menu.",
+        one="Abra de uma vez um grupo de apps e coloque cada um na sua tela e lugar, com duas palmas ou o menu.",
         steps=[
             "Em **Ajustes → Espaço de trabalho**, em **Posição dos apps**, escolha os apps que abrem e onde cada um fica (tela e posição: metade esquerda, tela cheia etc.). Para começar, Safari e Notas estão lá como exemplo.",
             "Clique em **Testar agora** para conferir se os apps ficam no lugar. Na primeira vez, permita **Automação** e **Acessibilidade** quando o macOS pedir.",
-            "Em **Gatilhos**, escolha como abrir: duas palmas (microfone) ou juntar e afastar as mãos na frente da câmera (câmera). Você também pode clicar com o botão direito na varinha da barra de menus → **Abrir espaço de trabalho agora**.",
+            "Em **Gatilhos**, escolha se duas palmas (microfone) o abrem. Você também pode clicar com o botão direito na varinha da barra de menus → **Abrir espaço de trabalho agora**.",
             "Para abrir quando o iPhone chegar perto, instale também o plugin [Proximidade do iPhone](proximity.md).",
         ],
         keys_note="Com a detecção de palmas ativada, `⌃⌥⌘M` pausa e retoma a detecção — útil em reuniões ou com música alta.",
-        perms="Só pede o que os recursos ativados precisam: **Microfone** (palmas), **Câmera** (gesto com a mão), **Automação** e **Acessibilidade** (abrir apps e mover as janelas).",
+        perms="Só pede o que os recursos ativados precisam: **Microfone** (palmas), **Automação** e **Acessibilidade** (abrir apps e mover as janelas).",
         notes=[
             "Encaixar uma janela na borda da tela ou ajustar o tamanho com um atalho é o plugin [Ajuste de janelas](windowsnap.md). Espaço de trabalho abre vários apps de uma vez e os posiciona.",
             "A detecção de palmas só mede o volume. Nada é gravado nem salvo. Se ela perder palmas ou reagir a outros sons, mude a sensibilidade.",
-            "Enquanto o gesto com a mão estiver ativado, a câmera fica ligada (luz verde). A posição das mãos é analisada só neste Mac.",
             "A posição dos apps e os ajustes de palmas do antigo plugin Mágica, do Magic Notch 0.x e do app MacMagic são mantidos.",
         ],
     ),

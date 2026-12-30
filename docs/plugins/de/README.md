@@ -18,7 +18,7 @@ Plug-ins erweitern Magic Notch um Funktionen. Installiere nur die, die du brauch
 | [Batterie](battery.md) | Zeigt den Akku im Detail und meldet sich, wenn er die gewünschte Ladung erreicht. |
 | [Dateien umwandeln](convert.md) | Wandelt Mac-Fotos und -Videos wie HEIC, WebP und MOV in JPG, PNG, MP4 oder GIF um, die sich überall öffnen lassen. |
 | [Tastatur reinigen](keyclean.md) | Blockiert alle Tasten, während du die Tastatur abwischst – egal, was du drückst, es passiert nichts. |
-| [Arbeitsbereich](workspace.md) | Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen, einer Handgeste oder dem Menü. |
+| [Arbeitsbereich](workspace.md) | Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen oder dem Menü. |
 | [iPhone-Nähe](proximity.md) | Kommt dein registriertes iPhone in die Nähe, wacht der Bildschirm auf und dein Arbeitsbereich öffnet sich. |
 | [Ereignistöne](eventsounds.md) | Spielt den Ton deiner Wahl für Ladegerät, Akku, Thunderbolt-/USB-Geräte, Ruhezustand und mehr. |
 

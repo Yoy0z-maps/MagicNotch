@@ -43,7 +43,7 @@
 
 - ✅ 이벤트 사운드: 충전기 연결·해제, 배터리 20%/10%/완충, Thunderbolt/USB, 화면·시스템 잠자기, macOS 기본 충전음 끄기
 - ✅ 앱 창 배치: 박수 2번(`⌃⌥⌘M`로 켜고 끄기), iPhone 근접(BLE), 메뉴 막대 "지금 앱 배치"
-- ✅ 카메라 손 제스처: `gesture_watcher.py`(MediaPipe)를 Vision `VNDetectHumanHandPoseRequest`로 옮김. 양손을 모았다가 벌리면 배치.
+- ✅ 카메라 손 제스처: `gesture_watcher.py`(MediaPipe)를 Vision `VNDetectHumanHandPoseRequest`로 옮김. 양손을 모았다가 벌리면 배치. (작업 공간 1.1.0에서 기능을 뺌)
 - 배치가 시작되면 노치에 표시합니다.
 
 ## 1.3: 플러그인 9개 + 위쪽 막대 ✅

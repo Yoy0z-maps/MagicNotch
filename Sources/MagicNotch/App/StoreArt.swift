@@ -567,14 +567,11 @@ private struct MagicIllustration: View {
     }
 }
 
-/// 박수·손 제스처 → 정해 둔 앱이 제자리에
+/// 박수 → 정해 둔 앱이 제자리에
 private struct WorkspaceIllustration: View {
     var body: some View {
         HStack(spacing: 50) {
-            VStack(spacing: 36) {
-                badge("hands.clap.fill", "×2")
-                badge("hand.raised.fingers.spread.fill", nil)
-            }
+            badge("hands.clap.fill", "×2")
             Image(systemName: "arrow.right").font(.system(size: 60, weight: .bold)).foregroundStyle(.white)
             FakeDesktop {
                 HStack(spacing: 8) {

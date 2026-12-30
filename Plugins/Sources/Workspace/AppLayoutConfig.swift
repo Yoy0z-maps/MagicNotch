@@ -64,8 +64,6 @@ struct LayoutProfile: Codable {
     var registeredDeviceID: String?
     /// Human-readable name of the registered phone (display only).
     var registeredDeviceName: String?
-    /// Magic Notch: 카메라로 양손을 모았다 벌리면 배치 (mac-magic gesture_watcher.py 이식)
-    var gestureEnabled: Bool = false
 
     /// 처음 쓰는 사람의 예시: 모든 Mac에 있는 앱 두 개를 나란히 (설정에서 바꾼다)
     static let defaultProfile = LayoutProfile(
@@ -108,10 +106,10 @@ struct LayoutProfile: Codable {
 extension LayoutProfile {
     private enum CodingKeys: String, CodingKey {
         case placements, triggerSoundPath, clapEnabled, clapThreshold
-        case proximityEnabled, registeredDeviceID, registeredDeviceName, gestureEnabled
+        case proximityEnabled, registeredDeviceID, registeredDeviceName
     }
 
-    /// 새 항목(gestureEnabled 등)이 없는 예전 저장본도 읽을 수 있게 하나하나 기본값을 둔다.
+    /// 새 항목이 없는 예전 저장본도 읽을 수 있게 하나하나 기본값을 둔다.
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         placements = try c.decodeIfPresent([AppPlacement].self, forKey: .placements) ?? []
@@ -121,7 +119,6 @@ extension LayoutProfile {
         proximityEnabled = try c.decodeIfPresent(Bool.self, forKey: .proximityEnabled) ?? false
         registeredDeviceID = try c.decodeIfPresent(String.self, forKey: .registeredDeviceID)
         registeredDeviceName = try c.decodeIfPresent(String.self, forKey: .registeredDeviceName)
-        gestureEnabled = try c.decodeIfPresent(Bool.self, forKey: .gestureEnabled) ?? false
     }
 }
 

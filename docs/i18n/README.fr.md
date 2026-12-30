@@ -76,7 +76,7 @@ Ouvrez **Boutique de plug-ins…** d’un clic droit sur l’icône de la barre 
 | [**Batterie**](../../docs/plugins/fr/battery.md) | Consultez votre batterie en détail et soyez prévenu quand elle atteint la charge voulue. |
 | [**Convertir des fichiers**](../../docs/plugins/fr/convert.md) | Convertit les photos et vidéos du Mac comme HEIC, WebP et MOV en JPG, PNG, MP4 ou GIF lisibles partout. |
 | [**Nettoyage du clavier**](../../docs/plugins/fr/keyclean.md) | Bloque toutes les touches pendant que vous nettoyez le clavier, pour que rien ne se passe quoi que vous tapiez. |
-| [**Espace de travail**](../../docs/plugins/fr/workspace.md) | Ouvrez d’un coup un groupe d’apps et placez chacune sur son écran et à sa place, avec deux claps, un geste de la main ou le menu. |
+| [**Espace de travail**](../../docs/plugins/fr/workspace.md) | Ouvrez d’un coup un groupe d’apps et placez chacune sur son écran et à sa place, avec deux claps ou le menu. |
 | [**Proximité de l’iPhone**](../../docs/plugins/fr/proximity.md) | Quand votre iPhone enregistré approche, l’écran en veille se réveille et votre espace de travail s’ouvre. |
 | [**Sons d’événements**](../../docs/plugins/fr/eventsounds.md) | Joue le son de votre choix pour le chargeur, la batterie, les appareils Thunderbolt/USB, la veille et plus. |
 
@@ -112,7 +112,7 @@ macOS demande chaque autorisation la première fois que vous utilisez une foncti
 | Enregistrement de l’écran | Capture |
 | Micro | Micro dans les enregistrements d’écran (Capture), détection des claps (Espace de travail), dictée (Mémo) |
 | Reconnaissance vocale | Dictée (Mémo) |
-| Caméra | Webcam dans les enregistrements d’écran (Capture), geste de la main (Espace de travail) |
+| Caméra | Webcam dans les enregistrements d’écran (Capture) |
 | Bluetooth | Proximité de l’iPhone |
 
 Sans Accessibilité, choisir un élément du presse-papiers le copie seulement ; il vous reste à le coller.

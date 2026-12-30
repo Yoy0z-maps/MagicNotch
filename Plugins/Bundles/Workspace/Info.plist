@@ -17,9 +17,9 @@
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>1.1.0</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
 	<key>NSPrincipalClass</key>
@@ -33,11 +33,10 @@
 	<key>MNPluginSymbol</key>
 	<string>rectangle.3.group</string>
 	<key>MNPluginSummary</key>
-	<string>박수 두 번, 손 제스처, ⌃⌥⌘M·메뉴로 정해 둔 앱들을 한 번에 열고 정해 둔 화면·자리에 놓습니다.</string>
+	<string>박수 두 번, ⌃⌥⌘M·메뉴로 정해 둔 앱들을 한 번에 열고 정해 둔 화면·자리에 놓습니다.</string>
 	<key>MNPluginPermissions</key>
 	<array>
 		<string>microphone</string>
-		<string>camera</string>
 		<string>automation</string>
 		<string>accessibility</string>
 	</array>

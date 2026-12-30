@@ -103,19 +103,18 @@ plugins = dict(
         ],
     ),
     workspace=dict(
-        one="Ouvrez d’un coup un groupe d’apps et placez chacune sur son écran et à sa place, avec deux claps, un geste de la main ou le menu.",
+        one="Ouvrez d’un coup un groupe d’apps et placez chacune sur son écran et à sa place, avec deux claps ou le menu.",
         steps=[
             "Dans **Réglages → Espace de travail**, sous **Placement des apps**, choisissez les apps à ouvrir et la place de chacune (écran et position : moitié gauche, plein écran…). Safari et Notes y sont au départ, à titre d’exemple.",
             "Cliquez sur **Tester maintenant** pour vérifier que les apps se mettent en place. La première fois, autorisez **Automatisation** et **Accessibilité** quand macOS le demande.",
-            "Sous **Déclencheurs**, choisissez comment l’ouvrir : deux claps (micro) ou joindre puis écarter les mains devant la caméra (caméra). Vous pouvez aussi faire un clic droit sur la baguette de la barre des menus → **Ouvrir l’espace de travail maintenant**.",
+            "Sous **Déclencheurs**, choisissez si deux claps (micro) l’ouvrent. Vous pouvez aussi faire un clic droit sur la baguette de la barre des menus → **Ouvrir l’espace de travail maintenant**.",
             "Pour l’ouvrir quand votre iPhone approche, installez aussi le plug-in [Proximité de l’iPhone](proximity.md).",
         ],
         keys_note="Quand la détection des applaudissements est active, `⌃⌥⌘M` la met en pause et la reprend — pratique en réunion ou avec de la musique forte.",
-        perms="Il ne demande que ce dont ont besoin les fonctions activées : **Micro** (claps), **Caméra** (geste de la main), **Automatisation** et **Accessibilité** (ouvrir les apps et déplacer leurs fenêtres).",
+        perms="Il ne demande que ce dont ont besoin les fonctions activées : **Micro** (claps), **Automatisation** et **Accessibilité** (ouvrir les apps et déplacer leurs fenêtres).",
         notes=[
             "Coller une fenêtre à un bord de l’écran ou la redimensionner avec un raccourci, c’est le plug-in [Ajustement des fenêtres](windowsnap.md). Espace de travail ouvre plusieurs apps d’un coup et les met en place.",
             "La détection des applaudissements ne mesure que le volume. Rien n’est enregistré ni conservé. Si elle rate des claps ou réagit à d’autres sons, changez la sensibilité.",
-            "Tant que le geste de la main est activé, la caméra reste allumée (voyant vert). La position des mains n’est analysée que sur ce Mac.",
             "Le placement des apps et les réglages de claps de l’ancien plug-in Magie, de Magic Notch 0.x et de l’app MacMagic sont conservés.",
         ],
     ),

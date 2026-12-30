@@ -2,7 +2,7 @@
 
 # Espaço de trabalho
 
-**Abra de uma vez um grupo de apps e coloque cada um na sua tela e lugar, com duas palmas, um gesto com a mão ou o menu.**
+**Abra de uma vez um grupo de apps e coloque cada um na sua tela e lugar, com duas palmas ou o menu.**
 
 > Instale clicando com o botão direito no ícone da barra de menus → **Loja de plugins…** → **Espaço de trabalho** → **Instalar extensão**.
 
@@ -10,11 +10,10 @@ Abra de uma vez os apps com que você trabalha e coloque cada um no lugar.
 
 - **Grupo de apps:** escolha os apps e onde cada um fica (metade esquerda, tela cheia e mais, em qualquer tela)
 - **Duas palmas:** o microfone reconhece duas palmas (sensibilidade ajustável, ⌃⌥⌘M liga ou desliga a escuta)
-- **Gesto com a mão:** junte as mãos na frente da câmera e depois afaste-as (nenhum vídeo é salvo)
 - **Menu:** clique com o botão direito na varinha → Abrir espaço de trabalho agora
 - **Com Proximidade do iPhone:** abre quando o iPhone chega perto
 - Para encaixar uma única janela na borda da tela, use o plugin Ajuste de janelas
-- Pede microfone, câmera ou Automação só para os recursos que você ativar
+- Pede microfone ou Automação só para os recursos que você ativar
 
 ## Capturas de tela
 
@@ -32,7 +31,7 @@ Abra de uma vez os apps com que você trabalha e coloque cada um no lugar.
 
 1. Em **Ajustes → Espaço de trabalho**, em **Posição dos apps**, escolha os apps que abrem e onde cada um fica (tela e posição: metade esquerda, tela cheia etc.). Para começar, Safari e Notas estão lá como exemplo.
 2. Clique em **Testar agora** para conferir se os apps ficam no lugar. Na primeira vez, permita **Automação** e **Acessibilidade** quando o macOS pedir.
-3. Em **Gatilhos**, escolha como abrir: duas palmas (microfone) ou juntar e afastar as mãos na frente da câmera (câmera). Você também pode clicar com o botão direito na varinha da barra de menus → **Abrir espaço de trabalho agora**.
+3. Em **Gatilhos**, escolha se duas palmas (microfone) o abrem. Você também pode clicar com o botão direito na varinha da barra de menus → **Abrir espaço de trabalho agora**.
 4. Para abrir quando o iPhone chegar perto, instale também o plugin [Proximidade do iPhone](proximity.md).
 
 ## Atalhos
@@ -53,17 +52,15 @@ Abra **Ajustes → Espaço de trabalho**. Os valores padrão estão abaixo.
 | Ajuste | Padrão |
 |---|---|
 | Gatilhos › Abrir o espaço de trabalho com duas palmas | Ativado |
-| Gatilhos › Câmera: abrir o espaço de trabalho ao juntar e afastar as mãos | Desativado |
 
 ## Permissões
 
-Só pede o que os recursos ativados precisam: **Microfone** (palmas), **Câmera** (gesto com a mão), **Automação** e **Acessibilidade** (abrir apps e mover as janelas).
+Só pede o que os recursos ativados precisam: **Microfone** (palmas), **Automação** e **Acessibilidade** (abrir apps e mover as janelas).
 
 ## Bom saber
 
 - Encaixar uma janela na borda da tela ou ajustar o tamanho com um atalho é o plugin [Ajuste de janelas](windowsnap.md). Espaço de trabalho abre vários apps de uma vez e os posiciona.
 - A detecção de palmas só mede o volume. Nada é gravado nem salvo. Se ela perder palmas ou reagir a outros sons, mude a sensibilidade.
-- Enquanto o gesto com a mão estiver ativado, a câmera fica ligada (luz verde). A posição das mãos é analisada só neste Mac.
 - A posição dos apps e os ajustes de palmas do antigo plugin Mágica, do Magic Notch 0.x e do app MacMagic são mantidos.
 
 ---

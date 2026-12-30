@@ -306,13 +306,6 @@ struct TriggerSection: View {
                     }
                 }
 
-                // Magic Notch: mac-magic gesture_watcher.py 이식
-                Toggle(L("카메라: 양손을 모았다가 벌리면 작업 공간 열기"), isOn: $profile.gestureEnabled)
-                if profile.gestureEnabled {
-                    Text(L("켜 두는 동안 카메라를 계속 씁니다(초록 표시등). 손 위치는 이 Mac 안에서만 분석합니다."))
-                        .font(.caption).foregroundColor(.secondary)
-                }
-
                 HStack {
                     Text(L("트리거 사운드:"))
                     if let path = profile.triggerSoundPath {

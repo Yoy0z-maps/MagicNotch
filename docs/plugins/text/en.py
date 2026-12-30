@@ -103,19 +103,18 @@ plugins = dict(
         ],
     ),
     workspace=dict(
-        one="Open a set of apps at once and put each on its screen and spot, with a double clap, a hand gesture or the menu.",
+        one="Open a set of apps at once and put each on its screen and spot, with a double clap or the menu.",
         steps=[
             "In **Settings → Workspace**, under **App Placement**, choose the apps to open and where each goes (display and position: left half, full screen and so on). Safari and Notes are there as an example to start with.",
             "Click **Test Now** to check that the apps land in place. The first time, allow **Automation** and **Accessibility** when macOS asks.",
-            "Under **Triggers**, choose how to open it: clapping twice (microphone) or bringing both hands together and apart in front of the camera (camera). You can also right-click the wand in the menu bar → **Open Workspace Now**.",
+            "Under **Triggers**, choose whether clapping twice (microphone) opens it. You can also right-click the wand in the menu bar → **Open Workspace Now**.",
             "To open it when your iPhone comes near, also install the [iPhone Proximity](proximity.md) plugin.",
         ],
         keys_note="While clap detection is on, `⌃⌥⌘M` pauses and resumes it — handy during meetings or loud music.",
-        perms="It asks only for what the features you turn on need: **Microphone** (clap), **Camera** (hand gesture), **Automation** and **Accessibility** (opening apps and moving their windows).",
+        perms="It asks only for what the features you turn on need: **Microphone** (clap), **Automation** and **Accessibility** (opening apps and moving their windows).",
         notes=[
             "Snapping one window to a screen edge or resizing it with a shortcut is the [Window Snap](windowsnap.md) plugin. Workspace opens several apps at once and puts them in place.",
             "Clap detection only checks loudness. Nothing is recorded or saved. If it misses claps or reacts to other sounds, change the sensitivity.",
-            "While the hand gesture is on, the camera stays on (green light). Hand positions are analyzed only on this Mac.",
             "App placement and clap settings from the old Magic plugin, Magic Notch 0.x and the MacMagic app carry over.",
         ],
     ),

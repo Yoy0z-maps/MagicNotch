@@ -2,7 +2,7 @@
 
 # Espacio de trabajo
 
-**Abre de una vez un grupo de apps y coloca cada una en su pantalla y lugar, con dos palmadas, un gesto con la mano o el menú.**
+**Abre de una vez un grupo de apps y coloca cada una en su pantalla y lugar, con dos palmadas o el menú.**
 
 > Instálalo con clic derecho en el icono de la barra de menús → **Tienda de plugins…** → **Espacio de trabajo** → **Instalar extensión**.
 
@@ -10,11 +10,10 @@ Abre de una vez las apps con las que trabajas y coloca cada una en su sitio.
 
 - **Grupo de apps:** elige las apps y dónde va cada una (mitad izquierda, pantalla completa y más, en cualquier pantalla)
 - **Dos palmadas:** el micrófono reconoce dos palmadas (sensibilidad ajustable, ⌃⌥⌘M para activar o desactivar la escucha)
-- **Gesto con la mano:** junta las manos frente a la cámara y luego sepáralas (no se guarda vídeo)
 - **Menú:** clic derecho en la varita → Abrir espacio de trabajo ahora
 - **Con Proximidad del iPhone:** se abre cuando tu iPhone se acerca
 - Para pegar una sola ventana a un borde de la pantalla está el plugin Ajuste de ventanas
-- Pide permiso de micrófono, cámara o Automatización solo para lo que actives
+- Pide permiso de micrófono o Automatización solo para lo que actives
 
 ## Capturas de pantalla
 
@@ -32,7 +31,7 @@ Abre de una vez las apps con las que trabajas y coloca cada una en su sitio.
 
 1. En **Ajustes → Espacio de trabajo**, en **Ubicación de las apps**, elige las apps que se abren y dónde va cada una (pantalla y posición: mitad izquierda, pantalla completa, etc.). Para empezar hay Safari y Notas como ejemplo.
 2. Haz clic en **Probar ahora** para comprobar que las apps quedan en su sitio. La primera vez, permite **Automatización** y **Accesibilidad** cuando macOS lo pida.
-3. En **Activadores**, elige cómo abrirlo: dos palmadas (micrófono) o juntar las manos y separarlas frente a la cámara (cámara). También puedes hacer clic derecho en la varita de la barra de menús → **Abrir espacio de trabajo ahora**.
+3. En **Activadores**, elige si se abre con dos palmadas (micrófono). También puedes hacer clic derecho en la varita de la barra de menús → **Abrir espacio de trabajo ahora**.
 4. Para abrirlo cuando se acerque tu iPhone, instala también el plugin [Proximidad del iPhone](proximity.md).
 
 ## Atajos
@@ -53,17 +52,15 @@ Con la detección de palmadas activada, `⌃⌥⌘M` la pausa y la reanuda; úti
 | Ajuste | Por omisión |
 |---|---|
 | Activadores › Abrir el espacio de trabajo con dos palmadas | Activado |
-| Activadores › Cámara: abrir el espacio de trabajo al juntar las manos y separarlas | Desactivado |
 
 ## Permisos
 
-Solo pide lo que necesitan las funciones que actives: **Micrófono** (palmadas), **Cámara** (gesto con la mano), **Automatización** y **Accesibilidad** (abrir apps y mover sus ventanas).
+Solo pide lo que necesitan las funciones que actives: **Micrófono** (palmadas), **Automatización** y **Accesibilidad** (abrir apps y mover sus ventanas).
 
 ## Conviene saber
 
 - Pegar una ventana a un borde de la pantalla o ajustar su tamaño con un atajo es cosa del plugin [Ajuste de ventanas](windowsnap.md). Espacio de trabajo abre varias apps a la vez y las coloca.
 - La detección de palmadas solo mide el volumen. No se graba ni se guarda nada. Si no detecta palmadas o reacciona a otros sonidos, cambia la sensibilidad.
-- Mientras el gesto con la mano está activado, la cámara permanece encendida (luz verde). La posición de las manos se analiza solo en este Mac.
 - La ubicación de las apps y los ajustes de palmadas del antiguo plugin Magia, de Magic Notch 0.x y de la app MacMagic se conservan.
 
 ---

@@ -2,7 +2,7 @@
 
 # Espace de travail
 
-**Ouvrez d’un coup un groupe d’apps et placez chacune sur son écran et à sa place, avec deux claps, un geste de la main ou le menu.**
+**Ouvrez d’un coup un groupe d’apps et placez chacune sur son écran et à sa place, avec deux claps ou le menu.**
 
 > Installez-le d’un clic droit sur l’icône de la barre des menus → **Boutique de plug-ins…** → **Espace de travail** → **Installer l’extension**.
 
@@ -10,11 +10,10 @@ Ouvrez d’un coup les apps avec lesquelles vous travaillez et placez chacune à
 
 - **Groupe d’apps :** choisissez les apps et l’emplacement de chacune (moitié gauche, plein écran…, sur n’importe quel écran)
 - **Deux claps :** le micro reconnaît deux claps (sensibilité réglable, ⌃⌥⌘M pour activer ou couper l’écoute)
-- **Geste de la main :** joignez les mains devant la caméra puis écartez-les (aucune vidéo enregistrée)
 - **Menu :** clic droit sur la baguette → Ouvrir l’espace de travail maintenant
 - **Avec Proximité de l’iPhone :** l’espace s’ouvre quand votre iPhone approche
 - Pour coller une seule fenêtre à un bord de l’écran, utilisez le plug-in Ajustement des fenêtres
-- Demande le micro, la caméra ou l’automatisation seulement pour les fonctions activées
+- Demande le micro ou l’automatisation seulement pour les fonctions activées
 
 ## Captures d’écran
 
@@ -32,7 +31,7 @@ Ouvrez d’un coup les apps avec lesquelles vous travaillez et placez chacune à
 
 1. Dans **Réglages → Espace de travail**, sous **Placement des apps**, choisissez les apps à ouvrir et la place de chacune (écran et position : moitié gauche, plein écran…). Safari et Notes y sont au départ, à titre d’exemple.
 2. Cliquez sur **Tester maintenant** pour vérifier que les apps se mettent en place. La première fois, autorisez **Automatisation** et **Accessibilité** quand macOS le demande.
-3. Sous **Déclencheurs**, choisissez comment l’ouvrir : deux claps (micro) ou joindre puis écarter les mains devant la caméra (caméra). Vous pouvez aussi faire un clic droit sur la baguette de la barre des menus → **Ouvrir l’espace de travail maintenant**.
+3. Sous **Déclencheurs**, choisissez si deux claps (micro) l’ouvrent. Vous pouvez aussi faire un clic droit sur la baguette de la barre des menus → **Ouvrir l’espace de travail maintenant**.
 4. Pour l’ouvrir quand votre iPhone approche, installez aussi le plug-in [Proximité de l’iPhone](proximity.md).
 
 ## Raccourcis
@@ -53,17 +52,15 @@ Ouvrez **Réglages → Espace de travail**. Les valeurs par défaut sont indiqu�
 | Réglage | Par défaut |
 |---|---|
 | Déclencheurs › Ouvrir l’espace de travail avec deux claps | Activé |
-| Déclencheurs › Caméra : ouvrir l’espace de travail en joignant puis écartant les mains | Désactivé |
 
 ## Autorisations
 
-Il ne demande que ce dont ont besoin les fonctions activées : **Micro** (claps), **Caméra** (geste de la main), **Automatisation** et **Accessibilité** (ouvrir les apps et déplacer leurs fenêtres).
+Il ne demande que ce dont ont besoin les fonctions activées : **Micro** (claps), **Automatisation** et **Accessibilité** (ouvrir les apps et déplacer leurs fenêtres).
 
 ## Bon à savoir
 
 - Coller une fenêtre à un bord de l’écran ou la redimensionner avec un raccourci, c’est le plug-in [Ajustement des fenêtres](windowsnap.md). Espace de travail ouvre plusieurs apps d’un coup et les met en place.
 - La détection des applaudissements ne mesure que le volume. Rien n’est enregistré ni conservé. Si elle rate des claps ou réagit à d’autres sons, changez la sensibilité.
-- Tant que le geste de la main est activé, la caméra reste allumée (voyant vert). La position des mains n’est analysée que sur ce Mac.
 - Le placement des apps et les réglages de claps de l’ancien plug-in Magie, de Magic Notch 0.x et de l’app MacMagic sont conservés.
 
 ---

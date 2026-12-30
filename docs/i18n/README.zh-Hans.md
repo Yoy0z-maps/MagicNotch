@@ -76,7 +76,7 @@
 | [**电池**](../../docs/plugins/zh-Hans/battery.md) | 详细查看电池状态，充到设定电量时提醒你。 |
 | [**文件转换**](../../docs/plugins/zh-Hans/convert.md) | 把 HEIC、WebP、MOV 等 Mac 照片和视频转换为到处都能打开的 JPG、PNG、MP4 或 GIF。 |
 | [**键盘清洁**](../../docs/plugins/zh-Hans/keyclean.md) | 擦键盘时屏蔽所有按键，无论按什么都不会有反应。 |
-| [**工作区**](../../docs/plugins/zh-Hans/workspace.md) | 拍两下手、手势或菜单，一次打开设定的一组 App，并放到指定的屏幕和位置。 |
+| [**工作区**](../../docs/plugins/zh-Hans/workspace.md) | 拍两下手或用菜单，一次打开设定的一组 App，并放到指定的屏幕和位置。 |
 | [**iPhone 接近检测**](../../docs/plugins/zh-Hans/proximity.md) | 已登记的 iPhone 靠近时唤醒休眠的屏幕，并打开工作区。 |
 | [**事件提示音**](../../docs/plugins/zh-Hans/eventsounds.md) | 在充电器、电池、Thunderbolt/USB 设备、睡眠等情况下播放你选择的声音。 |
 
@@ -112,7 +112,7 @@ Magic Notch 每天检查一次新版本，安装前会先征求你的同意。�
 | 屏幕录制 | 截图 |
 | 麦克风 | 屏幕录制中的麦克风（截图）、拍手检测（工作区）、听写（备忘录） |
 | 语音识别 | 听写（备忘录） |
-| 摄像头 | 屏幕录制中的摄像头（截图）、手势（工作区） |
+| 摄像头 | 屏幕录制中的摄像头（截图） |
 | 蓝牙 | iPhone 接近检测 |
 
 没有辅助功能权限时，选择剪贴板项目只会复制，不会自动粘贴。

@@ -4,7 +4,7 @@ import MagicNotchKit
 import SwiftUI
 
 /// 작업 공간 플러그인 (예전 매직의 "앱 배치"):
-/// 박수 두 번, 손 제스처, 단축키, iPhone 근접 감지 플러그인의 알림으로 정해 둔 앱들을 열고 정해 둔 화면·자리에 놓는다.
+/// 박수 두 번, 단축키, iPhone 근접 감지 플러그인의 알림으로 정해 둔 앱들을 열고 정해 둔 화면·자리에 놓는다.
 /// 창을 끌어 화면 가장자리에 붙이는 "창 정렬" 플러그인과는 다르다: 이쪽은 앱 묶음을 한 번에 연다.
 @objc(WorkspacePlugin)
 final class WorkspacePlugin: NSObject, MagicNotchPlugin {

@@ -76,7 +76,7 @@ Open **Plugin Store…** by right-clicking the menu bar icon to search plugins, 
 | [**Battery**](docs/plugins/en/battery.md) | See your battery in detail, and get a heads-up when it reaches the charge you want. |
 | [**File Convert**](docs/plugins/en/convert.md) | Turns Mac photos and videos like HEIC, WebP and MOV into JPG, PNG, MP4 or GIF that open anywhere. |
 | [**Keyboard Clean**](docs/plugins/en/keyclean.md) | Blocks every key press while you wipe your keyboard, so nothing happens whatever you press. |
-| [**Workspace**](docs/plugins/en/workspace.md) | Open a set of apps at once and put each on its screen and spot, with a double clap, a hand gesture or the menu. |
+| [**Workspace**](docs/plugins/en/workspace.md) | Open a set of apps at once and put each on its screen and spot, with a double clap or the menu. |
 | [**iPhone Proximity**](docs/plugins/en/proximity.md) | When your registered iPhone comes near, the sleeping screen wakes and your workspace opens. |
 | [**Event Sounds**](docs/plugins/en/eventsounds.md) | Plays the sound you pick for the charger, battery, Thunderbolt/USB devices, sleep and more. |
 
@@ -112,7 +112,7 @@ macOS asks for each permission the first time you use a feature that needs it. O
 | Screen Recording | Capture |
 | Microphone | Microphone in screen recordings (Capture), clap detection (Workspace), dictation (Memo) |
 | Speech Recognition | Dictation (Memo) |
-| Camera | Webcam in screen recordings (Capture), hand gesture (Workspace) |
+| Camera | Webcam in screen recordings (Capture) |
 | Bluetooth | iPhone Proximity |
 
 Without Accessibility, choosing a clipboard item copies it so you can paste it yourself.

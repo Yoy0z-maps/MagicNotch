@@ -1,11 +1,9 @@
 import AppKit
 
-/// 박수·손 제스처·iPhone 근접 감지(다른 플러그인의 알림) → 앱 열기 → 창 배치 전체 흐름
+/// 박수·iPhone 근접 감지(다른 플러그인의 알림) → 앱 열기 → 창 배치 전체 흐름
 class LayoutTriggerManager: ObservableObject {
 
     private let clapDetector  = ClapDetector()
-    /// Magic Notch: 카메라 손 제스처 (mac-magic gesture_watcher.py 이식)
-    let gestureDetector = HandGestureDetector()
     /// Magic Notch: 배치가 시작될 때 (노치 피크 표시용). 인자는 무엇으로 시작됐는지.
     var onTriggered: ((String?) -> Void)?   // nil이면 직접 실행(메뉴·테스트 버튼)
     private let windowPlacer  = WindowPlacer()
@@ -21,9 +19,6 @@ class LayoutTriggerManager: ObservableObject {
             if profile.clapEnabled != oldValue.clapEnabled {
                 restart()
             }
-            if profile.gestureEnabled != oldValue.gestureEnabled {
-                profile.gestureEnabled ? gestureDetector.start() : gestureDetector.stop()
-            }
         }
     }
 
@@ -34,14 +29,10 @@ class LayoutTriggerManager: ObservableObject {
         clapDetector.onDoubleClap = { [weak self] in
             self?.trigger(source: L("박수"))
         }
-        gestureDetector.onGesture = { [weak self] in
-            self?.trigger(source: L("제스처"))
-        }
-
     }
 
     @Published var isListening: Bool = false
-    /// 플러그인이 켜져 있는지. 꺼져 있으면 마이크·카메라를 쓰지 않는다.
+    /// 플러그인이 켜져 있는지. 꺼져 있으면 마이크를 쓰지 않는다.
     private(set) var isActive = false
 
     func start() {
@@ -49,9 +40,6 @@ class LayoutTriggerManager: ObservableObject {
         isActive = true
         if profile.clapEnabled {
             isListening = clapDetector.start()
-        }
-        if profile.gestureEnabled {
-            gestureDetector.start()
         }
     }
 
@@ -61,7 +49,6 @@ class LayoutTriggerManager: ObservableObject {
         isActive = false
         clapDetector.stop()
         isListening = false
-        gestureDetector.stop()
     }
 
     func toggleListening() {

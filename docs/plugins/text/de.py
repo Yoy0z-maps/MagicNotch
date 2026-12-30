@@ -103,19 +103,18 @@ plugins = dict(
         ],
     ),
     workspace=dict(
-        one="Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen, einer Handgeste oder dem Menü.",
+        one="Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen oder dem Menü.",
         steps=[
             "Lege unter **Einstellungen → Arbeitsbereich** bei **App-Platzierung** fest, welche Apps sich öffnen und wohin jede kommt (Bildschirm und Position: linke Hälfte, Vollbild usw.). Zum Start sind Safari und Notizen als Beispiel eingetragen.",
             "Klicke auf **Jetzt testen**, um zu prüfen, ob die Apps an ihrem Platz landen. Erlaube beim ersten Mal **Automation** und **Bedienungshilfen**, wenn macOS fragt.",
-            "Wähle unter **Auslöser**, wie er sich öffnet: zweimal klatschen (Mikrofon) oder die Hände vor der Kamera zusammenführen und auseinanderziehen (Kamera). Du kannst auch mit der rechten Maustaste auf den Zauberstab in der Menüleiste klicken → **Arbeitsbereich jetzt öffnen**.",
+            "Wähle unter **Auslöser**, ob er sich durch zweimal Klatschen (Mikrofon) öffnet. Du kannst auch mit der rechten Maustaste auf den Zauberstab in der Menüleiste klicken → **Arbeitsbereich jetzt öffnen**.",
             "Damit er sich öffnet, wenn dein iPhone in die Nähe kommt, installiere zusätzlich das Plug-in [iPhone-Nähe](proximity.md).",
         ],
         keys_note="Solange die Klatscherkennung aktiv ist, pausiert und startet `⌃⌥⌘M` sie wieder – praktisch in Meetings oder bei lauter Musik.",
-        perms="Es fragt nur nach dem, was die eingeschalteten Funktionen brauchen: **Mikrofon** (Klatschen), **Kamera** (Handgeste), **Automation** und **Bedienungshilfen** (Apps öffnen und ihre Fenster verschieben).",
+        perms="Es fragt nur nach dem, was die eingeschalteten Funktionen brauchen: **Mikrofon** (Klatschen), **Automation** und **Bedienungshilfen** (Apps öffnen und ihre Fenster verschieben).",
         notes=[
             "Ein einzelnes Fenster an einen Bildschirmrand legen oder per Kurzbefehl anpassen – das macht das Plug-in [Fensteranordnung](windowsnap.md). Arbeitsbereich öffnet mehrere Apps auf einmal und platziert sie.",
             "Die Klatscherkennung misst nur die Lautstärke. Es wird nichts aufgenommen oder gespeichert. Verpasst sie Klatscher oder reagiert sie auf andere Geräusche, ändere die Empfindlichkeit.",
-            "Solange die Handgeste aktiv ist, bleibt die Kamera an (grünes Licht). Die Handposition wird nur auf diesem Mac ausgewertet.",
             "App-Platzierung und Klatsch-Einstellungen aus dem alten Plug-in Magie, aus Magic Notch 0.x und aus der App MacMagic bleiben erhalten.",
         ],
     ),

@@ -76,7 +76,7 @@ Die Bildschirmfotos zeigen Beispieldaten.
 | [**Batterie**](../../docs/plugins/de/battery.md) | Zeigt den Akku im Detail und meldet sich, wenn er die gewünschte Ladung erreicht. |
 | [**Dateien umwandeln**](../../docs/plugins/de/convert.md) | Wandelt Mac-Fotos und -Videos wie HEIC, WebP und MOV in JPG, PNG, MP4 oder GIF um, die sich überall öffnen lassen. |
 | [**Tastatur reinigen**](../../docs/plugins/de/keyclean.md) | Blockiert alle Tasten, während du die Tastatur abwischst – egal, was du drückst, es passiert nichts. |
-| [**Arbeitsbereich**](../../docs/plugins/de/workspace.md) | Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen, einer Handgeste oder dem Menü. |
+| [**Arbeitsbereich**](../../docs/plugins/de/workspace.md) | Öffne eine Gruppe von Apps auf einmal und lege jede auf ihren Bildschirm und Platz – mit zweimal Klatschen oder dem Menü. |
 | [**iPhone-Nähe**](../../docs/plugins/de/proximity.md) | Kommt dein registriertes iPhone in die Nähe, wacht der Bildschirm auf und dein Arbeitsbereich öffnet sich. |
 | [**Ereignistöne**](../../docs/plugins/de/eventsounds.md) | Spielt den Ton deiner Wahl für Ladegerät, Akku, Thunderbolt-/USB-Geräte, Ruhezustand und mehr. |
 
@@ -112,7 +112,7 @@ macOS fragt nach jeder Berechtigung, sobald du eine Funktion zum ersten Mal nutz
 | Bildschirmaufnahme | Aufnahme |
 | Mikrofon | Mikrofon in Bildschirmaufnahmen (Aufnahme), Klatscherkennung (Arbeitsbereich), Diktat (Notizen) |
 | Spracherkennung | Diktat (Notizen) |
-| Kamera | Webcam in Bildschirmaufnahmen (Aufnahme), Handgeste (Arbeitsbereich) |
+| Kamera | Webcam in Bildschirmaufnahmen (Aufnahme) |
 | Bluetooth | iPhone-Nähe |
 
 Ohne Bedienungshilfen wird ein gewählter Eintrag nur kopiert, und du setzt ihn selbst ein.
